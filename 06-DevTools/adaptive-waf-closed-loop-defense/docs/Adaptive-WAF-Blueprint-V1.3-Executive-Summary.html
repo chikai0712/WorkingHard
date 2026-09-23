@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive WAF Closed-Loop Defense Blueprint - V1.3 Executive Summary</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #7c3aed;
+            --success-color: #059669;
+            --warning-color: #d97706;
+            --danger-color: #dc2626;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-secondary: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 3rem 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .header .meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .header .meta-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header .meta-label {
+            font-size: 0.875rem;
+            opacity: 0.9;
+        }
+
+        .header .meta-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .toc {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 2rem;
+        }
+
+        .toc h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            padding: 0.5rem 0;
+        }
+
+        .toc a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: var(--primary-color);
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .section h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .section h3 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        .section h4 {
+            color: var(--text-color);
+            font-size: 1.25rem;
+            margin: 1.5rem 0 1rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--bg-color);
+        }
+
+        .mermaid {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border-left: 4px solid var(--success-color);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 8px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+
+        .badge-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .badge-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .badge-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.75rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+        }
+
+        .footer {
+            background: var(--text-color);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        code {
+            background: var(--bg-color);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: var(--bg-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ Adaptive WAF Closed-Loop Defense Blueprint</h1>
+        <p style="font-size: 1.25rem; margin-top: 0.5rem;">V1.3 Executive Summary</p>
+        <div class="meta">
+            <div class="meta-item">
+                <span class="meta-label">Document Type</span>
+                <span class="meta-value">Architecture Blueprint</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Target Audience</span>
+                <span class="meta-value">CTO / CISO / Security Architect</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Reading Time</span>
+                <span class="meta-value">30 minutes</span>
+            </div>
+            <div class="meta-item">
+                <span class="meta-label">Version</span>
+                <span class="meta-value">V1.3</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="toc">
+            <h2>📑 目錄</h2>
+            <ul>
+                <li><a href="#part1">Part 1：核心理念</a></li>
+                <li><a href="#part2">Part 2：整體架構</a></li>
+                <li><a href="#part3">Part 3：關鍵設計亮點</a></li>
+                <li><a href="#part4">Part 4：Closed Loop 完整流程</a></li>
+                <li><a href="#part5">Part 5：Progressive Enforcement Lifecycle</a></li>
+                <li><a href="#part6">Part 6：Operational Flow</a></li>
+                <li><a href="#part7">Part 7：核心價值總結</a></li>
+            </ul>
+        </div>
+
+        <div class="section" id="purpose">
+            <h2>📄 Document Purpose</h2>
+            <p>本文件為 <strong>Adaptive WAF Closed-Loop Defense Blueprint</strong> 的執行摘要版本，濃縮核心理念、整體架構與關鍵設計，適合高層決策與架構審查。</p>
+            <p style="margin-top: 1rem;">完整技術細節、實作考量與範例請參閱 <strong>V1.2.1 Full Blueprint</strong>。</p>
+        </div>
+
+        
+    </div>
+
+    <div class="footer">
+        <p><strong>Adaptive WAF Closed-Loop Defense Blueprint V1.3</strong></p>
+        <p style="margin-top: 0.5rem; opacity: 0.9;">完整技術細節請參閱 V1.2.1 Full Blueprint (2,750 lines)</p>
+    </div>
+
+    <script>
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+</html>
+        <div class="section" id="part1">
+            <h2>Part 1：核心理念</h2>
+            
+            <h3>1.1 What is Adaptive WAF Closed-Loop Defense?</h3>
+            <p>傳統 WAF 依據既有規則阻擋已知攻擊，但無法應對未知攻擊或攻擊變體。</p>
+            <p><strong>Adaptive WAF</strong> 採用「學習型防禦」。</p>
+
+            <h3>1.2 三大核心理念</h3>
+
+            <h4>① 雙階段防禦（Two-Stage Defense）</h4>
+            <div class="mermaid">
+graph TB
+    A[Internet] --> B[Stage 1: Edge]
+    B --> C{命中規則?}
+    C -->|是| D[Block]
+    C -->|否| E[Stage 2: Learning]
+    E --> F[分析]
+    F --> G[產生 Policy]
+    G --> H[回寫 Edge]
+    style B fill:#2563eb,color:#fff
+    style E fill:#7c3aed,color:#fff
+            </div>
+
+            <h4>② Closed Loop（閉環防禦）</h4>
+            <div class="mermaid">
+graph LR
+    A[Detect] --> B[Analyze]
+    B --> C[Decide]
+    C --> D[Deploy]
+    D --> E[Observe]
+    E --> F[Feedback]
+    F --> A
+    style A fill:#2563eb,color:#fff
+    style D fill:#059669,color:#fff
+            </div>
+
+            <h4>③ Progressive Enforcement</h4>
+            <table>
+                <tr><th>Offense</th><th>TTL</th></tr>
+                <tr><td>0</td><td>1 Day</td></tr>
+                <tr><td>1</td><td>2 Days</td></tr>
+                <tr><td>2</td><td>3 Days</td></tr>
+                <tr><td>≥29</td><td>30 Days</td></tr>
+            </table>
+        </div>
+
+        <div class="section" id="part2">
+            <h2>Part 2：整體架構</h2>
+            <div class="mermaid">
+graph TB
+    Internet --> CDN[CDN/WAF]
+    CDN --> App[Application]
+    App --> Kafka[Kafka]
+    Kafka --> Risk[Risk Engine]
+    Risk --> Gen[Policy Generator]
+    Gen --> Guard[Safety Guard]
+    Guard --> Orch[Orchestrator]
+    Orch --> CDN
+    style CDN fill:#2563eb,color:#fff
+    style Guard fill:#059669,color:#fff
+            </div>
+        </div>
+
+        <div class="section" id="part3">
+            <h2>Part 3：關鍵設計亮點</h2>
+            <ul>
+                <li>✅ 已放行與已阻擋流量都納入分析</li>
+                <li>✅ Policy Intent vs Vendor Rule（決策與執行分離）</li>
+                <li>✅ Policy Aggregation（避免策略爆炸）</li>
+                <li>✅ Safety Guard（保護系統本身）</li>
+            </ul>
+        </div>
+
+        <div class="section" id="part4">
+            <h2>Part 4：Closed Loop 完整流程</h2>
+            <div class="mermaid">
+graph TB
+    A[Traffic] --> B[CDN]
+    B --> C[Kafka]
+    C --> D[Analysis]
+    D --> E[Policy Gen]
+    E --> F[Safety Guard]
+    F --> G[Orchestrator]
+    G --> B
+    G --> H[Feedback]
+    H --> C
+    style F fill:#059669,color:#fff
+            </div>
+        </div>
+
+        <div class="section" id="part7">
+            <h2>Part 7：核心價值總結</h2>
+            <div class="success-box">
+                <h3>技術價值</h3>
+                <ul>
+                    <li>✅ 真正的 Closed Loop</li>
+                    <li>✅ 雙階段防禦</li>
+                    <li>✅ Progressive Enforcement</li>
+                    <li>✅ Safety Guard 完善</li>
+                    <li>✅ API Rate Limit 不是瓶頸</li>
+                </ul>
+            </div>
+        </div>

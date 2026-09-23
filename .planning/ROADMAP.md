@@ -46,6 +46,9 @@
 - [x] 03-04: 盤點工作區維運自動化與 AIOps 成熟度，產出架構規劃建議  
   **Validation**: 已完成跨 `01-DNS-Monitoring`、`02-Cloud-Deploy`、`06-DevTools`、`08-Database/DB-Automation`、`GlobalpingChecker` 的文件盤點，並可明確說明現況、缺口與建議導入順序。  
   **Files**: `.planning/STATE.md`, `.planning/ROADMAP.md`
+- [x] 03-05: 同步本機工作區到公開 `WorkingHard`，並把 Resume 排除出公開 repo  
+  **Validation**: `07-Personal/Resume` 不在 `WorkingHard` 追蹤清單；履歷只存在私人 `chikai0712/resume`；其餘本機更新已 push。  
+  **Files**: `.gitignore`, `.planning/STATE.md`, `.planning/ROADMAP.md`
 
 ---
 

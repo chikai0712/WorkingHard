@@ -20,6 +20,7 @@ apscheduler==3.10.4
 httpx==0.25.2
 requests==2.31.0
 beautifulsoup4==4.12.2
+openai==1.59.7
 
 # Utilities
 python-dotenv==1.0.0
@@ -32,7 +33,7 @@ loguru==0.7.2
 
 # Chart / Technical Indicators
 matplotlib>=3.9.0
-pandas-ta>=0.4.0
+ta>=0.11.0
 
 # Optional: Redis for caching
 redis==5.0.1

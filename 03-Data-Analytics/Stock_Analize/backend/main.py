@@ -8,21 +8,50 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 import os
+from datetime import datetime
+from pathlib import Path
 from dotenv import load_dotenv
 
 from api import stocks, prices, indicators, dashboard, futures, options, margin
 from api import ai, watchlist, screener, market, news, system
 from scheduler.tasks import setup_scheduler
 from database.session import init_db
+from services.telegram_bot import TelegramResearchBot
 
 # 載入環境變數
 load_dotenv()
 
-# 應用程式初始化
-@asynccontextmanager
+def _send_missed_morning_report() -> None:
+    """Send one missed morning report per Taiwan trading date when enabled."""
+    if os.getenv("SEND_MISSED_MORNING_REPORT", "False").lower() != "true":
+        return
+
+    import pytz
+
+    now = datetime.now(pytz.timezone("Asia/Taipei"))
+    if now.weekday() >= 5 or now.hour < 8:
+        return
+
+    marker = Path(os.getenv("MORNING_REPORT_MARKER", "data/.morning_report_sent"))
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    if marker.exists() and marker.read_text(encoding="utf-8").strip() == now.date().isoformat():
+        return
+
+    from services.daily_research import send_taiwan_futures_morning_note
+
+    if send_taiwan_futures_morning_note():
+        marker.write_text(now.date().isoformat(), encoding="utf-8")
+        print(f"✅ 補發今日早報完成：{now.date().isoformat()}")
+    else:
+        print("⚠️ 今日早報補發失敗，將於下次啟動重試")
+
+
 async def lifespan(app: FastAPI):
     # 啟動時執行
     print("🚀 啟動股票資訊儀表板後端服務...")
+    telegram_bot = TelegramResearchBot.from_environment()
+    app.state.telegram_bot = telegram_bot
+    scheduler = None
     
     # 初始化資料庫
     init_db()
@@ -37,12 +66,21 @@ async def lifespan(app: FastAPI):
         print("✅ 網頁內建排程已啟動（WEB_RUN_SCHEDULER=true）")
     else:
         print("ℹ️  排程由 workers 執行（爬蟲 / 新聞 / 分析 / AI 評審團），網頁不跑排程")
+    app.state.scheduler = scheduler
+
+    if telegram_bot:
+        telegram_bot.start()
+        print("✅ Telegram 股票研究 Bot 已啟動")
+    else:
+        print("ℹ️ Telegram Bot 未設定，跳過接收服務")
     
     yield
     
     # 關閉時執行
     print("🛑 關閉服務...")
-    if scheduler:
+    if telegram_bot:
+        telegram_bot.stop()
+    if scheduler is not None:
         scheduler.shutdown()
         print("✅ 定時任務已關閉")
 

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.ckchiu.notion-sync</string>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/ckchiu/Desktop/Project/06-DevTools/security-knowledge-base</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>NOTION_TOKEN</key>
+        <string>REPLACE_WITH_YOUR_NOTION_TOKEN</string>
+        <key>NOTION_PARENT_PAGE_ID</key>
+        <string>3a9e8b22c10980368489f71471fb36da</string>
+        <key>PATH</key>
+        <string>/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/python3</string>
+        <string>/Users/ckchiu/Desktop/Project/06-DevTools/security-knowledge-base/scripts/sync-to-notion-v2.py</string>
+    </array>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>9</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/notion-sync-stdout.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/notion-sync-stderr.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

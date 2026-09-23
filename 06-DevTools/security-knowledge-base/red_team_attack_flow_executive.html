@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>紅隊攻擊與資訊收集流程說明</title>
+  <meta name="description" content="高階主管版紅隊攻擊、資訊收集與防禦驗證流程說明" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --panel: #ffffff;
+      --panel-soft: #eef4fb;
+      --text: #172033;
+      --muted: #637083;
+      --line: #dbe4ef;
+      --primary: #1e4f91;
+      --primary-2: #2d6fb7;
+      --accent: #0f8a7b;
+      --warning: #b76a00;
+      --danger: #b53636;
+      --shadow: 0 12px 30px rgba(25, 47, 77, 0.08);
+      --radius: 18px;
+      --sidebar: 290px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top right, rgba(45,111,183,.12), transparent 32rem),
+        var(--bg);
+      color: var(--text);
+      font-family:
+        Inter, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei",
+        system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: var(--sidebar) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      height: 100vh;
+      padding: 26px 20px;
+      background: rgba(14, 35, 63, 0.97);
+      color: #ecf4ff;
+      overflow-y: auto;
+      border-right: 1px solid rgba(255,255,255,.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding: 0 4px 18px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2e75bd, #0d8f82);
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .brand small { color: #aebed2; }
+
+    nav a {
+      display: block;
+      text-decoration: none;
+      padding: 9px 11px;
+      margin: 3px 0;
+      border-radius: 10px;
+      color: #cbd8e8;
+      font-size: .92rem;
+      transition: .15s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      transform: translateX(2px);
+    }
+
+    .side-note {
+      margin-top: 22px;
+      padding: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      color: #cbd8e8;
+      background: rgba(255,255,255,.05);
+      font-size: .82rem;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1180px;
+      padding: 42px 42px 80px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 34px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(18,55,101,.98), rgba(20,115,118,.94));
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -90px;
+      top: -110px;
+      border: 34px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #bdebe8;
+      letter-spacing: .12em;
+      font-size: .78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.9rem, 4vw, 3.2rem);
+      line-height: 1.22;
+    }
+
+    .hero p {
+      max-width: 820px;
+      margin: 0;
+      color: rgba(255,255,255,.88);
+      font-size: 1.06rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.08);
+      font-size: .82rem;
+    }
+
+    section {
+      scroll-margin-top: 24px;
+      margin-top: 28px;
+      padding: 28px;
+      background: rgba(255,255,255,.95);
+      border: 1px solid rgba(219,228,239,.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    section h2 {
+      margin: 0 0 10px;
+      color: var(--primary);
+      font-size: 1.45rem;
+    }
+
+    section h3 {
+      margin: 24px 0 8px;
+      font-size: 1.08rem;
+      color: #2d3d55;
+    }
+
+    .lead {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .mermaid-wrap {
+      margin: 20px 0;
+      padding: 18px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fbfdff, #f5f9fd);
+    }
+
+    .mermaid {
+      min-width: 720px;
+      text-align: center;
+    }
+    
+    /* Mermaid 流程圖字體大幅放大 */
+    .mermaid svg {
+      font-size: 24px !important;
+      max-width: 100%;
+    }
+    
+    .mermaid .node rect,
+    .mermaid .node circle,
+    .mermaid .node polygon {
+      stroke-width: 2px;
+      padding: 20px !important;
+    }
+    
+    .mermaid .node text,
+    .mermaid text {
+      font-size: 24px !important;
+      font-weight: 700 !important;
+      line-height: 1.6 !important;
+    }
+    
+    .mermaid .edgeLabel {
+      font-size: 22px !important;
+      font-weight: 700 !important;
+    }
+    
+    .mermaid .node .label {
+      white-space: pre-wrap !important;
+      word-wrap: break-word !important;
+    }
+    
+    .mermaid .nodeLabel {
+      font-size: 24px !important;
+      font-weight: 700 !important;
+      line-height: 1.6 !important;
+    }
+    
+    .mermaid foreignObject {
+      font-size: 24px !important;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+    .card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .card h3 { margin-top: 0; }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 1.2rem;
+    }
+
+    li + li { margin-top: 5px; }
+
+    .callout {
+      padding: 16px 18px;
+      border-left: 5px solid var(--accent);
+      background: #edf9f7;
+      border-radius: 12px;
+      color: #23443f;
+    }
+
+    .callout.warning {
+      border-left-color: var(--warning);
+      background: #fff7ea;
+      color: #5a421d;
+    }
+
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: #fff0f0;
+      color: #5a2929;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-top: 14px;
+      background: #fff;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--panel-soft);
+      color: #29415f;
+      font-size: .92rem;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    details {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 750;
+      color: var(--primary);
+    }
+
+    details > div {
+      padding: 0 16px 16px;
+      color: var(--muted);
+    }
+
+    .quote {
+      margin: 0;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #eef5ff, #eefaf8);
+      color: #16375b;
+      font-size: 1.14rem;
+      font-weight: 750;
+      text-align: center;
+    }
+
+    .footer {
+      padding: 28px 0 0;
+      color: var(--muted);
+      font-size: .84rem;
+      text-align: center;
+    }
+
+    .topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 10px 14px;
+      background: rgba(14,35,63,.96);
+      color: white;
+      box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    }
+
+    .topbar button {
+      border: 0;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      aside {
+        position: fixed;
+        z-index: 20;
+        left: 0;
+        top: 0;
+        transform: translateX(-104%);
+        width: min(85vw, 310px);
+        transition: .2s ease;
+      }
+      aside.open { transform: translateX(0); }
+      .topbar { display: flex; justify-content: space-between; align-items: center; }
+      main { padding: 24px 16px 60px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero { padding: 26px 22px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .layout { display: block; }
+      aside, .topbar { display: none !important; }
+      main { max-width: none; padding: 0; }
+      .hero, section { box-shadow: none; break-inside: avoid; }
+      section { border-color: #cfd8e2; }
+      .mermaid-wrap { overflow: visible; }
+      details > div { display: block; }
+      details { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <strong>紅隊攻擊流程</strong>
+    <button onclick="document.querySelector('aside').classList.toggle('open')">目錄</button>
+  </div>
+
+  <div class="layout">
+    <aside>
+      <div class="brand">
+        <div class="brand-mark">RT</div>
+        <div>
+          <h1>紅隊攻擊與資訊收集</h1>
+          <small>Executive Attachment</small>
+        </div>
+      </div>
+      <nav id="nav">
+        <a href="#overview">1. 整體攻擊流程</a>
+        <a href="#business">2. 企業情報收集</a>
+        <a href="#validation">3. 弱點驗證與入口選擇</a>
+        <a href="#entry">4. 初始存取與內部探索</a>
+        <a href="#lateral">5. 權限提升與橫向移動</a>
+        <a href="#objective">6. 關鍵目標驗證</a>
+        <a href="#defense">7. 防禦能力驗證</a>
+        <a href="#executive">8. 高層攻擊路徑</a>
+        <a href="#boundary">9. 安全邊界</a>
+        <a href="#summary">10. 總結</a>
+      </nav>
+      <div class="side-note">
+        本文件用於說明受控、經授權的紅隊演練方法，不包含破壞性操作指令。
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <p class="eyebrow">Red Team Executive Brief</p>
+        <h2>紅隊攻擊與資訊收集流程說明</h2>
+        <p>
+          以高階主管可以快速理解的方式，說明紅隊如何從公開資訊開始，
+          找出企業攻擊入口、驗證可利用路徑，並同步檢查現有防禦能力。
+        </p>
+        <div class="hero-tags">
+          <span class="tag">公開資訊收集</span>
+          <span class="tag">外部攻擊面</span>
+          <span class="tag">身分與權限</span>
+          <span class="tag">內部移動</span>
+          <span class="tag">防禦驗證</span>
+        </div>
+      </header>
+
+      <section id="overview">
+        <h2>一、整體攻擊流程</h2>
+        <p class="lead">紅隊不會一開始直接攻擊核心系統，而是先理解企業、找出最可能成功且風險最低的入口。</p>
+        <div class="mermaid-wrap">
+          <pre class="mermaid">
+flowchart LR
+  A["了解公司<br/>核心業務"] --> B["蒐集<br/>公開資訊"]
+  B --> C["盤點外部<br/>攻擊面"]
+  C --> D["識別人員<br/>帳號架構"]
+  D --> E["分析可能<br/>攻擊入口"]
+  E --> F["低風險<br/>安全驗證"]
+  F --> G{"存在可<br/>利用路徑？"}
+  G -- 否 --> H["更換<br/>測試方向"]
+  H --> C
+  G -- 是 --> I["取得受控<br/>初始存取"]
+  I --> J["驗證內部<br/>權限隔離"]
+  J --> K["模擬接近<br/>關鍵系統"]
+  K --> L["驗證防禦<br/>告警能力"]
+  L --> M["停止清理<br/>提出方案"]
+          </pre>
+        </div>
+        <div class="callout">
+          管理階層可以把整個過程理解成：先找出公司暴露了什麼，再判斷哪個入口最容易成功，最後驗證攻擊者能走多遠，以及公司是否能及時發現。
+        </div>
+      </section>
+
+      <section id="business">
+        <h2>二、企業情報收集與攻擊面分析</h2>
+        <p class="lead">從公開資訊了解企業核心業務、技術架構、外部資產與身分入口，找出可利用的攻擊面。</p>
+        
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>📊 公司與人員</h3>
+            <ul>
+              <li>主要產品及營收來源</li>
+              <li>員工姓名、職稱與組織架構</li>
+              <li>IT、DevOps、財務與管理人員</li>
+              <li>Email 命名規則</li>
+              <li>外包商與合作夥伴</li>
+            </ul>
+          </div>
+          
+          <div class="card">
+            <h3>🔧 技術架構</h3>
+            <ul>
+              <li>雲端平台（AWS、Azure、GCP）</li>
+              <li>VPN、Firewall、WAF、EDR</li>
+              <li>開發語言、Framework、資料庫</li>
+              <li>CI/CD、Git、部署平台</li>
+              <li>監控、備份系統</li>
+            </ul>
+          </div>
+          
+          <div class="card">
+            <h3>🌐 外部資產</h3>
+            <ul>
+              <li>主網域與子網域</li>
+              <li>測試、UAT、展示環境</li>
+              <li>公開 IP、CDN、WAF 來源主機</li>
+              <li>已停用但仍可連線的舊系統</li>
+              <li>外包商遺留服務</li>
+            </ul>
+          </div>
+        </div>
+
+        <table>
+          <thead><tr><th>攻擊目標</th><th>常見入口</th><th>驗證重點</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>身分與帳號</td>
+              <td>VPN、SSO、Webmail、管理後台</td>
+              <td>MFA 覆蓋率、密碼重設流程、異常登入偵測</td>
+            </tr>
+            <tr>
+              <td>系統與服務</td>
+              <td>API、Web 應用、公開管理介面</td>
+              <td>版本漏洞、錯誤設定、未受 WAF 保護</td>
+            </tr>
+            <tr>
+              <td>雲端與容器</td>
+              <td>公開 S3、Kubernetes Dashboard、IAM</td>
+              <td>公開儲存、過大權限、Secret 暴露</td>
+            </tr>
+            <tr>
+              <td>供應鏈</td>
+              <td>第三方 SaaS、外包商 VPN</td>
+              <td>共用帳號、權限時效、存取來源限制</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <strong>資訊來源：</strong>公司官網、求職網站、LinkedIn、GitHub、Google、DNS、SSL 憑證、Have I Been Pwned。這階段使用公開資訊，不觸碰內部系統。
+        </div>
+      </section>
+
+      <section id="validation">
+        <h2>三、弱點驗證與攻擊入口選擇</h2>
+        <p class="lead">完成資訊收集後，進行受控驗證，選擇成功率最高、風險最低的入口。</p>
+        
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>檢查服務</h3>
+            <ul>
+              <li>網站、Web Application、API</li>
+              <li>VPN、SSO、Email、遠端入口</li>
+              <li>Cloud、Kubernetes、CI/CD</li>
+              <li>Database、Cache、Monitoring、Backup</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>驗證風險</h3>
+            <ul>
+              <li>身分驗證與 MFA 缺口</li>
+              <li>權限控制與跨租戶問題</li>
+              <li>公開管理介面與錯誤設定</li>
+              <li>雲端 IAM、Secret、公開儲存</li>
+            </ul>
+          </div>
+        </div>
+
+        <table>
+          <thead><tr><th>考量</th><th>說明</th></tr></thead>
+          <tbody>
+            <tr><td>成功可能性</td><td>是否可取得未授權存取</td></tr>
+            <tr><td>商業影響</td><td>是否能接近重要資料或營運系統</td></tr>
+            <tr><td>測試風險</td><td>是否可能影響正式服務</td></tr>
+            <tr><td>可偵測性</td><td>安全設備與 SOC 能否發現</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          掃描結果須經人工驗證，確認是否真的能造成未授權登入、權限提升、敏感資料存取或系統控制。
+        </div>
+      </section>
+
+      <section id="entry">
+        <h2>四、取得初始存取與內部探索</h2>
+        <p class="lead">取得低權限存取後，模擬攻擊者在內部環境的移動與權限提升。</p>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>初始存取驗證</h3>
+            <ul>
+              <li>普通帳號能看到多少內部資訊</li>
+              <li>一般端點可連接哪些伺服器</li>
+              <li>能否接近資料庫或管理網段</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>防禦檢測</h3>
+            <ul>
+              <li>EDR 是否發現異常</li>
+              <li>Firewall 是否限制內部連線</li>
+              <li>SIEM 與 SOC 是否收到有效告警</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          此階段同時驗證公司是否具備發現內部掃描、異常查詢、帳號探索與非預期連線的能力。
+        </div>
+      </section>
+
+      <section id="lateral">
+        <h2>五、權限提升與橫向移動驗證</h2>
+        <p class="lead">紅隊會確認一個普通帳號是否能逐步取得更高權限，並跨越不同系統。</p>
+        <div class="mermaid-wrap">
+          <pre class="mermaid">
+flowchart LR
+  A["一般帳號<br/>低權限主機"] --> B{"存在<br/>權限缺口？"}
+  B -- 否 --> C["攻擊路徑<br/>中止"]
+  B -- 是 --> D["取得<br/>較高權限"]
+  D --> E{"網路<br/>有效隔離？"}
+  E -- 是 --> F["限制<br/>橫向移動"]
+  E -- 否 --> G["接觸其他<br/>主機網段"]
+  G --> H{"高權限帳號<br/>受PAM保護？"}
+  H -- 是 --> I["攻擊難度<br/>提高"]
+  H -- 否 --> J["接近<br/>管理平面"]
+  J --> K["模擬接近<br/>核心系統"]
+          </pre>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>可能驗證的路徑</h3>
+            <ul>
+              <li>一般端點 → 應用伺服器 → 資料庫</li>
+              <li>辦公網路 → 正式環境</li>
+              <li>On-premises ↔ Cloud</li>
+              <li>CI/CD → Production</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>主要控制點</h3>
+            <ul>
+              <li>Least Privilege 與 PAM</li>
+              <li>Network Segmentation</li>
+              <li>East-West Firewall</li>
+              <li>EDR、NDR 與 SIEM</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="objective">
+        <h2>六、關鍵目標驗證</h2>
+        <p class="lead">紅隊不需要真的破壞系統，只需證明是否已具備影響核心業務的能力。</p>
+        <div class="mermaid-wrap">
+          <pre class="mermaid">
+flowchart TD
+  A["到達<br/>高價值系統"] --> B{"本次<br/>演練目標"}
+  B --> C["接觸<br/>客戶資料"]
+  B --> D["進入生產<br/>資料庫"]
+  B --> E["控制<br/>部署流程"]
+  B --> F["取得雲端<br/>高權限"]
+  B --> G["接觸<br/>備份系統"]
+  B --> H["影響<br/>核心營運"]
+  C --> I["使用測試資料<br/>證據驗證"]
+  D --> I
+  E --> I
+  F --> I
+  G --> I
+  H --> I
+  I --> J["立即停止<br/>擴大操作"]
+  J --> K["保存<br/>證據"]
+  K --> L["通知<br/>客戶"]
+          </pre>
+        </div>
+
+        <div class="callout warning">
+          驗證通常使用測試檔案、Canary File、Hash、模擬資料、少量經核准的非敏感資料或權限證明，不大量下載、刪除、加密或修改正式資料。
+        </div>
+      </section>
+
+      <section id="defense">
+        <h2>七、防禦能力同步驗證</h2>
+        <p class="lead">每一個攻擊步驟都同步檢查安全設備、日誌與 SOC 的反應。</p>
+        <div class="mermaid-wrap">
+          <pre class="mermaid">
+flowchart LR
+  A["紅隊執行<br/>測試行為"] --> B["端點<br/>EDR"]
+  A --> C["Firewall<br/>NDR"]
+  A --> D["WAF<br/>API Security"]
+  A --> E["Identity<br/>Cloud Log"]
+  A --> F["SIEM<br/>SOC"]
+  B --> G{"有<br/>紀錄？"}
+  C --> G
+  D --> G
+  E --> G
+  F --> G
+  G -- 無紀錄 --> H["監控<br/>盲區"]
+  G -- 有紀錄<br/>無告警 --> I["Detection<br/>Gap"]
+  G -- 有告警<br/>未處理 --> J["Response<br/>Gap"]
+  G -- 有告警<br/>並處理 --> K["有效<br/>防禦"]
+          </pre>
+        </div>
+
+        <table>
+          <thead><tr><th>結果</th><th>管理意義</th></tr></thead>
+          <tbody>
+            <tr><td>Blocked</td><td>現有控制成功阻擋</td></tr>
+            <tr><td>Detected</td><td>已產生有效告警</td></tr>
+            <tr><td>Logged Only</td><td>有紀錄，但沒有人注意</td></tr>
+            <tr><td>Not Detected</td><td>完全沒有可見性</td></tr>
+            <tr><td>Detected but Not Responded</td><td>有告警，但未及時處理</td></tr>
+            <tr><td>Successfully Contained</td><td>已成功隔離與控制</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="executive">
+        <h2>八、最終呈現給高層的攻擊路徑</h2>
+        <p class="lead">最終報告不只列出漏洞，而是呈現多個問題如何串成真正的商業風險。</p>
+        <div class="mermaid-wrap">
+          <pre class="mermaid">
+flowchart LR
+  A["公開資訊<br/>暴露"] --> B["發現未受<br/>保護舊系統"]
+  B --> C["取得一般<br/>低權限存取"]
+  C --> D["端點權限<br/>管理不足"]
+  D --> E["取得<br/>較高權限"]
+  E --> F["內部網路<br/>隔離不足"]
+  F --> G["進入生產<br/>資料庫環境"]
+  G --> H["具備存取<br/>敏感資料能力"]
+  H --> I["商業<br/>影響"]
+  I --> J["資料<br/>外洩"]
+  I --> K["服務<br/>中斷"]
+  I --> L["財務法規<br/>損失"]
+          </pre>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>高層會得到的答案</h3>
+            <ul>
+              <li>攻擊者最可能從哪裡進入</li>
+              <li>哪些弱點可串成完整攻擊路徑</li>
+              <li>哪些關鍵系統可能受到影響</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>預算決策依據</h3>
+            <ul>
+              <li>哪些安全設備沒有發揮預期效果</li>
+              <li>公司在哪個階段能發現攻擊</li>
+              <li>應優先投入預算改善哪個環節</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="boundary">
+        <h2>九、紅隊服務的安全邊界</h2>
+        <p class="lead">所有測試皆受書面授權、RoE、風險門檻與 Kill Switch 管理。</p>
+        <div class="mermaid-wrap">
+          <pre class="mermaid">
+flowchart TD
+  A["所有<br/>測試行為"] --> B{"在書面<br/>授權範圍？"}
+  B -- 否 --> C["禁止<br/>執行"]
+  B -- 是 --> D{"可能影響<br/>營運？"}
+  D -- 是 --> E["甲方<br/>二次授權"]
+  D -- 否 --> F["依RoE<br/>進行"]
+  E --> G["限時限速<br/>限量"]
+  F --> G
+  G --> H{"出現<br/>異常？"}
+  H -- 是 --> I["立即<br/>Kill Switch"]
+  H -- 否 --> J["繼續受控<br/>驗證"]
+          </pre>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>禁止事項</h3>
+            <ul>
+              <li>未授權系統測試</li>
+              <li>大量下載真實客戶資料</li>
+              <li>破壞、刪除或加密正式資料</li>
+              <li>建立無法移除的後門</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>必要控制</h3>
+            <ul>
+              <li>高風險操作二次核准</li>
+              <li>異常時立即停止</li>
+              <li>保留完整操作紀錄</li>
+              <li>測試完成後全面清理</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="summary">
+        <h2>十、高層一句話版本</h2>
+        <p class="quote">
+          紅隊會先從網路公開資訊了解企業、盤點所有外部資產與帳號入口，再選擇最可能成功的攻擊路徑進行受控驗證；進入後模擬權限提升與跨系統移動，確認是否能接近核心資料，同時驗證安全設備與 SOC 是否能及時發現和阻止。
+        </p>
+      </section>
+
+      <div class="footer">
+        本文件為高階主管版流程附件。正式執行範圍、操作限制、責任邊界與技術細節應以雙方簽署之 SOW 與 Rules of Engagement 為準。
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
+
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: "strict",
+      theme: "base",
+      themeVariables: {
+        primaryColor: "#eaf2fb",
+        primaryTextColor: "#17324d",
+        primaryBorderColor: "#5f86ad",
+        lineColor: "#54718f",
+        secondaryColor: "#edf8f5",
+        tertiaryColor: "#fff7e9",
+        fontFamily: "Inter, Noto Sans TC, Microsoft JhengHei, sans-serif",
+        fontSize: "24px"
+      },
+      flowchart: {
+        curve: "basis",
+        htmlLabels: true,
+        nodeSpacing: 120,
+        rankSpacing: 120,
+        padding: 30,
+        useMaxWidth: true,
+        wrappingWidth: 200
+      }
+    });
+  </script>
+
+  <script>
+    const links = [...document.querySelectorAll("nav a")];
+    const sections = [...document.querySelectorAll("main section")];
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { rootMargin: "-20% 0px -70% 0px" });
+
+    sections.forEach(s => observer.observe(s));
+
+    links.forEach(link => {
+      link.addEventListener("click", () => {
+        document.querySelector("aside").classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>

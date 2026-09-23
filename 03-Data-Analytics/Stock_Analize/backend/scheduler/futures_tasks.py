@@ -13,7 +13,14 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from database.session import SessionLocal
 from crawler.futures_data_fetcher import FuturesDataFetcher
-from database.models_futures import MarginTradingData
+from database.models_futures import (
+    MarginTradingData,
+    FuturesDailyData,
+    InstitutionalTradingData,
+    FuturesOpenInterest,
+    OptionsDailyData,
+    OptionsStrikeData,
+)
 
 def update_futures_data():
     """更新期貨相關資料（融資融券、三大法人、期貨每日資料）"""
@@ -42,21 +49,25 @@ def cleanup_old_data():
         # 計算30天前的日期
         cutoff_date = date.today() - timedelta(days=30)
         
-        # 清理融資融券資料
-        deleted_count = db.query(MarginTradingData).filter(
-            MarginTradingData.date < cutoff_date
-        ).delete()
-        
+        models = [
+            MarginTradingData,
+            FuturesDailyData,
+            InstitutionalTradingData,
+            FuturesOpenInterest,
+            OptionsDailyData,
+        ]
+        deleted_by_table = {}
+        for model in models:
+            deleted_by_table[model.__tablename__] = db.query(model).filter(
+                model.date < cutoff_date
+            ).delete(synchronize_session=False)
+        db.query(OptionsStrikeData).filter(
+            OptionsStrikeData.date < cutoff_date
+        ).delete(synchronize_session=False)
+
         db.commit()
-        
-        print(f"✅ 清理完成：刪除 {deleted_count} 筆超過30天的融資融券資料")
-        
-        # TODO: 清理其他期貨相關資料表
-        # - FuturesDailyData
-        # - InstitutionalTradingData
-        # - FuturesOpenInterest
-        # - OptionsDailyData
-        # - OptionsStrikeData
+        deleted_total = sum(deleted_by_table.values())
+        print(f"✅ 清理完成：刪除 {deleted_total} 筆超過30天的期貨資料")
         
     except Exception as e:
         db.rollback()

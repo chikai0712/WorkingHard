@@ -8,6 +8,10 @@ import SystemStatus from '../views/SystemStatus.vue'
 const routes = [
   {
     path: '/',
+    redirect: '/futures'
+  },
+  {
+    path: '/stocks',
     name: 'Dashboard',
     component: Dashboard
   },

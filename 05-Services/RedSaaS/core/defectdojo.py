@@ -1,12 +1,14 @@
 """DefectDojo 輔助函式：自動建立 product / engagement。"""
 from __future__ import annotations
+import os
 from datetime import datetime
 import requests
-from core.config import DD_URL, DD_TOKEN
+from core.config import DD_URL
 
 
 def _headers() -> dict:
-    return {"Authorization": f"Token {DD_TOKEN}", "Content-Type": "application/json"}
+    token = os.environ.get("DD_TOKEN", DD_TOKEN)
+    return {"Authorization": f"Token {token}", "Content-Type": "application/json"}
 
 
 def create_engagement(job_id: str, name: str, target: str) -> int | None:

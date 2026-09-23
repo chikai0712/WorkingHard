@@ -9,7 +9,7 @@ if _env_file.exists():
         _line = _line.strip()
         if _line and not _line.startswith("#") and "=" in _line:
             _k, _v = _line.split("=", 1)
-            os.environ.setdefault(_k.strip(), _v.strip())
+            os.environ[_k.strip()] = _v.strip()
 
 # macOS Docker Desktop 用自己的 socket，不走 /var/run/docker.sock。
 # 設定 DOCKER_HOST 讓所有 subprocess 呼叫 docker CLI 時自動套用，

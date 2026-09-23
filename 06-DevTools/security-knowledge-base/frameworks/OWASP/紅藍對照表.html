@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔴 紅隊 vs 🔵 藍隊：OWASP Top 10 攻防對照</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .table-wrapper {
+            padding: 2rem;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        thead {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        th {
+            padding: 1.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: left;
+            border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        tr {
+            transition: all 0.3s ease;
+        }
+        tbody tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        tbody tr:hover {
+            background: #e3f2fd;
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        td {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            vertical-align: top;
+        }
+        .red-team {
+            border-left: 5px solid #f44336;
+        }
+        .blue-team {
+            border-left: 5px solid #2196f3;
+        }
+        .attack-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #c62828;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+        .defense-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1565c0;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+        .attack-desc {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .defense-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .defense-list li {
+            padding: 0.4rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #444;
+            line-height: 1.6;
+        }
+        .defense-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        .emoji {
+            font-size: 1.3rem;
+            margin-right: 0.5rem;
+        }
+        footer {
+            background: #263238;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            vertical-align: middle;
+        }
+        .badge-critical {
+            background: #ff5252;
+            color: white;
+        }
+        .badge-high {
+            background: #ff9800;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.8rem; }
+            th, td { padding: 1rem; }
+            .table-wrapper { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔴 紅隊 vs 🔵 藍隊</h1>
+            <p class="subtitle">OWASP Top 10 (2025) 攻防對照完整指南</p>
+        </header>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:50%">🔴 紅隊攻擊手法（OWASP Top 10）</th>
+                        <th style="width:50%">🔵 藍隊防禦工具/技術</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">🎯</span>A01 失效的存取控制<span class="badge badge-critical">Critical</span></div>
+                            <div class="attack-desc">IDOR、垂直/水平越權、SSRF</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">🛡️</span>訊息來源驗證</div>
+                            <ul class="defense-list">
+                                <li>RBAC/ABAC 存取控制</li>
+                                <li>JWT/OAuth 驗證</li>
+                                <li>Cloud IAM Policy</li>
+                                <li>API Gateway Rate Limiting</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">⚙️</span>A02 安全性設定錯誤<span class="badge badge-critical">Critical</span></div>
+                            <div class="attack-desc">預設密碼、Debug 模式、CORS 錯誤配置</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">📋</span>組態基線掃描</div>
+                            <ul class="defense-list">
+                                <li>CIS Benchmark</li>
+                                <li>AWS Config / Azure Policy</li>
+                                <li>Docker Bench Security</li>
+                                <li>Nessus / OpenVAS</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">📦</span>A03 軟體供應鏈失效<span class="badge badge-critical">Critical</span></div>
+                            <div class="attack-desc">惡意套件注入、Dependency Confusion</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">🔍</span>SBOM 管理與掃描</div>
+                            <ul class="defense-list">
+                                <li>Snyk / Dependabot</li>
+                                <li>OWASP Dependency-Check</li>
+                                <li>Trivy / Grype</li>
+                                <li>Private Repository Proxy</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">🔐</span>A04 加密機制失效<span class="badge badge-critical">Critical</span></div>
+                            <div class="attack-desc">弱雜湊、明文傳輸、TLS 降級攻擊</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">🔒</span>加密稽核與強化</div>
+                            <ul class="defense-list">
+                                <li>TLS 1.3 強制啟用</li>
+                                <li>HSM / KMS 金鑰管理</li>
+                                <li>SSL Labs 掃描</li>
+                                <li>bcrypt/Argon2 密碼雜湊</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">💉</span>A05 注入式攻擊<span class="badge badge-critical">Critical</span></div>
+                            <div class="attack-desc">SQL Injection、XSS、Command Injection、XXE</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">🚧</span>WAF + 輸入驗證</div>
+                            <ul class="defense-list">
+                                <li>ModSecurity / AWS WAF</li>
+                                <li>Parameterized Query</li>
+                                <li>CSP (Content Security Policy)</li>
+                                <li>SIEM 注入偵測規則</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">🎨</span>A06 不安全的設計<span class="badge badge-high">High</span></div>
+                            <div class="attack-desc">CSRF、商業邏輯繞過、支付漏洞</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">🧠</span>威脅建模與設計審查</div>
+                            <ul class="defense-list">
+                                <li>CSRF Token 驗證</li>
+                                <li>Rate Limiting</li>
+                                <li>Transaction Integrity Check</li>
+                                <li>最小權限設計原則</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">🔑</span>A07 身份驗證失效<span class="badge badge-critical">Critical</span></div>
+                            <div class="attack-desc">撞庫攻擊、Session Fixation、弱密碼</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">🔐</span>MFA + 異常偵測</div>
+                            <ul class="defense-list">
+                                <li>Multi-Factor Authentication</li>
+                                <li>Fail2ban / Account Lockout</li>
+                                <li>SIEM 登入異常告警</li>
+                                <li>Password Policy Enforcement</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">🧬</span>A08 軟體與資料完整性失效<span class="badge badge-critical">Critical</span></div>
+                            <div class="attack-desc">反序列化攻擊、CI/CD 供應鏈污染</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">✍️</span>程式碼簽章與稽核</div>
+                            <ul class="defense-list">
+                                <li>Code Signing</li>
+                                <li>Git Commit Signature</li>
+                                <li>SLSA Framework</li>
+                                <li>Artifact Repository 掃描</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">📊</span>A09 資安日誌與警報失效<span class="badge badge-high">High</span></div>
+                            <div class="attack-desc">日誌不足、無監控、延遲回應</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">📡</span>SIEM + SOAR 自動化</div>
+                            <ul class="defense-list">
+                                <li>Splunk / ELK / Wazuh</li>
+                                <li>SIEM 告警規則</li>
+                                <li>Incident Response Playbook</li>
+                                <li>Centralized Log Management</li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="red-team">
+                            <div class="attack-title"><span class="emoji">⚠️</span>A10 異常狀況處理不當<span class="badge badge-high">High</span></div>
+                            <div class="attack-desc">Stack Trace 洩漏、Fail-Open</div>
+                        </td>
+                        <td class="blue-team">
+                            <div class="defense-title"><span class="emoji">🛠️</span>錯誤處理強化</div>
+                            <ul class="defense-list">
+                                <li>通用錯誤訊息</li>
+                                <li>Fail-Secure 設計</li>
+                                <li>Error Logging（不暴露細節）</li>
+                                <li>Rate Limiting on Error</li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <footer>
+            <p>📚 資安知識庫 | 最後更新：2026-07-29</p>
+            <p style="margin-top:0.5rem;opacity:0.8">基於 OWASP Top 10:2025 | 紅藍對抗實戰指南</p>
+        </footer>
+    </div>
+</body>
+</html>

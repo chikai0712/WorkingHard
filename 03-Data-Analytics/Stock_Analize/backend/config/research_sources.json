@@ -1,0 +1,151 @@
+{
+  "sources": [
+    {
+      "name": "臺灣期貨交易所 TAIFEX",
+      "category": "official_futures",
+      "priority": 1,
+      "url": "https://www.taifex.com.tw/",
+      "enabled": true
+    },
+    {
+      "name": "TAIFEX 行情資訊",
+      "category": "official_futures",
+      "priority": 1,
+      "url": "https://www.taifex.com.tw/cht/3/futDailyMarketReport",
+      "enabled": true
+    },
+    {
+      "name": "TAIFEX 三大法人與大額交易人",
+      "category": "official_futures",
+      "priority": 1,
+      "url": "https://www.taifex.com.tw/cht/3/largeTraderFutQry",
+      "enabled": true
+    },
+    {
+      "name": "臺灣證券交易所 TWSE",
+      "category": "official_market",
+      "priority": 1,
+      "url": "https://www.twse.com.tw/",
+      "enabled": true
+    },
+    {
+      "name": "公開資訊觀測站 MOPS",
+      "category": "official_fundamental",
+      "priority": 1,
+      "url": "https://mops.twse.com.tw/mops/web/index",
+      "enabled": true
+    },
+    {
+      "name": "鉅亨網 Anue",
+      "category": "taiwan_news",
+      "priority": 2,
+      "url": "https://www.cnyes.com/",
+      "enabled": true
+    },
+    {
+      "name": "MoneyDJ 理財網",
+      "category": "taiwan_news",
+      "priority": 2,
+      "url": "https://www.moneydj.com/",
+      "enabled": true
+    },
+    {
+      "name": "工商時報",
+      "category": "taiwan_news",
+      "priority": 2,
+      "url": "https://www.ctee.com.tw/",
+      "enabled": true
+    },
+    {
+      "name": "經濟日報",
+      "category": "taiwan_news",
+      "priority": 2,
+      "url": "https://money.udn.com/money/index",
+      "enabled": true
+    },
+    {
+      "name": "中央社財經",
+      "category": "taiwan_news",
+      "priority": 2,
+      "url": "https://www.cna.com.tw/list/aie.aspx",
+      "enabled": true
+    },
+    {
+      "name": "財報狗",
+      "category": "taiwan_fundamental",
+      "priority": 2,
+      "url": "https://statementdog.com/",
+      "enabled": true
+    },
+    {
+      "name": "Goodinfo! 台灣股市資訊網",
+      "category": "taiwan_fundamental",
+      "priority": 2,
+      "url": "https://goodinfo.tw/tw/index.asp",
+      "enabled": true
+    },
+    {
+      "name": "TradingView 台灣市場",
+      "category": "technical_analysis",
+      "priority": 2,
+      "url": "https://tw.tradingview.com/markets/stocks-taiwan/",
+      "enabled": true
+    },
+    {
+      "name": "Yahoo Finance 台灣",
+      "category": "market_data",
+      "priority": 2,
+      "url": "https://finance.yahoo.com/",
+      "enabled": true
+    },
+    {
+      "name": "Investing.com 市場",
+      "category": "global_market",
+      "priority": 3,
+      "url": "https://www.investing.com/",
+      "enabled": true
+    },
+    {
+      "name": "Trading Economics",
+      "category": "macro_economics",
+      "priority": 3,
+      "url": "https://tradingeconomics.com/",
+      "enabled": true
+    },
+    {
+      "name": "Reuters Markets",
+      "category": "global_news",
+      "priority": 3,
+      "url": "https://www.reuters.com/markets/",
+      "enabled": true
+    },
+    {
+      "name": "Bloomberg Markets",
+      "category": "global_news",
+      "priority": 3,
+      "url": "https://www.bloomberg.com/markets",
+      "enabled": true
+    },
+    {
+      "name": "CNBC Markets",
+      "category": "global_news",
+      "priority": 3,
+      "url": "https://www.cnbc.com/markets/",
+      "enabled": true
+    },
+    {
+      "name": "CME Group Equity Index Futures",
+      "category": "us_futures",
+      "priority": 2,
+      "url": "https://www.cmegroup.com/markets/equities.html",
+      "enabled": true
+    },
+    {
+      "name": "CNN Fear and Greed Index",
+      "category": "market_sentiment",
+      "priority": 3,
+      "url": "https://www.cnn.com/markets/fear-and-greed",
+      "enabled": true
+    }
+  ]
+}

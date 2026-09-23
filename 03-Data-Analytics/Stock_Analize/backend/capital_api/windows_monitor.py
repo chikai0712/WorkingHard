@@ -51,6 +51,11 @@ from capital_api.notifier import TelegramNotifier
 # ── 全域停止旗標 ───────────────────────────────────────────
 _running = True
 
+# 30 分鐘圖定時推播：每 N 分鐘推一次（0 = 停用）
+CHART_30M_INTERVAL_MINUTES: int = int(os.getenv('CHART_30M_INTERVAL_MINUTES', '30'))
+CHART_30M_LOOKBACK_HOURS: int = int(os.getenv('CHART_30M_LOOKBACK_HOURS', '48'))
+_last_chart_30m_minute: Optional[str] = None
+
 # 趨勢線圖定時推播：每 N 分鐘推一次（0 = 停用）
 CHART_INTERVAL_MINUTES: int = int(os.getenv('CHART_INTERVAL_MINUTES', '30'))
 _last_chart_minute: Optional[str] = None   # 記錄上次推圖的分鐘 key
@@ -79,7 +84,7 @@ def on_tick_received(tick_data: dict):
     4. TickProcessor 內建 GEM 偵測結果（indicators['gem']）→ 突破時推播計畫
     5. 每 CHART_INTERVAL_MINUTES 分鐘定時推一次趨勢線圖
     """
-    global _last_chart_minute, _last_gem_minute, _last_gem_status
+    global _last_chart_30m_minute, _last_gem_minute, _last_gem_status
 
     price  = tick_data['price']
     volume = tick_data['volume']
@@ -160,6 +165,33 @@ def on_tick_received(tick_data: dict):
                         )
                         chart_sent_this_bar = True
 
+            # 30 分鐘大盤走勢圖（每 CHART_30M_INTERVAL_MINUTES 分鐘）
+            if CHART_30M_INTERVAL_MINUTES > 0 and not chart_sent_this_bar:
+                now = datetime.now()
+                if now.minute % CHART_30M_INTERVAL_MINUTES == 0:
+                    chart_key = now.strftime('%Y-%m-%d %H:%M')
+                    if chart_key != _last_chart_30m_minute:
+                        _last_chart_30m_minute = chart_key
+                        try:
+                            from capital_api.trendline_chart_30m import plot_30m_trendlines
+                            png_bytes = plot_30m_trendlines(
+                                processor,
+                                title='TXF 30-Min K + Trendlines',
+                                lookback_hours=CHART_30M_LOOKBACK_HOURS,
+                            )
+                            if png_bytes:
+                                logger.info(f"定時推送 30 分鐘趨勢線圖（每 {CHART_30M_INTERVAL_MINUTES} 分鐘）")
+                                notifier.send_photo(
+                                    png_bytes,
+                                    caption=(
+                                        f"📊 <b>30 分鐘大盤走勢圖</b>\n"
+                                        f"{now.strftime('%H:%M')}"
+                                    ),
+                                )
+                                chart_sent_this_bar = True
+                        except Exception as exc:
+                            logger.warning(f"30 分鐘圖推播失敗：{exc}")
+
             # 定時推送趨勢線圖（每 CHART_INTERVAL_MINUTES 分鐘）
             if CHART_INTERVAL_MINUTES > 0 and not chart_sent_this_bar:
                 now = datetime.now()
@@ -189,6 +221,7 @@ def main():
 
     # 初始化各模組
     processor    = TickProcessor(
+        max_bars=int(os.getenv('TICK_MAX_BARS', '3000')),
         gem_lookback=int(os.getenv('GEM_LOOKBACK_BARS', '60')),
         gem_breakout_buffer=float(os.getenv('GEM_BREAKOUT_BUFFER', '0.002')),
         gem_sl_offset=float(os.getenv('GEM_SL_OFFSET', '20')),

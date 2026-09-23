@@ -15,7 +15,7 @@ from io import StringIO
 import urllib3
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
-from database.models_futures import MarginTradingData
+from database.models_futures import MarginTradingData, FuturesDailyData, FuturesContract
 from database.models_futures import InstitutionalTradingData, FuturesContract, FuturesOpenInterest
 
 try:
@@ -142,22 +142,36 @@ class FuturesDataFetcher:
                         
                         if not df.empty:
                             row = df.iloc[0]
-                            
+                            values = [str(value).strip() for value in row.tolist()]
+                            numeric = []
+                            for value in values:
+                                try:
+                                    parsed = float(value.replace(',', ''))
+                                    numeric.append(parsed if pd.notna(parsed) else None)
+                                except (ValueError, AttributeError):
+                                    numeric.append(None)
+                            numeric_values = [value for value in numeric if value is not None]
+                            if len(numeric_values) < 5:
+                                return None
+
+                            close = numeric_values[4] if len(numeric_values) > 4 else None
+                            def as_int(value):
+                                return int(value) if value is not None and pd.notna(value) else None
+
                             result = {
                                 'date': target_date,
-                                'contract_code': f"{target_date.year}{target_date.month:02d}",
-                                'open': 0,
-                                'high': 0,
-                                'low': 0,
-                                'close': 0,
-                                'settlement': 0,
-                                'change': 0,
-                                'change_percent': 0,
-                                'volume': 0,
-                                'open_interest': 0
+                                'contract_code': values[1] if len(values) > 1 else f'{target_date:%Y%m}',
+                                'open': numeric_values[1] if len(numeric_values) > 1 else None,
+                                'high': numeric_values[2] if len(numeric_values) > 2 else None,
+                                'low': numeric_values[3] if len(numeric_values) > 3 else None,
+                                'close': close,
+                                'settlement': close,
+                                'change': numeric_values[5] if len(numeric_values) > 5 else None,
+                                'change_percent': None,
+                                'volume': as_int(numeric[-2]) if len(numeric) > 1 else None,
+                                'open_interest': as_int(numeric[-1]) if numeric else None
                             }
-                            
-                            print(f"✅ 成功抓取期貨每日資料（需要根據實際格式調整解析邏輯）")
+                            print(f'✅ 成功抓取期貨每日資料: 收盤 {close}')
                             return result
                 
                 except Exception as e:
@@ -169,16 +183,56 @@ class FuturesDataFetcher:
             print(f"❌ 抓取 TAIFEX 期貨資料失敗: {str(e)}")
             return None
     
+    def save_futures_daily_data(self, data: Dict) -> bool:
+        """儲存期貨每日行情，重複日期時更新既有資料。"""
+        if not data or data.get('close') is None:
+            return False
+        try:
+            contract = self.db.query(FuturesContract).filter(
+                FuturesContract.symbol == 'TX'
+            ).first()
+            if not contract:
+                contract = FuturesContract(
+                    symbol='TX', name='台指期貨', contract_type='index', is_active=True
+                )
+                self.db.add(contract)
+                self.db.flush()
+
+            existing = self.db.query(FuturesDailyData).filter(
+                FuturesDailyData.contract_id == contract.id,
+                FuturesDailyData.date == data['date'],
+                FuturesDailyData.contract_code == data.get('contract_code')
+            ).first()
+            fields = {
+                key: data.get(key)
+                for key in ('open', 'high', 'low', 'close', 'settlement', 'change',
+                            'change_percent', 'volume', 'open_interest')
+            }
+            if existing:
+                for key, value in fields.items():
+                    setattr(existing, key, value)
+                existing.updated_at = datetime.utcnow()
+            else:
+                self.db.add(FuturesDailyData(
+                    contract_id=contract.id,
+                    date=data['date'],
+                    contract_code=data.get('contract_code'),
+                    **fields,
+                ))
+            self.db.commit()
+            print(f"✅ 期貨日線資料已儲存: {data['date']}")
+            return True
+        except Exception as exc:
+            self.db.rollback()
+            print(f"❌ 儲存期貨日線資料失敗: {exc}")
+            return False
+
     def save_margin_trading_data(self, data: Dict) -> bool:
-        """儲存融資融券資料到資料庫
-        
-        如果只有變化值（margin_change, short_selling_change），
-        會根據前一天的餘額自動計算當天的餘額
-        """
+        """儲存融資融券資料到資料庫。"""
         try:
             if not data:
                 return False
-            
+
             target_date = data['date']
             market_type = data['market_type']
             
@@ -515,9 +569,8 @@ class FuturesDataFetcher:
         total_count += 1
         futures_data = self.fetch_taifex_futures_daily("TX", target_date)
         if futures_data:
-            # TODO: 實現儲存邏輯
-            print(f"📝 期貨每日資料需要實現儲存邏輯")
-            success_count += 1
+            if self.save_futures_daily_data(futures_data):
+                success_count += 1
         
         print(f"\n{'='*60}")
         print(f"✅ 資料抓取完成: 成功 {success_count}/{total_count}")

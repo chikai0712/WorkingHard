@@ -26,27 +26,127 @@ Read 03-Data-Analytics/XE-Rate-Scraper/.planning/STATE.md and ROADMAP.md, then t
 
 # DB-Automation
 Read 08-Database/DB-Automation/.planning/STATE.md and ROADMAP.md, then tell me current progress.
+
+# Adaptive WAF Closed-Loop Defense Blueprint
+Read 06-DevTools/adaptive-waf-closed-loop-defense/.planning/STATE.md and ROADMAP.md, then tell me current progress.
 ```
 
 ## 子專案索引
 
 | 專案 | 路徑 | 狀態 | 當前 Phase | 上次活動 |
 |------|------|------|-----------|----------|
+| **Adaptive WAF Blueprint** | `06-DevTools/adaptive-waf-closed-loop-defense/.planning/` | ✅ M2 Complete | Milestone 3 — Policy Framework | 2026-08-01 |
 | **RedSaaS** | `05-Services/RedSaaS/.planning/` | 🔲 新建立 | Phase 1 — 內部工具化 | 2026-07-09 |
 | **DNS/CDN Monitor** | `01-DNS-Monitoring/.planning/` | 🔄 In progress | Phase 1 — 命名與範圍重整規格 | 2026-05-18 |
 | **GlobalpingChecker V5** | `GlobalpingChecker/.planning/` | ⏸️ Paused | Phase 2 — 部署驗證 | 2026-03-19 |
 | **Cloud Deploy** | `02-Cloud-Deploy/.planning/` | 🔄 In progress | Phase 4 — EC2 實機部署驗證 | 2026-05-07 |
-| **Personal / Resume** | `07-Personal/Resume/` | ✅ Updated | Phase 19 — AMD Director of Customer Engineering HTML Variant | 2026-06-03 |
+| **Personal / Resume** | `07-Personal/Resume/` | ✅ Synced | Phase 33 — PennEngineering IT Manager, Taiwan Resume | 2026-09-23 |
 | **台指期監控系統** | `03-Data-Analytics/Stock_Analize/.planning/` | 🔄 In progress | Phase A — A-06b Windows 實機測試 | 2026-03-26 |
 | **Cloudflare DNS data** | `03-Data-Analytics/Cloudflare-DNS-data/.planning/` | 🔲 Pending | Phase 0 — 需求確認 | 2026-03-25 |
 | **XE-Rate-Scraper** | `03-Data-Analytics/XE-Rate-Scraper/.planning/` | ✅ Stable | Phase 1 完成，Phase 2 選配 | 2026-03 |
 | **DB-Automation** | `08-Database/DB-Automation/.planning/` | ⏸️ Paused | Phase 5 — DB AI Analysis + RAG Enablement | 2026-05-18 |
+
+### [2026-09-23 20:35] — WorkingHard 公開 repo 同步本機（排除 Resume）
+- **Phase**: Phase 3 — 驗證與調整（工作區索引）
+- **Status**: Complete
+- **Done**: 從公開 `WorkingHard` 移除 `07-Personal/Resume` gitlink，改由 `.gitignore` 排除；履歷只留私人 `chikai0712/resume`。其餘本機資料夾納入此次同步。
+- **Next**: Resume 子專案回到 Phase 33-02；WorkingHard 以 origin/main 為準。
+- **Blocker**: 無
+
+### [2026-09-23 20:25] — Personal / Resume 已推送到私人 GitHub
+- **Phase**: Phase 3 — 驗證與調整（工作區索引）
+- **Status**: Complete（子專案遠端同步）
+- **Done**: `07-Personal/Resume` 已 push 至 `https://github.com/chikai0712/resume`（private）。
+- **Next**: Resume 子專案回到 Phase 33-02。
+- **Blocker**: 無
 
 ## 工作區層級進度
 
 - [x] **Phase 1**: GSD 框架整合（Cursor Rules + `.planning/` 初始化）
 - [x] **Phase 2**: 子專案各自建立獨立 STATE.md + ROADMAP.md
 - [ ] **Phase 3**: 驗證與調整（根據實際使用回饋優化規則）
+
+---
+
+### [2026-08-01 21:55] — Adaptive WAF Blueprint Milestone 2 完成（Chapter 5～8）
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete（子專案 M2）
+- **Done**: 將 Event Flow、Detection Flow、Closed-Loop Defense、Log Processing Framework 正式寫入 Blueprint；TOC 調整 M3 為 Chapter 9～13（含 Policy Database）。
+- **Next**: 經確認後開始 Milestone 3（Policy Framework）
+- **Blocker**: 無
+
+### [2026-08-01 21:50] — 正式啟動 Adaptive WAF Closed-Loop Defense Blueprint（M1 Complete）
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete（子專案 M1）
+- **Done**: 新建 `06-DevTools/adaptive-waf-closed-loop-defense/`，完成 Architecture Blueprint V1.2 Draft Chapter 1～4（文件資訊、系統架構、九大元件、Log Source Framework），並建立獨立 GSD planning。
+- **Next**: 經確認後開始 Milestone 2（Event / Detection / Closed-Loop Flow）
+- **Blocker**: 無
+
+### [2026-07-26 20:45] — 完成 SIEM 規則模板庫與實戰演練手冊
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete
+- **Done**: 
+  - **SIEM 規則模板庫**：`defense/SIEM規則模板庫.md`（560 行），包含 15+ 個即用 SIEM 規則
+    - Splunk 規則：SQL 注入（5 個）、XSS（3 個）、CSRF（2 個）、暴力破解（2 個）、異常行為（3 個）
+    - ELK 規則：Query DSL 格式，完整可用
+    - 通用查詢模式：攻擊趨勢分析、Top 攻擊者 IP、攻擊成功率分析
+    - 告警設定範例：Splunk Alert、ELK Watcher
+    - 規則維護指南：每週/每月維護 Checklist
+  - **藍隊實戰演練手冊**：`defense/藍隊實戰演練手冊.md`（419 行）
+    - 2 個日常維運場景（SQL 注入告警、異常登入）含完整處理流程
+    - 桌面演練劇本：SQL 注入事件完整演練（含時間軸、問題、預期動作、評分標準）
+    - 告警分類處理：優先級決策樹、常見告警處理指南
+    - 快速決策樹：SQL 注入回應、帳號異常決策樹（視覺化）
+    - 證據收集清單：Bash 腳本範例
+    - 演練後檢討表：事件回應能力評估
+  - **專案總結文件**：`專案總結.md` 完整記錄專案成果統計與學習路徑
+  - **最終統計**：11 個 Markdown 文件、3,900+ 行、152 KB、100% 完成
+- **Next**: 知識庫已完整，可依需求擴充其他漏洞類型（SSRF、命令注入、XXE 等）
+- **Blocker**: 無
+
+### [2026-07-26 20:10] — 新增藍隊防禦與偵測完整指南
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete
+- **Done**: 
+  - **藍隊防禦專區上線**：在主筆記新增「藍隊防禦專區」章節，包含防禦文件索引、防禦優先級矩陣（P0-P3）、縱深防禦檢查清單（5 層防護）
+  - **獨立防禦總覽文件**：`defense/藍隊防禦總覽.md` 涵蓋 SQL 注入、XSS、CSRF 三大漏洞的完整防禦與偵測方法
+  - **防禦內容**：
+    - 攻擊特徵識別（Pattern 清單）
+    - 程式碼層級防禦（參數化查詢、輸出編碼、Token 驗證）
+    - 基礎設施防禦（WAF 規則、資料庫權限、限流機制）
+    - SIEM 偵測規則（Splunk/ELK 查詢範例）
+    - 資料庫審計日誌
+    - IDS/IPS 規則（Snort）
+    - 告警條件與嚴重性分級
+  - **事件回應 SOP**：6 階段標準作業流程（偵測 → 遏制 → 調查 → 根除 → 恢復 → 事後）
+  - **維運檢查清單**：每日/每週/每月/每季檢查項目
+  - **工具清單**：偵測工具與防禦工具對照表
+  - **Notion 同步說明**：更新 README 加入三種同步方法的快速說明
+- **Next**: 可繼續為 SSRF、命令注入、XXE 等其他漏洞新增藍隊防禦指南
+- **Blocker**: 無
+
+### [2026-07-26 19:45] — 完整擴充資安知識庫（v2.0 實戰版）
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete
+- **Done**: 
+  - **主筆記升級至 v2.0**：大幅擴充 SQL 注入章節，新增 4 個實戰場景（登入繞過、UNION 查詢、Cookie 注入、Header 注入）含視覺化攻擊流程圖；新增多語言防禦範例（PHP/Python/Java/Node.js/Go/C#/Ruby）；新增防禦深度策略、靜態分析工具清單、參數化查詢限制與白名單驗證方案
+  - **獨立章節文件**：
+    - `vulnerabilities/XSS-跨站腳本攻擊實戰指南.md`（290 行）：三大分類對比、3 個實戰場景（留言板、搜尋框、DOM XSS）、繞過技巧大全、防禦完整方案、多框架範例
+    - `vulnerabilities/CSRF-跨站請求偽造實戰指南.md`（603 行）：核心原理、3 個實戰場景（銀行轉帳、一鍵刪除、修改密碼）、6 種防禦方法（Token/SameSite/Double Submit/Referer/Custom Header/驗證碼）、CSRF vs XSS 對比表、框架內建防護
+    - `tools/Burp-Suite-實戰使用手冊.md`（530 行）：基本設定、Proxy/Repeater/Intruder 實戰操作、SQL/XSS/CSRF 檢測流程、進階技巧、實戰案例、最佳實踐
+    - `case-studies/真實漏洞案例分析.md`：4 個真實案例（電商 SQL 注入、社群 XSS、銀行 CSRF、API IDOR）含完整攻擊流程與修復建議
+- **Next**: 可繼續擴充 SSRF、命令注入、XXE、反序列化、檔案上傳等漏洞專題
+- **Blocker**: 無
+
+### [2026-07-26 18:30] — 建立資安知識庫（Security Knowledge Base）
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete
+- **Done**: 在 `06-DevTools/security-knowledge-base/` 建立新的資安知識中心，包含：
+  - `資安維運與漏洞總筆記.md`（主筆記）：資安工具 Master Checklist（30+ 工具分 6 大類）+ SQL 注入完整指南（攻擊來源、分類體系、Payload 拆解、參數化查詢防禦含 PHP 範例）
+  - `README.md`（索引與使用指南）：目錄結構規劃、初學者/進階路徑、相關專案連結、貢獻指南與外部資源
+  - 規劃未來擴充目錄：`vulnerabilities/`、`tools/`、`defense/`、`case-studies/`
+- **Next**: 可依需求擴充其他漏洞類型（XSS、CSRF、SSRF 等）、工具深度手冊、防禦策略與真實案例分析
+- **Blocker**: 無
 
 ---
 
@@ -191,3 +291,54 @@ Read 08-Database/DB-Automation/.planning/STATE.md and ROADMAP.md, then tell me c
 - **Done**: 新增 `docs/firewall-cutover-jkopay/FW2_Technical_Summary.md`，彙整 FW2 架構規劃、最短停機策略、AP/DB 連動風險、回滾門檻與治理要求。
 - **Next**: 將摘要版中的 KPI/門檻值改為現場正式值（交易成功率、觀察窗口、回滾 SLA）。
 - **Blocker**: 仍待業務與值班團隊確認正式 KPI 門檻與告警策略。
+
+### [2026-07-27 22:50] — 建立 AI 自主攻防架構完整指南
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete
+- **Done**:
+  - **AI 自主攻防架構 - HexStrike MCP 完整指南**（15K, 561 行）：Cherry Studio + Ollama/DeepSeek + HexStrike MCP + Kali Linux 整合架構
+  - **核心能力**：
+    - 動態武器生成（Nuclei YAML + Python Exploit）
+    - 代碼自愈機制（自動分析錯誤並修正重試）
+    - 閉環工作流程（分析 ➔ 撰寫 ➔ 執行 ➔ 驗證 ➔ 修復 ➔ 重試）
+  - **完整內容**：
+    - 架構概述與核心突破
+    - 環境準備（Kali + Cherry Studio 設定）
+    - 2 個完整實戰流程（Nuclei 模板開發 + Python Exploit 自愈）
+    - 最佳實踐（環境隔離、依賴管理、日誌記錄、成果管理）
+    - 安全控制（權限管理、審計監控、緊急中斷）
+    - 進階場景（0-Day 挖掘、跨協定攻擊鏈）
+  - **更新文件**：主筆記與 README 加入 AI 架構連結
+  - **Notion 同步**：使用 v2.0 腳本成功完成 23 個檔案同步（分批上傳，突破 100 blocks 限制）
+- **Next**: 可依需求補建 A03/A04/A07 對應的獨立漏洞指南（身份驗證失效、加密機制失效、供應鏈安全）
+- **Blocker**: 無
+
+### [2026-07-27] — 建立 OWASP Top 10 2025 深度剖析專區
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete
+- **Done**:
+  - **新建 `frameworks/OWASP/` 目錄**：建立資安框架專區
+  - **OWASP Top 10 2025 深度剖析**（856 行）：完整 A01-A10 威脅解析、SDLC 縱深防禦矩陣、DevSecOps 自動化流水線、安全成熟度評估、前瞻性資安治理建議
+  - **威脅與漏洞對照表**：OWASP Top 10 與本知識庫 9 個漏洞指南的快速對照表、待建立漏洞優先級清單
+  - **更新主筆記**：加入 OWASP Top 10 連結與框架章節
+  - **更新導覽索引**：新增框架與標準章節
+  - **更新 README**：更新目錄結構與文件清單
+  - **Notion 同步**：遇到 403 Forbidden（Integration 需要重新授權頁面存取權限）
+- **Next**: 完成 Notion Integration 授權後重新同步；可繼續建立 A03/A04/A07/A08 對應的獨立漏洞指南
+- **Blocker**: Notion Integration 需要在頁面 `15ce8b22c10981598c0ac30c80bd1f29` 重新授權
+
+### [2026-07-26 21:30] — 新增支付邏輯漏洞完整指南
+- **Phase**: Phase 3 — 驗證與調整
+- **Status**: Complete
+- **Done**: 
+  - **支付邏輯漏洞完整指南**：新增 `vulnerabilities/支付邏輯漏洞完整指南.md`
+  - **10 大常見漏洞**：金額篡改、負數攻擊、競態條件、IDOR、簽章驗證、幣別竄改、整數溢位、Cookie 儲存、重複退款、前端驗證繞過
+  - **6 大進階場景**：競態條件詳解、金流回調驗證、越權綁定、負數型態異常、幣別匯率漏洞、退款邏輯異常
+  - **防禦架構**：6 層縱深防禦（前端驗證 → 後端驗證 → 業務邏輯 → 併發控制 → 金流驗證 → 監控告警）
+  - **安全實踐**：完整 PHP 程式碼範例（參數化查詢、行級鎖、Redis 分散式鎖、簽章驗證、冪等性設計）
+  - **測試方法**：Burp Suite 手動測試、Python 自動化測試腳本
+  - **解決 pip 問題**：使用 `pip3` 成功安裝 Notion 同步依賴
+  - **更新主筆記**：將支付邏輯漏洞加入「已完成的漏洞指南」清單
+- **Next**: 可繼續擴充 SSRF、命令注入、XXE、API 安全等其他漏洞類型
+- **Blocker**: 無
+

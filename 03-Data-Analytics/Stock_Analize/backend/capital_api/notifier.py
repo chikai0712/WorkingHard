@@ -20,6 +20,8 @@ class TelegramNotifier:
     def __init__(self, bot_token: str, chat_id: str):
         self.bot_token = bot_token.strip() if bot_token else ''
         self.chat_id   = chat_id.strip()   if chat_id   else ''
+        self._http = requests.Session()
+        self._http.trust_env = False
         self._api_url  = f"https://api.telegram.org/bot{self.bot_token}/sendMessage"
 
     def is_configured(self) -> bool:
@@ -47,7 +49,7 @@ class TelegramNotifier:
             return False
         saved = self._clear_proxy_env()
         try:
-            resp = requests.post(
+            resp = self._http.post(
                 self._api_url,
                 json={'chat_id': self.chat_id, 'text': text, 'parse_mode': parse_mode},
                 timeout=10,
@@ -179,7 +181,7 @@ class TelegramNotifier:
         saved = self._clear_proxy_env()
         try:
             url = f"https://api.telegram.org/bot{self.bot_token}/sendPhoto"
-            resp = requests.post(
+            resp = self._http.post(
                 url,
                 data={'chat_id': self.chat_id, 'caption': caption, 'parse_mode': parse_mode},
                 files={'photo': ('chart.png', photo_bytes, 'image/png')},
@@ -236,7 +238,26 @@ class TelegramNotifier:
             logger.error(f"send_trendline_chart 例外：{e}")
             return False
 
-    def send_gem_plan(self, plan: Dict[str, Any]) -> bool:
+    def send_trendline_chart_30m(
+        self,
+        processor,
+        caption: str = '',
+    ) -> bool:
+        """Send 30-minute trendline chart to Telegram."""
+        try:
+            from .trendline_chart_30m import plot_30m_trendlines
+            png_bytes = plot_30m_trendlines(processor, title='TXF 30-Min K + Trendlines')
+            if not png_bytes:
+                logger.warning("30 分鐘趨勢線圖產生失敗")
+                return False
+            if not caption:
+                now = datetime.now().strftime('%H:%M')
+                caption = f"TXF 30m Trendline Chart {now}"
+            return self.send_photo(png_bytes, caption=caption)
+        except Exception as e:
+            logger.error(f"send_trendline_chart_30m 例外：{e}")
+            return False
+
         """
         傳送 GEM 框型突破交易計畫
 

@@ -103,6 +103,16 @@ def setup_scheduler() -> BackgroundScheduler:
         replace_existing=True
     )
     
+    # 每日早上 08:00 產生研究報告
+    from services.daily_research import run_daily_research_report
+    scheduler.add_job(
+        func=run_daily_research_report,
+        trigger=CronTrigger(hour=8, minute=0),
+        id='daily_stock_research_report',
+        name='每日股票研究報告',
+        replace_existing=True
+    )
+
     # 加入期貨資料更新任務
     try:
         from scheduler.futures_tasks import setup_futures_scheduler

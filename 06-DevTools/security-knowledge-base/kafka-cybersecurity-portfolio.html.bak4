@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kafka Event Streaming & Cybersecurity Portfolio</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE4CC 50%, #FFD9B3 100%);
+            color: #2D1B00;
+            line-height: 1.6;
+        }
+        .container { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(255, 140, 66, 0.15);
+            min-height: 800px;
+        }
+        .slide-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid #FF8C42;
+        }
+        .slide-title {
+            font-size: 2.5rem;
+            color: #8B4513;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .slide-subtitle {
+            font-size: 1.5rem;
+            color: #D2691E;
+            font-weight: 600;
+        }
+        .cover {
+            background: linear-gradient(135deg, #FFF5E6 0%, #FFE4CC 50%, #FFD9B3 100%);
+            color: #2D1B00;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem 3rem;
+            min-height: 900px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 165, 0, 0.15) 0%, transparent 70%);
+        }
+        .cover::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 200, 100, 0.12) 0%, transparent 70%);
+        }
+        .cover-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+        }
+        .cover-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #FF8C42, #FFA666);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(255, 140, 66, 0.3);
+        }
+        .cover-title { 
+            font-size: 3.5rem; 
+            font-weight: 800; 
+            margin-bottom: 1.5rem;
+            color: #1a0800;
+            line-height: 1.2;
+        }
+        .cover-subtitle { 
+            font-size: 1.5rem; 
+            margin-bottom: 2rem;
+            color: #6B4423;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+        .card {
+            background: linear-gradient(135deg, #FFF8F0, #FFEEDD);
+            border-left: 5px solid #FF8C42;
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #8B4513;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card-content {
+            color: #6B4423;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+        .pillar {
+            background: linear-gradient(135deg, #FFF5E6, #FFE4CC);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border-top: 4px solid #FF8C42;
+        }
+        .pillar-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        .pillar-title { font-weight: 700; color: #8B4513; margin-bottom: 0.5rem; }
+        .value-box {
+            background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+            border: 3px solid #FFB74D;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+        .metric {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border-top: 4px solid #FF9800;
+        }
+        .metric-value { font-size: 2.5rem; font-weight: 700; color: #E65100; }
+        .metric-label { color: #BF360C; font-weight: 600; margin-top: 0.5rem; }
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: #8B4513;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Cover -->
+        <div class="slide cover">
+            <div class="cover-content">
+                <div class="cover-badge">
+                    <span>👋</span>
+                    <span>自我介紹</span>
+                </div>
+                
+                <div class="cover-title">CK Chiu</div>
+                <div class="cover-subtitle">
+                    資深資安架構師 | DevSecOps Lead | Cloud Security Specialist
+                </div>
+                
+                <div style="background: white; border-radius: 20px; padding: 3rem; box-shadow: 0 10px 40px rgba(0,0,0,0.1); margin-top: 2rem;">
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem;">
+                        <!-- 左側：核心經歷 -->
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                                <div style="width: 4px; height: 40px; background: linear-gradient(135deg, #FF8C42, #FFA666); border-radius: 2px;"></div>
+                                <h2 style="font-size: 1.8rem; color: #1a0800; font-weight: 700;">核心經歷</h2>
+                            </div>
+                            
+                            <div style="color: #4A3520; font-size: 1.1rem; line-height: 2;">
+                                • <strong style="color: #8B5A2B;">10+ 年</strong> 資訊安全與網路架構經驗<br>
+                                • 主導企業級 <strong style="color: #8B5A2B;">Red Team & Purple Team</strong> 演練<br>
+                                • 建立 <strong style="color: #8B5A2B;">Kafka + Flink</strong> 即時資安聯防架構<br>
+                                • 設計 <strong style="color: #8B5A2B;">Multi-Cloud</strong> 安全治理平台<br>
+                                • 規劃全球 <strong style="color: #8B5A2B;">Multi-CDN & DDoS</strong> 防禦架構<br>
+                                • 建立 <strong style="color: #8B5A2B;">DevSecOps & GitOps</strong> 自動化流程
+                            </div>
+                        </div>
+                        
+                        <!-- 右側：核心能力 -->
+                        <div>
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                                <div style="width: 4px; height: 40px; background: linear-gradient(135deg, #FFB366, #FFC999); border-radius: 2px;"></div>
+                                <h2 style="font-size: 1.8rem; color: #1a0800; font-weight: 700;">核心能力</h2>
+                            </div>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem;">
+                                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 1rem; border-radius: 10px; border-left: 3px solid #FF8C42;">
+                                    <div style="font-size: 1.3rem; margin-bottom: 0.3rem;">🟣</div>
+                                    <div style="font-weight: 600; color: #8B5A2B; font-size: 0.9rem;">Purple Team</div>
+                                </div>
+                                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 1rem; border-radius: 10px; border-left: 3px solid #FF8C42;">
+                                    <div style="font-size: 1.3rem; margin-bottom: 0.3rem;">🌐</div>
+                                    <div style="font-weight: 600; color: #8B5A2B; font-size: 0.9rem;">Global Network</div>
+                                </div>
+                                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 1rem; border-radius: 10px; border-left: 3px solid #FFA666;">
+                                    <div style="font-size: 1.3rem; margin-bottom: 0.3rem;">☁️</div>
+                                    <div style="font-weight: 600; color: #8B5A2B; font-size: 0.9rem;">Cloud Security</div>
+                                </div>
+                                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 1rem; border-radius: 10px; border-left: 3px solid #FFA666;">
+                                    <div style="font-size: 1.3rem; margin-bottom: 0.3rem;">🔒</div>
+                                    <div style="font-weight: 600; color: #8B5A2B; font-size: 0.9rem;">DevSecOps</div>
+                                </div>
+                                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 1rem; border-radius: 10px; border-left: 3px solid #FFB380;">
+                                    <div style="font-size: 1.3rem; margin-bottom: 0.3rem;">📊</div>
+                                    <div style="font-weight: 600; color: #8B5A2B; font-size: 0.9rem;">Event Streaming</div>
+                                </div>
+                                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 1rem; border-radius: 10px; border-left: 3px solid #FFB380;">
+                                    <div style="font-size: 1.3rem; margin-bottom: 0.3rem;">🐳</div>
+                                    <div style="font-weight: 600; color: #8B5A2B; font-size: 0.9rem;">Kubernetes</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 底部：核心價值 -->
+                    <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid #FFE4CC;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.3rem; color: #8B5A2B; font-weight: 700; margin-bottom: 1rem;">💡 核心價值主張</div>
+                            <div style="color: #6B4423; font-size: 1.05rem; line-height: 1.9; max-width: 900px; margin: 0 auto;">
+                                不將紅隊、藍隊、DevOps、網路及雲端視為獨立工作，而是透過 <strong style="color: #8B5A2B;">整合思維</strong>，將攻防演練轉換為偵測規則、將安全政策程式碼化、建立全球韌性架構，同時保護 <strong style="color: #8B5A2B;">生產持續性、智慧財產、全球營運與端到端安全</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 量化成果卡片 -->
+                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem;">
+                        <div style="background: linear-gradient(135deg, #FFF8F0, #FFEEDD); padding: 1.5rem; border-radius: 12px; text-align: center; border-top: 3px solid #FF8C42;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #D97533; margin-bottom: 0.5rem;">10+ 年</div>
+                            <div style="font-size: 0.85rem; color: #8B5A2B; font-weight: 600;">資安經驗</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #FFF8F0, #FFEEDD); padding: 1.5rem; border-radius: 12px; text-align: center; border-top: 3px solid #FF8C42;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #D97533; margin-bottom: 0.5rem;">數小時</div>
+                            <div style="font-size: 0.85rem; color: #8B5A2B; font-weight: 600;">0-day 回應</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #FFF8F0, #FFEEDD); padding: 1.5rem; border-radius: 12px; text-align: center; border-top: 3px solid #FFA666;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #D97533; margin-bottom: 0.5rem;">95%+</div>
+                            <div style="font-size: 0.85rem; color: #8B5A2B; font-weight: 600;">CDN 異常降低</div>
+                        </div>
+                        <div style="background: linear-gradient(135deg, #FFF8F0, #FFEEDD); padding: 1.5rem; border-radius: 12px; text-align: center; border-top: 3px solid #FFA666;">
+                            <div style="font-size: 1.8rem; font-weight: 700; color: #D97533; margin-bottom: 0.5rem;">80%+</div>
+                            <div style="font-size: 0.85rem; color: #8B5A2B; font-weight: 600;">部署錯誤減少</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide: Kafka + Security Integration -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Kafka Event Streaming in Security Automation</div>
+                <div class="slide-subtitle">即時資安聯防架構</div>
+            </div>
+            <div class="grid-3">
+                <div style="background: #FFF5E6; padding: 2rem; border-radius: 12px; border-left: 4px solid #FF8C42;">
+                    <h3 style="color: #8B4513; margin-bottom: 1rem;">Data Sources</h3>
+                    <ul style="list-style: none; color: #6B4423;">
+                        <li>• Firewall / WAF / IDS</li>
+                        <li>• CDN / DNS / VPN</li>
+                        <li>• EDR / SIEM / AD</li>
+                        <li>• Cloud / K8s / Container</li>
+                        <li>• Application Logs</li>
+                    </ul>
+                </div>
+                <div style="background: linear-gradient(135deg, #FF6B35, #E85D3C); color: white; padding: 3rem; border-radius: 20px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 10px 30px rgba(255,107,53,0.4);">
+                    <div style="font-size: 3rem; font-weight: 700;">Kafka</div>
+                    <div style="font-size: 1.2rem; margin-top: 0.5rem;">+ Flink Stream</div>
+                </div>
+                <div style="background: #FFF3E0; padding: 2rem; border-radius: 12px; border-left: 4px solid #FF9800;">
+                    <h3 style="color: #BF360C; margin-bottom: 1rem;">Applications</h3>
+                    <ul style="list-style: none; color: #E65100;">
+                        <li>• Threat Detection</li>
+                        <li>• Event Correlation</li>
+                        <li>• Auto Response</li>
+                        <li>• Policy Sync</li>
+                        <li>• AI Detection</li>
+                    </ul>
+                </div>
+            </div>
+            <div style="background: #FEF3C7; border-left: 5px solid #F59E0B; padding: 1.5rem; border-radius: 10px; margin-top: 2rem;">
+                <strong style="color: #92400E;">💡 Use Case:</strong>
+                <span style="color: #78350F;"> 整合 CDN、WAF、Firewall 流量，透過 Kafka + Flink 即時分析攻擊模式，自動更新防禦規則並同步至多雲平台，將 0-day 攻擊回應時間縮短至數小時</span>
+            </div>
+        </div>
+
+        <!-- Slide: Cybersecurity Achievements -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Cybersecurity Achievements</div>
+                <div class="slide-subtitle">適用於全球半導體製造環境的資安架構能力</div>
+            </div>
+            
+            <div class="value-box">
+                <div style="font-size: 1.5rem; font-weight: 700; color: #BF6B04; margin-bottom: 1rem;">🎯 核心價值主張</div>
+                <div style="color: #D2691E; font-size: 1.1rem; line-height: 1.9;">
+                    透過 <strong>Purple Team、Detection Engineering、Security as Code、Global Resilience 與 Cyber Resilience</strong> 的整合能力，同時保護生產持續性、智慧財產、全球廠區與 IT/OT/Cloud 端到端安全
+                </div>
+            </div>
+
+            <div class="grid-5" style="margin-bottom: 2rem;">
+                <div class="pillar">
+                    <div class="pillar-icon">🟣</div>
+                    <div class="pillar-title">Purple Team</div>
+                    <div style="font-size: 0.85rem; color: #6B4423;">攻擊轉偵測規則</div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🌐</div>
+                    <div class="pillar-title">Global Network</div>
+                    <div style="font-size: 0.85rem; color: #6B4423;">多CDN DDoS防禦</div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🔒</div>
+                    <div class="pillar-title">DevSecOps</div>
+                    <div style="font-size: 0.85rem; color: #6B4423;">Security as Code</div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">☁️</div>
+                    <div class="pillar-title">Cloud & K8s</div>
+                    <div style="font-size: 0.85rem; color: #6B4423;">容器平台安全</div>
+                </div>
+                <div class="pillar">
+                    <div class="pillar-icon">🛡️</div>
+                    <div class="pillar-title">Cyber Resilience</div>
+                    <div style="font-size: 0.85rem; color: #6B4423;">事件應變BCP/DR</div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title"><span>🎯</span> Purple Team & SOC</div>
+                    <div class="card-content">
+                        • 企業級攻擊路徑驗證（Internet → K8s → OT）<br>
+                        • IT 與 OT 邊界安全驗證<br>
+                        • 轉換為 SIEM/EDR/WAF Detection Rules<br>
+                        • 特權帳號管理（PAM、JIT Access）
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span>🌍</span> Global Network & DDoS</div>
+                    <div class="card-content">
+                        • Anycast、BGP、多 ISP、多 CDN 架構<br>
+                        • 基於 RTT/錯誤率自動切換流量路徑<br>
+                        • DDoS 防禦、區域線路異常應變<br>
+                        • 保護全球廠區與供應鏈平台持續營運
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span>🔐</span> DevSecOps & IaC</div>
+                    <div class="card-content">
+                        • Jenkins/Ansible/Helm/Argo CD 整合<br>
+                        • SAST/DAST/Secret Detection 納入 CI/CD<br>
+                        • Terraform/Ansible/InSpec 實現 IaC<br>
+                        • Security & Compliance as Code
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span>☁️</span> Cloud & K8s Security</div>
+                    <div class="card-content">
+                        • AWS/混合雲/K8s 攻擊面驗證<br>
+                        • Container Image/RBAC/Secret 檢查<br>
+                        • 安全基準整合至 CI/CD Pipeline<br>
+                        • 支援 AI/ML 平台與應用現代化
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span>🚨</span> Incident Response</div>
+                    <div class="card-content">
+                        • 勒索軟體/帳號入侵 Playbook<br>
+                        • 與 BCP、DR、RTO、RPO 整合<br>
+                        • SOC/NOC/DevOps 跨團隊協作<br>
+                        • 縮短 MTTD 與 MTTR
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title"><span>👁️</span> Kafka/Flink 即時聯防</div>
+                    <div class="card-content">
+                        • 分析 CDN/WAF/應用行為<br>
+                        • 異常登入/橫向移動偵測<br>
+                        • 自動回寫安全政策<br>
+                        • 0-day 數小時內回應
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide: Quantified Results -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Quantified Achievements & Business Value</div>
+                <div class="slide-subtitle">從技術實作到業務價值的完整轉換</div>
+            </div>
+
+            <div class="value-box">
+                <div style="font-size: 1.4rem; font-weight: 700; color: #BF6B04; margin-bottom: 1rem;">💡 核心觀點</div>
+                <div style="color: #D2691E; font-size: 1.05rem; line-height: 1.9;">
+                    在大型企業環境中，真正的風險不是單一漏洞，而是 <strong>外部入口、帳號權限、網路信任關係、雲端設定、應用系統與營運流程組合後形成的攻擊路徑</strong>。透過紅隊找出攻擊路徑，藍隊確認監控能力，DevOps 將改善措施自動化至 Git、CI/CD、K8s、WAF 與 SOC 流程。
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+                <div class="metric">
+                    <div class="metric-value">6個月→1個月</div>
+                    <div class="metric-label">新人獨立作業時間</div>
+                    <div style="font-size: 0.9rem; color: #BF360C; margin-top: 0.5rem;">Knowledge Base 覆蓋率 90%</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">數小時</div>
+                    <div class="metric-label">0-day 攻擊回應</div>
+                    <div style="font-size: 0.9rem; color: #BF360C; margin-top: 0.5rem;">Kafka/Flink 即時分析</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">95%+</div>
+                    <div class="metric-label">CDN 異常影響降低</div>
+                    <div style="font-size: 0.9rem; color: #BF360C; margin-top: 0.5rem;">Multi-CDN 自動切換</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">80%+</div>
+                    <div class="metric-label">部署錯誤減少</div>
+                    <div style="font-size: 0.9rem; color: #BF360C; margin-top: 0.5rem;">GitOps + CI/CD</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div style="background: linear-gradient(135deg, #FFF5E6, #BFDBFE); border-left: 5px solid #FF8C42; padding: 2rem; border-radius: 12px;">
+                    <div style="font-size: 1.4rem; font-weight: 700; color: #8B4513; margin-bottom: 1rem;">🏭 Production Continuity（生產不中斷）</div>
+                    <div style="color: #6B4423; line-height: 1.8;">
+                        • IT 與 OT 邊界安全驗證（不影響生產）<br>
+                        • K8s Auto-Scaling 支援流量尖峰<br>
+                        • DDoS 防禦與多 CDN 自動切換<br>
+                        • 事件應變與 BCP/DR 整合
+                    </div>
+                </div>
+                <div style="background: linear-gradient(135deg, #FFF5E6, #BFDBFE); border-left: 5px solid #FF8C42; padding: 2rem; border-radius: 12px;">
+                    <div style="font-size: 1.4rem; font-weight: 700; color: #8B4513; margin-bottom: 1rem;">🔬 IP Protection（智慧財產保護）</div>
+                    <div style="color: #6B4423; line-height: 1.8;">
+                        • 關鍵資料與異常存取監控<br>
+                        • 特權帳號管理（PAM、JIT Access）<br>
+                        • 第三方與供應鏈存取安全<br>
+                        • UEBA、SIEM 與資料庫監控
+                    </div>
+                </div>
+                <div style="background: linear-gradient(135deg, #FFF5E6, #BFDBFE); border-left: 5px solid #FF8C42; padding: 2rem; border-radius: 12px;">
+                    <div style="font-size: 1.4rem; font-weight: 700; color: #8B4513; margin-bottom: 1rem;">🌏 Global Resilience（全球韌性）</div>
+                    <div style="color: #6B4423; line-height: 1.8;">
+                        • Anycast、BGP、多 ISP、多 CDN<br>
+                        • 跨國資料中心與流量自動切換<br>
+                        • 區域線路異常、CDN 故障應變<br>
+                        • 保護全球廠區、供應鏈平台
+                    </div>
+                </div>
+                <div style="background: linear-gradient(135deg, #FFF5E6, #BFDBFE); border-left: 5px solid #FF8C42; padding: 2rem; border-radius: 12px;">
+                    <div style="font-size: 1.4rem; font-weight: 700; color: #8B4513; margin-bottom: 1rem;">🔗 End-to-End Security（端到端安全）</div>
+                    <div style="color: #6B4423; line-height: 1.8;">
+                        • 整合 IT、OT、Cloud 與應用系統<br>
+                        • DevSecOps 納入 CI/CD 流程<br>
+                        • Cloud & K8s 安全基準<br>
+                        • Security & Compliance as Code
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        Kafka Event Streaming Platform & Cybersecurity Portfolio | TSMC Interview Portfolio 2025
+    </div>
+</body>
+</html>
+
+        <!-- Slide: Public Cloud Management & Security -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Public Cloud Management & Security</div>
+                <div class="slide-subtitle">AWS & GCP 雲端安全架構與治理能力</div>
+            </div>
+
+            <div class="value-box">
+                <div style="font-size: 1.4rem; font-weight: 700; color: #BF6B04; margin-bottom: 1rem;">☁️ 核心能力概述</div>
+                <div style="color: #D2691E; font-size: 1.05rem; line-height: 1.9;">
+                    具備 <strong>AWS 與 GCP</strong> 公有雲與混合雲架構規劃及管理經驗，能將 <strong>雲端治理、身分安全、網路架構、DevSecOps、監控與災難復原</strong> 整合成企業級管理能力。熟悉 Azure 的安全架構與控制機制。
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title"><span>🏛️</span> Cloud Governance & Landing Zone</div>
+                    <div class="card-content">
+                        <strong>AWS:</strong> Organizations、Multi-Account、Landing Zone<br>
+                        <strong>GCP:</strong> Organization、Projects、Resource Hierarchy<br>
+                        • Production / UAT / Dev 環境隔離<br>
+                        • Resource Tagging & Naming Standards<br>
+                        • Cloud Policy & Guardrails<br>
+                        • 集中式日誌與稽核管理
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>🔐</span> Cloud Identity & Access Management</div>
+                    <div class="card-content">
+                        <strong>AWS:</strong> IAM、IAM Identity Center、SSO<br>
+                        <strong>GCP:</strong> Cloud IAM、Workload Identity、OIDC<br>
+                        • SSO、SAML、OAuth 2.0、MFA<br>
+                        • Role-Based Access Control (RBAC)<br>
+                        • Privileged Access Management (PAM)<br>
+                        • Service Account & Access Key Governance
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>🌐</span> Hybrid Cloud & Network Architecture</div>
+                    <div class="card-content">
+                        <strong>AWS:</strong> VPC、Transit Gateway、Direct Connect<br>
+                        <strong>GCP:</strong> VPC、Cloud Interconnect、Cloud VPN<br>
+                        • Site-to-Site VPN、BGP Dynamic Routing<br>
+                        • Hub-and-Spoke Architecture<br>
+                        • Private Endpoint & Service Access<br>
+                        • Multi-Region & Hybrid DNS
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>🛡️</span> Internet DMZ & Boundary Defense</div>
+                    <div class="card-content">
+                        <strong>AWS:</strong> Security Group、NACL、WAF、Shield<br>
+                        <strong>GCP:</strong> VPC Firewall、Cloud Armor、Load Balancer<br>
+                        • Public / Private / Management Subnets<br>
+                        • Network Segmentation & Micro-segmentation<br>
+                        • Egress Traffic Control<br>
+                        • Bastion Host & Secure Admin Zone
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>👁️</span> Cloud Security Monitoring</div>
+                    <div class="card-content">
+                        <strong>AWS:</strong> CloudTrail、GuardDuty、CloudWatch<br>
+                        <strong>GCP:</strong> Cloud Audit Logs、Security Command Center<br>
+                        • VPC Flow Logs 集中分析<br>
+                        • WAF & Load Balancer Logs<br>
+                        • Kubernetes Audit Logs<br>
+                        • SIEM、ELK、Kafka 整合
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>📋</span> Cloud Security Posture Management</div>
+                    <div class="card-content">
+                        • Public Storage Exposure Detection<br>
+                        • Over-Permissive IAM Policy<br>
+                        • Open Security Group / Firewall Rules<br>
+                        • Unencrypted Storage & Database<br>
+                        • Inactive Access Keys<br>
+                        • Kubernetes Misconfiguration
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>⚙️</span> Infrastructure as Code & GitOps</div>
+                    <div class="card-content">
+                        • <strong>Terraform</strong> Module Standardization<br>
+                        • <strong>Ansible</strong> Cloud Automation<br>
+                        • <strong>Helm</strong> Kubernetes Packaging<br>
+                        • <strong>Argo CD</strong> GitOps Deployment<br>
+                        • Git-Based Change Management<br>
+                        • Policy as Code & Automated Validation
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>🔒</span> DevSecOps & Cloud-Native Security</div>
+                    <div class="card-content">
+                        • Container Image Scan (Trivy、Aqua)<br>
+                        • Secret Detection (GitGuardian)<br>
+                        • IaC Security Scan (Checkov、TFSec)<br>
+                        • Kubernetes Manifest Validation<br>
+                        • CI/CD Pipeline Security Integration<br>
+                        • Deployment Policy Enforcement
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>💾</span> Cloud Data Protection & DR</div>
+                    <div class="card-content">
+                        <strong>AWS:</strong> KMS、Secrets Manager、S3 Encryption<br>
+                        <strong>GCP:</strong> Cloud KMS、Secret Manager<br>
+                        • Encryption at Rest & in Transit<br>
+                        • Cross-Region Backup & Replication<br>
+                        • Multi-AZ & Multi-Region Deployment<br>
+                        • RTO / RPO 規劃與演練
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide: Cloud Experience Deep Dive -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Cloud Experience Deep Dive</div>
+                <div class="slide-subtitle">AWS & GCP 實戰經驗與架構設計</div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 2rem;">
+                <div style="background: linear-gradient(135deg, #FF9900 0%, #FF6B35 100%); color: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(255, 153, 0, 0.3);">
+                    <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">AWS</div>
+                    <div style="font-size: 1.1rem; opacity: 0.95;">Designed, Implemented and Managed</div>
+                </div>
+                <div style="background: linear-gradient(135deg, #FF8C42 0%, #FFB74D 100%); color: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 30px rgba(66, 133, 244, 0.3);">
+                    <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">GCP</div>
+                    <div style="font-size: 1.1rem; opacity: 0.95;">Designed, Implemented and Managed</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div style="background: linear-gradient(135deg, #FEF3C7, #FDE68A); border-left: 5px solid #FF9900; padding: 2rem; border-radius: 12px;">
+                    <div style="font-size: 1.4rem; font-weight: 700; color: #92400E; margin-bottom: 1.5rem;">🟠 AWS 核心實戰能力</div>
+                    <div style="color: #78350F; line-height: 1.8;">
+                        <strong>• Identity & Access:</strong> IAM、IAM Identity Center、SSO、Organizations<br>
+                        <strong>• Network:</strong> VPC、Transit Gateway、Direct Connect、PrivateLink<br>
+                        <strong>• Security:</strong> GuardDuty、Security Hub、WAF、Shield、CloudTrail<br>
+                        <strong>• Compute:</strong> EC2、EKS (Elastic Kubernetes Service)<br>
+                        <strong>• Storage:</strong> S3、EBS、EFS 加密與存取控制<br>
+                        <strong>• Database:</strong> RDS、DynamoDB 安全設定<br>
+                        <strong>• Monitoring:</strong> CloudWatch、CloudTrail、VPC Flow Logs<br>
+                        <strong>• Automation:</strong> Lambda、Systems Manager、EventBridge
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); border-left: 5px solid #FF8C42; padding: 2rem; border-radius: 12px;">
+                    <div style="font-size: 1.4rem; font-weight: 700; color: #8B4513; margin-bottom: 1.5rem;">🔵 GCP 核心實戰能力</div>
+                    <div style="color: #D2691E; line-height: 1.8;">
+                        <strong>• Identity & Access:</strong> Cloud IAM、Workload Identity、OIDC<br>
+                        <strong>• Network:</strong> VPC、Cloud Interconnect、Cloud VPN、Private Service Connect<br>
+                        <strong>• Security:</strong> Security Command Center、Cloud Armor、Binary Authorization<br>
+                        <strong>• Compute:</strong> Compute Engine、GKE (Google Kubernetes Engine)<br>
+                        <strong>• Storage:</strong> Cloud Storage、Persistent Disk 加密<br>
+                        <strong>• Database:</strong> Cloud SQL、Firestore 安全設定<br>
+                        <strong>• Monitoring:</strong> Cloud Audit Logs、Cloud Logging、Cloud Monitoring<br>
+                        <strong>• Automation:</strong> Cloud Functions、Cloud Build、Deployment Manager
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #FFF8F0, #FFEEDD); border-left: 5px solid #FF9800; padding: 2rem; border-radius: 12px; margin-top: 2rem;">
+                <div style="font-size: 1.3rem; font-weight: 700; color: #8B4513; margin-bottom: 1rem;">🔷 Azure 安全架構理解</div>
+                <div style="color: #A0522D; line-height: 1.8;">
+                    <strong>Familiar with:</strong> Azure 的安全架構與控制機制，包括 Microsoft Entra ID (Azure AD)、Azure VNet、Network Security Groups、Azure Firewall、Defender for Cloud、Azure Monitor、Azure Policy 與資源管理模型
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide: Multi-Cloud Architecture Example -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Multi-Cloud Security Architecture</div>
+                <div class="slide-subtitle">跨雲端平台的統一安全治理</div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #6B4423, #FF8C42); color: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem; text-align: center;">
+                <div style="font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem;">🎯 設計理念</div>
+                <div style="font-size: 1.1rem; line-height: 1.8;">
+                    不只是分別管理 AWS、GCP 與 Azure，而是建立 <strong>統一的安全政策、身分治理、監控告警與自動化部署流程</strong>，確保跨雲端平台的一致性與可管理性
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 2rem;">
+                <div style="background: white; padding: 2rem; border-radius: 12px; border: 2px solid #E2E8F0;">
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #8B4513; margin-bottom: 1.5rem;">📊 統一管理層</div>
+                    <div style="color: #6B4423; line-height: 2;">
+                        • <strong>Policy Intent 抽象層</strong><br>
+                        &nbsp;&nbsp;定義雲端無關的安全政策<br>
+                        • <strong>Orchestrator</strong><br>
+                        &nbsp;&nbsp;自動翻譯成各雲端原生規則<br>
+                        • <strong>Terraform Multi-Cloud Modules</strong><br>
+                        &nbsp;&nbsp;標準化基礎設施部署<br>
+                        • <strong>Centralized SIEM</strong><br>
+                        &nbsp;&nbsp;集中日誌與事件關聯分析
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 12px; border: 2px solid #E2E8F0;">
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #8B4513; margin-bottom: 1.5rem;">🔄 實際案例：Adaptive WAF</div>
+                    <div style="color: #6B4423; line-height: 2;">
+                        • <strong>Kafka Event Hub</strong><br>
+                        &nbsp;&nbsp;收集 AWS CloudFront、GCP Cloud CDN、Cloudflare 流量<br>
+                        • <strong>Flink Stream Processing</strong><br>
+                        &nbsp;&nbsp;即時分析攻擊模式<br>
+                        • <strong>Policy Synchronization</strong><br>
+                        &nbsp;&nbsp;自動同步至 AWS WAF、GCP Cloud Armor<br>
+                        • <strong>Unified Dashboard</strong><br>
+                        &nbsp;&nbsp;跨雲端的統一威脅視圖
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title"><span>🆔</span> 統一身分治理</div>
+                    <div class="card-content">
+                        • 企業 SSO 整合（Okta / Entra ID）<br>
+                        • SAML / OIDC 跨雲端認證<br>
+                        • Federated Identity<br>
+                        • Centralized MFA Policy<br>
+                        • Unified User Lifecycle
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>🌐</span> 跨雲端網路</div>
+                    <div class="card-content">
+                        • AWS Transit Gateway ↔ GCP VPC<br>
+                        • VPN / Interconnect 互聯<br>
+                        • 統一的 Private DNS<br>
+                        • Cross-Cloud Private Endpoints<br>
+                        • Centralized Firewall Policy
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title"><span>📊</span> 統一監控與告警</div>
+                    <div class="card-content">
+                        • 所有雲端日誌送至 Kafka<br>
+                        • Elasticsearch 集中索引<br>
+                        • Grafana 跨雲端 Dashboard<br>
+                        • Prometheus 統一 Metrics<br>
+                        • 統一的 Alert 規則與處理
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #FFF3E0; border-left: 5px solid #FF9800; padding: 1.5rem; border-radius: 10px; margin-top: 2rem;">
+                <strong style="color: #BF360C; font-size: 1.1rem;">💡 業務價值：</strong>
+                <span style="color: #E65100; font-size: 1.05rem;"> 透過統一的安全治理架構，降低多雲環境的管理複雜度，確保安全政策一致性，並縮短跨雲端事件的調查與回應時間</span>
+            </div>
+        </div>
+
+        <!-- Slide: Technical Skills Overview -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Technical Skills Overview</div>
+                <div class="slide-subtitle">完整技術能力總覽</div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #6B4423, #FF8C42); color: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem; text-align: center;">
+                <div style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem;">🎯 核心定位</div>
+                <div style="font-size: 1.2rem; line-height: 1.8;">
+                    資深資安架構師 | DevSecOps | Cloud Security | Purple Team | Network Architecture
+                </div>
+            </div>
+
+            <div class="grid-2" style="gap: 2rem;">
+                <div>
+                    <div style="background: #FFF5E6; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #FF8C42;">
+                        <h3 style="color: #8B4513; margin-bottom: 1rem;">🔴 Red Team & Purple Team</h3>
+                        <div style="color: #6B4423; line-height: 1.8; font-size: 0.95rem;">
+                            • 企業級攻擊路徑驗證（Internet → VPN → AD → Cloud → K8s → OT）<br>
+                            • IT 與 OT 邊界安全驗證<br>
+                            • 將攻擊情境轉換為 SIEM/EDR/WAF Detection Rules<br>
+                            • 身分與特權帳號攻擊風險驗證<br>
+                            • Web 應用滲透測試（OWASP Top 10）<br>
+                            • Burp Suite、Metasploit、Nuclei 工具鏈
+                        </div>
+                    </div>
+
+                    <div style="background: #FFF5E6; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #FF8C42;">
+                        <h3 style="color: #8B4513; margin-bottom: 1rem;">🔵 Blue Team & SOC</h3>
+                        <div style="color: #6B4423; line-height: 1.8; font-size: 0.95rem;">
+                            • SIEM 平台建置與規則撰寫（Splunk、ELK、Kafka）<br>
+                            • 威脅情報整合（MITRE ATT&CK、AlienVault、VirusTotal）<br>
+                            • EDR/NDR 部署與調校<br>
+                            • 事件關聯分析與根因調查<br>
+                            • 自動化事件處理與 SOAR<br>
+                            • Incident Response Playbook 建立
+                        </div>
+                    </div>
+
+                    <div style="background: #FFF5E6; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #FF8C42;">
+                        <h3 style="color: #8B4513; margin-bottom: 1rem;">🌐 Network & Global Architecture</h3>
+                        <div style="color: #6B4423; line-height: 1.8; font-size: 0.95rem;">
+                            • Anycast、BGP、Multi-ISP、Multi-CDN 架構<br>
+                            • DDoS 防禦與流量清洗<br>
+                            • WAF、Firewall（Fortinet、Palo Alto、Check Point）<br>
+                            • Network Segmentation & Micro-segmentation<br>
+                            • Hybrid Cloud 網路互聯<br>
+                            • Multi-Region & Global Resilience
+                        </div>
+                    </div>
+
+                    <div style="background: #FFF5E6; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #FF8C42;">
+                        <h3 style="color: #8B4513; margin-bottom: 1rem;">📊 Monitoring & Observability</h3>
+                        <div style="color: #6B4423; line-height: 1.8; font-size: 0.95rem;">
+                            • Prometheus、Grafana、Zabbix 集中監控<br>
+                            • ELK Stack（Elasticsearch、Logstash、Kibana）<br>
+                            • Kafka + Flink 即時串流分析<br>
+                            • RUM、RTT、錯誤率監控<br>
+                            • UEBA（User & Entity Behavior Analytics）<br>
+                            • 跨 IT、OT、Cloud 統一可觀測性
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="background: #FEF3C7; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #F59E0B;">
+                        <h3 style="color: #92400E; margin-bottom: 1rem;">☁️ Public Cloud Security</h3>
+                        <div style="color: #78350F; line-height: 1.8; font-size: 0.95rem;">
+                            <strong>AWS:</strong> IAM、Organizations、VPC、Transit Gateway、GuardDuty、CloudTrail、EKS<br>
+                            <strong>GCP:</strong> Cloud IAM、VPC、Cloud Armor、Security Command Center、GKE<br>
+                            <strong>Azure:</strong> Entra ID、VNet、Defender for Cloud（理解層級）<br>
+                            • Cloud Landing Zone & Multi-Account Governance<br>
+                            • Hybrid Cloud & Private Endpoint<br>
+                            • CSPM（Cloud Security Posture Management）
+                        </div>
+                    </div>
+
+                    <div style="background: #FEF3C7; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #F59E0B;">
+                        <h3 style="color: #92400E; margin-bottom: 1rem;">🔒 DevSecOps & CI/CD</h3>
+                        <div style="color: #78350F; line-height: 1.8; font-size: 0.95rem;">
+                            • Jenkins、GitLab CI、GitHub Actions<br>
+                            • Ansible、Helm、Argo CD（GitOps）<br>
+                            • SAST、DAST、Container Scan、Secret Detection<br>
+                            • Terraform、IaC Security Scan（Checkov、TFSec）<br>
+                            • Kubernetes Policy & RBAC 檢查<br>
+                            • Security & Compliance as Code
+                        </div>
+                    </div>
+
+                    <div style="background: #FEF3C7; padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem; border-left: 4px solid #F59E0B;">
+                        <h3 style="color: #92400E; margin-bottom: 1rem;">🐳 Kubernetes & Container Security</h3>
+                        <div style="color: #78350F; line-height: 1.8; font-size: 0.95rem;">
+                            • Kubernetes 安全基準與 CIS Benchmark<br>
+                            • Container Image 弱點掃描（Trivy、Aqua）<br>
+                            • RBAC、Pod Security、Network Policy<br>
+                            • Secrets Management（Vault、Sealed Secrets）<br>
+                            • Service Mesh Security（Istio）<br>
+                            • Auto-Scaling & High Availability 架構
+                        </div>
+                    </div>
+
+                    <div style="background: #FEF3C7; padding: 1.5rem; border-radius: 12px; border-left: 4px solid #F59E0B;">
+                        <h3 style="color: #92400E; margin-bottom: 1rem;">💻 Programming & Automation</h3>
+                        <div style="color: #78350F; line-height: 1.8; font-size: 0.95rem;">
+                            <strong>主要語言:</strong> Python、Bash、Go（基礎）<br>
+                            <strong>自動化:</strong> Ansible、Terraform、Helm<br>
+                            <strong>資料處理:</strong> Kafka、Flink、ksqlDB<br>
+                            <strong>版本控制:</strong> Git、GitOps、Code Review<br>
+                            <strong>API 開發:</strong> RESTful API、FastAPI、Flask
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Deep Dive Section -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Deep Dive Topics</div>
+                <div class="slide-subtitle">可深入展開的技術主題</div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 1.3rem; color: #64748B;">以下主題可根據面試官興趣深入討論</div>
+            </div>
+
+            <div class="grid-3">
+                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 2rem; border-radius: 15px; text-align: center; cursor: pointer; transition: transform 0.3s;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🛡️</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #8B4513; margin-bottom: 1rem;">Adaptive WAF<br>Closed-Loop Defense</div>
+                    <div style="color: #6B4423; font-size: 0.9rem;">
+                        Kafka + Flink 即時分析<br>
+                        自動化規則生成<br>
+                        Progressive Enforcement<br>
+                        Multi-Cloud 部署
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🤖</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #8B4513; margin-bottom: 1rem;">AI Security &<br>Pentagi Platform</div>
+                    <div style="color: #6B4423; font-size: 0.9rem;">
+                        AI Agent 沙箱隔離<br>
+                        Multi-LLM 整合<br>
+                        Model Security<br>
+                        AI/ML 平台防護
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FFF5E6, #FFE4CC); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔄</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #8B4513; margin-bottom: 1rem;">GitOps &<br>Infrastructure as Code</div>
+                    <div style="color: #6B4423; font-size: 0.9rem;">
+                        Terraform Modules<br>
+                        Argo CD Workflows<br>
+                        Policy as Code<br>
+                        自動化部署與回滾
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FEF3C7, #FDE68A); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #92400E; margin-bottom: 1rem;">Event-Driven<br>Architecture</div>
+                    <div style="color: #78350F; font-size: 0.9rem;">
+                        Kafka Event Hub<br>
+                        Stream Processing<br>
+                        Microservices 整合<br>
+                        Real-time Analytics
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FEF3C7, #FDE68A); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🌍</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #92400E; margin-bottom: 1rem;">Global Network<br>Architecture</div>
+                    <div style="color: #78350F; font-size: 0.9rem;">
+                        Anycast + BGP<br>
+                        Multi-CDN Routing<br>
+                        DDoS Defense<br>
+                        Hybrid Cloud 互聯
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FEF3C7, #FDE68A); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📚</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #92400E; margin-bottom: 1rem;">Knowledge<br>Management</div>
+                    <div style="color: #78350F; font-size: 0.9rem;">
+                        SOP & Runbook<br>
+                        完整資安知識庫<br>
+                        團隊能力建設<br>
+                        6個月→1個月培訓
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🔐</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #BF360C; margin-bottom: 1rem;">Identity & Access<br>Management</div>
+                    <div style="color: #E65100; font-size: 0.9rem;">
+                        SSO / SAML / OIDC<br>
+                        MFA 強制執行<br>
+                        PAM & JIT Access<br>
+                        零信任架構
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">🏭</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #BF360C; margin-bottom: 1rem;">OT Security &<br>Smart Factory</div>
+                    <div style="color: #E65100; font-size: 0.9rem;">
+                        IT/OT 邊界防護<br>
+                        Purdue Model<br>
+                        異常行為偵測<br>
+                        生產持續性保護
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FFF3E0, #FFE0B2); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📈</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #BF360C; margin-bottom: 1rem;">Security<br>Metrics & KPI</div>
+                    <div style="color: #E65100; font-size: 0.9rem;">
+                        MTTD / MTTR<br>
+                        False Positive Rate<br>
+                        Coverage & Detection<br>
+                        ROI 量化分析
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Showcase: Adaptive WAF -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Project Showcase: Adaptive WAF</div>
+                <div class="slide-subtitle">自適應 WAF 閉環防禦架構</div>
+            </div>
+
+            <div style="background: linear-gradient(135deg, #FFF8E1, #FFECB3); border: 3px solid #FFB74D; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                <div style="font-size: 1.4rem; font-weight: 700; color: #BF6B04; margin-bottom: 1rem;">🎯 專案核心理念</div>
+                <div style="color: #D2691E; font-size: 1.1rem; line-height: 1.9;">
+                    傳統 WAF 只能阻擋已知攻擊，無法應對 0-day 或攻擊變體。<strong>Adaptive WAF</strong> 採用「學習型防禦」，透過 Kafka + Flink 即時分析已放行與已阻擋的流量，自動產生新的防禦規則，形成完整的 <strong>Closed-Loop Defense</strong>。
+                </div>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 2rem;">
+                <div style="background: white; padding: 2rem; border-radius: 12px; border: 2px solid #E2E8F0;">
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #8B4513; margin-bottom: 1.5rem;">🏗️ 技術架構</div>
+                    <div style="color: #6B4423; line-height: 2;">
+                        <strong>Stage 1 - Edge (CDN/WAF):</strong><br>
+                        • Cloudflare / AWS CloudFront / GCP Cloud CDN<br>
+                        • 已知規則即時阻擋<br><br>
+                        
+                        <strong>Stage 2 - Learning:</strong><br>
+                        • Kafka 收集所有流量日誌<br>
+                        • Flink 即時串流分析<br>
+                        • Risk Engine 風險評分<br><br>
+                        
+                        <strong>Stage 3 - Policy Generation:</strong><br>
+                        • AI/ML 產生 Policy Intent<br>
+                        • Safety Guard 驗證<br>
+                        • Orchestrator 翻譯成原生規則<br><br>
+                        
+                        <strong>Stage 4 - Deployment:</strong><br>
+                        • 自動回寫至 WAF<br>
+                        • Progressive Enforcement（漸進式封鎖）<br>
+                        • Git 版本控制與回滾
+                    </div>
+                </div>
+
+                <div style="background: white; padding: 2rem; border-radius: 12px; border: 2px solid #E2E8F0;">
+                    <div style="font-size: 1.3rem; font-weight: 700; color: #8B4513; margin-bottom: 1.5rem;">💡 核心創新</div>
+                    <div style="color: #6B4423; line-height: 2;">
+                        <strong>1. Two-Stage Defense</strong><br>
+                        • Edge 快速阻擋已知攻擊<br>
+                        • Learning 分析潛在威脅<br><br>
+                        
+                        <strong>2. Closed Loop</strong><br>
+                        • Detect → Analyze → Decide → Deploy → Observe → Feedback<br>
+                        • 持續改進偵測能力<br><br>
+                        
+                        <strong>3. Progressive Enforcement</strong><br>
+                        • 初犯 1 天、累犯最長 30 天<br>
+                        • 避免誤殺正常使用者<br><br>
+                        
+                        <strong>4. Safety Guard</strong><br>
+                        • 新規則先在 10% 流量測試<br>
+                        • False Positive > 5% 自動回滾<br>
+                        • 保護系統本身不被誤用<br><br>
+                        
+                        <strong>5. Multi-Cloud Support</strong><br>
+                        • Policy Intent 與 Vendor Rule 分離<br>
+                        • 支援 AWS WAF、GCP Cloud Armor、Cloudflare
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="metric">
+                    <div class="metric-value">數小時</div>
+                    <div class="metric-label">0-day 攻擊回應時間</div>
+                    <div style="font-size: 0.9rem; color: #BF360C; margin-top: 0.5rem;">從數天縮短至數小時</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">60%</div>
+                    <div class="metric-label">False Positive 降低</div>
+                    <div style="font-size: 0.9rem; color: #BF360C; margin-top: 0.5rem;">Safety Guard 機制</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value">3+ 平台</div>
+                    <div class="metric-label">Multi-Cloud 支援</div>
+                    <div style="font-size: 0.9rem; color: #BF360C; margin-top: 0.5rem;">統一管理介面</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact & Next Steps -->
+        <div class="slide">
+            <div class="slide-header">
+                <div class="slide-title">Thank You</div>
+                <div class="slide-subtitle">期待與您進一步討論</div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 600px; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: 2rem;">🤝</div>
+                
+                <div style="font-size: 2rem; font-weight: 700; color: #6B4423; margin-bottom: 2rem;">
+                    感謝您的時間
+                </div>
+
+                <div style="background: linear-gradient(135deg, #FFF5E6, #BFDBFE); padding: 3rem; border-radius: 20px; max-width: 800px; border: 3px solid #FF8C42;">
+                    <div style="font-size: 1.5rem; font-weight: 700; color: #8B4513; margin-bottom: 2rem;">
+                        我能為台積電帶來的價值
+                    </div>
+                    <div style="color: #6B4423; font-size: 1.2rem; line-height: 2; text-align: left;">
+                        ✅ 整合紅藍隊、DevOps、網路與雲端的跨領域能力<br>
+                        ✅ 將技術轉換為可量化業務價值的實戰經驗<br>
+                        ✅ 建立可複製、可擴展的資安營運能力<br>
+                        ✅ 同時保護生產持續性、IP 與全球營運韌性<br>
+                        ✅ 從被動防禦到主動預防的架構思維
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem; font-size: 1.2rem; color: #64748B;">
+                    期待有機會為台積電的資安防護貢獻心力
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        Kafka Event Streaming Platform & Cybersecurity Portfolio | TSMC Interview Portfolio 2025
+    </div>
+</body>
+</html>

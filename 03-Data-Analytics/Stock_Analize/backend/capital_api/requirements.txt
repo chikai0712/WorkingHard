@@ -7,7 +7,7 @@ python-dotenv>=1.0.0
 
 # 技術指標計算
 pandas>=2.0.0
-pandas-ta>=0.3.14b
+ta>=0.11.0
 numpy>=1.24.0
 
 # 趨勢線圖表

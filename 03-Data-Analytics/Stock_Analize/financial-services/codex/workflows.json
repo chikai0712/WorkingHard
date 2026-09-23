@@ -1,0 +1,72 @@
+{
+  "workflows": {
+    "comps": {
+      "description": "Comparable company trading multiples analysis",
+      "skills": ["financial-analysis/comps-analysis"]
+    },
+    "dcf": {
+      "description": "DCF valuation with scenarios, WACC, terminal value, and sensitivity analysis",
+      "skills": ["financial-analysis/comps-analysis", "financial-analysis/dcf-model"]
+    },
+    "lbo": {
+      "description": "Leveraged buyout model and returns analysis",
+      "skills": ["financial-analysis/lbo-model"]
+    },
+    "three-statement-model": {
+      "description": "Populate and audit a three-statement financial model",
+      "skills": ["financial-analysis/3-statement-model"]
+    },
+    "competitive-analysis": {
+      "description": "Competitive landscape and market positioning",
+      "skills": ["financial-analysis/competitive-analysis"]
+    },
+    "earnings": {
+      "description": "Post-earnings analysis and research note",
+      "skills": ["equity-research/earnings-analysis", "equity-research/model-update"]
+    },
+    "earnings-preview": {
+      "description": "Pre-earnings scenario analysis",
+      "skills": ["equity-research/earnings-preview"]
+    },
+    "morning-note": {
+      "description": "Concise morning note covering overnight developments and catalysts",
+      "skills": ["equity-research/morning-note"]
+    },
+    "initiate": {
+      "description": "Institutional-quality initiating coverage report",
+      "skills": ["equity-research/initiating-coverage"]
+    },
+    "sector": {
+      "description": "Sector overview and thematic research",
+      "skills": ["equity-research/sector-overview"]
+    },
+    "screen": {
+      "description": "Stock idea generation and screening",
+      "skills": ["equity-research/idea-generation"]
+    },
+    "ic-memo": {
+      "description": "Investment committee memo",
+      "skills": ["private-equity/ic-memo"]
+    },
+    "returns": {
+      "description": "IRR and MOIC sensitivity analysis",
+      "skills": ["private-equity/returns-analysis"]
+    },
+    "client-review": {
+      "description": "Wealth-management client review preparation",
+      "skills": ["wealth-management/client-review"]
+    },
+    "rebalance": {
+      "description": "Portfolio drift and rebalancing analysis",
+      "skills": ["wealth-management/portfolio-rebalance"]
+    },
+    "gl-recon": {
+      "description": "General-ledger reconciliation and break tracing",
+      "skills": ["fund-admin/gl-recon", "fund-admin/break-trace"]
+    },
+    "kyc": {
+      "description": "KYC document parsing and rules evaluation",
+      "skills": ["operations/kyc-doc-parse", "operations/kyc-rules"]
+    }
+  }
+}

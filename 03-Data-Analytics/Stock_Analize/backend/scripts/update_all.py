@@ -42,7 +42,7 @@ def update_stocks():
         print(f"   成功：{results['success']}")
         print(f"   失敗：{results['failed']}")
         
-        return results['success'] > 0
+        return results['success'] > 0 or results['total'] == 0
     except Exception as e:
         print(f"❌ 股票更新失敗: {str(e)}")
         import traceback

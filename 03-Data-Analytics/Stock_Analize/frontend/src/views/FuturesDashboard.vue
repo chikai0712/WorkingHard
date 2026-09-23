@@ -5,7 +5,7 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-4">
-            <router-link to="/" class="text-primary-600 hover:text-primary-900">
+            <router-link to="/stocks" class="text-primary-600 hover:text-primary-900">
               ← 返回股票儀表板
             </router-link>
             <h1 class="text-2xl font-bold text-gray-900">台指期貨儀表板</h1>
@@ -27,14 +27,11 @@
 
       <!-- Content -->
       <div v-else class="space-y-6">
-        <!-- 三大法人買賣超 -->
+        <!-- 三大法人買賣超（卡片） -->
         <InstitutionalTradingCard :data="institutionalData" :loading="loadingInstitutional" />
 
         <!-- 融資融券餘額 -->
         <MarginTradingCard :data="marginData" :loading="loadingMargin" />
-
-        <!-- 三大法人買賣超（卡片） -->
-        <InstitutionalTradingCard :data="institutionalData" :loading="loadingInstitutional" />
 
         <!-- 三大法人買賣超（7天歷史表格） -->
         <InstitutionalTradingHistoryTable :data="institutionalHistoryData" :loading="loadingInstitutional" />

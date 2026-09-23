@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>完整紅隊滲透測試與藍隊防禦服務流程｜大字直向版</title>
+  <meta name="description" content="高階主管版：從資訊收集、外部滲透、內網攻擊、權限提升、橫向移動到修復複測的完整服務流程" />
+  <style>
+    :root{
+      --bg:#f3f7fb;--panel:#fff;--text:#152238;--muted:#64748b;--line:#dbe5ef;
+      --primary:#173f73;--primary2:#2563a6;--accent:#0d8c7c;--warn:#b26a00;--danger:#b43b3b;
+      --soft:#eef5fb;--shadow:0 12px 32px rgba(24,48,78,.08);--radius:18px;--side:300px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at top right,rgba(37,99,166,.12),transparent 30rem),var(--bg);
+      color:var(--text);font-family:Inter,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.7}
+    .layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+    aside{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;background:#102a49;color:#eaf3ff}
+    .brand{display:flex;gap:12px;align-items:center;padding:2px 4px 18px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:16px}
+    .mark{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#2f75bd,#0d8f82);font-weight:800}
+    .brand h1{margin:0;font-size:1rem;line-height:1.35}.brand small{color:#aebed2}
+    nav a{display:block;text-decoration:none;color:#cbd8e8;padding:8px 10px;margin:3px 0;border-radius:9px;font-size:.9rem}
+    nav a:hover,nav a.active{background:rgba(255,255,255,.1);color:#fff}
+    .side-note{margin-top:18px;padding:13px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.05);font-size:.8rem;color:#cbd8e8}
+    main{max-width:1180px;width:100%;margin:auto;padding:40px 42px 80px}
+    .hero{padding:34px;border-radius:26px;color:#fff;background:linear-gradient(135deg,#173f73,#0f7f78);box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:260px;height:260px;border:34px solid rgba(255,255,255,.07);border-radius:50%;right:-100px;top:-120px}
+    .eyebrow{margin:0 0 8px;color:#bdebe8;font-size:.78rem;letter-spacing:.12em;font-weight:800;text-transform:uppercase}
+    .hero h2{margin:0 0 12px;font-size:clamp(2rem,4vw,3.2rem);line-height:1.2}.hero p{margin:0;max-width:860px;color:rgba(255,255,255,.9)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tag{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);padding:6px 10px;border-radius:999px;font-size:.8rem}
+    section{scroll-margin-top:18px;margin-top:26px;padding:28px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    section h2{margin:0 0 8px;color:var(--primary);font-size:1.45rem}section h3{margin:20px 0 8px;color:#2d4059;font-size:1.06rem}
+    .lead{margin:0 0 16px;color:var(--muted)}.mermaid-wrap{margin:18px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#fbfdff,#f4f8fc);overflow:auto}
+    .mermaid{
+      min-width:680px;
+      text-align:center;
+      font-size:20px;
+    }
+    .mermaid svg{
+      width:100% !important;
+      min-width:680px;
+      height:auto !important;
+    }
+    .mermaid .nodeLabel,
+    .mermaid .edgeLabel,
+    .mermaid .label{
+      font-size:20px !important;
+      line-height:1.45 !important;
+    }
+    .mermaid .node rect,
+    .mermaid .node polygon,
+    .mermaid .node path{
+      stroke-width:2px !important;
+    }.grid{display:grid;gap:15px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .card{padding:16px;border:1px solid var(--line);border-radius:13px;background:#fff}.card h3{margin-top:0}
+    ul{margin:7px 0 0;padding-left:1.2rem}li+li{margin-top:5px}
+    .callout{margin-top:14px;padding:15px 17px;border-left:5px solid var(--accent);background:#edf9f7;border-radius:12px;color:#23443f}
+    .callout.warn{border-left-color:var(--warn);background:#fff7e9;color:#5d4215}.callout.danger{border-left-color:var(--danger);background:#fff0f0;color:#5c2929}
+    table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin-top:14px}
+    th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}th{background:var(--soft);color:#29415f}tr:last-child td{border-bottom:0}
+    .quote{padding:22px;border-radius:15px;background:linear-gradient(135deg,#edf4ff,#eefaf8);font-weight:760;text-align:center;color:#173b60;font-size:1.12rem}
+    .topbar{display:none;position:sticky;top:0;z-index:10;padding:10px 14px;background:#102a49;color:#fff}.topbar button{border:0;background:rgba(255,255,255,.1);color:#fff;padding:8px 10px;border-radius:8px}
+    footer{text-align:center;color:var(--muted);font-size:.82rem;padding-top:26px}
+    @media(max-width:980px){
+      .layout{grid-template-columns:1fr}aside{position:fixed;z-index:20;left:0;top:0;width:min(86vw,320px);transform:translateX(-104%);transition:.2s}
+      aside.open{transform:translateX(0)}.topbar{display:flex;justify-content:space-between;align-items:center}main{padding:22px 15px 60px}.g2,.g3{grid-template-columns:1fr}.hero{padding:26px 22px}
+    }
+    @media print{aside,.topbar{display:none!important}.layout{display:block}main{max-width:none;padding:0}.hero,section{box-shadow:none;break-inside:avoid}.mermaid-wrap{overflow:visible}}
+  </style>
+</head>
+<body>
+<div class="topbar"><strong>完整紅隊服務流程</strong><button onclick="document.querySelector('aside').classList.toggle('open')">目錄</button></div>
+<div class="layout">
+<aside>
+  <div class="brand"><div class="mark">RT</div><div><h1>完整紅隊滲透測試</h1><small>Attack → Defend → Fix → Retest</small></div></div>
+  <nav>
+    <a href="#overview">0. 完整服務總覽</a>
+    <a href="#scope">1. 範圍與安全邊界</a>
+    <a href="#recon">2. 資訊收集</a>
+    <a href="#surface">3. 外部攻擊面盤點</a>
+    <a href="#external">4. 外部滲透測試</a>
+    <a href="#initial">5. 初始存取驗證</a>
+    <a href="#internal">6. 內網探索</a>
+    <a href="#privilege">7. 權限提升</a>
+    <a href="#lateral">8. 橫向移動</a>
+    <a href="#cloud">9. 雲端、K8S、CI/CD</a>
+    <a href="#objective">10. 關鍵目標驗證</a>
+    <a href="#detect">11. 防禦偵測驗證</a>
+    <a href="#cleanup">12. 清理與證據保存</a>
+    <a href="#remediation">13. 修復工程</a>
+    <a href="#retest">14. 複測與風險關閉</a>
+    <a href="#deliverables">15. 最終交付</a>
+  </nav>
+  <div class="side-note">這一版包含完整滲透測試、藍隊改善與複測，不會在資訊收集階段結束。</div>
+</aside>
+
+<main>
+<header class="hero">
+  <p class="eyebrow">FULL RED TEAM SERVICE</p>
+  <h2>完整紅隊滲透測試與藍隊防禦服務流程｜大字直向版</h2>
+  <p>所有主要流程圖已改為由上往下閱讀，長文字拆成兩行，並放大圖中文字與節點間距，適合高層直接觀看或投影簡報。</p>
+  <div class="tags">
+    <span class="tag">資訊收集</span><span class="tag">外部滲透</span><span class="tag">內網攻擊</span>
+    <span class="tag">權限提升</span><span class="tag">橫向移動</span><span class="tag">藍隊修復</span><span class="tag">複測驗證</span>
+  </div>
+</header>
+
+<section id="overview">
+  <h2>0. 完整服務總覽</h2>
+  <p class="lead">資訊收集只是第一步，真正的服務核心是驗證攻擊者能否從外部入口一路接近企業關鍵系統。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[確認核心業務<br/>與測試範圍] --> B[公開資訊<br/>收集]
+  B --> C[外部攻擊面<br/>盤點]
+  C --> D[Web／API／VPN<br/>Cloud 滲透]
+  D --> E{是否取得初始存取？}
+  E -- 否 --> F[更換攻擊路徑<br/>並持續驗證]
+  F --> D
+  E -- 是 --> G[內網探索]
+  G --> H[權限提升]
+  H --> I[橫向移動]
+  I --> J[Cloud／K8S／CI-CD 延伸驗證]
+  J --> K[接近關鍵系統與資料]
+  K --> L[同步驗證 EDR／SIEM／SOC]
+  L --> M[清理測試痕跡]
+  M --> N[提出分級修復方案]
+  N --> O[協助工程團隊<br/>完成修復]
+  O --> P[重新執行<br/>攻擊複測]
+  P --> Q[確認攻擊路徑<br/>已經關閉]
+  </pre></div>
+  <div class="callout">服務成果不是「找到多少弱點」，而是確認攻擊者是否能從外部一路走到核心系統，以及修復後相同路徑是否已經失效。</div>
+</section>
+
+<section id="scope">
+  <h2>1. 範圍與安全邊界</h2>
+  <p class="lead">測試前先定義可測試資產、禁止事項、系統健康門檻與緊急停止程序。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[確認測試範圍] --> B[列出正式、測試<br/>與敏感系統]
+  B --> C[定義禁止行為<br/>與流量門檻]
+  C --> D[設定緊急聯絡人<br/>與 Kill Switch]
+  D --> E[確認備份、快照<br/>與回復程序]
+  E --> F[簽署 RoE<br/>開始測試]
+  </pre></div>
+  <table>
+    <thead><tr><th>範圍</th><th>說明</th></tr></thead>
+    <tbody>
+      <tr><td>可測資產</td><td>網域、IP、Web、API、VPN、Cloud、AD、Kubernetes、CI/CD</td></tr>
+      <tr><td>限制條件</td><td>流量、時間、不可中斷服務、禁止資料類型</td></tr>
+      <tr><td>停止條件</td><td>系統過載、錯誤率異常、資料完整性異常、甲方要求停止</td></tr>
+      <tr><td>責任邊界</td><td>依授權範圍、RoE、操作紀錄與系統既有狀態判定</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="recon">
+  <h2>2. 資訊收集</h2>
+  <p class="lead">先了解公司、產品、人員、技術堆疊與公開資訊，建立攻擊者視角的企業輪廓。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[公司與產品<br/>資訊] --> B[官網、產品頁<br/>與客戶入口]
+  A --> C[求職與社群平台]
+  A --> D[公開文件<br/>與簡報]
+  A --> E[公開程式碼<br/>與技術文章]
+  A --> F[合作夥伴<br/>與第三方服務]
+  B --> G[網域、登入入口<br/>與產品功能]
+  C --> H[人員、職稱<br/>與 Email 規則]
+  D --> I[內部系統名稱<br/>與架構線索]
+  E --> J[技術堆疊、API<br/>與 Secret 暴露]
+  F --> K[供應鏈<br/>與外部依賴]
+  G --> L[建立攻擊者<br/>資訊地圖]
+  H --> L
+  I --> L
+  J --> L
+  K --> L
+  </pre></div>
+</section>
+
+<section id="surface">
+  <h2>3. 外部攻擊面盤點</h2>
+  <p class="lead">把主網域延伸到子網域、IP、Cloud、CDN、舊系統與第三方入口，找出企業自己可能都遺忘的資產。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[主網域] --> B[相關網域<br/>與子網域]
+  B --> C[DNS、IP<br/>與 Certificate]
+  C --> D[CDN、WAF<br/>與 Origin]
+  D --> E[正式、測試、UAT<br/>與舊系統]
+  E --> F[管理介面<br/>與遠端入口]
+  F --> G[Shadow IT<br/>與第三方服務]
+  G --> H[外部攻擊面清單]
+  </pre></div>
+  <div class="grid g3">
+    <div class="card"><h3>常見遺漏</h3><ul><li>被遺忘的子網域</li><li>測試與 UAT 環境</li><li>已停用但仍在線的服務</li></ul></div>
+    <div class="card"><h3>高風險暴露</h3><ul><li>公開管理介面</li><li>Origin IP 暴露</li><li>未受 WAF 保護的服務</li></ul></div>
+    <div class="card"><h3>供應鏈入口</h3><ul><li>外包 VPN</li><li>第三方 SaaS</li><li>供應商共用帳號</li></ul></div>
+  </div>
+</section>
+
+<section id="external">
+  <h2>4. 外部滲透測試</h2>
+  <p class="lead">對 Web、API、VPN、SSO、Cloud 與對外服務進行弱點驗證，不只跑掃描器，而是人工確認是否能真正形成攻擊路徑。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[外部資產清單] --> B[識別開放服務<br/>與版本]
+  B --> C[弱點掃描<br/>與錯誤設定檢查]
+  C --> D[Web、API、Identity<br/>與 Cloud 人工測試]
+  D --> E{是否可實際利用？}
+  E -- 否 --> F[標記誤報或低風險]
+  E -- 是 --> G[建立受控<br/>攻擊案例]
+  G --> H[依 RoE 進行<br/>最小影響驗證]
+  </pre></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>應用與 API</h3>
+      <ul><li>登入與 MFA</li><li>權限控制與跨租戶</li><li>Session／Token</li><li>輸入驗證與商業邏輯</li><li>檔案上傳與敏感資料暴露</li></ul>
+    </div>
+    <div class="card">
+      <h3>基礎架構與雲端</h3>
+      <ul><li>VPN／SSO／Remote Access</li><li>公開管理介面</li><li>Cloud IAM 與公開儲存</li><li>Kubernetes API／Registry</li><li>CI/CD、Monitoring、Backup</li></ul>
+    </div>
+  </div>
+  <div class="callout warn">掃描結果必須經人工確認。只有能被實際驗證、能形成未授權存取或重大影響的問題，才會列為已確認風險。</div>
+</section>
+
+<section id="initial">
+  <h2>5. 初始存取驗證</h2>
+  <p class="lead">確認攻擊者是否能從外部取得普通帳號、一般端點或低權限系統的受控存取。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[候選入口] --> B[Web／API 弱點]
+  A --> C[弱保護或<br/>外洩帳號]
+  A --> D[VPN、SSO<br/>與 Remote Access]
+  A --> E[Cloud 錯誤設定]
+  A --> F[第三方<br/>與供應鏈]
+  A --> G[經授權的<br/>社交工程]
+  B --> H[評估成功率<br/>與營運風險]
+  C --> H
+  D --> H
+  E --> H
+  F --> H
+  G --> H
+  H --> I[選擇最低風險<br/>攻擊路徑]
+  I --> J[取得必要<br/>書面授權]
+  J --> K[取得受控的<br/>初始存取]
+  </pre></div>
+  <div class="callout">初始存取並不代表測試結束，而是接下來內網權限、網路隔離與防禦能力驗證的起點。</div>
+</section>
+
+<section id="internal">
+  <h2>6. 內網探索</h2>
+  <p class="lead">進入內部後，紅隊會建立使用者、伺服器、網路、Cloud、CI/CD、資料庫與管理平台的關係圖。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[低權限立足點] --> B[使用者、群組<br/>與管理員]
+  A --> C[伺服器、資料庫<br/>與檔案服務]
+  A --> D[網路區段<br/>與信任關係]
+  A --> E[Cloud<br/>與 Kubernetes]
+  A --> F[CI/CD、Git<br/>與 Registry]
+  A --> G[Backup、Monitoring<br/>與 PAM]
+  B --> H[識別高權限<br/>角色]
+  C --> I[識別核心系統]
+  D --> J[識別可移動的<br/>攻擊路徑]
+  E --> K[識別雲端<br/>控制平面]
+  F --> L[識別部署<br/>控制點]
+  G --> M[識別營運<br/>關鍵平台]
+  H --> N[建立內部<br/>攻擊路徑圖]
+  I --> N
+  J --> N
+  K --> N
+  L --> N
+  M --> N
+  </pre></div>
+</section>
+
+<section id="privilege">
+  <h2>7. 權限提升</h2>
+  <p class="lead">驗證普通帳號是否因設定錯誤、過度授權或 Secret 管理不當而取得更高權限。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[一般使用者<br/>或低權限服務] --> B[檢查系統<br/>與權限設定]
+  B --> C[檢查 Service Account<br/>與 Secret]
+  C --> D[檢查本機權限<br/>與雲端 IAM]
+  D --> E{是否存在權限缺口？}
+  E -- 否 --> F[攻擊路徑中止]
+  E -- 是 --> G[取得較高<br/>系統權限]
+  G --> H[驗證 EDR、IAM<br/>與 SIEM 是否告警]
+  </pre></div>
+  <table>
+    <thead><tr><th>目標權限</th><th>商業意義</th></tr></thead>
+    <tbody>
+      <tr><td>Local Administrator</td><td>可控制單一端點或伺服器</td></tr>
+      <tr><td>Domain／Identity Administrator</td><td>可影響企業身分與多數系統</td></tr>
+      <tr><td>Cloud Administrator</td><td>可控制雲端資源、金鑰與資料</td></tr>
+      <tr><td>Kubernetes／CI-CD Administrator</td><td>可影響部署流程與正式環境</td></tr>
+      <tr><td>Backup／Security Administrator</td><td>可影響復原能力與監控能力</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="lateral">
+  <h2>8. 橫向移動</h2>
+  <p class="lead">確認攻擊者是否能從單一端點跨越到伺服器、資料庫、正式環境、Cloud 或其他資料中心。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[已取得較高<br/>系統權限] --> B{網路分區是否有效？}
+  B -- 是 --> C[限制跨網段移動]
+  B -- 否 --> D[接觸其他主機<br/>或服務]
+  D --> E{PAM／MFA／條件式存取是否有效？}
+  E -- 是 --> F[提高攻擊難度]
+  E -- 否 --> G[接近管理平面]
+  G --> H[接近正式環境<br/>與核心系統]
+  H --> I[同步驗證 EDR、NDR<br/>與 SIEM]
+  </pre></div>
+  <div class="grid g2">
+    <div class="card"><h3>常見路徑</h3><ul><li>辦公端點 → 應用伺服器</li><li>應用伺服器 → 資料庫</li><li>辦公網路 → Production</li><li>On-premises ↔ Cloud</li></ul></div>
+    <div class="card"><h3>防禦控制</h3><ul><li>Network Segmentation</li><li>East-West Firewall</li><li>PAM／JIT Access</li><li>EDR／NDR／SIEM</li></ul></div>
+  </div>
+</section>
+
+<section id="cloud">
+  <h2>9. 雲端、Kubernetes 與 CI/CD 延伸驗證</h2>
+  <p class="lead">現代攻擊路徑常會跨越傳統內網、雲端身分、容器平台與部署流程。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[內網或<br/>外部入口] --> B[Cloud IAM]
+  A --> C[Kubernetes RBAC]
+  A --> D[CI/CD Pipeline]
+  A --> E[Container Registry]
+  B --> F[Subscription、Project<br/>與 Account]
+  C --> G[Namespace、Node<br/>與 Cluster]
+  D --> H[Build、Deploy<br/>與 Production]
+  E --> I[Image、Secret<br/>與 Artifact]
+  F --> J[是否可以控制<br/>正式資源？]
+  G --> J
+  H --> J
+  I --> J
+  J --> K[形成跨平台的<br/>攻擊路徑]
+  </pre></div>
+</section>
+
+<section id="objective">
+  <h2>10. 關鍵目標驗證</h2>
+  <p class="lead">不破壞系統，只證明是否已具備接觸關鍵資料、控制正式環境或影響營運的能力。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[到達高價值系統] --> B{本次演練目標}
+  B --> C[接觸客戶資料<br/>或交易資料]
+  B --> D[進入生產<br/>資料庫]
+  B --> E[控制 CI/CD<br/>或部署流程]
+  B --> F[取得 Cloud<br/>或 K8S 高權限]
+  B --> G[接觸備份<br/>與復原系統]
+  B --> H[影響核心營運]
+  C --> I[使用測試資料、Canary<br/>或 Hash 驗證]
+  D --> I
+  E --> I
+  F --> I
+  G --> I
+  H --> I
+  I --> J[立即停止<br/>擴大操作]
+  J --> K[保存證據<br/>並通知甲方]
+  </pre></div>
+  <div class="callout warn">不大量下載真實資料、不刪除、不加密、不執行真實勒索或破壞行為。</div>
+</section>
+
+<section id="detect">
+  <h2>11. 防禦偵測與 SOC 驗證</h2>
+  <p class="lead">每一個紅隊行為都同步檢查現有設備是否有紀錄、是否告警，以及 SOC 是否正確回應。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[紅隊行為] --> B[WAF<br/>與 API Security]
+  A --> C[EDR／NDR]
+  A --> D[Firewall、DNS<br/>與 Proxy]
+  A --> E[Identity<br/>與 Cloud Log]
+  A --> F[SIEM／SOC]
+  B --> G{防禦結果}
+  C --> G
+  D --> G
+  E --> G
+  F --> G
+  G --> H[Blocked]
+  G --> I[Detected]
+  G --> J[Logged Only]
+  G --> K[Not Detected]
+  G --> L[Detected but Not Responded]
+  G --> M[Successfully Contained]
+  </pre></div>
+  <table>
+    <thead><tr><th>結果</th><th>代表意義</th></tr></thead>
+    <tbody>
+      <tr><td>Blocked</td><td>控制成功阻擋攻擊</td></tr>
+      <tr><td>Detected</td><td>產生有效告警</td></tr>
+      <tr><td>Logged Only</td><td>有紀錄但沒有偵測規則</td></tr>
+      <tr><td>Not Detected</td><td>完全沒有可視性</td></tr>
+      <tr><td>Detected but Not Responded</td><td>有告警但流程或人員未處理</td></tr>
+      <tr><td>Successfully Contained</td><td>成功隔離並阻止攻擊擴大</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="cleanup">
+  <h2>12. 清理與證據保存</h2>
+  <p class="lead">測試完成後必須移除所有測試帳號、Token、檔案、規則與暫時性存取，並確認系統正常。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[完成攻擊驗證] --> B[停止所有<br/>測試流量]
+  B --> C[撤銷帳號、Token<br/>與憑證]
+  C --> D[移除測試檔案<br/>程序與規則]
+  D --> E[確認服務<br/>與資料完整性]
+  E --> F[保存 Log、時間線<br/>與測試證據]
+  F --> G[雙方簽署<br/>Cleanup Checklist]
+  </pre></div>
+</section>
+
+<section id="remediation">
+  <h2>13. 藍隊修復工程</h2>
+  <p class="lead">報告不是終點。紅隊結果會轉換為架構、設定、偵測與事件處理的改善工作。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[紅隊攻擊路徑] --> B[根本弱點<br/>修復]
+  A --> C[降低攻擊<br/>成功率]
+  A --> D[建立偵測<br/>能力]
+  A --> E[建立事件<br/>處理能力]
+  B --> F[Patch、IAM<br/>與 Secure Config]
+  C --> G[MFA、PAM<br/>Segmentation、WAF]
+  D --> H[SIEM、EDR、NDR<br/>與 Cloud Detection]
+  E --> I[停用帳號、隔離端點<br/>與撤銷 Token]
+  F --> J[分級改善<br/>Roadmap]
+  G --> J
+  H --> J
+  I --> J
+  </pre></div>
+  <div class="grid g3">
+    <div class="card"><h3>立即處理</h3><ul><li>已被利用的漏洞</li><li>外洩帳號與 Token</li><li>公開管理介面</li></ul></div>
+    <div class="card"><h3>短期改善</h3><ul><li>MFA／PAM</li><li>網路隔離</li><li>Log 與偵測規則</li></ul></div>
+    <div class="card"><h3>中長期改善</h3><ul><li>Zero Trust</li><li>Secure SDLC</li><li>Cloud／K8S Governance</li></ul></div>
+  </div>
+</section>
+
+<section id="retest">
+  <h2>14. 修補複測與風險關閉</h2>
+  <p class="lead">修復後不是只看文件或截圖，而是重走同一條攻擊路徑，確認相同攻擊已無法再次成功。</p>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[客戶完成修復] --> B[重新執行<br/>原攻擊案例]
+  B --> C{相同路徑是否仍可成功？}
+  C -- 是 --> D[說明剩餘缺口<br/>與修正方向]
+  D --> E[再次修復]
+  E --> B
+  C -- 否 --> F[驗證告警<br/>與阻擋能力]
+  F --> G[正式關閉<br/>風險]
+  G --> H[更新管理階層<br/>摘要]
+  </pre></div>
+  <div class="callout">只有在「無法再次利用」且「偵測與處理能力符合預期」時，才視為風險真正關閉。</div>
+</section>
+
+<section id="deliverables">
+  <h2>15. 最終交付與高層成果</h2>
+  <p class="lead">最終交付分成管理階層版與工程團隊版。</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>管理階層版</h3>
+      <ul><li>是否成功入侵</li><li>從哪裡進入</li><li>能走到哪些核心系統</li><li>可能造成哪些商業影響</li><li>哪些攻擊路徑已關閉</li></ul>
+    </div>
+    <div class="card">
+      <h3>技術團隊版</h3>
+      <ul><li>完整 Attack Narrative</li><li>證據與時間線</li><li>MITRE ATT&CK Mapping</li><li>修復設定與注意事項</li><li>Detection Rule 與 Playbook</li></ul>
+    </div>
+  </div>
+  <div class="mermaid-wrap"><pre class="mermaid">
+flowchart TD
+  A[公開資訊暴露] --> B[外部系統<br/>弱點]
+  B --> C[取得初始<br/>存取]
+  C --> D[內網探索]
+  D --> E[權限提升]
+  E --> F[橫向移動]
+  F --> G[進入核心<br/>系統]
+  G --> H[商業影響]
+  H --> I[修復]
+  I --> J[複測]
+  J --> K[攻擊路徑<br/>關閉]
+  </pre></div>
+  <p class="quote">我們提供的不是一份弱點清單，而是一套從「找出入口、驗證攻擊、協助修復，到重新攻擊確認有效」的完整攻防服務。</p>
+</section>
+
+<footer>本文件為高階主管版流程附件。正式執行應以 SOW、Rules of Engagement、SLA 與雙方簽署之測試範圍為準。</footer>
+</main>
+</div>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({
+    startOnLoad:true,securityLevel:"strict",theme:"base",
+    themeVariables:{
+      primaryColor:"#eaf2fb",primaryTextColor:"#17324d",primaryBorderColor:"#5f86ad",
+      lineColor:"#54718f",secondaryColor:"#edf8f5",tertiaryColor:"#fff7e9",
+      fontFamily:"Inter, Noto Sans TC, Microsoft JhengHei, sans-serif",fontSize:"20px"
+    },
+    flowchart:{curve:"basis",htmlLabels:true,nodeSpacing:60,rankSpacing:72,diagramPadding:16,wrappingWidth:190}
+  });
+</script>
+<script>
+  const links=[...document.querySelectorAll("nav a")], sections=[...document.querySelectorAll("main section")];
+  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+    if(entry.isIntersecting) links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id));
+  }),{rootMargin:"-20% 0px -70% 0px"});
+  sections.forEach(s=>observer.observe(s));
+  links.forEach(a=>a.addEventListener("click",()=>document.querySelector("aside").classList.remove("open")));
+</script>
+</body>
+</html>
