@@ -357,10 +357,8 @@ bash run_a06b.sh
 ```bash
 # 在 iTerm 執行
 cd /Users/ckchiu/Desktop/Project/03-Data-Analytics/Stock_Analize/backend/capital_api
-MPLCONFIGDIR=/tmp/mpl_cache \
-TELEGRAM_BOT_TOKEN=8771241397:AAESXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo \
-TELEGRAM_CHAT_ID=229891358 \
-.venv/bin/python3 send_mock_report.py
+# Telegram 設定寫在 backend/.env
+MPLCONFIGDIR=/tmp/mpl_cache .venv/bin/python3 send_mock_report.py
 ```
 
 ### venv 位置

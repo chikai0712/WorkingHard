@@ -109,6 +109,13 @@ def setup_scheduler() -> BackgroundScheduler:
         setup_futures_scheduler(scheduler)
     except Exception as e:
         print(f"⚠️ 設定期貨資料任務時發生錯誤: {str(e)}")
+
+    # 觀察名單 AI 評審團（收盤後）
+    try:
+        from scheduler.ai_tasks import setup_ai_scheduler
+        setup_ai_scheduler(scheduler)
+    except Exception as e:
+        print(f"⚠️ 設定 AI 評審團排程時發生錯誤: {str(e)}")
     
     return scheduler
 

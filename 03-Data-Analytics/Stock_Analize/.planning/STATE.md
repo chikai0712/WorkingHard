@@ -225,7 +225,7 @@
     3. ✅ 警示格式訊息（MACD 黃金交叉，收盤 21201，指標欄位完整顯示）
     4. ✅ Python `TelegramNotifier.send_message()` 直接呼叫成功
     5. ✅ Python `TelegramNotifier.send_alert()` 完整警示格式（KD 黃金交叉，K=71.0 D=72.9）
-  - Bot Token: `8771241397:AAESXT-...`，Chat ID: `229891358`，頻道名稱: `DNS_Checker`
+  - Bot Token: （存在 backend/.env，不寫進文件），Chat ID: `229891358`，頻道名稱: `DNS_Checker`
   - 警示格式確認正確：emoji + 分隔線 + 指標欄位（RSI/MACD/KD）全部正常
 - **Next**: A-06b — 在 Windows 實機測試（COM 事件 + SKCOM）
   - 將 `capital_api/` 目錄複製到 Windows

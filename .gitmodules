@@ -1,0 +1,9 @@
+[submodule "06-DevTools/security-tools/CyberStrike"]
+	path = 06-DevTools/security-tools/CyberStrike
+	url = https://github.com/CyberStrikeus/CyberStrike.git
+[submodule "06-DevTools/security-tools/OSINT-X"]
+	path = 06-DevTools/security-tools/OSINT-X
+	url = https://github.com/argcyberskillhub/OSINT-X.git
+[submodule "06-DevTools/security-tools/資料搜集"]
+	path = 06-DevTools/security-tools/資料搜集
+	url = https://github.com/chikai0712/data-collection.git

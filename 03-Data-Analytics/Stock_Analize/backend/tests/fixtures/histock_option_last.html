@@ -1,0 +1,1387 @@
+
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Language" content="zh-tw"/>
+<meta name="robots" content="index,follow" />
+<meta name="googlebot" content="index,follow" />
+<meta name="keywords" content="台指選擇權契約交易行情, 台指選擇權未平倉口數, 台指選擇權未平倉餘額, 台指選擇權多空淨額" />
+<meta property="og:title" content="台指選擇權交易及未平倉口數" />
+<meta name="description" property="og:description" content="近三十日台指選擇權契約交易行情, 台指選擇權未平倉口數, 台指選擇權未平倉餘額, 台指選擇權多空淨額" />
+<meta name="application-name" content="HiStock嗨投資理財社群"/>
+<title>台指選擇權交易及未平倉口數 - HiStock嗨投資理財社群</title>
+<script id="jsJquery" type="text/javascript" src="https://histock.tw/jscript/jqueryHeader/jquery.min.js?v202609181900"></script>
+<script id="jsMenu" type="text/javascript" src="https://histock.tw/jscript/jquery.mmenu.all.min.js?v202609181900"></script>
+<script id="jsSuperSlide" type="text/javascript" src="https://histock.tw/jscript/jquery.SuperSlide.2.1.1.js?v202609181900"></script>
+<script id="jsFlipsnap" type="text/javascript" src="https://histock.tw/jscript/flipsnap.js?v202609181900"></script>
+<script id="jsLazyload" type="text/javascript" src="https://histock.tw/JScript/lazyload.js?v202609181900"></script>
+<script id="jsHistock" type="text/javascript" src="/jscript/histock.min-0.01.js?v202609181900"></script>
+<script id="jsHistock2017" type="text/javascript" src="/jscript/histock2017.js?v202609181900"></script>
+<script id="jsJqueryUI" type="text/javascript" src="https://histock.tw/jscript/jqueryHeader/jquery-ui.min.js?v202609181900"></script>
+<script id="jsMigrate" type="text/javascript" src="https://histock.tw/jscript/jqueryHeader/jquery-migrate-1.4.1.min.js?v202609181900"></script>
+<link id="cssJqueryUI" rel="stylesheet" type="text/css" href="https://histock.tw/jscript/jqueryHeader/jquery-ui.css?v202609181900"/>
+<link id="cssFonts" rel="stylesheet" type="text/css" media="all" href="https://fonts.googleapis.com/css?family=Lato:300,400" />
+<link id="cssHistock2017e" rel="stylesheet" type="text/css" media="all" href="/styles/histock2017e.css?v202609181900"/>
+<link id="cssMobile" rel="stylesheet" type="text/css" media="all" href="https://histock.tw/styles/histock2017mobile.css?v202609181900"/>
+<link id="cssMenu" rel="stylesheet" type="text/css" media="all" href="https://histock.tw/styles/m-menu.css?v202609181900"/>
+<link rel="icon" href="https://histock.tw/images/ico-927-1.png" /><!-- Start of global snippet: Please do not remove Place this snippet between the <head> and </head> tags on every page of your site. --> <!-- Global site tag (gtag.js) - Google Marketing Platform --> <script async src="https://www.googletagmanager.com/gtag/js?id=DC-10233559"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'DC-10233559'); </script> <!-- End of global snippet: Please do not remove -->
+<link rel="publisher" href="https://plus.google.com/117304986276805831256" />
+
+<link type="text/css" media="all" href="/styles/stock2017.css?v20261021" rel="stylesheet" />
+<link type="text/css" media="all" href="/styles/twstock2017.css?v20260323" rel="stylesheet" />
+<link type="text/css" media="all" href="/styles/kchart.css" rel="stylesheet" />
+<script type="text/javascript" src='https://histock.tw/jscript/stock/2017/stock.js?v20180411'></script>
+<script src="https://histock.tw/jscript/highstock-1.3.7/highstock.js"></script>
+<style>
+span.hotstock { font-size: 13px;float: right;width: 430px;margin-top: 10px;}
+a.addstock { background-color: #376db6;}
+.option-date{padding:10px;border:1px solid #e6e6e6;border-radius:5px;background-color:#e1eff9;font-size:13px;}
+.option-date b{padding-right:15px;color:#1e5397;font-weight:700;}
+ul.tab-twstock li.act {background: #376db6;box-shadow:1px 1px 3px 2px #1f58a5 inset;}
+ul.tab-twstock li:hover, ul.tab-twstock li a:hover, ul.tab-twstock li.act a:hover {background-color: #376db6;color: #ffffff;}
+table.tb-option {padding:0px;}
+table.tb-option tr:hover {background-color:#e1eff9; }
+table.tb-option td.op_fitx {color:#376db6;font-weight:bold; }
+table.tb-option th {background-color:#4ca2da;color:#fff;}
+table.tb-option th.date {background-color:#0078cd;color:#fff;}
+table.tb-option th.bgc1,table.tb-option td.bgc1 {background-color:#1e5397;color:#fff;}
+table.tb-option th.bgc2,table.tb-option td.bgc2 {background-color:#376db6;color:#fff;}
+table.tb-option th.bgc3,table.tb-option td.bgc3 {background-color:#4ca2da;color:#fff;}
+table.tb-option th.bgc4,table.tb-option td.bgc4 {background-color:#60b0e4;color:#fff;}
+.tb-stock tr.slink {cursor:pointer;height: 24px;}
+.tb-stock td.stitle {color: #0085c3;}
+.option-date input[type=radio]:not(old)+label{display:inline-block;margin-left:-45px;padding-left:24px;width:101px;height:25px;background:url(https://histock.tw/images/2017e/OptionOFF2.png) no-repeat;background-size:101px 25px;font-size:13px;line-height:23px;cursor:pointer;}
+.option-date input[type=radio]:not(old):checked+label{display:inline-block;margin-left:-45px;padding-left:24px;width:101px;height:25px;background:url(https://histock.tw/images/2017e/OptionON2.png) no-repeat;background-size:101px 25px;font-size:13px;line-height:23px;}
+.option-date2 input[type=radio]:not(old):checked+label{display:inline-block;margin-left:-45px;padding-left:24px;width:70px;height:25px;background:url(https://histock.tw/images/2017e/OptionON3.png) no-repeat;background-size:70px 25px;font-size:13px;line-height:23px;}
+.option-date2 input[type=radio]:not(old)+label{display:inline-block;margin-left:-45px;padding-left:24px;width:70px;height:25px;background:url(https://histock.tw/images/2017e/OptionOFF3.png) no-repeat;background-size:70px 25px;font-size:13px;line-height:23px;cursor:pointer;}
+.ctmore {background:none;background-color:#fff;color:#cccccc;border:1px solid #cccccc;border-radius:5px;font-size:12px;float:right;margin:0px;padding:0;}
+.ctmore:after {content: '看更多';padding:0;margin:7px;line-height: 25px;}
+.ctmore:hover {background:none;color:#376db6;border:1px solid #376db6;background-color:#fff;padding:0;margin: 0;}
+</style>
+</head>
+<body>
+    <form method="post" action="./optionthree.aspx" id="form1">
+<div class="aspNetHidden">
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwULLTIwMjI5MDAzMTZkGAEFHl9fQ29udHJvbHNSZXF1aXJlUG9zdEJhY2tLZXlfXxYHBRVjdGwwMCRDUEhCMSRyYkZvcmVpZ24FEWN0bDAwJENQSEIxJHJiSU5HBRFjdGwwMCRDUEhCMSRyYklORwUUY3RsMDAkQ1BIQjEkcmJEZWFsZXIFFGN0bDAwJENQSEIxJHJiRGVhbGVyBRNjdGwwMCRDUEhCMSRyYlRvdGFsBRNjdGwwMCRDUEhCMSRyYlRvdGFsw3tkrJ9MGj4sh/i/Y1sc21SH4FURwfuj8RA2uNwsVYY=" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['form1'];
+if (!theForm) {
+    theForm = document.form1;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<div class="aspNetHidden">
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="AB6AEE55" />
+	<input type="hidden" name="__EVENTVALIDATION" id="__EVENTVALIDATION" value="/wEdAAhxWuiZ9FSRO4xhPML/0P8W6JI/SlH0uhG1xJ98kozMRrrH5xl/CY+tkutVfqK1BOFloqTwRw0MRaTzBPaZOQhbgoud2w2OV7V4hLjFbw5tVtPXLi8GBk4lWbw7MCGlFBVSdLe6d1J55KH55nGVU4/IKTLwO5pWTr/2BsMkLlFDBzfZ/qbHvLuNPfRp5KJzivrApUAyaQe9otetdR11cqbT" />
+</div>
+        
+
+<script type="text/javascript" src="https://histock.tw/jscript/tabs.js?20260128"></script>
+
+<script async='async' src='https://www.googletagservices.com/tag/js/gpt.js'></script>
+<script type="text/javascript">window.histockCampaign = {"status":"none"};</script>
+<script type="text/javascript" src='https://histock.tw/jscript/AD/ad_header_768x90.js?v20260908001344'></script>
+
+<div class="topnav2">
+    <div class="mp-main">
+        <div class="nav_logo">
+            <div class="logo">
+                <a href="/" title="HiStock嗨投資首頁">
+                    <img alt="嗨投資投資理財社群" src="https://histock.tw/images/icons/logo2022.svg" style="width: 180px; margin-top: 15px;"></a>
+                <script type="application/ld+json">
+                    { "@context" : "http://schema.org",
+                    "@type" : "Organization",
+                    "name" : "嗨投資 HiStock",
+                    "url" : "https://histock.tw",
+                    "logo": "https://histock.tw/images/131128500.png",
+                    "sameAs" : [ "https://www.facebook.com/histock.fans",
+                    "https://www.youtube.com/channel/UC7OFNL9vONhOqutrC5D9i9Q",
+                    "https://plus.google.com/+HistockTw"] 
+                    }
+                </script>
+            </div>
+            <div class="txtC clr-b">聰明快樂學投資</div>
+        </div>
+        <div class="nav_menu">
+            <nav class="navbar nav-bg-w1">
+                <ul class="nav navbar-nav">
+                    
+                    
+                    
+                    
+                    <li class="nav-item navitem-rt">
+                        <div class="rgn1">
+                            <input type="text" value="搜尋股票/文章" id="txtTopSearch1" class="topsearch" onfocus="if (this.value == '搜尋股票/文章') this.value = ''" onblur="if(this.value=='')this.value='搜尋股票/文章'" autocomplete="off" />
+                            <a class="btn-srch1" href="#" onclick="tosearch('1'); return false;">
+                                <img src="https://histock.tw/images/2017e/btn-search.png" /></a>
+                        </div>
+                    </li>
+                    
+                    <li class="nav-item navitem-rt"><a class="nav-link" href="/member/messages.aspx">站內信
+                        <span id="mail"></span></a></li>
+                    <li class="nav-item navitem-rt"><a class="nav-link" href="/member/mystocks.aspx">自選股
+                        <img alt="自選股" id="mystock" src="https://histock.tw/images/2017e/mystock.png" style="width:1px; height:1px;display:none;" /></a></li>
+                    <li class="nav-item navitem-rt"><a id="state" class="nav-link" href="/signup">註冊</a></li>
+                    <li class="nav-item navitem-rt"><a id="login" class="nav-link" href="/login"><span class="icon-login"></span>登入</a></li>
+                </ul>
+            </nav>
+             <div class="clear"></div>
+            <nav class="navbar nav-bg-w2">
+                <ul id="nav-main1" class="nav navbar-nav">
+                    <li id="headTabMain" class="nav-item"><a class="nav-link1 nav-logo" href="/" title="HiStock嗨投資理財社群"><div>首頁</div></a></li>
+                    <li id="headTabGlobal" class="nav-item dpli"><a class="nav-link1 dpl" href="/國際股市" title="最專業即時的國際股市指數報價"><div>國際股市</div></a>
+                        <ul class="sub2 w800" style="display:none;">
+                            <div class="connect">&nbsp;</div>
+							    <li><a href="/國際股市">國際指數</a></li>
+                                <li><a href="/global/marketclassall.aspx">分類</a></li>
+                                <li><a href="/stock/etf.aspx">ETF</a></li>
+                                <li><a href="/stock/etn.aspx">ETN</a></li>
+                                <li><a href="/stock/taiexproportion.aspx">加權指數成份股</a></li>
+                                
+                                <li><a href="/globalfocus.aspx">重點股市</a></li>
+                                
+                                <li><a href="/rate">匯率</a></li>
+                                <li><a href="/holiday">股市休市</a></li>
+                                <li><a href="/calendar.aspx">財經日曆</a></li>
+						    </ul>
+                    </li>
+                    <li id="headTabForex" class="nav-item dpli"><a class="nav-link1 dpl" href="https://forex.histock.tw/" title="外匯總經"><div>外匯總經</div></a></li>
+                    <li id="headTabIndex" class="nav-item dpli" style="display: none;">
+                        <a class="nav-link1 dpl" href="/global/marketclassall.aspx" title="台灣/美國/大陸/香港/日本/韓國股市"><div>分類</div></a></li>
+                    <li id="headTabStock" class="nav-item dpli"><a class="nav-link1 dpl" href="/台股大盤" title="台股大盤-加權指數"><div>台股</div></a>
+                        <ul class="sub2 w580" style="display:none;">
+                            <div class="connect">&nbsp;</div>
+							<li><a href="/台股大盤">大盤</a></li>
+                            <li><a href="/stock/2330">個股</a></li>
+                            <li><a href="/twstock">分類</a></li>
+                            <li><a href="/stock/warrant.aspx">股票(權證/期貨)</a></li>
+                            <li><a href="/futures/mainfutures.aspx">期貨選擇權</a></li>
+                            <li><a href="/stock/dividend.aspx">股東會股利</a></li>
+                            <li><a href="/stock/public.aspx">股票申購</a></li>
+                        </ul>
+                    </li>
+                    <li id="headTabBlog" class="nav-item dpli"><a class="nav-link1 dpl" href="/blog" title="部落格"><div>部落格</div></a></li>
+                    
+                    
+                    <li id="headTabSchool" class="nav-item dpli"><a class="nav-link1 dpl" href="/school" title="理財學院-投資理財教學"><div>理財學院</div></a>
+                        <ul class="sub2 w265" style="display:none;">
+                            <div class="connect">&nbsp;</div>
+                            <li><a href="/school/index_new.aspx?c=1">何毅里長伯>>實戰控盤轉折術</a></li>
+                            <li><a href="/school/index_new.aspx?c=2">紫殺>>股票當沖波段戰鬥營</a></li>
+                            <li><a href="/school/index_new.aspx?c=4">俠客盟>>多空戰技研究院</a></li>
+                            <li><a href="/school/index_new.aspx?c=14">Cash>>金牌MT5智能交易</a></li>
+                            
+                            
+                            
+                            <li><a href="/school/index_new.aspx?c=23">DavidLin>>茶米博士的主升段飆股</a></li>
+                            
+                            <li><a href="/school/index_new.aspx?c=25">鼓動人心>>心智元美股學院</a></li>
+                            
+                            <li><a href="/school/index_new.aspx?c=27">Queen怜>>台指期當沖訓練營</a></li>
+                            <li><a href="/school/index_new.aspx?c=29">Queen怜>>期貨交易邏輯養成課</a></li>
+                            
+                        </ul>
+                    </li>
+                    <li id="headTabTalk" class="nav-item dpli"><a class="nav-link1 dpl" href="/talk/live.aspx" title="嗨頻道"><div>嗨頻道</div></a></li>
+                    <li id="headTabQA" class="nav-item dpli"><a class="nav-link1 dpl" href="/event/main.aspx" title="嗨訂閱"><div>嗨訂閱</div></a></li>
+                    <li id="headTabClass" class="nav-item dpli"><a class="nav-link1 dpl" href="/eclass.aspx" title="線上財經投資課程"><div>課程專區</div></a></li>
+                    <li id="headTabSearch" class="nav-item dpli"><a class= "nav-link1 dpl" href="/智慧選股" title="智慧選股"><div>智慧選股</div></a></li>
+                    <li id="headTabMarket" class="nav-item dpli">
+                        
+                        <a class="nav-link1 dpl" href="/stock/2330/財務報表" title="嗨財報"><div>嗨財報</div></a>
+                    </li>
+                    <li id="headTabMall" class="nav-item dpli"><a class="nav-link1 dpl" href="/mall" title="商城購物"><div>商城</div></a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+
+    <script id="jsID" type="text/javascript"> //驅動superslide
+        var ary = location.href.split("&");
+        if (ary.length >= 7) {
+            jQuery("ul#nav-main1").slide({ type: "menu", titCell: ".nav-item", targetCell: ".sub2", effect: ary[1], delayTime: 0, triggerTime: ary[3], defaultPlay: ary[4], returnDefault: ary[5], easing: ary[6] });
+        } else {
+            jQuery("ul#nav-main1").slide({ type: "menu", titCell: ".nav-item", targetCell: ".sub2", delayTime: 0 });
+        }
+       
+        $(function () {
+            setHeaderTab();
+        });
+
+        $("#txtTopSearch1").keyup(function (event) {
+            if (event.keyCode == 13) {
+                tosearch('1');
+            }
+        });
+
+        function tosearch(index) {
+            //console.log(index);
+            var txt = document.getElementById('txtTopSearch' + index).value;
+            if (txt.indexOf('搜尋文章/股票') == -1 || txt.indexOf('搜尋文章') == -1) {
+                var url = '/searchresults.aspx?q=' + txt.toString();
+                //window.location.replace(url);
+                window.location.href = url;
+            }
+        }
+</script>
+</div>
+
+<div class="mp-content">
+    <div class="hdr">
+        <div class="hdr-cnt">
+            <div class="hdr-cnt hdr-cnt1">
+                <!--頁面內主頁籤 開始-->
+                
+ 
+
+<div class="clearfix logo-cont logo-cont1">
+    <div id="newlogo1">
+        <div>
+            <a href="https://histock.tw/linemanual.html" target="_blank">
+                <img src="https://histock.tw/images/icons/helper.png" /></a>
+        </div>
+        <div style="margin: 8px 5px 0px 10px;">
+            
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        try {
+            var ad1 = $('#header_ad1_ad_header_768x901_AllTopAd1');
+            var ad2 = $('#header_ad1_ad_header_768x901_AllTopAd2');
+            if (isShowOutsideAD_768x90()) {
+                ad2.show();
+            } else {
+                showAllTopAD(ad1, ad2);
+            }
+        } catch (e) {
+            console.log(e);
+        }
+    });
+</script>
+
+
+<div id="header_ad1_ad_header_768x901_AllTopAd1" style="display:none;width:728px;height:90px;overflow:hidden;">
+    
+        <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+        <!-- HiStock_全站上方_728x90_181013 -->
+        <ins class="adsbygoogle"
+            style="display: inline-block; width: 728px; height: 90px"
+            data-ad-client="ca-pub-9078187384251073"
+            data-ad-slot="8188169640"></ins>
+    
+
+    
+</div>
+
+
+<div id="header_ad1_ad_header_768x901_AllTopAd2" style="display: none;">
+    
+</div>
+ 
+
+        </div>
+
+        <div class="singup" style="margin-top: 8px;">
+            
+            <a href="https://line.me/ti/p/%40hsk1574p" title="加入官方line@">
+                <img alt="加入官方line@" src="https://histock.tw/images/icons/line.png" style="width: 175px;" /></a>
+            <a href="https://www.facebook.com/histock.fans" title="加入FB粉絲團">
+                <img alt="加入FB粉絲團" src="https://histock.tw/images/icons/facebook.png" style="width: 175px; margin-top: 5px;" /></a>
+        </div>
+    </div>
+
+    <div id="newlogo2"> 
+        
+            <div class="link-blk">
+                <ul>
+                    <li><a href="/signup" title="免費註冊"><img alt="免費註冊" src="https://histock.tw/images/2017e/register.png" width="35" height="35" /></a></li>
+                    <li><a href="https://line.me/ti/p/%40hsk1574p" title="加入官方line@"><img alt="加入官方line@" src="https://histock.tw/images/2017e/line@.png" width="35" height="35" /></a></li>
+                    <li><a href="https://www.facebook.com/histock.fans" title="加入FB粉絲團"><img alt="加入FB粉絲團" src="https://histock.tw/images/2017e/facebook.png" width="35" height="35" /></a></li>
+                </ul>
+            </div>
+            <div class="logo">
+                <a href="/" title="HiStock嗨投資首頁"><img alt="嗨投資投資理財社群" src="https://histock.tw/images/icons/logo2022.svg" width="141" height="36"></a>
+                <script type="application/ld+json">
+                    { "@context" : "http://schema.org",
+                    "@type" : "Organization",
+                    "name" : "嗨投資 HiStock",
+                    "url" : "https://histock.tw",
+                    "logo": "https://histock.tw/images/131128500.png",
+                    "sameAs" : [ "https://www.facebook.com/histock.fans",
+                    "https://www.youtube.com/channel/UC7OFNL9vONhOqutrC5D9i9Q",
+                    "https://plus.google.com/+HistockTw"] 
+                    }
+                </script>
+            </div>
+            <div class="rgn">
+                <input type="text" value="搜尋股票/文章" id="txtTopSearch4" class="topsearch" onfocus="if (this.value == '搜尋股票/文章') this.value = ''" onblur="if(this.value=='')this.value='搜尋股票/文章'" autocomplete="off" />
+                <a class="btn-srch" href="#" onclick="tosearch('4'); return false;"><img src="https://histock.tw/images/2017e/btn-search.png" /></a>
+            </div>
+<span class="clearfix"></span>
+<script type="text/javascript">
+    $("#txtTopSearch4").keyup(function (event) {
+        if (event.keyCode == 13) {     
+            tosearch('4');
+        }
+    });
+</script>
+
+    </div>
+</div>
+
+
+ 
+<!--關鍵字廣告 開始-->
+<div id="tbadword">
+    <ul class="keywords">
+        <li><a id="topRotatorAd1" href="#" target="_blank">&nbsp;</a></li>
+        <li><a id="topRotatorAd2" href="#" target="_blank">&nbsp;</a></li>
+        <li><a id="topRotatorAd3" href="#" target="_blank">&nbsp;</a></li>
+        <li><a id="topRotatorAd4" href="#" target="_blank">&nbsp;</a></li>
+    </ul><span class="clearfix"></span>
+</div>
+<!--關鍵字廣告 結束-->
+
+<div id="dvglobalad" style="display:none;">
+    <div style="width:100%;text-align:center;margin-top:20px;">
+        <a id="adslink" href="/" class="globalADlink" target="_blank"><img src="https://histock.tw/images/livebar3/38.gif" class="imglivebar" /></a>
+    </div>
+</div>
+
+
+
+<div class="no-show">
+    <span id="header_ad1_keywordAD1_liveyoutubeid">Gu9Iwg0n6_w</span>
+    <span id="header_ad1_keywordAD1_liveurl">https://histock.tw/talk/live.aspx?name=gtalk&id=1426</span>
+    <span id="header_ad1_keywordAD1_livetimenum">20261021</span>
+    <span id="header_ad1_keywordAD1_liveteacher">阿布波</span>
+    <span id="header_ad1_keywordAD1_stockyoutubeid"></span>
+    <span id="header_ad1_keywordAD1_stockurl"></span>
+    <span id="header_ad1_keywordAD1_stocktimenum"></span>
+    <span id="header_ad1_keywordAD1_stockteacher"></span>
+</div>
+
+<script type="text/javascript" src="https://histock.tw/jscript/liveedm.js?v023"></script>
+
+
+
+            </div>
+        </div>
+
+        <!--手機用導航按鈕列-->
+        
+        
+        
+<script type="text/javascript">
+    $(document).ready(function () {
+        //隱藏國際股市第二層Tab下的锚點連結
+        var sWidth = document.body.clientWidth;
+        if (sWidth < 768) {
+            if ($('#fixarea').length > 0) {
+                var url = location.href.toLowerCase();
+                if (url.indexOf('histock.tw/index') == -1 && url.indexOf('globals.aspx') == -1) {
+                    $('#fixarea').hide(); //手機用 頁面內次頁籤
+                } else {
+                    $('#fixarea').show(); //手機用 頁面內次頁籤
+                }
+            }
+        }
+        //loadMySchoolForMenu();
+    });
+</script>
+<style>
+    .mm-opened {display:block !important;}
+</style>
+<!--(手機版)手機用區塊 開始-->
+        <div class="m-hdr">
+            <div class="logo">
+
+                <!--手機用導航按鈕列 開始-->
+                <a class="m-sidetab" href="#menu"></a>
+                <nav id="menu" style="display:none;">
+				    <ul>
+					    <li><a href="/">首頁</a></li>
+                        <li><a href="/國際股市">國際指數</a>
+                            <ul>
+							    <li><a href="/國際股市">國際股市</a></li>
+                                <li><a href="/global/marketclassall.aspx">分類</a></li>
+                                <li><a href="/stock/etf.aspx">ETF</a></li>
+                                <li><a href="/stock/taiexproportion.aspx">加權指數成份股</a></li>
+                                
+                                <li><a href="/globalfocus.aspx">重點股市</a></li>
+                                
+                                <li><a href="/rate">匯率</a></li>
+                                <li><a href="/holiday">股市休市</a></li>
+                                <li><a href="/calendar.aspx">財經日曆</a></li>
+						    </ul>
+                        </li>
+                        
+                        <li><a href="https://forex.histock.tw/">外匯總經</a></li>
+                        <li><a href="/tw">台股</a>
+                            <ul>
+							    <li><a href="/tw">大盤</a></li>
+							    <li><a href="/stock/2330">個股</a></li>
+							    <li><a href="/twstock">分類</a></li>
+							    <li><a href="/stock/warrant.aspx">股票(權證/期貨)</a></li>
+							    <li><a href="/futures/mainfutures.aspx">期貨選擇權</a></li>
+							    <li><a href="/stock/dividend.aspx">股東會股利</a></li>
+							    <li><a href="/stock/public.aspx">股票申購</a></li>
+                                <li><a href="/stock/exdividendtable.aspx">除息點數預告表</a></li>
+						    </ul>
+                        </li>
+ 
+                        <li><a href="/search">選股</a>
+                            <ul>
+							    <li><a href="/智慧選股">智慧選股</a></li>
+                                <li><a href="/app/notice.aspx">進出場通知</a></li>
+                                <li><a href="/app/searchnotice.aspx">飆股雷達</a></li>
+                                <li><a href="/app/table.aspx">嗨投資精選</a></li>
+                                <li><a href="/app/index.aspx">智慧指標</a></li>
+                                <li><a href="/app/profit.aspx">績效回溯分析</a></li>
+						    </ul>
+                        </li>
+                        <li><a href="/market">聖杯</a></li>
+                        <li><a href="/blog">部落格</a></li>
+                        <li><a href="/talk/live.aspx">嗨頻道</a></li>
+                        <li><a href="/event/main.aspx">嗨訂閱</a></li>
+                        <li><a href="/stock/2330/財務報表">嗨財報</a></li>
+					    <li><a href="/school">學院</a>
+						    <ul>
+							    <li><a href="/school/index.aspx?c=1">何毅里長伯</a></li>
+							    <li><a href="/school/index.aspx?c=2">紫殺</a></li>
+							    <li><a href="/school/index.aspx?c=4">阿布波</a></li>
+                                
+                                
+                                
+                                
+                                <li><a href="/school/index.aspx?c=23">DavidLin</a></li>
+                                
+                                <li><a href="/school/index.aspx?c=25">鼓動人心</a></li>
+                                
+                                <li><a href="/school/index.aspx?c=27">Queen怜</a></li>
+                                
+                                
+						    </ul>
+					    </li>
+                        <li><a href="/eclass.aspx">課程</a>
+                        <li><a href="/mall">商城</a>
+					
+                        <li class="clr2"><a id="state2" href="/login">登入</a></li>
+                        <li class="clr2"><a id="login2" href="/signup">免費註冊</a></li>
+                        <li class="clr2"><a href="https://line.me/ti/p/%40hsk1574p">加入Line@</a></li>
+                        <li class="clr2"><a id="menu1_btnIsUseMobile" href="javascript:__doPostBack(&#39;ctl00$menu1$btnIsUseMobile&#39;,&#39;&#39;)">切換電腦版</a></li>
+				    </ul>
+			    </nav>
+                <!--手機用導航按鈕列 結束-->
+
+                <!--手機用logo--><div class="m-logo"><a href="/" title="HiStock嗨投資首頁"><img class="mm-logo" alt="嗨投資投資理財社群" src="https://histock.tw/images/2017e/logo.png"></a></div>
+                
+                <!--手機用搜尋列-->
+                <div class="m-rgn">
+                    <input type="text" value="搜尋股票/文章" id="txtTopSearch2" onfocus="if (this.value == '搜尋股票/文章') this.value = ''" onblur="if(this.value=='')this.value='搜尋股票/文章'" autocomplete="off" />
+                <a class="btn-srch" href="#" onclick="tosearch('2'); return false;"><img src="https://histock.tw/images/2017e/btn-search.png" /></a>
+                </div>
+            </div>
+        </div>
+
+        <!--手機用 頁面內次頁籤-->
+        <div class="m-kw" id="fixarea" style="display:none;">
+            <div class="flipsnap" style="transition-property: transform; transition-timing-function: cubic-bezier(0, 0, 0.25, 1); transition-duration: 350ms; transform: translate3d(0px, 0px, 0px);">
+				<div class="item"><a href="#id1">重點即時</a></div>
+				<div class="item"><a href="#id2">美洲即時</a></div>
+				<div class="item"><a href="#id3">歐洲即時</a></div>
+                <div class="item"><a href="#id4">亞洲即時</a></div>
+                <div class="item"><a href="#id5">風險指數</a></div>
+                <div class="item"><a href="#id6">台灣企業ADR</a></div>
+                <div class="item"><a href="#id7">台灣期貨次月</a></div>
+                <div class="item"><a href="#id10">台灣指數</a></div>
+                <div class="item"><a href="#id11">匯率</a></div>
+                <div class="item"><a href="#id12">波羅的海航運</a></div>
+                
+                <div class="item"><a href="#id8">國際期貨</a></div>
+                <div class="item"><a href="#id9">能源</a></div>
+                <div class="item"><a href="#id14">農產品</a></div>
+                <div class="item"><a href="#id15">貴金屬</a></div>
+                <span class="clearfix"></span>
+			</div>
+        </div>
+        <!--手機用區塊 結束-->
+<script type="text/javascript">
+    $("#txtTopSearch2").keyup(function (event) {
+        if (event.keyCode == 13) {
+            tosearch('2');
+        }
+    });
+</script>
+    </div>
+<!--頁面上方共同區塊 結束-->
+         <!--頁面內主頁籤 開始-->
+        
+
+<meta name="viewport" content="" />
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        setStockTab2();
+
+        //移除mobile css
+        try {
+            $("#cssMobile").attr("href", "");
+        } catch (e) { console.log(e); }
+        try {
+            document.getElementsByTagName('meta')['viewport'].content = '';
+        } catch (e) { console.log(e); }
+    });
+</script>
+
+
+<span class="clearfix"></span>
+<div class="hdr tabbk">
+    <div class="hdr-cnt">
+        <div class="sub-nav">
+            <nav class="navbar nav-width">
+                
+                    <script type="text/javascript">
+                        $(document).ready(function () {
+                            setStockTab2();
+                        });
+                    </script>
+                    
+                    <ul class="nav navbar-nav sectabs">
+                        <li class="nav-item"><a class="btn-s" href="/台股大盤">大盤</a></li>
+                        <li class="nav-item"><a class="btn-s" href="/stock/2330">個股</a></li>
+                        <li class="nav-item"><a class="btn-s" href="/stock/oddlot.aspx">零股</a></li>
+                        <li class="nav-item"><a class="btn-s" href="/台股分類">分類</a></li>
+                        <li class="nav-item"><a class="btn-s" href="/stock/warrantstats.aspx">股票(權證/期貨)</a></li>
+                        <li class="nav-item"><a class="btn-s" href="/futures/mainfutures.aspx">期貨選擇權</a></li>
+                        <li class="nav-item"><a class="btn-s" href="/stock/dividend.aspx">股東會股利</a></li>
+                        <li class="nav-item"><a class="btn-s" href="/stock/public.aspx">股票申購</a></li>
+                        <li class="nav-item navitem-rt"><a class="btn-s" href="/stock/exdividendtable.aspx">除息點數預告表</a></li>
+                    </ul>
+                
+                
+                
+            </nav>
+            <span class="clearfix"></span>
+        </div>
+    </div>
+</div>
+
+ 
+    <!--網頁主要內容區域 開始-->
+    <div class="main mainBG">
+        <div class="index-main">
+            <div class="mp-main">
+                <div class=" mp-main-cnt">
+                    <div class="guide">
+                        <p class="school-guide">台股 » <a href="/futures/mainfutures.aspx"><b>期貨選擇權</b></a> » <b>交易及未平倉口數</b></p>
+                    </div>
+                    
+
+<div class="sbk info h55">
+    <div class="info-left">
+        <div>
+            <h3 style="font-size: 22px; font-weight: 200; color: #000000; display: inline-block;">
+                台指期</h3>
+                <span style="font-size: 16px; color: #757575;">FITX</span>
+                <span style="font-size: 16px; color: #607d8b;"></span>
+        </div>
+    </div>
+    <div class="info-right ftR">
+        <div>
+            <ul class="priceinfo">
+                <li class="deal"><b>成交</b><br />
+                    <span class="fwbig">
+                        <span class="clr-rd">47310.0</span></span></li>
+                <li class="change"><b>漲跌</b><br />
+                    <span class="fwbig price-up">
+                        <span class="clr-rd">▲297.0</span></span></li>
+                <li class="rise"><b>漲幅</b><br />
+                    <span class="fwbig">
+                        <span class="clr-rd" style="font-size:13px;">+0.63%</span></span></li>
+                <li class="volume"><b>成交量(口)</b><br />
+                    <span class="fwbig">
+                        <span class="p13">4,714</span></span></li>
+                <li class="track">
+                        <div style="margin-top:-20px">
+
+
+    <p class="pt10"><span style="color: #f57c00;">849</span>人加入追蹤</p>
+    <p style="margin-top:0px;"><a id="addStock2" class="addstock">立即追蹤</a></p>
+
+<style>
+.dlg-no-close .ui-dialog-titlebar-close {color:transparent;}
+</style>
+<script type="text/javascript">
+    $(function () {
+        $("#addStock1").button().click(function () {
+            addMyStock();
+        });
+        $("#addStock2").button().click(function () {
+            addMyStock();
+        });
+    });
+    function addMyStock() {
+        var $this = $(this);
+        var horizontalPadding = 25;
+        var verticalPadding = 0;
+        var no = '';
+        if ('' == '') { no = '0000'; }
+            else { no = ''; }
+
+            $('<iframe src="/stock/add.aspx?no=' + no + '"/>').dialog({
+                autoOpen: true,
+                width: 635,
+                height: 200,
+                modal: true,
+                resizable: false,
+                autoResize: false,
+                dialogClass: "dlg-no-close",
+                overlay: {
+                    opacity: 0.5,
+                    background: "black"
+                },
+                title: "我的追蹤",
+                close: function (event, ui) {
+                    window.location.href = window.location.href;
+                    window.location.reload;
+                }
+            }).width(635 - horizontalPadding).height(300 - verticalPadding);
+    }
+</script></div>
+                </li>
+                <li class="track">
+                    <p class="txtR">本地時間:15:51</p>
+                    <input name="ctl00$Price1$tbxStock" type="text" value="個股查詢" id="Price1_tbxStock" class="fdstocktxt2" onfocus="if (this.value == &#39;個股查詢&#39;) this.value = &#39;&#39;" onblur="if(this.value==&#39;&#39;)this.value=&#39;個股查詢&#39;" /><a id="afindStock" class="fdstockbtn2" onclick="searchStock($('#Price1_tbxStock'));">&nbsp;</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        //setupFindStock($("#Price1_tbxStock"), 'ctl00$Price1$btnGo', '');
+        setupFindStock($("#Price1_tbxStock"), $('#afindStock'), '');
+    });
+ </script>
+
+ 
+                    <div>
+                        <ul class="tab-twstock mt10 mb10">
+                            <li id="tab_a1" onclick='goToPage("期貨選擇權")'><a title="期貨選擇權">期貨選擇權</a></li>
+                            <li id="tab_a2" onclick='goToPage("周選擇權")'><a title="周選擇權">周選擇權</a></li>
+                            <li id="tab_a3" onclick='goToPage("月選擇權")'><a title="月選擇權">月選擇權</a></li>
+                            <li id="tab_a4" onclick='goToPage("結算行情")'><a title="結算行情">結算行情</a></li>
+                            <li id="tab_a5" onclick='goToPage("交易及未平倉數據")'><a title="交易及未平倉數據">交易及未平倉數據</a></li>
+                            <li id="tab_a6" onclick='goToPage("外資成本")'><a title="外資成本">外資成本</a></li>
+                            <li id="tab_a7" onclick='goToPage("除息點數預告表")'><a title="除息點數預告表">除息點數預告表</a></li>
+                        </ul>
+                        <span class="hotstock">熱門股票：<a target="_blank" href="/stock/5274" title="(5274)信驊 16515.00 ▲615.00">信驊</a>, <a target="_blank" href="/stock/3443" title="(3443)創意 8000.00 ▲255.00">創意</a>, <a target="_blank" href="/stock/3008" title="(3008)大立光 6170.00 ▲195.00">大立光</a>, <a target="_blank" href="/stock/7856" title="(7856)漢測 3445.00 ▲85.00">漢測</a>, <a target="_blank" href="/stock/6510" title="(6510)精測 3230.00 ▲135.00">精測</a>, <a target="_blank" href="/stock/3081" title="(3081)聯亞 2625.00 ▲135.00">聯亞</a>, <a target="_blank" href="/stock/6805" title="(6805)富世達 2395.00 ▲105.00">富世達</a>, <a target="_blank" href="/stock/8299" title="(8299)群聯 1930.00 ▲85.00">群聯</a>, <a target="_blank" href="/stock/7750" title="(7750)新代 1890.00 ▲65.00">新代</a>, <a target="_blank" href="/stock/8996" title="(8996)高力 1660.00 ▲115.00">高力</a>, <a target="_blank" href="/stock/6442" title="(6442)光聖 1500.00 ▲45.00">光聖</a>, <a target="_blank" href="/stock/3491" title="(3491)昇達科 1430.00 ▲100.00">昇達科</a>, <a target="_blank" href="/stock/8046" title="(8046)南電 1340.00 ▲35.00">南電</a>, <a target="_blank" href="/stock/3406" title="(3406)玉晶光 1140.00 ▲100.00">玉晶光</a>, <a target="_blank" href="/stock/3037" title="(3037)欣興 1100.00 ▲45.00">欣興</a></span>
+                    </div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        setupGuideTab();
+    });
+
+    function goToPage(key) {
+        var url, test = '',
+            m = getParameterByName("m"),
+            stockNo = getParameterByName("no");
+        if (location.href.indexOf('test.') > -1 || location.href.indexOf('localhost') > -1) {
+            test = '2017'; //測試網站
+        }
+
+        switch (key) {
+            case '期貨選擇權':
+                url = '/futures/mainfutures' + test + '.aspx';
+                break;
+            case '周選擇權':
+                url = '/stock/option' + test + '.aspx?m=week';
+                break;
+            case '月選擇權':
+                url = '/stock/option' + test + '.aspx';
+                break;
+            case '結算行情':
+                url = '/stock/optionprice' + test + '.aspx';
+                break;
+            case '交易及未平倉數據':
+                url = '/stock/optionthree' + test + '.aspx';
+                break;
+            case '外資成本':
+                url = '/stock/foreign' + test + '.aspx';
+                break;
+            case '除息點數預告表':
+                url = '/stock/exdividendtable' + test + '.aspx';
+                break;
+        }
+        window.location.href = url;
+    }
+
+    function setupGuideTab() {
+        var test = '';
+        if (location.href.indexOf('test.') > -1 || location.href.indexOf('localhost') > -1) {
+            test = '2017'; //測試網站
+        }
+
+        var url = window.location.href.toLowerCase();
+        if (url.indexOf('option' + test + '.aspx') != -1) {
+
+            if (url.indexOf('m=week') != -1) {
+                //周選擇權
+                document.getElementById('tab_a2').className = " act";
+            } else {
+                //月選擇權
+                document.getElementById('tab_a3').className = " act";
+            }
+
+        } else if (url.indexOf('optionprice' + test + '.aspx') != -1) {
+            document.getElementById('tab_a4').className = " act";
+        } else if (url.indexOf('optionthree' + test + '.aspx') != -1 || url.indexOf('optionbuysellnight.aspx') != -1) {
+            document.getElementById('tab_a5').className = " act";
+        } else if (url.indexOf('foreign' + test + '.aspx') != -1) {
+            document.getElementById('tab_a6').className = " act";
+
+        } else if (url.indexOf('/exdividend') != -1) {
+            document.getElementById('tab_a7').className = " act";
+        } else {
+            document.getElementById('tab_a1').className = " act";
+        }
+    }
+ </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="split"></div>
+    <div class="main mainBG pb10 pt10">
+        
+    <div class="index-main">
+    <ul class="tab-future">
+        <li id="CPHB1_liTag1" class="act"><a id="CPHB1_hlTag1" href="/stock/optionthree.aspx">交易及未平倉口數</a></li>
+        <li id="CPHB1_liTag2"><a id="CPHB1_hlTag2" href="/stock/optionthree.aspx?m=1">契約金額</a></li>
+        <li id="CPHB1_liTag3"><a id="CPHB1_hlTag3" href="/stock/optionbuysellnight.aspx">選擇權買賣權(夜盤)</a></li>
+        <li id="CPHB1_li1"><a id="CPHB1_HyperLink1" href="/stock/three.aspx">期貨未平倉</a></li>
+    </ul>
+
+    <div id="CPHB1_pnlChart1">
+	
+    <div class="grid mt10">
+            <div class="grid-item w100p">
+                <div class="grid-hdr handle">
+                    <div class="ctmark ctmark8"></div>
+                    <div class="ctname"><h1 class="seoh1">台指選擇權交易及未平倉口數總表</h1></div>
+                </div>
+     
+                <div class="grid-body p10">
+                     <div class="option-date option-date2">
+                        <b style="float: left;padding-right: 20px;">三大法人：</b>
+                        <input id="CPHB1_rbForeign" type="radio" name="ctl00$CPHB1$three" value="rbForeign" checked="checked" onclick="selectData(&#39;foreign&#39;);" /><label for="CPHB1_rbForeign">外資</label>
+                        <input id="CPHB1_rbING" type="radio" name="ctl00$CPHB1$three" value="rbING" onclick="selectData(&#39;ing&#39;);" /><label for="CPHB1_rbING">投信</label>
+                        <input id="CPHB1_rbDealer" type="radio" name="ctl00$CPHB1$three" value="rbDealer" onclick="selectData(&#39;dealer&#39;);" /><label for="CPHB1_rbDealer">自營商</label>
+                        <input id="CPHB1_rbTotal" type="radio" name="ctl00$CPHB1$three" value="rbTotal" onclick="selectData(&#39;total&#39;);" /><label for="CPHB1_rbTotal">總計</label>
+                    </div>
+
+                    <div style="height: 759px;">
+                        <div id="dayKLoadingIMG" style="text-align: center;"><img alt="loading1" src="https://histock.tw/images/icons/loading1.gif" /></div>
+                        <div id="chart" style="width: 100%; height: 759px; margin: 0 auto; position: relative;"></div>
+                        <div id="info1" style="position: relative; z-index: 1; margin-top: -718px; margin-right: 20px; text-align: right; font-size: 12px;"></div>
+                        <div id="info2" style="position: relative; z-index: 1; margin-top: 250px; margin-right: 20px; text-align: right; font-size: 12px;"></div>
+                        <div id="info3" style="position: relative; z-index: 1; margin-top: 340px; margin-right: 20px; text-align: right; font-size: 12px;"></div>
+                        <div id="info4" style="position: relative; z-index: 1; margin-top: 490px; margin-right: 20px; text-align: right; font-size: 12px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+</div>
+ 
+    <div id="CPHB1_pnlTabl1">
+	
+        <div class="grid mt10">
+            <div class="grid-item w100p">
+                <div class="grid-hdr handle">
+                    <div class="ctmark ctmark8"></div>
+                    <div class="ctname"><h1 class="seoh1">近三十日台指選擇權交易及未平倉口數</h1></div>
+                </div>
+     
+                <div class="grid-body p10">
+                     <table class="tb-stock tb-option">
+                        <tr><th rowspan="2" class="w60 bgc1" >日期</th><th colspan="3" class="bgc2">台股大盤</th><th  colspan="3" class="bgc1">交易口數淨額</th><th rowspan="2" class="w60 bgc1">P/C比</th><th  colspan="6" class="bgc2">未平倉口數</th><th rowspan="2" class="w60 bgc2">P/C比</th></tr>
+                        <tr><th class="w65 bgc3">指數</th><th class="w65 bgc3">漲跌</th><th class="w65 bgc3">漲跌幅</th><th class="w75 bgc2">外資</th><th class="w75 bgc2">投信</th><th class="w75 bgc2">自營</th>
+                            <th class="w75 bgc3">外資</th><th class="w75 bgc3">昨日差異</th><th class="w75 bgc3">投信</th><th class="w75 bgc3">昨日差異</th><th class="w75 bgc3">自營</th><th class="w75 bgc3">昨日差異</th></tr>
+                        <tr class="alt-row"><td class="date"><span>10/21</span></td><td class="text-center"><span class="clr-rd">46888</span></td><td class="b-b"><span class="clr-rd">+594.84</span></td><td class=""><span class="clr-rd">▲1.28</span></td><td class=""><span class="clr-gr">-7,203</span></td><td class="b-b"><span class="clr-gr">-9,678</span></td><td class=""><span class="clr-rd">6,668</span></td><td class="@Hide"><span>111.9%</span></td><td class="b-b"><span class="clr-gr">-2,021</span></td><td class=""><span class="clr-rd">5,680</span></td><td class="b-b"><span class="clr-gr">-12,304</span></td><td class=""><span class="clr-rd">3,129</span></td><td class="b-b"><span class="clr-rd">10,685</span></td><td class=""><span class="clr-gr">-19,088</span></td><td class="b-b"><span>62.9%</span></td></tr><tr><td class="date"><span>10/20</span></td><td class="text-center"><span class="clr-gr">46293</span></td><td class="b-b"><span class="clr-gr">-529.15</span></td><td class=""><span class="clr-gr">▼-1.13</span></td><td class=""><span class="clr-gr">-1,700</span></td><td class="b-b"><span class="clr-gr">-1,697</span></td><td class=""><span class="clr-rd">7,029</span></td><td class="@Hide"><span>129.1%</span></td><td class="b-b"><span class="clr-gr">-7,701</span></td><td class=""><span class="clr-gr">-1,700</span></td><td class="b-b"><span class="clr-gr">-15,433</span></td><td class=""><span class="clr-gr">-1,697</span></td><td class="b-b"><span class="clr-rd">29,773</span></td><td class=""><span class="clr-rd">7,029</span></td><td class="b-b"><span>66.2%</span></td></tr><tr class="alt-row"><td class="date"><span>10/19</span></td><td class="text-center"><span class="clr-gr">46822</span></td><td class="b-b"><span class="clr-gr">-289.18</span></td><td class=""><span class="clr-gr">▼-0.61</span></td><td class=""><span class="clr-rd">616</span></td><td class="b-b"><span class="clr-gr">-3,060</span></td><td class=""><span class="clr-rd">3,446</span></td><td class="@Hide"><span>94.5%</span></td><td class="b-b"><span class="clr-gr">-6,001</span></td><td class=""><span class="clr-rd">616</span></td><td class="b-b"><span class="clr-gr">-13,736</span></td><td class=""><span class="clr-gr">-3,060</span></td><td class="b-b"><span class="clr-rd">22,744</span></td><td class=""><span class="clr-rd">3,446</span></td><td class="b-b"><span>61.6%</span></td></tr><tr><td class="date"><span>10/16</span></td><td class="text-center"><span class="clr-rd">47111</span></td><td class="b-b"><span class="clr-rd">+141.39</span></td><td class=""><span class="clr-rd">▲0.30</span></td><td class=""><span class="clr-gr">-3,714</span></td><td class="b-b"><span class="clr-gr">-8,140</span></td><td class=""><span class="clr-rd">10,971</span></td><td class="@Hide"><span>88.8%</span></td><td class="b-b"><span class="clr-gr">-6,617</span></td><td class=""><span class="clr-gr">-628</span></td><td class="b-b"><span class="clr-gr">-10,676</span></td><td class=""><span class="clr-gr">-1,340</span></td><td class="b-b"><span class="clr-rd">19,298</span></td><td class=""><span class="clr-rd">8,094</span></td><td class="b-b"><span>67.6%</span></td></tr><tr class="alt-row"><td class="date"><span>10/15</span></td><td class="text-center"><span class="clr-gr">46970</span></td><td class="b-b"><span class="clr-gr">-1655.96</span></td><td class=""><span class="clr-gr">▼-3.41</span></td><td class=""><span class="clr-gr">-3,983</span></td><td class="b-b"><span class="clr-gr">-5,062</span></td><td class=""><span class="clr-rd">437</span></td><td class="@Hide"><span>75.0%</span></td><td class="b-b"><span class="clr-gr">-5,989</span></td><td class=""><span class="clr-gr">-3,983</span></td><td class="b-b"><span class="clr-gr">-9,336</span></td><td class=""><span class="clr-gr">-5,062</span></td><td class="b-b"><span class="clr-rd">11,204</span></td><td class=""><span class="clr-rd">437</span></td><td class="b-b"><span>60.8%</span></td></tr><tr><td class="date"><span>10/14</span></td><td class="text-center"><span class="clr-rd">48626</span></td><td class="b-b"><span class="clr-rd">+284.52</span></td><td class=""><span class="clr-rd">▲0.59</span></td><td class=""><span class="clr-gr">-3,558</span></td><td class="b-b"><span class="clr-gr">-2,540</span></td><td class=""><span class="clr-rd">10,350</span></td><td class="@Hide"><span>103.5%</span></td><td class="b-b"><span class="clr-gr">-2,006</span></td><td class=""><span class="clr-rd">107</span></td><td class="b-b"><span class="clr-gr">-4,274</span></td><td class=""><span class="clr-rd">4,090</span></td><td class="b-b"><span class="clr-rd">10,767</span></td><td class=""><span class="clr-rd">1,383</span></td><td class="b-b"><span>74.4%</span></td></tr><tr class="alt-row"><td class="date"><span>10/13</span></td><td class="text-center"><span class="clr-gr">48341</span></td><td class="b-b"><span class="clr-gr">-960.65</span></td><td class=""><span class="clr-gr">▼-1.95</span></td><td class=""><span class="clr-gr">-587</span></td><td class="b-b"><span class="clr-gr">-230</span></td><td class=""><span class="clr-rd">5,574</span></td><td class="@Hide"><span>88.8%</span></td><td class="b-b"><span class="clr-gr">-2,113</span></td><td class=""><span class="clr-gr">-587</span></td><td class="b-b"><span class="clr-gr">-8,364</span></td><td class=""><span class="clr-gr">-230</span></td><td class="b-b"><span class="clr-rd">9,384</span></td><td class=""><span class="clr-rd">5,574</span></td><td class="b-b"><span>69.0%</span></td></tr><tr><td class="date"><span>10/12</span></td><td class="text-center"><span class="clr-gr">49302</span></td><td class="b-b"><span class="clr-gr">-11.48</span></td><td class=""><span class="clr-gr">▼-0.02</span></td><td class=""><span class="clr-rd">5,965</span></td><td class="b-b"><span class="clr-gr">-5,030</span></td><td class=""><span class="clr-gr">-3,719</span></td><td class="@Hide"><span>102.4%</span></td><td class="b-b"><span class="clr-gr">-1,526</span></td><td class=""><span class="clr-rd">1,192</span></td><td class="b-b"><span class="clr-gr">-8,134</span></td><td class=""><span class="clr-rd">80</span></td><td class="b-b"><span class="clr-rd">3,810</span></td><td class=""><span class="clr-gr">-3,402</span></td><td class="b-b"><span>84.8%</span></td></tr><tr class="alt-row"><td class="date"><span>10/08</span></td><td class="text-center"><span class="clr-gr">49313</span></td><td class="b-b"><span class="clr-gr">-492.93</span></td><td class=""><span class="clr-gr">▼-0.99</span></td><td class=""><span class="clr-gr">-705</span></td><td class="b-b"><span class="clr-gr">-1,160</span></td><td class=""><span class="clr-gr">-2,222</span></td><td class="@Hide"><span>87.1%</span></td><td class="b-b"><span class="clr-gr">-2,718</span></td><td class=""><span class="clr-gr">-705</span></td><td class="b-b"><span class="clr-gr">-8,214</span></td><td class=""><span class="clr-gr">-1,160</span></td><td class="b-b"><span class="clr-rd">7,212</span></td><td class=""><span class="clr-gr">-2,222</span></td><td class="b-b"><span>80.2%</span></td></tr><tr><td class="date"><span>10/07</span></td><td class="text-center"><span class="clr-gr">49806</span></td><td class="b-b"><span class="clr-gr">-16.18</span></td><td class=""><span class="clr-gr">▼-0.03</span></td><td class=""><span class="clr-gr">-3,620</span></td><td class="b-b"><span class="clr-gr">-4,779</span></td><td class=""><span class="clr-rd">9,205</span></td><td class="@Hide"><span>94.6%</span></td><td class="b-b"><span class="clr-gr">-2,013</span></td><td class=""><span class="clr-gr">-810</span></td><td class="b-b"><span class="clr-gr">-7,054</span></td><td class=""><span class="clr-rd">1,001</span></td><td class="b-b"><span class="clr-rd">9,434</span></td><td class=""><span class="clr-rd">2,336</span></td><td class="b-b"><span>82.3%</span></td></tr><tr class="alt-row"><td class="date"><span>10/06</span></td><td class="text-center"><span class="clr-rd">49823</span></td><td class="b-b"><span class="clr-rd">+110.51</span></td><td class=""><span class="clr-rd">▲0.22</span></td><td class=""><span class="clr-gr">-829</span></td><td class="b-b"><span class="clr-gr">-180</span></td><td class=""><span class="clr-gr">-1,083</span></td><td class="@Hide"><span>107.9%</span></td><td class="b-b"><span class="clr-gr">-1,203</span></td><td class=""><span class="clr-gr">-829</span></td><td class="b-b"><span class="clr-gr">-8,055</span></td><td class=""><span class="clr-gr">-180</span></td><td class="b-b"><span class="clr-rd">7,098</span></td><td class=""><span class="clr-gr">-1,083</span></td><td class="b-b"><span>95.5%</span></td></tr><tr><td class="date"><span>10/05</span></td><td class="text-center"><span class="clr-rd">49712</span></td><td class="b-b"><span class="clr-rd">+1236.30</span></td><td class=""><span class="clr-rd">▲2.55</span></td><td class=""><span class="clr-rd">1,320</span></td><td class="b-b"><span class="clr-gr">-2,150</span></td><td class=""><span class="clr-rd">8,118</span></td><td class="@Hide"><span>101.8%</span></td><td class="b-b"><span class="clr-gr">-374</span></td><td class=""><span class="clr-rd">1,320</span></td><td class="b-b"><span class="clr-gr">-7,875</span></td><td class=""><span class="clr-gr">-2,150</span></td><td class="b-b"><span class="clr-rd">8,181</span></td><td class=""><span class="clr-rd">8,118</span></td><td class="b-b"><span>92.0%</span></td></tr><tr class="alt-row"><td class="date"><span>10/02</span></td><td class="text-center"><span class="clr-rd">48476</span></td><td class="b-b"><span class="clr-rd">+122.25</span></td><td class=""><span class="clr-rd">▲0.25</span></td><td class=""><span class="clr-rd">3,762</span></td><td class="b-b"><span class="clr-gr">-3,100</span></td><td class=""><span class="clr-gr">-5,874</span></td><td class="@Hide"><span>89.2%</span></td><td class="b-b"><span class="clr-gr">-1,694</span></td><td class=""><span class="clr-rd">320</span></td><td class="b-b"><span class="clr-gr">-5,725</span></td><td class=""><span class="clr-rd">2,150</span></td><td class="b-b"><span class="clr-rd">63</span></td><td class=""><span class="clr-rd">2,533</span></td><td class="b-b"><span>80.8%</span></td></tr><tr><td class="date"><span>10/01</span></td><td class="text-center"><span class="clr-rd">48353</span></td><td class="b-b"><span class="clr-rd">+413.36</span></td><td class=""><span class="clr-rd">▲0.86</span></td><td class=""><span class="clr-gr">-103</span></td><td class="b-b"><span class="clr-gr">-2,439</span></td><td class=""><span class="clr-gr">-2,147</span></td><td class="@Hide"><span>91.1%</span></td><td class="b-b"><span class="clr-gr">-2,014</span></td><td class=""><span class="clr-gr">-103</span></td><td class="b-b"><span class="clr-gr">-7,875</span></td><td class=""><span class="clr-gr">-2,439</span></td><td class="b-b"><span class="clr-gr">-2,470</span></td><td class=""><span class="clr-gr">-2,147</span></td><td class="b-b"><span>82.5%</span></td></tr><tr class="alt-row"><td class="date"><span>09/30</span></td><td class="text-center"><span class="clr-rd">47940</span></td><td class="b-b"><span class="clr-rd">+308.17</span></td><td class=""><span class="clr-rd">▲0.65</span></td><td class=""><span class="clr-gr">-5,219</span></td><td class="b-b"><span class="clr-gr">-2,733</span></td><td class=""><span class="clr-rd">2,035</span></td><td class="@Hide"><span>99.2%</span></td><td class="b-b"><span class="clr-gr">-1,911</span></td><td class=""><span class="clr-rd">166</span></td><td class="b-b"><span class="clr-gr">-5,436</span></td><td class=""><span class="clr-rd">1,767</span></td><td class="b-b"><span class="clr-gr">-323</span></td><td class=""><span class="clr-gr">-6,670</span></td><td class="b-b"><span>80.6%</span></td></tr><tr><td class="date"><span>09/29</span></td><td class="text-center"><span class="clr-gr">47632</span></td><td class="b-b"><span class="clr-gr">-392.64</span></td><td class=""><span class="clr-gr">▼-0.82</span></td><td class=""><span class="clr-gr">-2,277</span></td><td class="b-b"><span class="clr-gr">-4,500</span></td><td class=""><span class="clr-gr">-5,904</span></td><td class="@Hide"><span>90.4%</span></td><td class="b-b"><span class="clr-gr">-2,077</span></td><td class=""><span class="clr-rd">1,266</span></td><td class="b-b"><span class="clr-gr">-7,203</span></td><td class=""><span class="clr-gr">-350</span></td><td class="b-b"><span class="clr-rd">6,347</span></td><td class=""><span class="clr-gr">-378</span></td><td class="b-b"><span>75.3%</span></td></tr><tr class="alt-row"><td class="date"><span>09/24</span></td><td class="text-center"><span class="clr-gr">48025</span></td><td class="b-b"><span class="clr-gr">-132.69</span></td><td class=""><span class="clr-gr">▼-0.28</span></td><td class=""><span class="clr-gr">-732</span></td><td class="b-b"><span class="clr-gr">-650</span></td><td class=""><span class="clr-gr">-358</span></td><td class="@Hide"><span>121.1%</span></td><td class="b-b"><span class="clr-gr">-3,343</span></td><td class=""><span class="clr-gr">-732</span></td><td class="b-b"><span class="clr-gr">-6,853</span></td><td class=""><span class="clr-gr">-650</span></td><td class="b-b"><span class="clr-rd">6,725</span></td><td class=""><span class="clr-gr">-358</span></td><td class="b-b"><span>85.3%</span></td></tr><tr><td class="date"><span>09/23</span></td><td class="text-center"><span class="clr-rd">48157</span></td><td class="b-b"><span class="clr-rd">+357.12</span></td><td class=""><span class="clr-rd">▲0.75</span></td><td class=""><span class="clr-gr">-4,323</span></td><td class="b-b"><span class="clr-gr">-3,350</span></td><td class=""><span class="clr-rd">4,930</span></td><td class="@Hide"><span>95.8%</span></td><td class="b-b"><span class="clr-gr">-2,611</span></td><td class=""><span class="clr-rd">4,270</span></td><td class="b-b"><span class="clr-gr">-6,203</span></td><td class=""><span class="clr-rd">540</span></td><td class="b-b"><span class="clr-rd">7,083</span></td><td class=""><span class="clr-rd">1,924</span></td><td class="b-b"><span>79.8%</span></td></tr><tr class="alt-row"><td class="date"><span>09/22</span></td><td class="text-center"><span class="clr-rd">47800</span></td><td class="b-b"><span class="clr-rd">+81.33</span></td><td class=""><span class="clr-rd">▲0.17</span></td><td class=""><span class="clr-gr">-3,098</span></td><td class="b-b"><span class="clr-gr">-3</span></td><td class=""><span class="clr-gr">-1,381</span></td><td class="@Hide"><span>101.4%</span></td><td class="b-b"><span class="clr-gr">-6,881</span></td><td class=""><span class="clr-gr">-3,098</span></td><td class="b-b"><span class="clr-gr">-6,743</span></td><td class=""><span class="clr-gr">-3</span></td><td class="b-b"><span class="clr-rd">5,159</span></td><td class=""><span class="clr-gr">-1,381</span></td><td class="b-b"><span>87.3%</span></td></tr><tr><td class="date"><span>09/21</span></td><td class="text-center"><span class="clr-rd">47719</span></td><td class="b-b"><span class="clr-rd">+538.09</span></td><td class=""><span class="clr-rd">▲1.14</span></td><td class=""><span class="clr-gr">-394</span></td><td class="b-b"><span class="clr-gr">-42</span></td><td class=""><span class="clr-rd">851</span></td><td class="@Hide"><span>125.1%</span></td><td class="b-b"><span class="clr-gr">-3,783</span></td><td class=""><span class="clr-gr">-394</span></td><td class="b-b"><span class="clr-gr">-6,740</span></td><td class=""><span class="clr-gr">-42</span></td><td class="b-b"><span class="clr-rd">6,540</span></td><td class=""><span class="clr-rd">851</span></td><td class="b-b"><span>96.2%</span></td></tr><tr class="alt-row"><td class="date"><span>09/18</span></td><td class="text-center"><span class="clr-rd">47181</span></td><td class="b-b"><span class="clr-rd">+892.75</span></td><td class=""><span class="clr-rd">▲1.93</span></td><td class=""><span class="clr-rd">3,637</span></td><td class="b-b"><span class="clr-gr">-4,140</span></td><td class=""><span class="clr-rd">11,917</span></td><td class="@Hide"><span>99.4%</span></td><td class="b-b"><span class="clr-gr">-3,389</span></td><td class=""><span class="clr-rd">1,391</span></td><td class="b-b"><span class="clr-gr">-6,698</span></td><td class=""><span class="clr-gr">-340</span></td><td class="b-b"><span class="clr-rd">5,689</span></td><td class=""><span class="clr-gr">-3,405</span></td><td class="b-b"><span>76.3%</span></td></tr><tr><td class="date"><span>09/17</span></td><td class="text-center"><span class="clr-rd">46288</span></td><td class="b-b"><span class="clr-rd">+439.10</span></td><td class=""><span class="clr-rd">▲0.96</span></td><td class=""><span class="clr-gr">-1,277</span></td><td class="b-b"><span class="clr-gr">-887</span></td><td class=""><span class="clr-rd">1,039</span></td><td class="@Hide"><span>107.2%</span></td><td class="b-b"><span class="clr-gr">-4,780</span></td><td class=""><span class="clr-gr">-1,277</span></td><td class="b-b"><span class="clr-gr">-6,358</span></td><td class=""><span class="clr-gr">-887</span></td><td class="b-b"><span class="clr-rd">9,094</span></td><td class=""><span class="clr-rd">1,039</span></td><td class="b-b"><span>76.5%</span></td></tr><tr class="alt-row"><td class="date"><span>09/16</span></td><td class="text-center"><span class="clr-rd">45849</span></td><td class="b-b"><span class="clr-rd">+337.41</span></td><td class=""><span class="clr-rd">▲0.74</span></td><td class=""><span class="clr-gr">-1,691</span></td><td class="b-b"><span class="clr-gr">-3,710</span></td><td class=""><span class="clr-rd">8,308</span></td><td class="@Hide"><span>106.4%</span></td><td class="b-b"><span class="clr-gr">-3,503</span></td><td class=""><span class="clr-gr">-518</span></td><td class="b-b"><span class="clr-gr">-5,471</span></td><td class=""><span class="clr-rd">1,044</span></td><td class="b-b"><span class="clr-rd">8,055</span></td><td class=""><span class="clr-gr">-9,919</span></td><td class="b-b"><span>83.6%</span></td></tr><tr><td class="date"><span>09/15</span></td><td class="text-center"><span class="clr-gr">45511</span></td><td class="b-b"><span class="clr-gr">-351.03</span></td><td class=""><span class="clr-gr">▼-0.77</span></td><td class=""><span class="clr-gr">-150</span></td><td class="b-b"><span class="clr-gr">-540</span></td><td class=""><span class="clr-rd">2,481</span></td><td class="@Hide"><span>106.4%</span></td><td class="b-b"><span class="clr-gr">-2,985</span></td><td class=""><span class="clr-gr">-150</span></td><td class="b-b"><span class="clr-gr">-6,515</span></td><td class=""><span class="clr-gr">-540</span></td><td class="b-b"><span class="clr-rd">17,974</span></td><td class=""><span class="clr-rd">2,481</span></td><td class="b-b"><span>85.9%</span></td></tr><tr class="alt-row"><td class="date"><span>09/14</span></td><td class="text-center"><span class="clr-gr">45863</span></td><td class="b-b"><span class="clr-gr">-322.33</span></td><td class=""><span class="clr-gr">▼-0.70</span></td><td class=""><span class="clr-rd">1,496</span></td><td class="b-b"><span class="clr-gr">-820</span></td><td class=""><span class="clr-rd">4,320</span></td><td class="@Hide"><span>107.1%</span></td><td class="b-b"><span class="clr-gr">-2,835</span></td><td class=""><span class="clr-rd">1,496</span></td><td class="b-b"><span class="clr-gr">-5,975</span></td><td class=""><span class="clr-gr">-820</span></td><td class="b-b"><span class="clr-rd">15,493</span></td><td class=""><span class="clr-rd">4,320</span></td><td class="b-b"><span>88.0%</span></td></tr><tr><td class="date"><span>09/11</span></td><td class="text-center"><span class="clr-gr">46185</span></td><td class="b-b"><span class="clr-gr">-755.64</span></td><td class=""><span class="clr-gr">▼-1.61</span></td><td class=""><span class="clr-rd">2,549</span></td><td class="b-b"><span class="clr-gr">-3,100</span></td><td class=""><span class="clr-rd">3,890</span></td><td class="@Hide"><span>91.6%</span></td><td class="b-b"><span class="clr-gr">-4,331</span></td><td class=""><span class="clr-gr">-676</span></td><td class="b-b"><span class="clr-gr">-5,155</span></td><td class=""><span class="clr-rd">180</span></td><td class="b-b"><span class="clr-rd">11,173</span></td><td class=""><span class="clr-rd">3,276</span></td><td class="b-b"><span>87.7%</span></td></tr><tr class="alt-row"><td class="date"><span>09/10</span></td><td class="text-center"><span class="clr-gr">46940</span></td><td class="b-b"><span class="clr-gr">-242.87</span></td><td class=""><span class="clr-gr">▼-0.51</span></td><td class=""><span class="clr-gr">-786</span></td><td class="b-b"><span class="clr-gr">-514</span></td><td class=""><span class="clr-gr">-1,946</span></td><td class="@Hide"><span>94.4%</span></td><td class="b-b"><span class="clr-gr">-3,655</span></td><td class=""><span class="clr-gr">-786</span></td><td class="b-b"><span class="clr-gr">-5,335</span></td><td class=""><span class="clr-gr">-514</span></td><td class="b-b"><span class="clr-rd">7,897</span></td><td class=""><span class="clr-gr">-1,946</span></td><td class="b-b"><span>82.7%</span></td></tr><tr><td class="date"><span>09/09</span></td><td class="text-center"><span class="clr-rd">47183</span></td><td class="b-b"><span class="clr-rd">+77.58</span></td><td class=""><span class="clr-rd">▲0.16</span></td><td class=""><span class="clr-gr">-6,024</span></td><td class="b-b"><span class="clr-gr">-2,980</span></td><td class=""><span class="clr-rd">10,214</span></td><td class="@Hide"><span>109.8%</span></td><td class="b-b"><span class="clr-gr">-2,869</span></td><td class=""><span class="clr-rd">3,250</span></td><td class="b-b"><span class="clr-gr">-4,821</span></td><td class=""><span class="clr-gr">-300</span></td><td class="b-b"><span class="clr-rd">9,843</span></td><td class=""><span class="clr-rd">4,982</span></td><td class="b-b"><span>96.3%</span></td></tr><tr class="alt-row"><td class="date"><span>09/08</span></td><td class="text-center"><span class="clr-gr">47106</span></td><td class="b-b"><span class="clr-gr">-220.49</span></td><td class=""><span class="clr-gr">▼-0.47</span></td><td class=""><span class="clr-gr">-3,776</span></td><td class="b-b"><span class="clr-gr">-1</span></td><td class=""><span class="clr-gr">-3,901</span></td><td class="@Hide"><span>103.4%</span></td><td class="b-b"><span class="clr-gr">-6,119</span></td><td class=""><span class="clr-gr">-3,776</span></td><td class="b-b"><span class="clr-gr">-4,521</span></td><td class=""><span class="clr-gr">-1</span></td><td class="b-b"><span class="clr-rd">4,861</span></td><td class=""><span class="clr-gr">-3,901</span></td><td class="b-b"><span>105.2%</span></td></tr><tr><td class="date"><span>09/07</span></td><td class="text-center"><span class="clr-rd">47326</span></td><td class="b-b"><span class="clr-rd">+775.14</span></td><td class=""><span class="clr-rd">▲1.67</span></td><td class=""><span class="clr-rd">495</span></td><td class="b-b"><span class="clr-gr">-297</span></td><td class=""><span class="clr-rd">1,586</span></td><td class="@Hide"><span>123.9%</span></td><td class="b-b"><span class="clr-gr">-2,343</span></td><td class=""><span class="clr-rd">495</span></td><td class="b-b"><span class="clr-gr">-4,520</span></td><td class=""><span class="clr-gr">-297</span></td><td class="b-b"><span class="clr-rd">8,762</span></td><td class=""><span class="clr-rd">1,586</span></td><td class="b-b"><span>111.7%</span></td></tr>
+                    </table> 
+                </div>
+            </div>
+        </div>
+<script type="text/javascript">
+    var chart;
+    var left = 0;
+    $(function () {
+        selectData('foreign');
+    });
+
+    function getParameterByName(name) {
+        name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
+        var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
+            results = regex.exec(location.search);
+        return results == null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
+    }
+
+    function selectData(type) {
+        var threeTitle, oiThreeData, tradeThreeData, oiMoney;
+        left = 0;
+        if (type == 'foreign') {
+            threeTitle = '外資';
+            oiThreeData = '[[1758067200000,193],[1758153600000,3724],[1758240000000,5362],[1758499200000,7992],[1758585600000,8689],[1758672000000,3261],[1758758400000,3017],[1758844800000,3372],[1759190400000,5426],[1759276800000,1417],[1759363200000,3019],[1759449600000,5381],[1759795200000,6331],[1759881600000,4245],[1759968000000,4942],[1760313600000,4720],[1760400000000,4155],[1760486400000,2142],[1760572800000,2815],[1760659200000,3736],[1760918400000,3825],[1761004800000,4612],[1761091200000,3472],[1761177600000,5913],[1761523200000,5455],[1761609600000,5629],[1761696000000,6503],[1761782400000,5606],[1761868800000,6762],[1762128000000,6769],[1762214400000,6584],[1762300800000,5667],[1762387200000,7890],[1762473600000,7642],[1762732800000,8812],[1762819200000,9281],[1762905600000,9879],[1762992000000,9808],[1763078400000,8026],[1763337600000,10778],[1763424000000,6925],[1763510400000,-1444],[1763596800000,-226],[1763683200000,-604],[1763942400000,433],[1764028800000,2335],[1764115200000,2041],[1764201600000,3807],[1764288000000,4110],[1764547200000,2974],[1764633600000,3546],[1764720000000,2253],[1764806400000,3012],[1764892800000,3248],[1765152000000,4274],[1765238400000,3037],[1765324800000,2249],[1765411200000,2214],[1765497600000,2313],[1765756800000,3185],[1765843200000,2352],[1765929600000,3917],[1766016000000,2420],[1766102400000,4825],[1766361600000,7389],[1766448000000,7825],[1766534400000,4904],[1766707200000,5721],[1766966400000,7211],[1767052800000,6861],[1767139200000,4755],[1767312000000,5812],[1767571200000,6650],[1767657600000,7203],[1767744000000,5953],[1767830400000,5494],[1767916800000,6811],[1768176000000,8876],[1768262400000,9080],[1768348800000,7375],[1768435200000,7569],[1768521600000,9883],[1768780800000,12549],[1768867200000,10199],[1768953600000,-5222],[1769040000000,-8309],[1769126400000,-8592],[1769385600000,-11399],[1769472000000,-10641],[1769558400000,-13087],[1769644800000,-15624],[1769731200000,-13233],[1769990400000,-10327],[1770076800000,-9180],[1770163200000,-9804],[1770249600000,-11163],[1770336000000,-9153],[1770595200000,-7711],[1770681600000,-4629],[1770768000000,-8896],[1771804800000,-633],[1771891200000,-1078],[1771977600000,-2421],[1772064000000,-4041],[1772409600000,-4409],[1772496000000,-7546],[1772582400000,-7980],[1772668800000,-7828],[1772755200000,-7215],[1773014400000,-9656],[1773100800000,-16144],[1773187200000,-8988],[1773273600000,-10347],[1773360000000,-10159],[1773619200000,-10308],[1773705600000,-8926],[1773792000000,-5313],[1773878400000,-5843],[1773964800000,-7147],[1774224000000,-7266],[1774310400000,-5872],[1774396800000,-5058],[1774483200000,-4167],[1774569600000,-5035],[1774828800000,-6155],[1774915200000,-6591],[1775001600000,-5828],[1775088000000,-5952],[1775520000000,-4776],[1775606400000,-3206],[1775692800000,-3119],[1775779200000,-3852],[1776038400000,-5396],[1776124800000,-9176],[1776211200000,2430],[1776297600000,1705],[1776384000000,887],[1776643200000,296],[1776729600000,1384],[1776816000000,-349],[1776902400000,418],[1776988800000,1726],[1777248000000,1171],[1777334400000,-24],[1777420800000,-335],[1777507200000,-449],[1777852800000,1367],[1777939200000,230],[1778025600000,-466],[1778112000000,-909],[1778198400000,-1781],[1778457600000,-813],[1778544000000,-3831],[1778630400000,-3631],[1778716800000,-6240],[1778803200000,-5249],[1779062400000,-3931],[1779148800000,-4671],[1779235200000,-2360],[1779321600000,-1461],[1779408000000,-1992],[1779667200000,-2209],[1779753600000,-3722],[1779840000000,-2923],[1779926400000,-4789],[1780012800000,-2671],[1780272000000,-3221],[1780358400000,-3854],[1780444800000,-4362],[1780531200000,-5880],[1780617600000,-4077],[1780876800000,-4065],[1780963200000,-4616],[1781049600000,-3428],[1781136000000,-2825],[1781222400000,-3601],[1781481600000,-9415],[1781568000000,-12293],[1781654400000,-2753],[1781740800000,-5292],[1782086400000,-4809],[1782172800000,-5697],[1782259200000,-4746],[1782345600000,-4890],[1782432000000,-5534],[1782691200000,-4211],[1782777600000,-4353],[1782864000000,-5282],[1782950400000,-6241],[1783036800000,-6764],[1783296000000,-7526],[1783382400000,-9513],[1783468800000,-6237],[1783555200000,-9535],[1783900800000,-8544],[1783987200000,-10868],[1784073600000,-4759],[1784160000000,-7006],[1784246400000,-4452],[1784505600000,-3914],[1784592000000,-5855],[1784678400000,-2318],[1784764800000,-3103],[1784851200000,-2353],[1785110400000,-3248],[1785196800000,-3729],[1785283200000,-3419],[1785369600000,-3029],[1785456000000,-2140],[1785715200000,-3998],[1785801600000,-6675],[1785888000000,320],[1785974400000,-1120],[1786060800000,-81],[1786320000000,-1354],[1786406400000,-2404],[1786492800000,2592],[1786579200000,2802],[1786665600000,551],[1786924800000,-2172],[1787011200000,-3070],[1787097600000,-2462],[1787184000000,-1713],[1787270400000,-3015],[1787529600000,-3804],[1787616000000,-3690],[1787702400000,-3322],[1787788800000,-3978],[1787875200000,-4373],[1788134400000,-4518],[1788220800000,-5067],[1788307200000,-3718],[1788393600000,-3305],[1788480000000,-2838],[1788739200000,-2343],[1788825600000,-6119],[1788912000000,-2869],[1788998400000,-3655],[1789084800000,-4331],[1789344000000,-2835],[1789430400000,-2985],[1789516800000,-3503],[1789603200000,-4780],[1789689600000,-3389],[1789948800000,-3783],[1790035200000,-6881],[1790121600000,-2611],[1790208000000,-3343],[1790640000000,-2077],[1790726400000,-1911],[1790812800000,-2014],[1790899200000,-1694],[1791158400000,-374],[1791244800000,-1203],[1791331200000,-2013],[1791417600000,-2718],[1791763200000,-1526],[1791849600000,-2113],[1791936000000,-2006],[1792022400000,-5989],[1792108800000,-6617],[1792368000000,-6001],[1792454400000,-7701],[1792540800000,-2021]]';
+            oiMoney = '[[1758067200000,30808],[1758153600000,75453],[1758240000000,98656],[1758499200000,138164],[1758585600000,212726],[1758672000000,195744],[1758758400000,178897],[1758844800000,93294],[1759190400000,141313],[1759276800000,153451],[1759363200000,257777],[1759449600000,341619],[1759795200000,497618],[1759881600000,447320],[1759968000000,525736],[1760313600000,368164],[1760400000000,325023],[1760486400000,213657],[1760572800000,306620],[1760659200000,181903],[1760918400000,284561],[1761004800000,283014],[1761091200000,276001],[1761177600000,262253],[1761523200000,364390],[1761609600000,340571],[1761696000000,449773],[1761782400000,420062],[1761868800000,417409],[1762128000000,382585],[1762214400000,363537],[1762300800000,287996],[1762387200000,342850],[1762473600000,286594],[1762732800000,319419],[1762819200000,299777],[1762905600000,321400],[1762992000000,294632],[1763078400000,207949],[1763337600000,228377],[1763424000000,204180],[1763510400000,-17659],[1763596800000,5787],[1763683200000,-10815],[1763942400000,20381],[1764028800000,23843],[1764115200000,79001],[1764201600000,97428],[1764288000000,130536],[1764547200000,90274],[1764633600000,116803],[1764720000000,117094],[1764806400000,112264],[1764892800000,146215],[1765152000000,175597],[1765238400000,161694],[1765324800000,191130],[1765411200000,171741],[1765497600000,186199],[1765756800000,185328],[1765843200000,204302],[1765929600000,60173],[1766016000000,40074],[1766102400000,46369],[1766361600000,54331],[1766448000000,39040],[1766534400000,62119],[1766707200000,69350],[1766966400000,87865],[1767052800000,75321],[1767139200000,96152],[1767312000000,166190],[1767571200000,306063],[1767657600000,350326],[1767744000000,382527],[1767830400000,359094],[1767916800000,363125],[1768176000000,402651],[1768262400000,443532],[1768348800000,481087],[1768435200000,496812],[1768521600000,650782],[1768780800000,710654],[1768867200000,670973],[1768953600000,98164],[1769040000000,112396],[1769126400000,135463],[1769385600000,141528],[1769472000000,162426],[1769558400000,90236],[1769644800000,55846],[1769731200000,47329],[1769990400000,7997],[1770076800000,140638],[1770163200000,164349],[1770249600000,140944],[1770336000000,155237],[1770595200000,193816],[1770681600000,222603],[1770768000000,145988],[1771804800000,332113],[1771891200000,390143],[1771977600000,411112],[1772064000000,402460],[1772409600000,358896],[1772496000000,236044],[1772582400000,95978],[1772668800000,211445],[1772755200000,215384],[1773014400000,-138056],[1773100800000,64024],[1773187200000,227634],[1773273600000,177759],[1773360000000,168348],[1773619200000,266169],[1773705600000,331090],[1773792000000,101333],[1773878400000,40682],[1773964800000,18399],[1774224000000,-109506],[1774310400000,-53017],[1774396800000,84507],[1774483200000,51654],[1774569600000,36114],[1774828800000,-29319],[1774915200000,-87950],[1775001600000,-2502],[1775088000000,-29369],[1775520000000,121204],[1775606400000,145067],[1775692800000,161957],[1775779200000,139920],[1776038400000,181987],[1776124800000,38753],[1776211200000,301095],[1776297600000,229563],[1776384000000,220337],[1776643200000,200145],[1776729600000,197422],[1776816000000,178830],[1776902400000,203111],[1776988800000,271100],[1777248000000,225004],[1777334400000,132715],[1777420800000,133611],[1777507200000,139258],[1777852800000,195488],[1777939200000,140487],[1778025600000,146048],[1778112000000,123063],[1778198400000,62635],[1778457600000,57550],[1778544000000,-10699],[1778630400000,13679],[1778716800000,-6428],[1778803200000,-75650],[1779062400000,-39096],[1779148800000,-65079],[1779235200000,437199],[1779321600000,558940],[1779408000000,626843],[1779667200000,738847],[1779753600000,654796],[1779840000000,535407],[1779926400000,355562],[1780012800000,467151],[1780272000000,511117],[1780358400000,488058],[1780444800000,546017],[1780531200000,467508],[1780617600000,407591],[1780876800000,196644],[1780963200000,375510],[1781049600000,160832],[1781136000000,180475],[1781222400000,185929],[1781481600000,225293],[1781568000000,236426],[1781654400000,-317388],[1781740800000,-357930],[1782086400000,-397666],[1782172800000,-358734],[1782259200000,-350079],[1782345600000,-337346],[1782432000000,-341545],[1782691200000,-312036],[1782777600000,-348690],[1782864000000,-420788],[1782950400000,-409751],[1783036800000,-432590],[1783296000000,-435838],[1783382400000,-433373],[1783468800000,-391213],[1783555200000,-414885],[1783900800000,-368508],[1783987200000,-330736],[1784073600000,-268413],[1784160000000,-238567],[1784246400000,-257252],[1784505600000,-246405],[1784592000000,-150689],[1784678400000,-166026],[1784764800000,-154968],[1784851200000,-154628],[1785110400000,-109632],[1785196800000,-179759],[1785283200000,-124684],[1785369600000,-147863],[1785456000000,-88259],[1785715200000,-92974],[1785801600000,-70310],[1785888000000,-69106],[1785974400000,-49412],[1786060800000,-77614],[1786320000000,-102307],[1786406400000,-97811],[1786492800000,-98587],[1786579200000,-91151],[1786665600000,-192831],[1786924800000,-247557],[1787011200000,-238275],[1787097600000,-229779],[1787184000000,-233088],[1787270400000,-254918],[1787529600000,-221217],[1787616000000,-249831],[1787702400000,-332645],[1787788800000,-325469],[1787875200000,-348719],[1788134400000,-283365],[1788220800000,-433056],[1788307200000,-330169],[1788393600000,-271174],[1788480000000,-352556],[1788739200000,-445220],[1788825600000,-435549],[1788912000000,-446854],[1788998400000,-398219],[1789084800000,-362430],[1789344000000,-258648],[1789430400000,-237597],[1789516800000,-213166],[1789603200000,-140655],[1789689600000,-185674],[1789948800000,-224280],[1790035200000,-235581],[1790121600000,-214203],[1790208000000,-205231],[1790640000000,-187373],[1790726400000,-204924],[1790812800000,-216114],[1790899200000,-217406],[1791158400000,-250936],[1791244800000,-264041],[1791331200000,-296974],[1791417600000,-271727],[1791763200000,-255232],[1791849600000,-211480],[1791936000000,-224365],[1792022400000,-257387],[1792108800000,-142836],[1792368000000,-146618],[1792454400000,-205912],[1792540800000,-190979]]';
+            tradeThreeData = '[[1758067200000,-5428],[1758153600000,3531],[1758240000000,1601],[1758499200000,2630],[1758585600000,697],[1758672000000,-5464],[1758758400000,-244],[1758844800000,-533],[1759190400000,2054],[1759276800000,-4482],[1759363200000,1602],[1759449600000,2236],[1759795200000,950],[1759881600000,2208],[1759968000000,697],[1760313600000,-1447],[1760400000000,-565],[1760486400000,3590],[1760572800000,673],[1760659200000,-597],[1760918400000,89],[1761004800000,787],[1761091200000,1456],[1761177600000,2441],[1761523200000,194],[1761609600000,174],[1761696000000,6150],[1761782400000,-897],[1761868800000,1642],[1762128000000,7],[1762214400000,-185],[1762300800000,1625],[1762387200000,2223],[1762473600000,-1653],[1762732800000,1170],[1762819200000,469],[1762905600000,5655],[1762992000000,-71],[1763078400000,-5133],[1763337600000,2752],[1763424000000,-3853],[1763510400000,-5354],[1763596800000,1218],[1763683200000,769],[1763942400000,1037],[1764028800000,1902],[1764115200000,1806],[1764201600000,1766],[1764288000000,2612],[1764547200000,-1136],[1764633600000,572],[1764720000000,1750],[1764806400000,759],[1764892800000,2079],[1765152000000,1026],[1765238400000,-1237],[1765324800000,3927],[1765411200000,-35],[1765497600000,-1123],[1765756800000,872],[1765843200000,-833],[1765929600000,-5019],[1766016000000,-1497],[1766102400000,-350],[1766361600000,2564],[1766448000000,436],[1766534400000,-442],[1766707200000,2803],[1766966400000,1490],[1767052800000,-350],[1767139200000,444],[1767312000000,5341],[1767571200000,838],[1767657600000,553],[1767744000000,-1251],[1767830400000,-459],[1767916800000,709],[1768176000000,2065],[1768262400000,204],[1768348800000,-213],[1768435200000,194],[1768521600000,4001],[1768780800000,2666],[1768867200000,-2350],[1768953600000,-7431],[1769040000000,-3087],[1769126400000,606],[1769385600000,-2807],[1769472000000,758],[1769558400000,-2534],[1769644800000,-2537],[1769731200000,3251],[1769990400000,2906],[1770076800000,1147],[1770163200000,3447],[1770249600000,-1359],[1770336000000,1204],[1770595200000,1442],[1770681600000,3082],[1770768000000,-144],[1771804800000,-4982],[1771891200000,-445],[1771977600000,1772],[1772064000000,-1620],[1772409600000,-1481],[1772496000000,-3137],[1772582400000,-1768],[1772668800000,152],[1772755200000,-821],[1773014400000,-2441],[1773100800000,-6488],[1773187200000,3181],[1773273600000,-1359],[1773360000000,-971],[1773619200000,-149],[1773705600000,1382],[1773792000000,-7183],[1773878400000,-530],[1773964800000,-4437],[1774224000000,-119],[1774310400000,1394],[1774396800000,118],[1774483200000,891],[1774569600000,3689],[1774828800000,-1120],[1774915200000,-436],[1775001600000,3594],[1775088000000,-124],[1775520000000,2906],[1775606400000,5390],[1775692800000,87],[1775779200000,2869],[1776038400000,-1544],[1776124800000,-3780],[1776211200000,-5819],[1776297600000,-725],[1776384000000,-3747],[1776643200000,-591],[1776729600000,1088],[1776816000000,-3410],[1776902400000,767],[1776988800000,5296],[1777248000000,-555],[1777334400000,-1195],[1777420800000,1059],[1777507200000,-114],[1777852800000,4959],[1777939200000,-1137],[1778025600000,1782],[1778112000000,-443],[1778198400000,52],[1778457600000,968],[1778544000000,-3018],[1778630400000,5212],[1778716800000,-2609],[1778803200000,-5230],[1779062400000,1318],[1779148800000,-740],[1779235200000,-3381],[1779321600000,899],[1779408000000,2135],[1779667200000,-217],[1779753600000,-1513],[1779840000000,-4517],[1779926400000,-1866],[1780012800000,4856],[1780272000000,-550],[1780358400000,-633],[1780444800000,-1300],[1780531200000,-1518],[1780617600000,-1418],[1780876800000,12],[1780963200000,-551],[1781049600000,-4279],[1781136000000,603],[1781222400000,-4182],[1781481600000,-5814],[1781568000000,-2878],[1781654400000,2275],[1781740800000,-2539],[1782086400000,-2149],[1782172800000,-888],[1782259200000,-1016],[1782345600000,-144],[1782432000000,-4325],[1782691200000,1323],[1782777600000,-142],[1782864000000,-2612],[1782950400000,-959],[1783036800000,1569],[1783296000000,-610],[1783382400000,-1987],[1783468800000,904],[1783555200000,-3298],[1783900800000,-1346],[1783987200000,-2324],[1784073600000,4073],[1784160000000,-2247],[1784246400000,-6183],[1784505600000,538],[1784592000000,-1941],[1784678400000,-5806],[1784764800000,-785],[1784851200000,-792],[1785110400000,-895],[1785196800000,-481],[1785283200000,-1349],[1785369600000,390],[1785456000000,6590],[1785715200000,-1858],[1785801600000,-2677],[1785888000000,-3672],[1785974400000,-1440],[1786060800000,-4175],[1786320000000,-1273],[1786406400000,-1050],[1786492800000,2887],[1786579200000,210],[1786665600000,-11909],[1786924800000,-2723],[1787011200000,-898],[1787097600000,-5679],[1787184000000,749],[1787270400000,-68],[1787529600000,-789],[1787616000000,114],[1787702400000,6017],[1787788800000,-656],[1787875200000,-4171],[1788134400000,-145],[1788220800000,-549],[1788307200000,-5627],[1788393600000,413],[1788480000000,6556],[1788739200000,495],[1788825600000,-3776],[1788912000000,-6024],[1788998400000,-786],[1789084800000,2549],[1789344000000,1496],[1789430400000,-150],[1789516800000,-1691],[1789603200000,-1277],[1789689600000,3637],[1789948800000,-394],[1790035200000,-3098],[1790121600000,-4323],[1790208000000,-732],[1790640000000,-2277],[1790726400000,-5219],[1790812800000,-103],[1790899200000,3762],[1791158400000,1320],[1791244800000,-829],[1791331200000,-3620],[1791417600000,-705],[1791763200000,5965],[1791849600000,-587],[1791936000000,-3558],[1792022400000,-3983],[1792108800000,-3714],[1792368000000,616],[1792454400000,-1700],[1792540800000,-7203]]';
+        } else if (type == 'ing') {
+            threeTitle = '投信';
+            oiThreeData = '[[1758067200000,0],[1758153600000,-100],[1758240000000,-100],[1758499200000,-100],[1758585600000,-100],[1758672000000,-100],[1758758400000,-100],[1758844800000,-100],[1759190400000,-100],[1759276800000,-100],[1759363200000,-100],[1759449600000,-100],[1759795200000,-100],[1759881600000,-100],[1759968000000,-100],[1760313600000,-100],[1760400000000,-100],[1760486400000,0],[1760572800000,-120],[1760659200000,-120],[1760918400000,-120],[1761004800000,-120],[1761091200000,-120],[1761177600000,-120],[1761523200000,-120],[1761609600000,-120],[1761696000000,-120],[1761782400000,-120],[1761868800000,-120],[1762128000000,-120],[1762214400000,-120],[1762300800000,-120],[1762387200000,-120],[1762473600000,-120],[1762732800000,-120],[1762819200000,-120],[1762905600000,-120],[1762992000000,-120],[1763078400000,-120],[1763337600000,-120],[1763424000000,-120],[1763510400000,-40],[1763596800000,-140],[1763683200000,-170],[1763942400000,-170],[1764028800000,-170],[1764115200000,-190],[1764201600000,-190],[1764288000000,-190],[1764547200000,-190],[1764633600000,-190],[1764720000000,-190],[1764806400000,-190],[1764892800000,-190],[1765152000000,-190],[1765238400000,-190],[1765324800000,-190],[1765411200000,-190],[1765497600000,-190],[1765756800000,-290],[1765843200000,-290],[1765929600000,0],[1766016000000,0],[1766102400000,-150],[1766361600000,-190],[1766448000000,-190],[1766534400000,-190],[1766707200000,-190],[1766966400000,-190],[1767052800000,-240],[1767139200000,-240],[1767312000000,-240],[1767571200000,-240],[1767657600000,-240],[1767744000000,-240],[1767830400000,-240],[1767916800000,-240],[1768176000000,-240],[1768262400000,-190],[1768348800000,-190],[1768435200000,-190],[1768521600000,-190],[1768780800000,-190],[1768867200000,-190],[1768953600000,0],[1769040000000,-205],[1769126400000,-205],[1769385600000,-205],[1769472000000,-205],[1769558400000,-205],[1769644800000,-225],[1769731200000,-205],[1769990400000,-255],[1770076800000,-302],[1770163200000,-302],[1770249600000,-302],[1770336000000,-255],[1770595200000,-331],[1770681600000,-331],[1770768000000,-321],[1771804800000,0],[1771891200000,-165],[1771977600000,-195],[1772064000000,-195],[1772409600000,-105],[1772496000000,-165],[1772582400000,-347],[1772668800000,-407],[1772755200000,-335],[1773014400000,-390],[1773100800000,-423],[1773187200000,-323],[1773273600000,-323],[1773360000000,-393],[1773619200000,-343],[1773705600000,-421],[1773792000000,-70],[1773878400000,-190],[1773964800000,-120],[1774224000000,-120],[1774310400000,-148],[1774396800000,-128],[1774483200000,-128],[1774569600000,-128],[1774828800000,-208],[1774915200000,-208],[1775001600000,-218],[1775088000000,-218],[1775520000000,-588],[1775606400000,-708],[1775692800000,-708],[1775779200000,-668],[1776038400000,-668],[1776124800000,-668],[1776211200000,-240],[1776297600000,-420],[1776384000000,-420],[1776643200000,-430],[1776729600000,-440],[1776816000000,-440],[1776902400000,-526],[1776988800000,-462],[1777248000000,-464],[1777334400000,-464],[1777420800000,-474],[1777507200000,-474],[1777852800000,-474],[1777939200000,-588],[1778025600000,-496],[1778112000000,-496],[1778198400000,-556],[1778457600000,-556],[1778544000000,-556],[1778630400000,-556],[1778716800000,-556],[1778803200000,-556],[1779062400000,-556],[1779148800000,-656],[1779235200000,-23],[1779321600000,-363],[1779408000000,-363],[1779667200000,-488],[1779753600000,-608],[1779840000000,-489],[1779926400000,-589],[1780012800000,-499],[1780272000000,-499],[1780358400000,-584],[1780444800000,-510],[1780531200000,-510],[1780617600000,-511],[1780876800000,-811],[1780963200000,-1528],[1781049600000,-1028],[1781136000000,-1788],[1781222400000,-1788],[1781481600000,-1908],[1781568000000,-1808],[1781654400000,-353],[1781740800000,-1593],[1782086400000,-1495],[1782172800000,-1495],[1782259200000,-1625],[1782345600000,-1675],[1782432000000,-1795],[1782691200000,-1874],[1782777600000,-1874],[1782864000000,-1522],[1782950400000,-1672],[1783036800000,-1622],[1783296000000,-1722],[1783382400000,-1822],[1783468800000,-1772],[1783555200000,-1919],[1783900800000,-1739],[1783987200000,-1807],[1784073600000,-1329],[1784160000000,-2029],[1784246400000,-1943],[1784505600000,-1944],[1784592000000,-2102],[1784678400000,-1492],[1784764800000,-2122],[1784851200000,-2122],[1785110400000,-2412],[1785196800000,-1951],[1785283200000,-2558],[1785369600000,-2848],[1785456000000,-2619],[1785715200000,-2776],[1785801600000,-2776],[1785888000000,-2589],[1785974400000,-2930],[1786060800000,-2790],[1786320000000,-2992],[1786406400000,-2743],[1786492800000,-2545],[1786579200000,-2840],[1786665600000,-1910],[1786924800000,-2810],[1787011200000,-3010],[1787097600000,-2775],[1787184000000,-3515],[1787270400000,-3285],[1787529600000,-3905],[1787616000000,-4195],[1787702400000,-3835],[1787788800000,-4086],[1787875200000,-3696],[1788134400000,-4478],[1788220800000,-4519],[1788307200000,-4603],[1788393600000,-4603],[1788480000000,-4223],[1788739200000,-4520],[1788825600000,-4521],[1788912000000,-4821],[1788998400000,-5335],[1789084800000,-5155],[1789344000000,-5975],[1789430400000,-6515],[1789516800000,-5471],[1789603200000,-6358],[1789689600000,-6698],[1789948800000,-6740],[1790035200000,-6743],[1790121600000,-6203],[1790208000000,-6853],[1790640000000,-7203],[1790726400000,-5436],[1790812800000,-7875],[1790899200000,-5725],[1791158400000,-7875],[1791244800000,-8055],[1791331200000,-7054],[1791417600000,-8214],[1791763200000,-8134],[1791849600000,-8364],[1791936000000,-4274],[1792022400000,-9336],[1792108800000,-10676],[1792368000000,-13736],[1792454400000,-15433],[1792540800000,-12304]]';
+            oiMoney = '[[1758067200000,0],[1758153600000,-513],[1758240000000,-507],[1758499200000,-578],[1758585600000,-905],[1758672000000,-888],[1758758400000,-686],[1758844800000,-454],[1759190400000,-489],[1759276800000,-579],[1759363200000,-924],[1759449600000,-1302],[1759795200000,-2150],[1759881600000,-1725],[1759968000000,-2124],[1760313600000,-1323],[1760400000000,-976],[1760486400000,0],[1760572800000,-1802],[1760659200000,-2204],[1760918400000,-1608],[1761004800000,-1464],[1761091200000,-1312],[1761177600000,-1280],[1761523200000,-1276],[1761609600000,-1130],[1761696000000,-1354],[1761782400000,-1334],[1761868800000,-1204],[1762128000000,-1008],[1762214400000,-844],[1762300800000,-728],[1762387200000,-630],[1762473600000,-514],[1762732800000,-380],[1762819200000,-222],[1762905600000,-217],[1762992000000,-122],[1763078400000,-78],[1763337600000,-19],[1763424000000,-39],[1763510400000,-1050],[1763596800000,-3155],[1763683200000,-4415],[1763942400000,-3459],[1764028800000,-2730],[1764115200000,-2381],[1764201600000,-2225],[1764288000000,-2255],[1764547200000,-2043],[1764633600000,-1794],[1764720000000,-1805],[1764806400000,-1581],[1764892800000,-1674],[1765152000000,-2001],[1765238400000,-1850],[1765324800000,-2149],[1765411200000,-1612],[1765497600000,-1843],[1765756800000,-1322],[1765843200000,-931],[1765929600000,0],[1766016000000,0],[1766102400000,-818],[1766361600000,-1002],[1766448000000,-869],[1766534400000,-830],[1766707200000,-896],[1766966400000,-1155],[1767052800000,-1693],[1767139200000,-1773],[1767312000000,-2194],[1767571200000,-3580],[1767657600000,-4209],[1767744000000,-4026],[1767830400000,-3881],[1767916800000,-3765],[1768176000000,-4041],[1768262400000,-5216],[1768348800000,-5140],[1768435200000,-5113],[1768521600000,-5473],[1768780800000,-5772],[1768867200000,-5755],[1768953600000,0],[1769040000000,-2559],[1769126400000,-2257],[1769385600000,-2031],[1769472000000,-2062],[1769558400000,-2438],[1769644800000,-2430],[1769731200000,-2439],[1769990400000,-4110],[1770076800000,-3107],[1770163200000,-3442],[1770249600000,-3427],[1770336000000,-3452],[1770595200000,-2638],[1770681600000,-3988],[1770768000000,-5166],[1771804800000,0],[1771891200000,-2117],[1771977600000,-4264],[1772064000000,-3568],[1772409600000,-1575],[1772496000000,-1390],[1772582400000,-8083],[1772668800000,-4530],[1772755200000,-3969],[1773014400000,-9643],[1773100800000,-5335],[1773187200000,-3518],[1773273600000,-3190],[1773360000000,-3398],[1773619200000,-1864],[1773705600000,-2202],[1773792000000,-448],[1773878400000,-3081],[1773964800000,-2848],[1774224000000,-4823],[1774310400000,-4189],[1774396800000,-2964],[1774483200000,-3255],[1774569600000,-3342],[1774828800000,-5079],[1774915200000,-5437],[1775001600000,-4014],[1775088000000,-4355],[1775520000000,-26591],[1775606400000,-53559],[1775692800000,-50778],[1775779200000,-61552],[1776038400000,-59463],[1776124800000,-79739],[1776211200000,-50647],[1776297600000,-69315],[1776384000000,-60801],[1776643200000,-63521],[1776729600000,-75401],[1776816000000,-77621],[1776902400000,-75591],[1776988800000,-98390],[1777248000000,-110551],[1777334400000,-106681],[1777420800000,-101916],[1777507200000,-99333],[1777852800000,-130218],[1777939200000,-132577],[1778025600000,-141581],[1778112000000,-158747],[1778198400000,-149892],[1778457600000,-149193],[1778544000000,-144514],[1778630400000,-138708],[1778716800000,-142120],[1778803200000,-129278],[1779062400000,-124301],[1779148800000,-113104],[1779235200000,-1766],[1779321600000,-28236],[1779408000000,-37759],[1779667200000,-59779],[1779753600000,-59712],[1779840000000,-74514],[1779926400000,-61451],[1780012800000,-83476],[1780272000000,-96039],[1780358400000,-96944],[1780444800000,-110346],[1780531200000,-99460],[1780617600000,-78441],[1780876800000,-58263],[1780963200000,-122625],[1781049600000,-65210],[1781136000000,-114204],[1781222400000,-141536],[1781481600000,-221301],[1781568000000,-213524],[1781654400000,-11609],[1781740800000,-101022],[1782086400000,-160169],[1782172800000,-108660],[1782259200000,-99579],[1782345600000,-102524],[1782432000000,-74072],[1782691200000,-97152],[1782777600000,-158393],[1782864000000,-137227],[1782950400000,-110768],[1783036800000,-103606],[1783296000000,-96403],[1783382400000,-44267],[1783468800000,-78001],[1783555200000,-86432],[1783900800000,-76674],[1783987200000,-85304],[1784073600000,-75233],[1784160000000,-104106],[1784246400000,-79744],[1784505600000,-67013],[1784592000000,-156086],[1784678400000,-111054],[1784764800000,-164668],[1784851200000,-119751],[1785110400000,-153855],[1785196800000,-69469],[1785283200000,-184293],[1785369600000,-178324],[1785456000000,-307539],[1785715200000,-298592],[1785801600000,-313794],[1785888000000,-224197],[1785974400000,-213328],[1786060800000,-222990],[1786320000000,-290311],[1786406400000,-270854],[1786492800000,-242167],[1786579200000,-315837],[1786665600000,-141851],[1786924800000,-209632],[1787011200000,-133189],[1787097600000,-133636],[1787184000000,-223233],[1787270400000,-212391],[1787529600000,-193412],[1787616000000,-233783],[1787702400000,-327824],[1787788800000,-343602],[1787875200000,-220985],[1788134400000,-206977],[1788220800000,-416840],[1788307200000,-200897],[1788393600000,-134825],[1788480000000,-286031],[1788739200000,-431993],[1788825600000,-349309],[1788912000000,-312181],[1788998400000,-274959],[1789084800000,-273424],[1789344000000,-226775],[1789430400000,-208258],[1789516800000,-315380],[1789603200000,-423632],[1789689600000,-479628],[1789948800000,-651845],[1790035200000,-710057],[1790121600000,-508789],[1790208000000,-505187],[1790640000000,-234864],[1790726400000,-311746],[1790812800000,-571932],[1790899200000,-420564],[1791158400000,-911615],[1791244800000,-983310],[1791331200000,-607642],[1791417600000,-497770],[1791763200000,-531094],[1791849600000,-432001],[1791936000000,-246352],[1792022400000,-555979],[1792108800000,-671862],[1792368000000,-752204],[1792454400000,-642088],[1792540800000,-782454]]';
+            tradeThreeData = '[[1758067200000,0],[1758153600000,-100],[1758240000000,0],[1758499200000,0],[1758585600000,0],[1758672000000,0],[1758758400000,0],[1758844800000,0],[1759190400000,0],[1759276800000,0],[1759363200000,0],[1759449600000,0],[1759795200000,0],[1759881600000,0],[1759968000000,0],[1760313600000,0],[1760400000000,0],[1760486400000,0],[1760572800000,-120],[1760659200000,0],[1760918400000,0],[1761004800000,0],[1761091200000,0],[1761177600000,0],[1761523200000,0],[1761609600000,0],[1761696000000,0],[1761782400000,0],[1761868800000,0],[1762128000000,0],[1762214400000,0],[1762300800000,0],[1762387200000,0],[1762473600000,0],[1762732800000,0],[1762819200000,0],[1762905600000,0],[1762992000000,0],[1763078400000,0],[1763337600000,0],[1763424000000,0],[1763510400000,-250],[1763596800000,-100],[1763683200000,-30],[1763942400000,0],[1764028800000,0],[1764115200000,-20],[1764201600000,0],[1764288000000,0],[1764547200000,0],[1764633600000,0],[1764720000000,0],[1764806400000,0],[1764892800000,0],[1765152000000,0],[1765238400000,0],[1765324800000,0],[1765411200000,0],[1765497600000,0],[1765756800000,-100],[1765843200000,0],[1765929600000,0],[1766016000000,0],[1766102400000,-150],[1766361600000,-40],[1766448000000,0],[1766534400000,0],[1766707200000,0],[1766966400000,0],[1767052800000,-50],[1767139200000,0],[1767312000000,0],[1767571200000,0],[1767657600000,0],[1767744000000,0],[1767830400000,0],[1767916800000,0],[1768176000000,0],[1768262400000,50],[1768348800000,0],[1768435200000,0],[1768521600000,0],[1768780800000,0],[1768867200000,0],[1768953600000,0],[1769040000000,-205],[1769126400000,0],[1769385600000,0],[1769472000000,0],[1769558400000,0],[1769644800000,-20],[1769731200000,0],[1769990400000,-50],[1770076800000,-47],[1770163200000,0],[1770249600000,0],[1770336000000,0],[1770595200000,-76],[1770681600000,0],[1770768000000,-66],[1771804800000,0],[1771891200000,-165],[1771977600000,-30],[1772064000000,0],[1772409600000,0],[1772496000000,-60],[1772582400000,-242],[1772668800000,-60],[1772755200000,12],[1773014400000,-55],[1773100800000,-33],[1773187200000,50],[1773273600000,0],[1773360000000,-70],[1773619200000,50],[1773705600000,-78],[1773792000000,-70],[1773878400000,-120],[1773964800000,0],[1774224000000,0],[1774310400000,-28],[1774396800000,-8],[1774483200000,0],[1774569600000,0],[1774828800000,-80],[1774915200000,0],[1775001600000,-10],[1775088000000,0],[1775520000000,-370],[1775606400000,-120],[1775692800000,0],[1775779200000,40],[1776038400000,0],[1776124800000,0],[1776211200000,0],[1776297600000,-180],[1776384000000,0],[1776643200000,-10],[1776729600000,-10],[1776816000000,0],[1776902400000,-86],[1776988800000,-1],[1777248000000,-2],[1777334400000,0],[1777420800000,-10],[1777507200000,0],[1777852800000,0],[1777939200000,-114],[1778025600000,46],[1778112000000,0],[1778198400000,-60],[1778457600000,0],[1778544000000,0],[1778630400000,0],[1778716800000,0],[1778803200000,0],[1779062400000,0],[1779148800000,-100],[1779235200000,-6],[1779321600000,-340],[1779408000000,0],[1779667200000,-125],[1779753600000,-120],[1779840000000,-1],[1779926400000,-100],[1780012800000,0],[1780272000000,0],[1780358400000,-85],[1780444800000,-11],[1780531200000,0],[1780617600000,-1],[1780876800000,-300],[1780963200000,-717],[1781049600000,0],[1781136000000,-760],[1781222400000,-300],[1781481600000,-120],[1781568000000,100],[1781654400000,-80],[1781740800000,-1240],[1782086400000,-202],[1782172800000,0],[1782259200000,-420],[1782345600000,-50],[1782432000000,-670],[1782691200000,-79],[1782777600000,0],[1782864000000,-208],[1782950400000,-150],[1783036800000,-900],[1783296000000,-95],[1783382400000,-100],[1783468800000,-680],[1783555200000,-147],[1783900800000,-430],[1783987200000,-68],[1784073600000,-965],[1784160000000,-700],[1784246400000,-664],[1784505600000,-1],[1784592000000,-158],[1784678400000,-220],[1784764800000,-630],[1784851200000,-1190],[1785110400000,-290],[1785196800000,461],[1785283200000,-1537],[1785369600000,-290],[1785456000000,-1365],[1785715200000,-157],[1785801600000,0],[1785888000000,-1463],[1785974400000,-341],[1786060800000,-1600],[1786320000000,-202],[1786406400000,249],[1786492800000,-1132],[1786579200000,-295],[1786665600000,-550],[1786924800000,-900],[1787011200000,-200],[1787097600000,-1800],[1787184000000,-740],[1787270400000,-1940],[1787529600000,-620],[1787616000000,-290],[1787702400000,-2230],[1787788800000,-251],[1787875200000,-1960],[1788134400000,-782],[1788220800000,-41],[1788307200000,-2904],[1788393600000,0],[1788480000000,-2290],[1788739200000,-297],[1788825600000,-1],[1788912000000,-2980],[1788998400000,-514],[1789084800000,-3100],[1789344000000,-820],[1789430400000,-540],[1789516800000,-3710],[1789603200000,-887],[1789689600000,-4140],[1789948800000,-42],[1790035200000,-3],[1790121600000,-3350],[1790208000000,-650],[1790640000000,-4500],[1790726400000,-2733],[1790812800000,-2439],[1790899200000,-3100],[1791158400000,-2150],[1791244800000,-180],[1791331200000,-4779],[1791417600000,-1160],[1791763200000,-5030],[1791849600000,-230],[1791936000000,-2540],[1792022400000,-5062],[1792108800000,-8140],[1792368000000,-3060],[1792454400000,-1697],[1792540800000,-9678]]';
+        } else if (type == 'dealer') {
+            threeTitle = '自營商';
+            oiThreeData = '[[1758067200000,4836],[1758153600000,-12500],[1758240000000,6058],[1758499200000,-1581],[1758585600000,6108],[1758672000000,-1962],[1758758400000,-6100],[1758844800000,-4569],[1759190400000,-4878],[1759276800000,2192],[1759363200000,-6881],[1759449600000,-1445],[1759795200000,3927],[1759881600000,-8040],[1759968000000,-9218],[1760313600000,-13940],[1760400000000,12415],[1760486400000,-3537],[1760572800000,-9488],[1760659200000,-5853],[1760918400000,-15653],[1761004800000,-887],[1761091200000,-9861],[1761177600000,-5212],[1761523200000,-6548],[1761609600000,-9531],[1761696000000,-4949],[1761782400000,-1766],[1761868800000,-6158],[1762128000000,-18689],[1762214400000,-13043],[1762300800000,-15792],[1762387200000,-7800],[1762473600000,-10509],[1762732800000,-6476],[1762819200000,-13547],[1762905600000,-8831],[1762992000000,-24460],[1763078400000,-15595],[1763337600000,-14155],[1763424000000,-35283],[1763510400000,-15388],[1763596800000,-215],[1763683200000,-6927],[1763942400000,-5498],[1764028800000,3026],[1764115200000,-5734],[1764201600000,1939],[1764288000000,-2328],[1764547200000,-17033],[1764633600000,-16080],[1764720000000,-19988],[1764806400000,-20675],[1764892800000,-11225],[1765152000000,-9139],[1765238400000,-15016],[1765324800000,-5880],[1765411200000,-14183],[1765497600000,-7497],[1765756800000,-11781],[1765843200000,-7844],[1765929600000,-15750],[1766016000000,-7029],[1766102400000,-5127],[1766361600000,-4473],[1766448000000,-4365],[1766534400000,-8636],[1766707200000,-8359],[1766966400000,-5821],[1767052800000,-12448],[1767139200000,-9092],[1767312000000,-6939],[1767571200000,-4925],[1767657600000,-13338],[1767744000000,-14434],[1767830400000,-13665],[1767916800000,-13767],[1768176000000,-13657],[1768262400000,-17967],[1768348800000,-20195],[1768435200000,-11718],[1768521600000,-18105],[1768780800000,-11383],[1768867200000,-12061],[1768953600000,-20869],[1769040000000,-16518],[1769126400000,-23436],[1769385600000,-20203],[1769472000000,-14936],[1769558400000,-14004],[1769644800000,-19706],[1769731200000,-13374],[1769990400000,-20484],[1770076800000,-14542],[1770163200000,-19447],[1770249600000,-29188],[1770336000000,-18939],[1770595200000,-22338],[1770681600000,-9855],[1770768000000,7330],[1771804800000,1551],[1771891200000,-7585],[1771977600000,-2991],[1772064000000,543],[1772409600000,1250],[1772496000000,-6381],[1772582400000,-13887],[1772668800000,-10888],[1772755200000,-8085],[1773014400000,-10247],[1773100800000,138],[1773187200000,-1116],[1773273600000,-5401],[1773360000000,-2023],[1773619200000,-4172],[1773705600000,4815],[1773792000000,-3536],[1773878400000,-11133],[1773964800000,-1399],[1774224000000,-5762],[1774310400000,-4568],[1774396800000,-4444],[1774483200000,-2570],[1774569600000,-4292],[1774828800000,-5782],[1774915200000,-11128],[1775001600000,3212],[1775088000000,-1885],[1775520000000,1161],[1775606400000,4472],[1775692800000,911],[1775779200000,419],[1776038400000,988],[1776124800000,14762],[1776211200000,-4049],[1776297600000,-4523],[1776384000000,-2409],[1776643200000,-3438],[1776729600000,1251],[1776816000000,-2272],[1776902400000,-3142],[1776988800000,-3662],[1777248000000,2503],[1777334400000,5761],[1777420800000,-9329],[1777507200000,-6520],[1777852800000,-4184],[1777939200000,-6546],[1778025600000,-7730],[1778112000000,-4288],[1778198400000,-3545],[1778457600000,-2466],[1778544000000,1083],[1778630400000,2489],[1778716800000,3793],[1778803200000,3540],[1779062400000,558],[1779148800000,-499],[1779235200000,-1149],[1779321600000,-467],[1779408000000,-1394],[1779667200000,-373],[1779753600000,1510],[1779840000000,-4023],[1779926400000,-11283],[1780012800000,-7226],[1780272000000,-1361],[1780358400000,470],[1780444800000,-3940],[1780531200000,-10178],[1780617600000,-6111],[1780876800000,-7706],[1780963200000,8448],[1781049600000,4096],[1781136000000,2750],[1781222400000,9621],[1781481600000,17087],[1781568000000,31552],[1781654400000,480],[1781740800000,7115],[1782086400000,2984],[1782172800000,2432],[1782259200000,-6623],[1782345600000,1160],[1782432000000,-4193],[1782691200000,-2693],[1782777600000,-3165],[1782864000000,-1633],[1782950400000,-6714],[1783036800000,-4204],[1783296000000,-3430],[1783382400000,-102],[1783468800000,-2657],[1783555200000,1155],[1783900800000,6730],[1783987200000,5353],[1784073600000,5370],[1784160000000,333],[1784246400000,-7322],[1784505600000,-6051],[1784592000000,2185],[1784678400000,93],[1784764800000,545],[1784851200000,690],[1785110400000,-3950],[1785196800000,-11057],[1785283200000,-8131],[1785369600000,-606],[1785456000000,-288],[1785715200000,2353],[1785801600000,6453],[1785888000000,-1773],[1785974400000,-4778],[1786060800000,-4107],[1786320000000,-1829],[1786406400000,630],[1786492800000,-2602],[1786579200000,-4711],[1786665600000,-649],[1786924800000,3618],[1787011200000,1059],[1787097600000,5434],[1787184000000,888],[1787270400000,2903],[1787529600000,2637],[1787616000000,-252],[1787702400000,4335],[1787788800000,2522],[1787875200000,5950],[1788134400000,5186],[1788220800000,11953],[1788307200000,7425],[1788393600000,11433],[1788480000000,7176],[1788739200000,8762],[1788825600000,4861],[1788912000000,9843],[1788998400000,7897],[1789084800000,11173],[1789344000000,15493],[1789430400000,17974],[1789516800000,8055],[1789603200000,9094],[1789689600000,5689],[1789948800000,6540],[1790035200000,5159],[1790121600000,7083],[1790208000000,6725],[1790640000000,6347],[1790726400000,-323],[1790812800000,-2470],[1790899200000,63],[1791158400000,8181],[1791244800000,7098],[1791331200000,9434],[1791417600000,7212],[1791763200000,3810],[1791849600000,9384],[1791936000000,10767],[1792022400000,11204],[1792108800000,19298],[1792368000000,22744],[1792454400000,29773],[1792540800000,10685]]';
+            oiMoney = '[[1758067200000,109925],[1758153600000,65480],[1758240000000,68316],[1758499200000,79014],[1758585600000,71412],[1758672000000,-69239],[1758758400000,-74170],[1758844800000,-37756],[1759190400000,-23298],[1759276800000,-41421],[1759363200000,-90337],[1759449600000,-99671],[1759795200000,-214607],[1759881600000,-290690],[1759968000000,-314614],[1760313600000,-326350],[1760400000000,-190882],[1760486400000,81103],[1760572800000,-84367],[1760659200000,-37378],[1760918400000,-117325],[1761004800000,-68844],[1761091200000,-163831],[1761177600000,-156174],[1761523200000,-249722],[1761609600000,-265745],[1761696000000,-295286],[1761782400000,-297381],[1761868800000,-298390],[1762128000000,-320287],[1762214400000,-261305],[1762300800000,-314125],[1762387200000,-228485],[1762473600000,-234903],[1762732800000,-192126],[1762819200000,-185416],[1762905600000,-149253],[1762992000000,-198355],[1763078400000,-151977],[1763337600000,-81163],[1763424000000,-228752],[1763510400000,116035],[1763596800000,262711],[1763683200000,39104],[1763942400000,73752],[1764028800000,136139],[1764115200000,129866],[1764201600000,177440],[1764288000000,145094],[1764547200000,115706],[1764633600000,120277],[1764720000000,95181],[1764806400000,92089],[1764892800000,96148],[1765152000000,47708],[1765238400000,-7583],[1765324800000,49930],[1765411200000,37840],[1765497600000,73460],[1765756800000,13288],[1765843200000,-96857],[1765929600000,-134412],[1766016000000,-127158],[1766102400000,-33593],[1766361600000,-10649],[1766448000000,9209],[1766534400000,3812],[1766707200000,28610],[1766966400000,37853],[1767052800000,-16454],[1767139200000,30913],[1767312000000,30539],[1767571200000,57197],[1767657600000,-15187],[1767744000000,-48880],[1767830400000,-2663],[1767916800000,-44185],[1768176000000,-39187],[1768262400000,-88564],[1768348800000,-105668],[1768435200000,-119710],[1768521600000,-239358],[1768780800000,-259196],[1768867200000,-268023],[1768953600000,111784],[1769040000000,108735],[1769126400000,110142],[1769385600000,107695],[1769472000000,65477],[1769558400000,129122],[1769644800000,68685],[1769731200000,114197],[1769990400000,72982],[1770076800000,87250],[1770163200000,66818],[1770249600000,-646],[1770336000000,38366],[1770595200000,91601],[1770681600000,222806],[1770768000000,248261],[1771804800000,102321],[1771891200000,-161378],[1771977600000,-207144],[1772064000000,-187866],[1772409600000,-198028],[1772496000000,-73877],[1772582400000,-198333],[1772668800000,-67373],[1772755200000,-20521],[1773014400000,-203031],[1773100800000,16665],[1773187200000,29396],[1773273600000,28071],[1773360000000,54151],[1773619200000,-50505],[1773705600000,-30937],[1773792000000,-85235],[1773878400000,-159669],[1773964800000,-74230],[1774224000000,-57722],[1774310400000,-83341],[1774396800000,-122071],[1774483200000,-66290],[1774569600000,-109677],[1774828800000,-43835],[1774915200000,-34341],[1775001600000,66818],[1775088000000,21838],[1775520000000,-33129],[1775606400000,99452],[1775692800000,44593],[1775779200000,98657],[1776038400000,25572],[1776124800000,241561],[1776211200000,-67141],[1776297600000,-54191],[1776384000000,-75444],[1776643200000,-111078],[1776729600000,-98306],[1776816000000,-80770],[1776902400000,-130188],[1776988800000,-121886],[1777248000000,-89827],[1777334400000,-27403],[1777420800000,-129953],[1777507200000,-93708],[1777852800000,-125719],[1777939200000,-172818],[1778025600000,-172706],[1778112000000,-107054],[1778198400000,-93137],[1778457600000,-111668],[1778544000000,-26761],[1778630400000,-61636],[1778716800000,-53727],[1778803200000,24893],[1779062400000,-84424],[1779148800000,-106150],[1779235200000,-342445],[1779321600000,-538165],[1779408000000,-701429],[1779667200000,-862346],[1779753600000,-836581],[1779840000000,-788746],[1779926400000,-816301],[1780012800000,-896255],[1780272000000,-933773],[1780358400000,-1010197],[1780444800000,-987294],[1780531200000,-1029837],[1780617600000,-858328],[1780876800000,-917729],[1780963200000,-687144],[1781049600000,-477613],[1781136000000,-546366],[1781222400000,-479786],[1781481600000,-433853],[1781568000000,-434648],[1781654400000,66550],[1781740800000,-157678],[1782086400000,-299223],[1782172800000,-373262],[1782259200000,-325375],[1782345600000,-331248],[1782432000000,-141568],[1782691200000,-146671],[1782777600000,-236932],[1782864000000,-264330],[1782950400000,-301821],[1783036800000,-308499],[1783296000000,-200493],[1783382400000,-93916],[1783468800000,39803],[1783555200000,103684],[1783900800000,111021],[1783987200000,78220],[1784073600000,382607],[1784160000000,-64249],[1784246400000,-352653],[1784505600000,-433133],[1784592000000,-78245],[1784678400000,-45495],[1784764800000,-4340],[1784851200000,32758],[1785110400000,-23265],[1785196800000,-304445],[1785283200000,-445815],[1785369600000,-246785],[1785456000000,162917],[1785715200000,158601],[1785801600000,158282],[1785888000000,144100],[1785974400000,57918],[1786060800000,120414],[1786320000000,277092],[1786406400000,199588],[1786492800000,184093],[1786579200000,249026],[1786665600000,166983],[1786924800000,294392],[1787011200000,200006],[1787097600000,337277],[1787184000000,150871],[1787270400000,195247],[1787529600000,172357],[1787616000000,164212],[1787702400000,336741],[1787788800000,329414],[1787875200000,237161],[1788134400000,176927],[1788220800000,423074],[1788307200000,207915],[1788393600000,156464],[1788480000000,275646],[1788739200000,484009],[1788825600000,370851],[1788912000000,377912],[1788998400000,248032],[1789084800000,232313],[1789344000000,165399],[1789430400000,144679],[1789516800000,358917],[1789603200000,218720],[1789689600000,277765],[1789948800000,417145],[1790035200000,439757],[1790121600000,267142],[1790208000000,197811],[1790640000000,-26214],[1790726400000,32057],[1790812800000,182803],[1790899200000,94629],[1791158400000,521988],[1791244800000,507652],[1791331200000,290248],[1791417600000,145439],[1791763200000,133042],[1791849600000,-16632],[1791936000000,-127187],[1792022400000,41152],[1792108800000,250215],[1792368000000,226055],[1792454400000,275389],[1792540800000,639030]]';
+            tradeThreeData = '[[1758067200000,-17730],[1758153600000,-17336],[1758240000000,-1212],[1758499200000,-7639],[1758585600000,7689],[1758672000000,-15172],[1758758400000,-4138],[1758844800000,-28331],[1759190400000,-309],[1759276800000,18107],[1759363200000,-9073],[1759449600000,23242],[1759795200000,5372],[1759881600000,-12998],[1759968000000,-1178],[1760313600000,-12793],[1760400000000,26355],[1760486400000,-5527],[1760572800000,-5951],[1760659200000,-14064],[1760918400000,-9800],[1761004800000,14766],[1761091200000,-16704],[1761177600000,4649],[1761523200000,10386],[1761609600000,-2983],[1761696000000,26704],[1761782400000,3183],[1761868800000,-1719],[1762128000000,-12531],[1762214400000,5646],[1762300800000,-11580],[1762387200000,7992],[1762473600000,-27865],[1762732800000,4033],[1762819200000,-7071],[1762905600000,12368],[1762992000000,-15629],[1763078400000,-12311],[1763337600000,1440],[1763424000000,-21128],[1763510400000,-11311],[1763596800000,15173],[1763683200000,-43572],[1763942400000,1429],[1764028800000,8524],[1764115200000,8776],[1764201600000,7673],[1764288000000,12020],[1764547200000,-14705],[1764633600000,953],[1764720000000,-10664],[1764806400000,-687],[1764892800000,6490],[1765152000000,2086],[1765238400000,-5877],[1765324800000,18562],[1765411200000,-8303],[1765497600000,1780],[1765756800000,-4284],[1765843200000,3937],[1765929600000,-16338],[1766016000000,8721],[1766102400000,12814],[1766361600000,654],[1766448000000,108],[1766534400000,-4591],[1766707200000,3371],[1766966400000,2538],[1767052800000,-6627],[1767139200000,22941],[1767312000000,10687],[1767571200000,2014],[1767657600000,-8413],[1767744000000,3036],[1767830400000,769],[1767916800000,-8088],[1768176000000,110],[1768262400000,-4310],[1768348800000,-1040],[1768435200000,8477],[1768521600000,5965],[1768780800000,6722],[1768867200000,-678],[1768953600000,-30434],[1769040000000,4351],[1769126400000,-1862],[1769385600000,3233],[1769472000000,5267],[1769558400000,8407],[1769644800000,-5702],[1769731200000,-6961],[1769990400000,-7110],[1770076800000,5942],[1770163200000,2207],[1770249600000,-9741],[1770336000000,3265],[1770595200000,-3399],[1770681600000,12483],[1770768000000,29481],[1771804800000,-6136],[1771891200000,-9136],[1771977600000,2885],[1772064000000,3534],[1772409600000,1056],[1772496000000,-7631],[1772582400000,-45782],[1772668800000,2999],[1772755200000,-73],[1773014400000,-2162],[1773100800000,10385],[1773187200000,40608],[1773273600000,-4285],[1773360000000,2617],[1773619200000,-2149],[1773705600000,8987],[1773792000000,-419],[1773878400000,-7597],[1773964800000,-2401],[1774224000000,-4363],[1774310400000,1194],[1774396800000,9647],[1774483200000,1874],[1774569600000,-280],[1774828800000,-1490],[1774915200000,-5346],[1775001600000,21383],[1775088000000,-5097],[1775520000000,-48],[1775606400000,23040],[1775692800000,-3561],[1775779200000,6232],[1776038400000,569],[1776124800000,13774],[1776211200000,7179],[1776297600000,-474],[1776384000000,-12445],[1776643200000,-1029],[1776729600000,4689],[1776816000000,2536],[1776902400000,-870],[1776988800000,16028],[1777248000000,6165],[1777334400000,3258],[1777420800000,-18800],[1777507200000,2809],[1777852800000,18149],[1777939200000,-2362],[1778025600000,-674],[1778112000000,3442],[1778198400000,-8995],[1778457600000,1079],[1778544000000,3549],[1778630400000,-1483],[1778716800000,1304],[1778803200000,-25478],[1779062400000,-2982],[1779148800000,-1057],[1779235200000,-7699],[1779321600000,682],[1779408000000,17709],[1779667200000,1021],[1779753600000,1883],[1779840000000,6621],[1779926400000,-7260],[1780012800000,22438],[1780272000000,5865],[1780358400000,1831],[1780444800000,17170],[1780531200000,-6238],[1780617600000,-10940],[1780876800000,-1595],[1780963200000,16154],[1781049600000,-3012],[1781136000000,-1346],[1781222400000,17141],[1781481600000,7466],[1781568000000,14465],[1781654400000,1834],[1781740800000,6635],[1782086400000,18654],[1782172800000,-552],[1782259200000,-10660],[1782345600000,7783],[1782432000000,-11143],[1782691200000,1500],[1782777600000,-472],[1782864000000,11006],[1782950400000,-5081],[1783036800000,13462],[1783296000000,2200],[1783382400000,3328],[1783468800000,-16351],[1783555200000,3812],[1783900800000,2516],[1783987200000,-1377],[1784073600000,11827],[1784160000000,-5037],[1784246400000,-21064],[1784505600000,1271],[1784592000000,8236],[1784678400000,15084],[1784764800000,452],[1784851200000,-10576],[1785110400000,-4640],[1785196800000,-7107],[1785283200000,-20209],[1785369600000,7525],[1785456000000,9196],[1785715200000,2641],[1785801600000,4100],[1785888000000,10853],[1785974400000,-3005],[1786060800000,-802],[1786320000000,2278],[1786406400000,2459],[1786492800000,7335],[1786579200000,-2109],[1786665600000,278],[1786924800000,4267],[1787011200000,-2559],[1787097600000,5850],[1787184000000,-4546],[1787270400000,6621],[1787529600000,-266],[1787616000000,-2889],[1787702400000,11984],[1787788800000,-1813],[1787875200000,343],[1788134400000,-764],[1788220800000,6767],[1788307200000,-10746],[1788393600000,4008],[1788480000000,3536],[1788739200000,1586],[1788825600000,-3901],[1788912000000,10214],[1788998400000,-1946],[1789084800000,3890],[1789344000000,4320],[1789430400000,2481],[1789516800000,8308],[1789603200000,1039],[1789689600000,11917],[1789948800000,851],[1790035200000,-1381],[1790121600000,4930],[1790208000000,-358],[1790640000000,-5904],[1790726400000,2035],[1790812800000,-2147],[1790899200000,-5874],[1791158400000,8118],[1791244800000,-1083],[1791331200000,9205],[1791417600000,-2222],[1791763200000,-3719],[1791849600000,5574],[1791936000000,10350],[1792022400000,437],[1792108800000,10971],[1792368000000,3446],[1792454400000,7029],[1792540800000,6668]]';
+            left = 10;
+        } else {
+            threeTitle = '總計';
+            oiThreeData = '[[1758067200000,5029],[1758153600000,-8876],[1758240000000,11320],[1758499200000,6311],[1758585600000,14697],[1758672000000,1199],[1758758400000,-3183],[1758844800000,-1297],[1759190400000,448],[1759276800000,3509],[1759363200000,-3962],[1759449600000,3836],[1759795200000,10158],[1759881600000,-3895],[1759968000000,-4376],[1760313600000,-9320],[1760400000000,16470],[1760486400000,-1395],[1760572800000,-6793],[1760659200000,-2237],[1760918400000,-11948],[1761004800000,3605],[1761091200000,-6509],[1761177600000,581],[1761523200000,-1213],[1761609600000,-4022],[1761696000000,1434],[1761782400000,3720],[1761868800000,484],[1762128000000,-12040],[1762214400000,-6579],[1762300800000,-10245],[1762387200000,-30],[1762473600000,-2987],[1762732800000,2216],[1762819200000,-4386],[1762905600000,928],[1762992000000,-14772],[1763078400000,-7689],[1763337600000,-3497],[1763424000000,-28478],[1763510400000,-16872],[1763596800000,-581],[1763683200000,-7701],[1763942400000,-5235],[1764028800000,5191],[1764115200000,-3883],[1764201600000,5556],[1764288000000,1592],[1764547200000,-14249],[1764633600000,-12724],[1764720000000,-17925],[1764806400000,-17853],[1764892800000,-8167],[1765152000000,-5055],[1765238400000,-12169],[1765324800000,-3821],[1765411200000,-12159],[1765497600000,-5374],[1765756800000,-8886],[1765843200000,-5782],[1765929600000,-11833],[1766016000000,-4609],[1766102400000,-452],[1766361600000,2726],[1766448000000,3270],[1766534400000,-3922],[1766707200000,-2828],[1766966400000,1200],[1767052800000,-5827],[1767139200000,-4577],[1767312000000,-1367],[1767571200000,1485],[1767657600000,-6375],[1767744000000,-8721],[1767830400000,-8411],[1767916800000,-7196],[1768176000000,-5021],[1768262400000,-9077],[1768348800000,-13010],[1768435200000,-4339],[1768521600000,-8412],[1768780800000,976],[1768867200000,-2052],[1768953600000,-26091],[1769040000000,-25032],[1769126400000,-32233],[1769385600000,-31807],[1769472000000,-25782],[1769558400000,-27296],[1769644800000,-35555],[1769731200000,-26812],[1769990400000,-31066],[1770076800000,-24024],[1770163200000,-29553],[1770249600000,-40653],[1770336000000,-28347],[1770595200000,-30380],[1770681600000,-14815],[1770768000000,-1887],[1771804800000,918],[1771891200000,-8828],[1771977600000,-5607],[1772064000000,-3693],[1772409600000,-3264],[1772496000000,-14092],[1772582400000,-22214],[1772668800000,-19123],[1772755200000,-15635],[1773014400000,-20293],[1773100800000,-16429],[1773187200000,-10427],[1773273600000,-16071],[1773360000000,-12575],[1773619200000,-14823],[1773705600000,-4532],[1773792000000,-8919],[1773878400000,-17166],[1773964800000,-8666],[1774224000000,-13148],[1774310400000,-10588],[1774396800000,-9630],[1774483200000,-6865],[1774569600000,-9455],[1774828800000,-12145],[1774915200000,-17927],[1775001600000,-2834],[1775088000000,-8055],[1775520000000,-4203],[1775606400000,558],[1775692800000,-2916],[1775779200000,-4101],[1776038400000,-5076],[1776124800000,4918],[1776211200000,-1859],[1776297600000,-3238],[1776384000000,-1942],[1776643200000,-3572],[1776729600000,2195],[1776816000000,-3061],[1776902400000,-3250],[1776988800000,-2398],[1777248000000,3210],[1777334400000,5273],[1777420800000,-10138],[1777507200000,-7443],[1777852800000,-3291],[1777939200000,-6904],[1778025600000,-8692],[1778112000000,-5693],[1778198400000,-5882],[1778457600000,-3835],[1778544000000,-3304],[1778630400000,-1698],[1778716800000,-3003],[1778803200000,-2265],[1779062400000,-3929],[1779148800000,-5826],[1779235200000,-3532],[1779321600000,-2291],[1779408000000,-3749],[1779667200000,-3070],[1779753600000,-2820],[1779840000000,-7435],[1779926400000,-16661],[1780012800000,-10396],[1780272000000,-5081],[1780358400000,-3968],[1780444800000,-8812],[1780531200000,-16568],[1780617600000,-10699],[1780876800000,-12582],[1780963200000,2304],[1781049600000,-360],[1781136000000,-1863],[1781222400000,4232],[1781481600000,5764],[1781568000000,17451],[1781654400000,-2626],[1781740800000,230],[1782086400000,-3320],[1782172800000,-4760],[1782259200000,-12994],[1782345600000,-5405],[1782432000000,-11522],[1782691200000,-8778],[1782777600000,-9392],[1782864000000,-8437],[1782950400000,-14627],[1783036800000,-12590],[1783296000000,-12678],[1783382400000,-11437],[1783468800000,-10666],[1783555200000,-10299],[1783900800000,-3553],[1783987200000,-7322],[1784073600000,-718],[1784160000000,-8702],[1784246400000,-13717],[1784505600000,-11909],[1784592000000,-5772],[1784678400000,-3717],[1784764800000,-4680],[1784851200000,-3785],[1785110400000,-9610],[1785196800000,-16737],[1785283200000,-14108],[1785369600000,-6483],[1785456000000,-5047],[1785715200000,-4421],[1785801600000,-2998],[1785888000000,-4042],[1785974400000,-8828],[1786060800000,-6978],[1786320000000,-6175],[1786406400000,-4517],[1786492800000,-2555],[1786579200000,-4749],[1786665600000,-2008],[1786924800000,-1364],[1787011200000,-5021],[1787097600000,197],[1787184000000,-4340],[1787270400000,-3397],[1787529600000,-5072],[1787616000000,-8137],[1787702400000,-2822],[1787788800000,-5542],[1787875200000,-2119],[1788134400000,-3810],[1788220800000,2367],[1788307200000,-896],[1788393600000,3525],[1788480000000,115],[1788739200000,1899],[1788825600000,-5779],[1788912000000,2153],[1788998400000,-1093],[1789084800000,1687],[1789344000000,6683],[1789430400000,8474],[1789516800000,-919],[1789603200000,-2044],[1789689600000,-4398],[1789948800000,-3983],[1790035200000,-8465],[1790121600000,-1731],[1790208000000,-3471],[1790640000000,-2933],[1790726400000,-7670],[1790812800000,-12359],[1790899200000,-7356],[1791158400000,-68],[1791244800000,-2160],[1791331200000,367],[1791417600000,-3720],[1791763200000,-5850],[1791849600000,-1093],[1791936000000,4487],[1792022400000,-4121],[1792108800000,2005],[1792368000000,3007],[1792454400000,6639],[1792540800000,-3640]]';
+            oiMoney = '[[1758067200000,140733],[1758153600000,140420],[1758240000000,166465],[1758499200000,216600],[1758585600000,283233],[1758672000000,125617],[1758758400000,104041],[1758844800000,55084],[1759190400000,117526],[1759276800000,111451],[1759363200000,166516],[1759449600000,240646],[1759795200000,280861],[1759881600000,154905],[1759968000000,208998],[1760313600000,40491],[1760400000000,133165],[1760486400000,294760],[1760572800000,220451],[1760659200000,142321],[1760918400000,165628],[1761004800000,212706],[1761091200000,110858],[1761177600000,104799],[1761523200000,113392],[1761609600000,73696],[1761696000000,153133],[1761782400000,121347],[1761868800000,117815],[1762128000000,61290],[1762214400000,101388],[1762300800000,-26857],[1762387200000,113735],[1762473600000,51177],[1762732800000,126913],[1762819200000,114139],[1762905600000,171930],[1762992000000,96155],[1763078400000,55894],[1763337600000,147195],[1763424000000,-24611],[1763510400000,97326],[1763596800000,265343],[1763683200000,23874],[1763942400000,90674],[1764028800000,157252],[1764115200000,206486],[1764201600000,272643],[1764288000000,273375],[1764547200000,203937],[1764633600000,235286],[1764720000000,210470],[1764806400000,202772],[1764892800000,240689],[1765152000000,221304],[1765238400000,152261],[1765324800000,238911],[1765411200000,207969],[1765497600000,257816],[1765756800000,197294],[1765843200000,106514],[1765929600000,-74239],[1766016000000,-87084],[1766102400000,11958],[1766361600000,42680],[1766448000000,47380],[1766534400000,65101],[1766707200000,97064],[1766966400000,124563],[1767052800000,57174],[1767139200000,125292],[1767312000000,194535],[1767571200000,359680],[1767657600000,330930],[1767744000000,329621],[1767830400000,352550],[1767916800000,315175],[1768176000000,359423],[1768262400000,349752],[1768348800000,370279],[1768435200000,371989],[1768521600000,405951],[1768780800000,445686],[1768867200000,397195],[1768953600000,209948],[1769040000000,218572],[1769126400000,243348],[1769385600000,247192],[1769472000000,225841],[1769558400000,216920],[1769644800000,122101],[1769731200000,159087],[1769990400000,76869],[1770076800000,224781],[1770163200000,227725],[1770249600000,136871],[1770336000000,190151],[1770595200000,282779],[1770681600000,441421],[1770768000000,389083],[1771804800000,434434],[1771891200000,226648],[1771977600000,199704],[1772064000000,211026],[1772409600000,159293],[1772496000000,160777],[1772582400000,-110438],[1772668800000,139542],[1772755200000,190894],[1773014400000,-350730],[1773100800000,75354],[1773187200000,253512],[1773273600000,202640],[1773360000000,219101],[1773619200000,213800],[1773705600000,297951],[1773792000000,15650],[1773878400000,-122068],[1773964800000,-58679],[1774224000000,-172051],[1774310400000,-140547],[1774396800000,-40528],[1774483200000,-17891],[1774569600000,-76905],[1774828800000,-78233],[1774915200000,-127728],[1775001600000,60302],[1775088000000,-11886],[1775520000000,61484],[1775606400000,190960],[1775692800000,155772],[1775779200000,177025],[1776038400000,148096],[1776124800000,200575],[1776211200000,183307],[1776297600000,106057],[1776384000000,84092],[1776643200000,25546],[1776729600000,23715],[1776816000000,20439],[1776902400000,-2668],[1776988800000,50824],[1777248000000,24626],[1777334400000,-1369],[1777420800000,-98258],[1777507200000,-53783],[1777852800000,-60449],[1777939200000,-164908],[1778025600000,-168239],[1778112000000,-142738],[1778198400000,-180394],[1778457600000,-203311],[1778544000000,-181974],[1778630400000,-186665],[1778716800000,-202275],[1778803200000,-180035],[1779062400000,-247821],[1779148800000,-284333],[1779235200000,92988],[1779321600000,-7461],[1779408000000,-112345],[1779667200000,-183278],[1779753600000,-241497],[1779840000000,-327853],[1779926400000,-522190],[1780012800000,-512580],[1780272000000,-518695],[1780358400000,-619083],[1780444800000,-551623],[1780531200000,-661789],[1780617600000,-529178],[1780876800000,-779348],[1780963200000,-434259],[1781049600000,-381991],[1781136000000,-480095],[1781222400000,-435393],[1781481600000,-429861],[1781568000000,-411746],[1781654400000,-262447],[1781740800000,-616630],[1782086400000,-857058],[1782172800000,-840656],[1782259200000,-775033],[1782345600000,-771118],[1782432000000,-557185],[1782691200000,-555859],[1782777600000,-744015],[1782864000000,-822345],[1782950400000,-822340],[1783036800000,-844695],[1783296000000,-732734],[1783382400000,-571556],[1783468800000,-429411],[1783555200000,-397633],[1783900800000,-334161],[1783987200000,-337820],[1784073600000,38961],[1784160000000,-406922],[1784246400000,-689649],[1784505600000,-746551],[1784592000000,-385020],[1784678400000,-322575],[1784764800000,-323976],[1784851200000,-241621],[1785110400000,-286752],[1785196800000,-553673],[1785283200000,-754792],[1785369600000,-572972],[1785456000000,-232881],[1785715200000,-232965],[1785801600000,-225822],[1785888000000,-149203],[1785974400000,-204822],[1786060800000,-180190],[1786320000000,-115526],[1786406400000,-169077],[1786492800000,-156661],[1786579200000,-157962],[1786665600000,-167699],[1786924800000,-162797],[1787011200000,-171458],[1787097600000,-26138],[1787184000000,-305450],[1787270400000,-272062],[1787529600000,-242272],[1787616000000,-319402],[1787702400000,-323728],[1787788800000,-339657],[1787875200000,-332543],[1788134400000,-313415],[1788220800000,-426822],[1788307200000,-323151],[1788393600000,-249535],[1788480000000,-362941],[1788739200000,-393204],[1788825600000,-414007],[1788912000000,-381123],[1788998400000,-425146],[1789084800000,-403541],[1789344000000,-320024],[1789430400000,-301176],[1789516800000,-169629],[1789603200000,-345567],[1789689600000,-387537],[1789948800000,-458980],[1790035200000,-505881],[1790121600000,-455850],[1790208000000,-512607],[1790640000000,-448451],[1790726400000,-484613],[1790812800000,-605243],[1790899200000,-543341],[1791158400000,-640563],[1791244800000,-739699],[1791331200000,-614368],[1791417600000,-624058],[1791763200000,-653284],[1791849600000,-660113],[1791936000000,-597904],[1792022400000,-772214],[1792108800000,-564483],[1792368000000,-672767],[1792454400000,-572611],[1792540800000,-334403]]';
+            tradeThreeData = '[[1758067200000,-23158],[1758153600000,-13905],[1758240000000,389],[1758499200000,-5009],[1758585600000,8386],[1758672000000,-20636],[1758758400000,-4382],[1758844800000,-28864],[1759190400000,1745],[1759276800000,13625],[1759363200000,-7471],[1759449600000,25478],[1759795200000,6322],[1759881600000,-10790],[1759968000000,-481],[1760313600000,-14240],[1760400000000,25790],[1760486400000,-1937],[1760572800000,-5398],[1760659200000,-14661],[1760918400000,-9711],[1761004800000,15553],[1761091200000,-15248],[1761177600000,7090],[1761523200000,10580],[1761609600000,-2809],[1761696000000,32854],[1761782400000,2286],[1761868800000,-77],[1762128000000,-12524],[1762214400000,5461],[1762300800000,-9955],[1762387200000,10215],[1762473600000,-29518],[1762732800000,5203],[1762819200000,-6602],[1762905600000,18023],[1762992000000,-15700],[1763078400000,-17444],[1763337600000,4192],[1763424000000,-24981],[1763510400000,-16915],[1763596800000,16291],[1763683200000,-42833],[1763942400000,2466],[1764028800000,10426],[1764115200000,10562],[1764201600000,9439],[1764288000000,14632],[1764547200000,-15841],[1764633600000,1525],[1764720000000,-8914],[1764806400000,72],[1764892800000,8569],[1765152000000,3112],[1765238400000,-7114],[1765324800000,22489],[1765411200000,-8338],[1765497600000,657],[1765756800000,-3512],[1765843200000,3104],[1765929600000,-21357],[1766016000000,7224],[1766102400000,12314],[1766361600000,3178],[1766448000000,544],[1766534400000,-5033],[1766707200000,6174],[1766966400000,4028],[1767052800000,-7027],[1767139200000,23385],[1767312000000,16028],[1767571200000,2852],[1767657600000,-7860],[1767744000000,1785],[1767830400000,310],[1767916800000,-7379],[1768176000000,2175],[1768262400000,-4056],[1768348800000,-1253],[1768435200000,8671],[1768521600000,9966],[1768780800000,9388],[1768867200000,-3028],[1768953600000,-37865],[1769040000000,1059],[1769126400000,-1256],[1769385600000,426],[1769472000000,6025],[1769558400000,5873],[1769644800000,-8259],[1769731200000,-3710],[1769990400000,-4254],[1770076800000,7042],[1770163200000,5654],[1770249600000,-11100],[1770336000000,4469],[1770595200000,-2033],[1770681600000,15565],[1770768000000,29271],[1771804800000,-11118],[1771891200000,-9746],[1771977600000,4627],[1772064000000,1914],[1772409600000,-425],[1772496000000,-10828],[1772582400000,-47792],[1772668800000,3091],[1772755200000,-882],[1773014400000,-4658],[1773100800000,3864],[1773187200000,43839],[1773273600000,-5644],[1773360000000,1576],[1773619200000,-2248],[1773705600000,10291],[1773792000000,-7672],[1773878400000,-8247],[1773964800000,-6838],[1774224000000,-4482],[1774310400000,2560],[1774396800000,9757],[1774483200000,2765],[1774569600000,3409],[1774828800000,-2690],[1774915200000,-5782],[1775001600000,24967],[1775088000000,-5221],[1775520000000,2488],[1775606400000,28310],[1775692800000,-3474],[1775779200000,9141],[1776038400000,-975],[1776124800000,9994],[1776211200000,1360],[1776297600000,-1379],[1776384000000,-16192],[1776643200000,-1630],[1776729600000,5767],[1776816000000,-874],[1776902400000,-189],[1776988800000,21323],[1777248000000,5608],[1777334400000,2063],[1777420800000,-17751],[1777507200000,2695],[1777852800000,23108],[1777939200000,-3613],[1778025600000,1154],[1778112000000,2999],[1778198400000,-9003],[1778457600000,2047],[1778544000000,531],[1778630400000,3729],[1778716800000,-1305],[1778803200000,-30708],[1779062400000,-1664],[1779148800000,-1897],[1779235200000,-11086],[1779321600000,1241],[1779408000000,19844],[1779667200000,679],[1779753600000,250],[1779840000000,2103],[1779926400000,-9226],[1780012800000,27294],[1780272000000,5315],[1780358400000,1113],[1780444800000,15859],[1780531200000,-7756],[1780617600000,-12359],[1780876800000,-1883],[1780963200000,14886],[1781049600000,-7291],[1781136000000,-1503],[1781222400000,12659],[1781481600000,1532],[1781568000000,11687],[1781654400000,4029],[1781740800000,2856],[1782086400000,16303],[1782172800000,-1440],[1782259200000,-12096],[1782345600000,7589],[1782432000000,-16138],[1782691200000,2744],[1782777600000,-614],[1782864000000,8186],[1782950400000,-6190],[1783036800000,14131],[1783296000000,1495],[1783382400000,1241],[1783468800000,-16127],[1783555200000,367],[1783900800000,740],[1783987200000,-3769],[1784073600000,14935],[1784160000000,-7984],[1784246400000,-27911],[1784505600000,1808],[1784592000000,6137],[1784678400000,9058],[1784764800000,-963],[1784851200000,-12558],[1785110400000,-5825],[1785196800000,-7127],[1785283200000,-23095],[1785369600000,7625],[1785456000000,14421],[1785715200000,626],[1785801600000,1423],[1785888000000,5718],[1785974400000,-4786],[1786060800000,-6577],[1786320000000,803],[1786406400000,1658],[1786492800000,9090],[1786579200000,-2194],[1786665600000,-12181],[1786924800000,644],[1787011200000,-3657],[1787097600000,-1629],[1787184000000,-4537],[1787270400000,4613],[1787529600000,-1675],[1787616000000,-3065],[1787702400000,15771],[1787788800000,-2720],[1787875200000,-5788],[1788134400000,-1691],[1788220800000,6177],[1788307200000,-19277],[1788393600000,4421],[1788480000000,7802],[1788739200000,1784],[1788825600000,-7678],[1788912000000,1210],[1788998400000,-3246],[1789084800000,3339],[1789344000000,4996],[1789430400000,1791],[1789516800000,2907],[1789603200000,-1125],[1789689600000,11414],[1789948800000,415],[1790035200000,-4482],[1790121600000,-2743],[1790208000000,-1740],[1790640000000,-12681],[1790726400000,-5917],[1790812800000,-4689],[1790899200000,-5212],[1791158400000,7288],[1791244800000,-2092],[1791331200000,806],[1791417600000,-4087],[1791763200000,-2784],[1791849600000,4757],[1791936000000,4252],[1792022400000,-8608],[1792108800000,-883],[1792368000000,1002],[1792454400000,3632],[1792540800000,-10213]]';
+        }
+
+    var stockno = getParameterByName("no");
+    var paraUrl = 'https://histock.tw/stock/chip/chartdata.aspx?no={stockno}&m=dailyk,close,volume,mean5,mean10,mean20,mean60,mean120,mean240,mean5volume,mean20volume';
+    paraUrl = paraUrl.replace("{stockno}", stockno);
+    $.ajax({
+        url: paraUrl, type: 'get', dataType: "json",
+        success: function (data) {
+            initalChart(threeTitle, tradeThreeData, oiThreeData, oiMoney, eval(data['Mean5']), eval(data['Mean10']), eval(data['Mean20']), eval(data['Volume']), eval(data['Mean5Volume']), eval(data['Mean20Volume']));
+            $('#dayKLoadingIMG').hide();
+        }
+    });
+}
+
+function initalChart(threeTitle, tradeThreeData, oiThreeData, oiMoney, mean5, mean10, mean20, volume, mv5, mv20) {
+    var originalDrawPoints = Highcharts.seriesTypes.column.prototype.drawPoints;
+    Highcharts.seriesTypes.column.prototype.drawPoints = function () {
+        var merge = Highcharts.merge,
+            series = this,
+            chart = this.chart,
+            points = series.points,
+            i = 0;
+        if ((chart.series[0]) && (typeof (chart.series[0].points) !== 'undefined') && (chart.series[0].points !== null)) {
+            i = chart.series[0].points.length;
+            while (i--) {
+                var candlePoint = chart.series[0].points[i];
+                var color = (candlePoint.open < candlePoint.close) ? '#FF0000' : '#008000';
+                var seriesPointAttr = merge(series.pointAttr);
+                seriesPointAttr[''].fill = color;
+                seriesPointAttr.hover.fill = Highcharts.Color(color).brighten(0.3).get();
+                seriesPointAttr.select.fill = color;
+                if (points[i] && points[i].pointAttr) points[i].pointAttr = seriesPointAttr;
+            }
+        }
+        originalDrawPoints.call(this);
+    }
+
+    chart = new Highcharts.StockChart({
+        chart: {
+            renderTo: 'chart',
+            plotBorderWidth: 2,
+            marginTop: 20,
+            animation: false,
+            alignTicks: false
+        },
+        legend: {
+            enabled: false
+        },
+        credits: {
+            enabled: false
+        },
+        scrollbar: {
+            enabled: false
+        },
+        rangeSelector: {
+            buttons: [{
+                type: 'day',
+                count: 90,
+                text: '3m'
+            }, {
+                type: 'day',
+                count: 180,
+                text: '6m'
+            }, {
+                type: 'day',
+                count: 360,
+                text: '1y'
+            }],
+            selected: 1,
+            inputEnabled: false
+        },
+        navigator: {
+            height: 30
+        },
+        exporting: {
+            enabled: false
+        },
+        title: {
+            text: '台指選擇權契約',
+            floating: true,
+            x: 30,
+            y: 25
+        },
+        subtitle: {
+            text: '嗨投資 histock.tw',
+            floating: true,
+            x: 400,
+            y: 25
+        },
+        plotOptions: {
+            candlestick: {
+                upColor: 'red',
+                color: 'green'
+            },
+            line: {
+                animation: false,
+                lineWidth: 2,
+                marker: { states: { hover: { enabled: false }, select: { enabled: false } } }
+            },
+            column: {
+                stacking: 'normal',
+                gapSize: 1
+            }
+        },
+        xAxis: {
+            labels: {
+                formatter: function () { return Highcharts.dateFormat('%Y/%m', this.value); }
+            }
+        },
+        yAxis: [{
+            height: 250,
+            opposite: true
+        }, {
+            top: 295,
+            height: 90,
+            labels: { enabled: false },
+            title: { margin: -60, text: '成交量(張)', rotation: 0, align: 'high', y: 15 }
+        }, {
+            top: 385,
+            height: 150,
+            title: { margin: -150 - left, text: '交易口數 vs 契約金額 ' + threeTitle, rotation: 0, align: 'high', y: 15 },
+            gridLineWidth: 1
+        }, {
+            top: 385,
+            height: 150,
+            title: { margin: -82 - left, text: '', rotation: 0, align: 'high', y: 15 },
+            gridLineWidth: 0,
+            opposite: true
+        }, {
+            top: 536,
+            height: 150,
+            title: { margin: -93 - left, text: '未平倉口數 ' + threeTitle, rotation: 0, align: 'high', y: 15 },
+            gridLineWidth: 1
+        }],
+        tooltip: {
+            crosshairs: [{
+                width: 1,
+                color: '#cccccc'
+            }],
+            formatter: function () {
+                var p = this.points[0];
+                if (!p || !p.point) return;
+                var s1 = '<table width="650" class="charttable1" cellpadding="0" cellspacing="0"><tr><td>' + Highcharts.dateFormat(' %Y/%m/%d', this.x);
+                s1 += '</td><td class="name" width="40px">開</td><td width="70px">' + p.point.open +
+                        '</td><td class="name" width="40px">高</td><td width="70px">' + p.point.high +
+                        '</td><td class="name" width="40px">低</td><td width="70px">' + p.point.low +
+                        '</td><td class="name" width="40px">收</td><td width="70px">' + p.point.close +
+                        '</td><td class="w80 d5">5日 ' + Highcharts.numberFormat(this.points[1].y, 2) +
+                        '</td><td class="w80 d10">10日 ' + Highcharts.numberFormat(this.points[2].y, 2) +
+                        '</td><td class="w80 d20">20日 ' + Highcharts.numberFormat(this.points[3].y, 2) +
+                        '</td></tr></table>';
+                $('#info1').html(s1);
+                var s2 = '<table class="charttable1" cellpadding="0" cellspacing="0"><tr>' +
+                    '<td class="volume">成交量</td><td>' + Highcharts.numberFormat(this.points[4].y, 0) +
+                    '</td><td class="d9">MV5 ' + Highcharts.numberFormat(this.points[5].y, 0) +
+                    '</td><td class="k9">MV20 ' + Highcharts.numberFormat(this.points[6].y, 0) +
+                    '</td></tr></table>';
+                $('#info2').html(s2);
+                var color = 'black';
+                if (this.points[7].y > 0) color = 'red';
+                if (this.points[7].y < 0) color = 'green';
+                var s3 = '<table class="charttable1" cellpadding="0" cellspacing="0"><tr>' +
+                        '<td style="width:80px;"><img src="https://histock.tw/images/icons/candlestick.png" style="height: 15px;width: 5px;padding-right: 5px;">口數</td><td style="color:' + color + ';">' + Highcharts.numberFormat(this.points[7].y, 0) + '</td>';
+                if (this.points[8].y > 0) color = 'red';
+                if (this.points[8].y < 0) color = 'green';
+                s3 += '<td style="width:10px;padding-left:10px;"><div style="width:10px;height:2px;background-color:#7FB1E3;">&nbsp;</div><td style="width:60px;">金額</td><td style="color:' + color + ';">' + Highcharts.numberFormat(this.points[8].y, 0) + '</td></tr></table>';
+                $('#info3').html(s3);
+                color = 'black';
+                if (this.points[9].y > 0) color = 'red';
+                if (this.points[9].y < 0) color = 'green';
+                var s4 = '<table class="charttable1" cellpadding="0" cellspacing="0"><tr>' +
+                        '<td style="width:80px;">口數</td><td style="color:' + color + ';">' + Highcharts.numberFormat(this.points[9].y, 0) + '</td></table>';
+                $('#info4').html(s4);
+                return false;
+            }
+        },
+        series: [{
+            type: 'candlestick',
+            name: '',
+            data: [[1758067200000,25543.91,25632.07,25422.96,25438.25],[1758153600000,25543.17,25769.36,25475.25,25769.36],[1758240000000,25794.66,25864.01,25578.37,25578.37],[1758499200000,25599.6,25887.69,25599.6,25880.6],[1758585600000,26121,26307.3,26041.69,26247.37],[1758672000000,26389.16,26394.03,26045.47,26196.73],[1758758400000,26067.97,26247.85,26023.85,26023.85],[1758844800000,25998.28,25998.28,25469.04,25580.32],[1759190400000,25738.31,25975.84,25738.31,25820.54],[1759276800000,26078.29,26325.79,25982.91,25982.91],[1759363200000,26392.31,26489.79,26330.25,26378.39],[1759449600000,26435.1,26761.06,26410.03,26761.06],[1759795200000,27029.28,27301.42,27017.08,27211.95],[1759881600000,26999.82,27110.43,26883.99,27063.68],[1759968000000,27301.61,27463.12,27253.07,27301.92],[1760313600000,26762.6,26965.72,26470.44,26923.42],[1760400000000,27282.1,27507.16,26764.06,26793.15],[1760486400000,26911.05,27275.71,26773.15,27275.71],[1760572800000,27337.32,27732.78,27337.32,27647.87],[1760659200000,27399.91,27513.09,27302.37,27302.37],[1760918400000,27480.44,27768.27,27412.45,27688.63],[1761004800000,27742.55,27969.05,27742.55,27752.41],[1761091200000,27614.11,27725.83,27490.89,27648.91],[1761177600000,27457.07,27586.85,27371.67,27532.26],[1761523200000,28029.88,28196.33,27993.63,27993.63],[1761609600000,28041.01,28087.93,27885.62,27949.11],[1761696000000,28157.91,28395.31,28139.65,28294.74],[1761782400000,28350.24,28527.68,28116.6,28287.53],[1761868800000,28280.47,28489.76,28233.35,28233.35],[1762128000000,28253.53,28494.99,28150.45,28334.59],[1762214400000,28364.76,28554.61,28033.62,28116.56],[1762300800000,27785.91,27799.09,27373.05,27717.06],[1762387200000,27906.44,28061.53,27879.7,27899.45],[1762473600000,27818.54,27818.54,27621.48,27651.41],[1762732800000,27805.47,27976.89,27680.51,27869.51],[1762819200000,28031.54,28187.7,27784.95,27784.95],[1762905600000,27853.47,28071.76,27799.92,27947.09],[1762992000000,27867.59,28038.24,27811.81,27903.56],[1763078400000,27816.45,27816.45,27383.34,27397.5],[1763337600000,27600.74,27723.77,27447.31,27447.31],[1763424000000,27310.4,27310.4,26756.12,26756.12],[1763510400000,26708.28,26902.97,26580.12,26580.12],[1763596800000,27212.91,27493.63,27183.03,27426.36],[1763683200000,26821.97,26821.97,26395.98,26434.94],[1763942400000,26596.03,26764.13,26482.33,26504.24],[1764028800000,26995.9,27118.02,26793.71,26912.17],[1764115200000,27063.17,27409.54,27063.17,27409.54],[1764201600000,27517.24,27659.06,27436.59,27554.53],[1764288000000,27566.12,27796.9,27566.12,27626.48],[1764547200000,27674.16,27697.06,27342.53,27342.53],[1764633600000,27550.35,27741.89,27477.1,27564.27],[1764720000000,27605.63,27847.67,27605.63,27793.04],[1764806400000,27773.42,27880.23,27636.63,27795.71],[1764892800000,27796.43,27980.89,27738.5,27980.89],[1765152000000,28034,28303.78,28026.39,28303.78],[1765238400000,28364.04,28390.24,28157.27,28182.6],[1765324800000,28190.76,28417.09,28190.76,28400.73],[1765411200000,28385.23,28568.02,27984.19,28024.75],[1765497600000,28097.54,28272.06,28071.34,28198.02],[1765756800000,28119.79,28119.79,27684.87,27866.94],[1765843200000,27721.1,27740.66,27355.67,27536.66],[1765929600000,27596.18,27780.69,27469.6,27525.17],[1766016000000,27447.45,27569.44,27350.77,27468.53],[1766102400000,27685.74,27869.78,27672.05,27696.35],[1766361600000,27986.66,28168.75,27986.66,28149.64],[1766448000000,28253.14,28350.37,28212.84,28310.47],[1766534400000,28383.61,28486.38,28280.59,28371.98],[1766707200000,28443.48,28590.91,28404.34,28556.02],[1766966400000,28662.79,28841.64,28595.35,28810.89],[1767052800000,28723.82,28833.03,28553.64,28707.13],[1767139200000,28723.49,29009.81,28687.9,28963.6],[1767312000000,29016.68,29363.43,29007.75,29349.81],[1767571200000,29779.7,30339.32,29779.7,30105.04],[1767657600000,29933.65,30576.3,29933.65,30576.3],[1767744000000,30412.32,30570.26,30306.16,30435.47],[1767830400000,30330.58,30593.49,30268.36,30360.55],[1767916800000,30370.45,30500.42,29925.49,30288.96],[1768176000000,30472.7,30681.99,30472.7,30567.29],[1768262400000,30630.86,30973.85,30529.33,30707.22],[1768348800000,30742.53,30994.81,30742.53,30941.78],[1768435200000,30746.98,30877.31,30663.87,30810.58],[1768521600000,30844.63,31475.22,30844.63,31408.7],[1768780800000,31336.77,31827.39,31285.53,31639.29],[1768867200000,31584.34,31759.99,31340.1,31759.99],[1768953600000,31749.14,31749.14,31200.76,31246.37],[1769040000000,31371.13,31890.62,31371.13,31746.08],[1769126400000,31788.77,32042.44,31693.15,31961.51],[1769385600000,32002.56,32196.75,31989.86,32064.52],[1769472000000,32095.08,32428.17,32095.08,32317.92],[1769558400000,32381.76,32803.82,32381.76,32803.82],[1769644800000,32828.02,32996.03,32472.45,32536.27],[1769731200000,32555.52,32555.52,32004.96,32063.75],[1769990400000,32008.46,32008.46,31359.95,31624.03],[1770076800000,31737.66,32293.83,31737.66,32195.36],[1770163200000,32196.57,32380,31942.28,32289.81],[1770249600000,32241.64,32241.64,31769.08,31801.27],[1770336000000,31746.44,31842.62,31164.28,31782.92],[1770595200000,31956.21,32666.05,31956.21,32404.62],[1770681600000,32439.71,33072.97,32439.71,33072.97],[1770768000000,33086.15,33707.83,33071.67,33605.71],[1771804800000,33663.02,34212.38,33663.02,33773.26],[1771891200000,34020.71,34786.42,33987.51,34700.82],[1771977600000,34753.31,35521.54,34753.31,35413.07],[1772064000000,35457.76,35579.34,35171.52,35414.49],[1772409600000,35277.48,35345.72,34605.36,35095.09],[1772496000000,35106.22,35264.59,34323.65,34323.65],[1772582400000,34228.75,34228.75,32828.88,32828.88],[1772668800000,33620.74,34319.68,33472.91,33532.55],[1772755200000,33483.94,33829.49,33322.52,33599.54],[1773014400000,32354.61,32354.61,31529.36,32110.42],[1773100800000,32692.37,33256.69,32455.2,32801.92],[1773187200000,33128.49,34218.66,33128.49,34114.19],[1773273600000,33816.15,34019.48,33458.64,33581.86],[1773360000000,33215.78,33639.18,33013.46,33400.32],[1773619200000,33541.25,33765.81,33278.06,33342.51],[1773705600000,33380.84,34008.7,33380.84,33823.09],[1773792000000,33929.28,34423.66,33929.28,34348.58],[1773878400000,34279.12,34279.12,33663.78,33742.13],[1773964800000,33719.85,33989.18,33379.24,33543.88],[1774224000000,33334,33334,32461.09,32722.5],[1774310400000,33062.89,33361.46,32434.54,32612.24],[1774396800000,32725.27,33705.75,32725.27,33439.11],[1774483200000,33575.6,33892.56,33398.14,33337.62],[1774569600000,33267.25,33267.25,32669.39,33112.59],[1774828800000,33009.68,33009.68,32326.37,32518.16],[1774915200000,32419,32453.38,31705.99,31722.99],[1775001600000,31892.33,33182.22,31892.33,33174.82],[1775088000000,33218.02,33497.58,32516.94,32572.43],[1775520000000,32671.52,33264.22,32671.52,33229.82],[1775606400000,33379.5,34761.38,33379.5,34761.38],[1775692800000,34779.96,34884.45,34617.34,34861.16],[1775779200000,34950.87,35390.62,34950.87,35417.83],[1776038400000,35422.91,35552.49,35263.33,35457.29],[1776124800000,35584.09,36341.44,35584.09,36296.12],[1776211200000,36369.11,37064.16,36369.11,36722.14],[1776297600000,36759.53,37135.55,36751.09,37132.02],[1776384000000,37145.66,37145.66,36776.28,36804.34],[1776643200000,36850.24,37344.5,36850.24,36958.8],[1776729600000,37051.25,37781.83,37051.25,37605.11],[1776816000000,37627.2,38096.88,37623.38,37878.47],[1776902400000,37971.69,38921.95,37164.44,37714.15],[1776988800000,37862.65,38989.94,37862.65,38932.4],[1777248000000,39858.19,40194.92,39607.74,39616.63],[1777334400000,39531.93,40101.23,39521.73,39521.73],[1777420800000,39176.24,39548.18,38896.3,39303.5],[1777507200000,39571.46,39831.59,38926.63,38926.63],[1777852800000,39228.39,40755.52,39228.39,40705.14],[1777939200000,40708.4,40885.05,40522.78,40769.29],[1778025600000,40983.04,41575.84,40616.28,41138.85],[1778112000000,41259.96,42156.06,41259.96,41933.78],[1778198400000,41886.03,42038.6,41132.25,41603.94],[1778457600000,41714,42021.78,41529.25,41790.06],[1778544000000,41880.66,42253.42,41471.57,41898.32],[1778630400000,41795.92,41795.92,41014.53,41374.5],[1778716800000,41496.23,42205.62,41496.23,41751.75],[1778803200000,41830.42,42408.66,41016.73,41172.36],[1779062400000,41095.82,41095.82,40170.17,40891.82],[1779148800000,40883.42,40951.56,40168.51,40175.56],[1779235200000,40204.16,40439.04,39967.08,40020.82],[1779321600000,40263.18,41606.91,40263.18,41368.21],[1779408000000,41447.92,42357.6,41447.92,42267.97],[1779667200000,42667.87,43645.78,42667.87,43644.4],[1779753600000,43708.89,44097.63,43349.77,43525.37],[1779840000000,43842.26,44818.25,43842.26,44256.8],[1779926400000,44240.8,44954.09,43236.36,43636.44],[1780012800000,43815.48,44933.95,43815.48,44732.94],[1780272000000,44872.82,45931.1,44872.82,45337.91],[1780358400000,45388.93,45915.92,44869.38,45557.31],[1780444800000,45660.46,46552.16,45660.46,46459.16],[1780531200000,46364.07,46364.07,45677.46,45677.46],[1780617600000,45619.82,45619.82,44209.53,45070.94],[1780876800000,44507.49,44507.49,42376.86,43502.78],[1780963200000,43687.62,44821.71,43687.62,44704.44],[1781049600000,44581.45,44676.49,43225.54,43225.54],[1781136000000,43172.21,43463.03,42006.39,43149.46],[1781222400000,43587.63,44798.88,43587.63,44169.04],[1781481600000,44447.87,45483.63,44447.87,45396.99],[1781568000000,45500.08,45809.19,45266.34,45809.19],[1781654400000,45685.27,45877.39,45159.51,45877.39],[1781740800000,45972.26,46565.7,45972.26,46465.2],[1782086400000,46679.57,47871.19,46679.57,47741.51],[1782172800000,47795.09,48218.87,47100.65,47100.65],[1782259200000,46909.98,46909.98,45819.71,46043.6],[1782345600000,46339.68,46785.45,46048.7,46255.26],[1782432000000,46188.6,46188.6,44454.22,44571.76],[1782691200000,44594.81,45521.63,44594.81,44999.9],[1782777600000,45165.8,46637.86,45165.8,46125.91],[1782864000000,46234.7,47293.1,46234.7,47018.99],[1782950400000,46833.89,46910.31,45981.89,46744.16],[1783036800000,46545.14,46948.83,45880.69,46780.62],[1783296000000,46897.18,47395.3,46431.38,46556.39],[1783382400000,46537.34,46967.04,45432.02,45479.11],[1783468800000,45524.69,45837.12,45036.64,45734.41],[1783555200000,45805.62,46064.06,45352.41,45354.61],[1783900800000,45500.32,46330.91,45272.9,45380.52],[1783987200000,45364.4,45364.4,43654.04,44737.95],[1784073600000,44850.69,45881.91,44850.69,45631.59],[1784160000000,45511.98,45855.02,44970.64,45624.98],[1784246400000,45234.08,45234.08,42671.27,42671.27],[1784505600000,42793.15,43084.51,41967.75,42449.7],[1784592000000,42566.93,44232.87,42566.93,44232.87],[1784678400000,44513.75,45323.75,44513.75,44825.78],[1784764800000,44899.04,45089.82,44340.76,44850.81],[1784851200000,44769.39,44769.39,43607.4,43654.84],[1785110400000,43585.92,43686.15,42969.48,43634.19],[1785196800000,43221.93,43221.93,41565,41603.36],[1785283200000,41491.48,41698.39,39384.85,40039.18],[1785369600000,40048.94,41155.42,39404.65,39933.3],[1785456000000,41610.41,43214.36,41610.41,43119.75],[1785715200000,42780.42,43784.19,42780.42,43386.41],[1785801600000,43092.49,43912.77,42895.81,43360.66],[1785888000000,43809.83,44980.31,43809.83,44611.6],[1785974400000,44487.94,44601.24,44024.32,44396.7],[1786060800000,44450.19,44827.13,43941.56,44225.91],[1786320000000,44540.71,45219.4,44540.71,44928.76],[1786406400000,44883.9,45195.41,44652.06,45120.72],[1786492800000,45175.7,45529.48,45175.7,45518.07],[1786579200000,45676.54,46216.41,45676.54,46021.48],[1786665600000,46103.81,46402.6,45798.31,45811.01],[1786924800000,45841.17,46189.3,45765.07,45857.27],[1787011200000,45922.4,46064.09,45225.42,45308.68],[1787097600000,45071.34,45071.34,44308.71,44719.35],[1787184000000,44942.01,45160.05,44446.36,44933.74],[1787270400000,44923.34,45254.84,44583.87,45224.29],[1787529600000,45240.3,45362.3,44761.88,44762.32],[1787616000000,44728.36,45169.46,44210.31,45169.46],[1787702400000,45157.64,45878.39,44925.84,45832.62],[1787788800000,45890.18,46401.78,45890.18,45975.22],[1787875200000,46070.83,46574.52,46070.83,46331.45],[1788134400000,46224.69,46224.69,45450.21,46128.47],[1788220800000,46177.11,46948.72,46081.11,46948.72],[1788307200000,46901.32,46946.6,46164.72,46164.72],[1788393600000,46325.48,46517.45,45839.36,45857.66],[1788480000000,45991.28,46620.96,45966.86,46551.13],[1788739200000,46724,47429.58,46724,47326.27],[1788825600000,47335.24,47578.24,47023.73,47105.78],[1788912000000,47142.74,47548.26,47060.78,47183.36],[1788998400000,47130.96,47130.96,46573.47,46940.49],[1789084800000,46651.21,46651.21,45942.44,46184.85],[1789344000000,46010.74,46050.24,45398.43,45862.52],[1789430400000,45847.27,46009.85,45491.97,45511.49],[1789516800000,45546.56,46077.82,45546.56,45848.9],[1789603200000,45936.11,46874.84,45936.11,46288],[1789689600000,46449.56,47180.75,46449.56,47180.75],[1789948800000,47207.3,47750.98,47207.3,47718.84],[1790035200000,47981.04,48601.53,47800.17,47800.17],[1790121600000,47894.77,48341.56,47894.77,48157.29],[1790208000000,48075.39,48117.54,47754.72,48024.6],[1790640000000,47873.89,48045.13,47573.09,47631.96],[1790726400000,47767.49,48379.71,47767.49,47940.13],[1790812800000,47961.98,48353.49,47893.42,48353.49],[1790899200000,48390.65,48491.62,48205.81,48475.74],[1791158400000,48574.95,49770.66,48574.95,49712.04],[1791244800000,49736.37,49968.92,49479.69,49822.55],[1791331200000,49857.32,49966.89,49567.52,49806.37],[1791417600000,49783.06,49783.06,49189.77,49313.44],[1791763200000,49272.08,49412.9,48768.82,49301.96],[1791849600000,49126.27,49126.27,48066.36,48341.31],[1791936000000,48382.64,49059.12,48382.64,48625.83],[1792022400000,48382.75,48382.75,46795.38,46969.87],[1792108800000,46995.03,47520.6,46995.03,47111.26],[1792368000000,46844.64,46844.64,46170,46822.08],[1792454400000,46712.57,46967.91,46163.03,46292.93],[1792540800000,46454.33,47254.93,46454.33,46887.77]],
+            yAxis: 0,
+            animation: false
+        }, {
+            name: '5MA', animation: false, lineWidth: 1, color: 'red', data: eval(mean5)
+        }, {
+            name: '10MA', animation: false, lineWidth: 1, color: 'blue', data: eval(mean10)
+        }, {
+            name: '20MA', animation: false, lineWidth: 1, color: 'green', data: eval(mean20)
+        }, {
+            type: 'column', animation: false, name: '成交量', data: eval(volume), yAxis: 1
+        }, {
+            name: 'MV5', animation: false, lineWidth: 1, color: 'red', data: eval(mv5), yAxis: 1
+        }, {
+            name: 'MV20', animation: false, lineWidth: 1, color: 'blue', data: eval(mv20), yAxis: 1
+        }, {
+            type: 'column',
+            name: '交易口數' + threeTitle,
+            data: eval(tradeThreeData),
+            color: '#E41B17', negativeColor: '#41A317',
+            yAxis: 2,
+            animation: true
+        }, {
+            type: 'line',
+            name: '契約金額' + threeTitle,
+            data: eval(oiMoney),
+            color: '#3BB4FF',
+            yAxis: 3,
+            animation: true
+        }, {
+            type: 'column',
+            name: '未平倉口數' + threeTitle,
+            data: eval(oiThreeData),
+            color: '#E41B17', negativeColor: '#41A317',
+            yAxis: 4,
+            animation: true
+        }]
+    });
+
+    setRange(chart.yAxis[2]);
+    setRange(chart.yAxis[3]);
+    setRange(chart.yAxis[4]);
+    //setRange(chart.yAxis[5]);
+}
+function setRange(axis) {
+    try {
+        var dExt;
+        var ext = axis.getExtremes();
+        var dMax = Math.abs(ext.dataMax);
+        var dMin = Math.abs(ext.dataMin);
+        dMax >= dMin ? dExt = dMax : dExt = dMin;
+        var min = 0 - dExt;
+        axis.setExtremes(min, dExt);
+        axis.addPlotLine({
+            value: 0,
+            color: 'gray',
+            width: 1
+        });
+    }
+    catch (err) {
+        console.log(err);
+    }
+}
+</script>
+    
+</div>
+ 
+    
+     
+</div>
+
+    </div>
+</div>
+ 
+        <div class="clear"></div>
+        
+<script type="text/javascript" src="/JScript/delete-googlead.js?v1"></script>
+
+<!--頁尾-->
+<div id="footer">
+    <div class="ft-map">
+        <div class="row">
+            <div class="span">
+                <h4>服務總覽</h4>
+                <ul class="foot-link">
+                    <li><a href="/國際股市">即時國際指數</a></li>
+                    <li><a href="https://forex.histock.tw/">外匯總經</a></li>
+                    <li><a href="/智慧選股">智慧選股</a></li>
+                    <li><a href="/market">嗨聖杯</a></li>
+                    <li><a href="/台股大盤">台股大盤</a></li>
+                    <li><a href="/blogger.aspx">部落格</a></li>
+                    <li><a href="/stock/2330">個股分析</a></li>
+                    <li><a href="/school">理財學院</a></li>
+                    <li><a href="/talk/live.aspx">嗨頻道</a></li>
+                    <li><a href="/event/main.aspx">嗨訂閱</a></li>
+                    <li><a href="/stock/2330/財務報表">嗨財報</a></li>
+                    <li><a href="/eclass.aspx">線上教學課程</a></li>
+                    <li><a href="/mall">商城</a></li>
+                    <li><a href="/mysn">序號儲值</a></li>
+                    <li id="ftIsUseMobile"><a id="footer20171_btnIsUseMobile" href="javascript:__doPostBack(&#39;ctl00$footer20171$btnIsUseMobile&#39;,&#39;&#39;)">切換手機版</a></li>
+                </ul>
+            </div>
+            <div class="span">
+                <h4>國際個股分類總覽</h4>
+                <ul class="foot-link"> 
+                    <li><a href="/global/marketclassall.aspx">分類</a></li>  
+                    <li><a href="/twstock" title="台灣股市股價/行情/報價查詢">台股股價</a></li>
+                    <li><a href="/usstock" title="美國股市股價/行情/報價查詢">美股股價</a></li>
+                    <li><a href="/szstock" title="大陸股市股價/行情/報價查詢">陸股股價</a></li>
+                    <li><a href="/jpstock" title="日本股市股價/行情/報價查詢">日股股價</a></li>
+                    <li><a href="/krstock" title="韓國股市股價/行情/報價查詢">韓股股價</a></li>
+                </ul>
+            </div>
+            <div class="span">
+                <h4>即時國際指數</h4>
+                <ul class="foot-link">
+                    <li><a href="/國際股市">國際股市指數</a></li>  
+                    
+                    <li><a href="/globalchart.aspx?m=tw">台股分類走勢圖</a></li>
+                    
+                    <li><a href="/globalfocus.aspx">重點股市即時走勢圖</a></li>
+                    <li><a href="/holiday.aspx">全球股市休市日</a></li>
+                </ul>
+                <h4>台股資訊</h4>
+                <ul class="foot-link">
+                    <li><a href="/台股大盤">台股大盤</a></li>
+                    <li><a href="/stock/rank.aspx">台股排行</a></li>
+                    <li><a href="/stock/rank.aspx?t=dt">現股當沖</a></li>
+                    <li><a href="/stock/three.aspx">三大法人</a></li>
+                    <li><a href="/stock/three.aspx?m=mg">融資融券</a></li>
+                    <li><a href="/stock/indicator.aspx">騰落線</a></li>
+                    <li><a href="/stock/optionprice.aspx">臺指選擇權</a></li>
+                    <li><a href="/stock/public.aspx">抽籤申購</a></li>
+                    <li><a href="/stock/dividend.aspx">除權除息表</a></li>
+                </ul>
+            </div>
+            <div class="span">
+            <h4>智慧選股系統</h4>
+            <ul class="foot-link">
+            <li><a href="/智慧選股">智慧選股工具</a></li>
+            <li><a href="/app/table.aspx">即時優質選股</a></li>
+            <li><a href="/app/notice.aspx">進出場通知</a></li>
+            <li><a href="/app/profit.aspx">績效回溯分析</a></li>
+            </ul>
+            <h4>個股分析</h4>
+            <ul class="foot-link">
+            <li><a href="/stock/2330">台積電</a></li>
+            <li><a href="/stock/3008">大立光</a></li>
+            <li><a href="/stock/2317">鴻海</a></li>
+            <li><a href="/stock/0050">台灣50</a></li>
+            </ul>
+            </div>
+            <div class="span">
+                <h4>理財達人部落格</h4>
+                <ul class="foot-link">
+                    <li><a href="/blog/article.aspx?m=offical">嗨投資專欄</a></li>
+                    <li><a href="/sam">何毅里長伯</a></li>
+                    <li><a href="/purplekiller">紫殺</a></li>
+                    <li><a href="/38">阿布波</a></li>
+                    <li><a href="/nincys">呂佳霖</a></li>
+                    
+                    
+                    <li><a href="/blog/lewis">路易斯</a></li>
+                    <li><a href="/blog/bb595985">Queen怜</a></li>
+                </ul>
+            </div>
+            <div class="span2">
+                <h4>理財學院</h4>
+                <ul class="foot-link">
+                    <li><a href="/school/index_new.aspx?c=1">何毅的實戰控盤轉折術</a></li>
+                    <li><a href="/school/index_new.aspx?c=2">紫殺的股票當沖波段戰鬥營</a></li>
+                    <li><a href="/school/index_new.aspx?c=4">俠客盟-多空戰技研究院</a></li>
+                    
+                    
+                    
+                    
+                    <li><a href="/school/index_new.aspx?c=23">茶米博士的主升段飆股</a></li>
+                    
+                    <li><a href="/school/index_new.aspx?c=25">心智元美股學院</a></li>
+                    
+                    <li><a href="/school/index_new.aspx?c=27">台指期當沖訓練營</a></li>
+                    <li><a href="/school/index_new.aspx?c=29">期貨交易邏輯養成課</a></li>
+                    
+                </ul>
+                <h4>網站資源</h4>
+                <ul class="foot-link">
+                    <li><a href="https://www.facebook.com/histock.fans">FaceBook官方粉絲團</a></li>
+                    <li><a href="https://www.youtube.com/channel/UC7OFNL9vONhOqutrC5D9i9Q">YouTube頻道</a></li>
+                    <li><a href="/help.aspx">使用說明</a></li>
+                    <li><a href="/member/messages.aspx?m=post&no=1">建議與問題回報</a></li>
+                </ul>
+            </div>
+        </div><span class="clearfix"></span>
+    </div>
+    <div class="com-info">
+        <ul>
+            <li class="w-mod2"><a href="https://www.facebook.com/histock.fans">經營團隊：HiStock, Inc.</a></li>
+            <li class="w-mod2"><a href="/term.aspx" rel="nofollow">服務條款與隱私權政策</a></li>
+            <li class="flt-r">© 2013 HiStock, Inc. 嗨投資理財分享社群</li>
+        </ul>
+    </div>
+</div>
+
+<script type="text/javascript">window.histockPopup = null;</script>
+<div id="fullsiteAD">
+    <div id="goFastival_Mall" class="bgCenterAD" onclick='if (event.target === this) closeFullSiteAD("goFastival_Mall");'>
+        <div class="bgCenterADBox">
+            <img class="bgCenterADImg" src="" alt="" onclick="goFastival();" />
+            <span id='bgCenterADCloser' onclick='closeFullSiteAD("goFastival_Mall");'>&nbsp;</span>
+        </div>
+    </div>
+</div><div>    
+    <div id="goBottomAD" class="bgBottomAD">
+        
+        <div class="bgBottomADImg"></div>
+        <span id='bgBottomADCloser' onclick='closeFullSiteAD("goBottomAD");'>&nbsp;</span>
+    </div>
+    <div class="clearfix"></div>
+</div>
+
+
+<iframe src ="https://histock.tw/autorefresh.aspx" height="0" width="0" style="display:none;"></iframe>
+<div id="divWebCss" style="display:none;"> </div>
+<div id="systemDay" style="display:none;">2026-10-21 15:52:01</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        loadWebCss();
+        checkRefreshPage();
+    });
+
+    //確認是否要重刷網頁
+    function checkRefreshPage() {
+        try{
+            var element = document.getElementById('systemDay');
+            var htmlDay = element.innerText || element.textContent;
+            var systemDay = new Date(htmlDay);
+            if (systemDay instanceof Date) {
+                var ONE_HOUR = 1000 * 60 * 60;  // 1小時的毫秒數
+                var today = new Date();
+
+                var systemDayUTC = DateTimezone(systemDay, 8);
+                var todayUTC = DateTimezone(today, 8);
+                var diffHours = Math.floor((todayUTC - systemDayUTC) / ONE_HOUR);
+
+                //var diffHours = Math.floor((today - systemDay) / ONE_HOUR);
+                //console.log('時間差(小時):' + diffHours);
+                if (diffHours > 24) { location.reload(); }
+            }
+        } catch (e) {
+        }
+    }
+
+    // 新增當地時區的時間物件
+    function DateTimezone(d, offset) {
+        //// 建立現在時間的物件
+        //d = new Date();
+
+        // 取得 UTC time
+        utc = d.getTime() + (d.getTimezoneOffset() * 60000);
+
+        // 新增不同時區的日期資料
+        return new Date(utc + (3600000 * offset));
+    }
+
+    //載入手機版css
+    function loadWebCss() {
+        if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            var isUseDesktop = 'False';
+            //if (isUseDesktop == 'True') {
+            //    $("#cssMobile").attr("href", "");
+            //}
+            $.ajax({
+                type: "get",
+                cache: false,
+                url: "https://histock.tw/getInfo.asmx/IsUseDesktop?dt=" + new Date().getTime(),
+                success: function (response) {
+                    //console.log(response);
+                    if (response == 'True') {
+                        $("#cssMobile").attr("href", "");
+                    } else {
+                        //console.log('fff');
+                    }
+                }
+            });
+        }
+        else {
+            $('#ftIsUseMobile').hide();
+            //$("#cssMobile").attr("href", "/styles/histock2017mobile.css");
+        }
+    }
+</script>
+
+<!-- Facebook Pixel Code -->
+<script>
+    !function (f, b, e, v, n, t, s) {
+        if (f.fbq) return; n = f.fbq = function () {
+            n.callMethod ?
+            n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+        };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+        n.queue = []; t = b.createElement(e); t.async = !0;
+        t.src = v; s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '903145456407456');
+    fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=903145456407456&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code -->
+
+
+<!--
+Event snippet for HiStock_RMKT_20200727 on : Please do not remove.
+Place this snippet on pages with events you’re tracking. 
+Creation date: 07/26/2020
+-->
+<script>
+    gtag('event', 'conversion', {
+        'allow_custom_scripts': true,
+        'send_to': 'DC-10233559/invmedia/histo0+standard'
+    });
+</script>
+<noscript>
+<img src=""https://ad.doubleclick.net/ddm/activity/src=10233559;type=invmedia;cat=histo0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;ord=1?"" width=""1"" height=""1"" alt=""""/>
+</noscript>
+<!-- End of event snippet: Please do not remove -->
+
+    </form>
+</body>
+</html>

@@ -219,16 +219,14 @@ def main():
             logger.error("群益 API 登入失敗，請確認帳號密碼")
             return
 
-        # 等待報價主機連線完成（OnConnection 3003 = Stocks ready）
+        client.check_agreement()
+
+        # 連線報價主機，並等 OnConnection 3003（報價商品載入完成）
         logger.info("正在連線報價主機...")
-        if not client.login_quote():
-            logger.error("報價主機連線失敗")
+        if not client.login_quote() or not client.wait_ready(timeout=60):
+            logger.error("報價主機連線失敗（若錯誤為 3031，代表尚未簽署期貨 API 同意書）")
             client.disconnect()
             return
-
-        # 等待商品資料下載（通常需要幾秒）
-        logger.info("等待商品資料下載完成...")
-        time.sleep(5)
 
         # 訂閱台指期近月 Tick + 五檔
         subscriber = FuturesSubscriber(client)
@@ -242,12 +240,22 @@ def main():
             client.disconnect()
             return
 
-        logger.info("台指期 TX00 訂閱成功，開始監控...")
+        logger.info(f"台指期 {subscriber.TXF_NEAR_MONTH} 訂閱成功，開始監控...")
         logger.info("按 Ctrl+C 停止")
 
         # ── 主迴圈 ──────────────────────────────────────────
         while _running:
-            time.sleep(1)
+            # 一定要用 pump 處理 COM 訊息，time.sleep 會讓 Tick 事件收不到
+            client.pump(1)
+
+            # 斷線自動重連（例如換盤、網路中斷）
+            if not client.stocks_ready:
+                logger.warning("報價斷線，10 秒後重新連線…")
+                client.pump(10)
+                if client.reconnect_quote():
+                    subscriber.subscribe_txf(tick_callback=on_tick_received,
+                                             best5_callback=on_best5_received)
+                continue
 
             # 每分鐘顯示狀態
             now = datetime.now()

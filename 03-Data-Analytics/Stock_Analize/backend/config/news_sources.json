@@ -1,0 +1,27 @@
+{
+  "_說明": "新聞來源設定。enabled=false 可停用；網址失效時直接改這裡，不用改程式。verified=已在 2026-10-21 實測可用。per_symbol=true 的來源會對觀察名單每檔各抓一次（{symbol} 會被替換）。",
+  "sources": [
+    {"id": "mops_twse", "name": "公開資訊觀測站重大訊息（上市）", "market": "TW", "type": "mops",
+     "url": "https://openapi.twse.com.tw/v1/opendata/t187ap04_L", "enabled": true, "verified": true},
+    {"id": "mops_tpex", "name": "公開資訊觀測站重大訊息（上櫃）", "market": "TW", "type": "mops",
+     "url": "https://www.tpex.org.tw/openapi/v1/mopsfe_t187ap04_O", "enabled": true, "verified": false},
+    {"id": "cnyes_tw", "name": "鉅亨網台股", "market": "TW", "type": "cnyes",
+     "url": "https://api.cnyes.com/media/api/v1/newslist/category/tw_stock?limit=50", "enabled": true, "verified": true},
+    {"id": "cnyes_us", "name": "鉅亨網美股", "market": "US", "type": "cnyes",
+     "url": "https://api.cnyes.com/media/api/v1/newslist/category/us_stock?limit=50", "enabled": true, "verified": true},
+    {"id": "moneydj", "name": "MoneyDJ 理財網", "market": "TW", "type": "rss",
+     "url": "https://www.moneydj.com/KMDJ/RssCenter.aspx?svc=NR&fno=1&arg=MB010000", "enabled": true, "verified": false},
+    {"id": "udn_money", "name": "經濟日報證券", "market": "TW", "type": "rss",
+     "url": "https://money.udn.com/rssfeed/news/1001/5590?ch=money", "enabled": true, "verified": true},
+    {"id": "ctee_stock", "name": "工商時報證券", "market": "TW", "type": "rss",
+     "url": "https://www.ctee.com.tw/rss_web/livenews/stock", "enabled": true, "verified": true},
+    {"id": "yahoo_tw_market", "name": "Yahoo 奇摩股市（最新）", "market": "TW", "type": "rss",
+     "url": "https://tw.stock.yahoo.com/rss?category=tw-market", "enabled": true, "verified": true},
+    {"id": "yahoo_tw_symbol", "name": "Yahoo 奇摩股市（個股）", "market": "TW", "type": "rss", "per_symbol": true,
+     "url": "https://tw.stock.yahoo.com/rss?s={symbol}", "enabled": true, "verified": true},
+    {"id": "yahoo_us_symbol", "name": "Yahoo Finance（美股個股）", "market": "US", "type": "rss", "per_symbol": true,
+     "url": "https://feeds.finance.yahoo.com/rss/2.0/headline?s={symbol}&region=US&lang=en-US", "enabled": true, "verified": false},
+    {"id": "cnbc_markets", "name": "CNBC Markets", "market": "US", "type": "rss",
+     "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "enabled": true, "verified": false}
+  ]
+}

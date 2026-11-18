@@ -1,0 +1,47 @@
+# ---- 機密（絕對不要推上 GitLab）----
+.env
+.env.*
+!.env.example
+!.env.ai.example
+*.pem
+*.key
+
+# ---- 環境與套件 ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+
+# ---- 執行產生的資料 ----
+*.db
+*.sqlite
+*.sqlite3
+logs/
+backend/data/
+*.log
+
+# ---- 第三方 / 外部專案（不放進自己的 repo）----
+# 群益 SDK 與 DLL（向群益下載）
+CapitalAPI_2/
+# Anthropic 官方 repo（直接從 GitHub 安裝）
+financial-services/
+
+# ---- 系統雜項 ----
+.DS_Store
+.idea/
+.vscode/
+
+# 備份檔
+*.bak
+
+# 群益元件執行紀錄（含帳號資訊）
+backend/capital_api/CapitalLog/
+# Claude 桌面版傳到本機的檔案副本
+Claude outputs/
+
+# SQLite WAL 暫存檔
+*.db-wal
+*.db-shm
+*.db-journal

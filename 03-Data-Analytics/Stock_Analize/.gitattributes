@@ -1,0 +1,5 @@
+# Windows 批次檔一定要 CRLF，Mac/Linux 腳本一定要 LF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.command text eol=lf
+*.sh text eol=lf

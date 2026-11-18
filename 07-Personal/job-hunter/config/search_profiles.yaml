@@ -1,0 +1,73 @@
+# 職缺搜尋設定：關鍵字矩陣交給資料庫去重，所以職稱可以拆細一點
+paths:
+  # Home 電腦上 resume 倉庫的位置（git clone https://github.com/chikai0712/resume.git）
+  resume_repo: "C:/Projects/resume"
+  resume_base: "Resume-Library-2026/00-Original/CK-Chiu__Original-Executive__Structured-Concise__TW__2026.html"
+  facts_ledger: "CONFIRMED-FACTS-LEDGER.md"
+
+sources:
+  "104":
+    enabled: true
+    pages_per_keyword: 2        # 每個關鍵字抓幾頁（每頁約 20 筆）
+    delay_seconds: [1.5, 3.0]   # 每次請求之間隨機延遲
+    area: "6001001000,6001002000"   # 台北市、新北市；留空 = 全台
+    fetch_detail: true          # 抓內頁完整 JD
+  linkedin:
+    enabled: true
+    location: "Taiwan"
+    results_per_keyword: 25     # 單一 IP 抓太多容易 429，保持小量
+    hours_old: 24               # 只抓最近 24 小時（週一可改 72）
+    fetch_description: true
+    delay_seconds: [4.0, 8.0]   # 關鍵字之間的延遲
+
+keywords:
+  executive:
+    - CIO
+    - 資訊長
+    - IT Head
+    - IT Director
+    - 資訊部協理
+    - 資訊處長
+    - IT 經理
+    - IT Manager
+  security:
+    - CISO
+    - 資安長
+    - 資安主管
+    - Information Security Head
+    - Security Manager
+  platform:
+    - Infrastructure Manager
+    - SRE Manager
+    - DevOps Manager
+    - Platform Engineering Manager
+    - 基礎架構主管
+  ai:
+    - AI Head
+    - AI 協理
+    - AI 主管
+    - Head of AI
+
+filters:
+  # 職稱必須含其中一個字（不分大小寫）；空清單 = 不限制
+  title_include: [CIO, CISO, Head, Director, Manager, Lead, 長, 協理, 經理, 主管, 處長, 總監, 副總, VP]
+  # 職稱含這些字就排除
+  title_exclude: [Intern, 實習, 工讀, 助理, Assistant, Sales, 業務, Account Manager, Product Manager, 產品經理, 專案助理, 行銷, Marketing, HR, 人資, 會計, 財務經理]
+  # 地點需含其中一個字；遠端職缺一律保留
+  location_include: [台北, 臺北, 新北, Taipei, Taiwan, 台灣, Remote, 遠端]
+  # 公司黑名單（正規化前的部分字串即可）
+  company_blacklist: []
+  # 月薪下限（新台幣）；面議或未提供薪資的照樣保留
+  min_monthly_salary_twd: 120000
+  # JD 中出現下列「必要條件」就排除並註記原因
+  hard_requirements_exclude:
+    - pattern: "韓文|Korean"
+      reason: "要求韓文（已確認沒有）"
+    - pattern: "CISSP.{0,10}(必要|required|must)"
+      reason: "CISSP 為必要條件（未持有）"
+
+scoring:
+  # 送給 Claude 評分的最大筆數（先規則初篩，再交給 AI）
+  max_jobs_per_run: 40
+  # 推播門檻：A/B 推播，C 以下只記錄
+  notify_grades: [A, B]

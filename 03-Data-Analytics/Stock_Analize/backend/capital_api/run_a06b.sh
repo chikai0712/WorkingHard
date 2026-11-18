@@ -10,8 +10,12 @@
 
 set -e
 
-BOT_TOKEN="8771241397:AAESXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo"
-CHAT_ID="229891358"
+# Telegram 設定從 backend/.env 或 backend/capital_api/.env 讀取（不要寫死在程式裡）
+for _f in "$(cd "$(dirname "$0")" && pwd)/.env" "$(cd "$(dirname "$0")/.." && pwd)/.env"; do
+  [ -f "$_f" ] && set -a && . "$_f" && set +a
+done
+BOT_TOKEN="${TELEGRAM_BOT_TOKEN:?請在 backend/.env 設定 TELEGRAM_BOT_TOKEN}"
+CHAT_ID="${TELEGRAM_CHAT_ID:?請在 backend/.env 設定 TELEGRAM_CHAT_ID}"
 VENV_PYTHON="$(cd "$(dirname "$0")" && pwd)/.venv/bin/python3"
 BACKEND="$(cd "$(dirname "$0")/../.." && pwd)/backend"
 CAPITAL_API_DIR="$(cd "$(dirname "$0")" && pwd)"

@@ -5,8 +5,7 @@
 執行方式：
     cd backend/capital_api
     MPLCONFIGDIR=/tmp/mpl_cache \
-    TELEGRAM_BOT_TOKEN=8771241397:AAESXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo \
-    TELEGRAM_CHAT_ID=229891358 \
+    # Telegram 設定放在 backend/.env（TELEGRAM_BOT_TOKEN、TELEGRAM_CHAT_ID）
     .venv/bin/python3 send_mock_report.py
 
     # 或直接用 run_a06b.sh（含全部測試）：
@@ -210,10 +209,18 @@ def send_to_telegram(summary_text: str, png_bytes: bytes | None, data: dict):
     chat_id   = os.getenv('TELEGRAM_CHAT_ID',   '').strip()
 
     if not bot_token or not chat_id:
-        # fallback：使用已驗證的 hardcoded token（僅供開發測試）
-        bot_token = '8771241397:AAESXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo'
-        chat_id   = '229891358'
-        warn("未設定環境變數，使用預設 Token（開發測試用）")
+        try:
+            from dotenv import load_dotenv
+            here = os.path.dirname(os.path.abspath(__file__))
+            for f in (os.path.join(here, ".env"), os.path.join(os.path.dirname(here), ".env")):
+                load_dotenv(f)
+        except ImportError:
+            pass
+        bot_token = os.getenv('TELEGRAM_BOT_TOKEN', '').strip()
+        chat_id   = os.getenv('TELEGRAM_CHAT_ID',   '').strip()
+    if not bot_token or not chat_id:
+        warn("未設定 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID（請寫在 backend/.env），略過推播")
+        return False
 
     from capital_api.notifier import TelegramNotifier
     n = TelegramNotifier(bot_token=bot_token, chat_id=chat_id)

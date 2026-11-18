@@ -11,6 +11,7 @@ import os
 from dotenv import load_dotenv
 
 from api import stocks, prices, indicators, dashboard, futures, options, margin
+from api import ai, watchlist, screener, market, news, system
 from scheduler.tasks import setup_scheduler
 from database.session import init_db
 
@@ -27,17 +28,21 @@ async def lifespan(app: FastAPI):
     init_db()
     print("✅ 資料庫初始化完成")
     
-    # 啟動定時任務
-    if os.getenv("SCHEDULER_ENABLED", "True").lower() == "true":
+    # 網頁只負責顯示；排程改由獨立的 workers 執行（python -m workers.crawler 等）
+    # 想讓網頁像舊版一樣自己跑排程，設定 WEB_RUN_SCHEDULER=true
+    scheduler = None
+    if os.getenv("WEB_RUN_SCHEDULER", "false").lower() == "true":
         scheduler = setup_scheduler()
         scheduler.start()
-        print("✅ 定時任務已啟動")
+        print("✅ 網頁內建排程已啟動（WEB_RUN_SCHEDULER=true）")
+    else:
+        print("ℹ️  排程由 workers 執行（爬蟲 / 新聞 / 分析 / AI 評審團），網頁不跑排程")
     
     yield
     
     # 關閉時執行
     print("🛑 關閉服務...")
-    if os.getenv("SCHEDULER_ENABLED", "True").lower() == "true":
+    if scheduler:
         scheduler.shutdown()
         print("✅ 定時任務已關閉")
 
@@ -67,6 +72,12 @@ app.include_router(dashboard.router, prefix="/api/dashboard", tags=["儀表板"]
 app.include_router(futures.router, prefix="/api/futures", tags=["期貨"])
 app.include_router(options.router, prefix="/api/futures/options", tags=["選擇權"])
 app.include_router(margin.router, prefix="/api/futures", tags=["融資融券"])
+app.include_router(ai.router, prefix="/api/ai", tags=["AI 評審團"])
+app.include_router(watchlist.router, prefix="/api/watchlist", tags=["觀察名單"])
+app.include_router(screener.router, prefix="/api/screener", tags=["選股篩選"])
+app.include_router(market.router, prefix="/api/market", tags=["台股大盤"])
+app.include_router(news.router, prefix="/api/news", tags=["新聞"])
+app.include_router(system.router, prefix="/api/system", tags=["系統狀態"])
 
 # 根路徑
 @app.get("/")

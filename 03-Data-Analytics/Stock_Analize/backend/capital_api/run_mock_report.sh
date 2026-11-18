@@ -4,8 +4,12 @@
 # 必須在系統終端機（iTerm / Terminal.app）執行，不可在 Cursor terminal
 # ================================================================
 
-BOT_TOKEN="8771241397:AAESXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo"
-CHAT_ID="229891358"
+# Telegram 設定從 backend/.env 或 backend/capital_api/.env 讀取（不要寫死在程式裡）
+for _f in "$(cd "$(dirname "$0")" && pwd)/.env" "$(cd "$(dirname "$0")/.." && pwd)/.env"; do
+  [ -f "$_f" ] && set -a && . "$_f" && set +a
+done
+BOT_TOKEN="${TELEGRAM_BOT_TOKEN:?請在 backend/.env 設定 TELEGRAM_BOT_TOKEN}"
+CHAT_ID="${TELEGRAM_CHAT_ID:?請在 backend/.env 設定 TELEGRAM_CHAT_ID}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BACKEND_DIR="$(dirname "$SCRIPT_DIR")"

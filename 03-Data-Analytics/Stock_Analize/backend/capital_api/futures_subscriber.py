@@ -9,6 +9,7 @@
 """
 
 import logging
+import os
 from typing import Callable, Optional, Dict, Any
 from datetime import datetime
 
@@ -156,8 +157,8 @@ class FuturesSubscriber:
                 time.sleep(1)
     """
 
-    # 台指期近月合約通用代碼
-    TXF_NEAR_MONTH = "TX00"
+    # 台指期近月合約通用代碼（含夜盤 T+1；只要日盤請用 TX00AM，見官方文件 4-4-3）
+    TXF_NEAR_MONTH = os.getenv("CAPITAL_FUTURES_CODE", "TX00")
 
     def __init__(self, client):
         """
@@ -191,6 +192,9 @@ class FuturesSubscriber:
         if not self.client.is_quote_connected:
             logger.error("請先確認 CapitalClient 已連線報價主機（login_quote）")
             return False
+        if hasattr(self.client, "stocks_ready") and not self.client.stocks_ready:
+            logger.error("報價商品尚未載入完成（還沒收到 OnConnection 3003），請先呼叫 client.wait_ready()")
+            return False
 
         try:
             # 建立事件處理器
@@ -199,10 +203,17 @@ class FuturesSubscriber:
                 best5_callback=best5_callback,
             )
 
-            # 向 skQ 註冊事件（必須保留 _event_conn 引用，否則事件會停止觸發）
-            self._event_conn = comtypes.client.GetEvents(
-                self.client.skQ, self._event_handler
-            )
+            # 報價事件已由 CapitalClient 在登入時註冊，這裡把處理器掛上去
+            # （若在這裡再 GetEvents 一次，會漏掉訂閱前的 OnConnection 3003）
+            if hasattr(self.client, "add_quote_listener"):
+                # 重連時重新訂閱：先移除舊的處理器，避免同一筆 Tick 被處理兩次
+                old = getattr(self, "_registered", None)
+                if old is not None and old in self.client._quote_listeners:
+                    self.client._quote_listeners.remove(old)
+                self.client.add_quote_listener(self._event_handler)
+                self._registered = self._event_handler
+            else:
+                self._event_conn = comtypes.client.GetEvents(self.client.skQ, self._event_handler)
 
             # 訂閱 Tick + 五檔
             psPageNo, nCode = self.client.skQ.SKQuoteLib_RequestTicks(
