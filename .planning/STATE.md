@@ -60,6 +60,14 @@ Read 06-DevTools/adaptive-waf-closed-loop-defense/.planning/STATE.md and ROADMAP
 - **Next**: Resume 子專案回到 Phase 33-02。
 - **Blocker**: 無
 
+### [2026-10-25 09:25] — 下載 CodeScan-Artex 開源專案
+- **Phase**: Phase 3 — 驗證與調整（工作區索引）
+- **Status**: Complete（開源專案下載）
+- **Done**: 將 `https://github.com/Ernket/CodeScan-Artex` shallow clone 至 `06-DevTools/CodeScan-Artex`，目前 `main` 位於提交 `219775b`；工作樹乾淨。
+- **Validation**: 本機 `HEAD` 與 `origin/main` 一致，已確認包含 `guard/`、`llmpool/`、`llmrec/`、`skills/`、`docker-compose.yml`、`install.sh` 等專案檔案。
+- **Next**: 如需使用，再另行閱讀 README／安裝說明並建立本專案的使用規格。
+- **Blocker**: 無。
+
 ## 工作區層級進度
 
 - [x] **Phase 1**: GSD 框架整合（Cursor Rules + `.planning/` 初始化）
@@ -342,3 +350,11 @@ Read 06-DevTools/adaptive-waf-closed-loop-defense/.planning/STATE.md and ROADMAP
 - **Next**: 可繼續擴充 SSRF、命令注入、XXE、API 安全等其他漏洞類型
 - **Blocker**: 無
 
+
+### [2026-11-01] — 飛書影片製作資料研究
+- **Phase**: Phase 3 — 驗證與調整（臨時資料研究，未啟動開發）
+- **Status**: Blocked（來源內容尚不可讀取）
+- **Done**: 已讀取根目錄 STATE.md 與 ROADMAP.md；嘗試開啟指定飛書文件，瀏覽器連線不可用；直接 HTTP 存取轉往飛書登入頁，尚未取得文件內文或影片。
+- **Source**: https://my.feishu.cn/wiki/ZXgvwHFcpige4EkNNXxcYKfmn1d
+- **Next**: 取得可公開閱讀的文件連結、匯出文件或貼上的內容後，研究影片製作流程、工具、提示詞及可重現步驟。
+- **Blocker**: 目前存取方式需要登入；尚無來源內容可供分析。

@@ -52,6 +52,10 @@
 
 ---
 
+### 開源專案下載 — CodeScan-Artex (2026-10-25)
+- [x] CLONE-CODESCAN-ARTEX: 下載 `Ernket/CodeScan-Artex` 至 `06-DevTools/CodeScan-Artex`。
+  **Validation**: shallow clone 成功，`main` 與 `origin/main` 同步於 `219775b`，工作樹乾淨。
+
 ## Domain Expertise
 
 - `./.cursor/get-shit-done/references/principles.md`

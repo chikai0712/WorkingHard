@@ -95,3 +95,8 @@ temp/
 
 # 執行時產生的 pid
 *.pid
+
+# yt-clip 產出的影音檔（體積大且含版權內容）
+06-DevTools/腳本區/yt-clip/output/
+# Claude 產出的履歷 / 照片，屬個資，不進公開 repo
+Claude outputs/
