@@ -104,3 +104,7 @@ Claude outputs/
 # 獨立 repo：https://github.com/chikai0712/hermes-ai-office（私人）
 hermes-ai-office/
 hermes-ai-office-update-*.zip
+
+# 第三方 repo 的本機複本，不納入 WorkingHard
+ARTEX/
+06-DevTools/CodeScan-Artex/
