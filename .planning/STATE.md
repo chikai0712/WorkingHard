@@ -35,6 +35,7 @@ Read 06-DevTools/adaptive-waf-closed-loop-defense/.planning/STATE.md and ROADMAP
 
 | 專案 | 路徑 | 狀態 | 當前 Phase | 上次活動 |
 |------|------|------|-----------|----------|
+| **AI Video Studio** | `07-Personal/ai-video-studio/.planning/` | ⏸️ Paused | Phase 4 — 畫面腳本就緒，明天定案台灣男主播聲線並出片 | 2026-12-02 |
 | **Adaptive WAF Blueprint** | `06-DevTools/adaptive-waf-closed-loop-defense/.planning/` | ✅ M2 Complete | Milestone 3 — Policy Framework | 2026-08-01 |
 | **RedSaaS** | `05-Services/RedSaaS/.planning/` | 🔲 新建立 | Phase 1 — 內部工具化 | 2026-07-09 |
 | **DNS/CDN Monitor** | `01-DNS-Monitoring/.planning/` | 🔄 In progress | Phase 1 — 命名與範圍重整規格 | 2026-05-18 |
@@ -350,6 +351,20 @@ Read 06-DevTools/adaptive-waf-closed-loop-defense/.planning/STATE.md and ROADMAP
 - **Next**: 可繼續擴充 SSRF、命令注入、XXE、API 安全等其他漏洞類型
 - **Blocker**: 無
 
+
+### [2026-12-02 00:43] — AI Video Studio（EP01 PHP2Shell）畫面與腳本定版並推送 GitHub
+- **Phase**: Phase 3 — 驗證與調整（子專案進度同步）
+- **Status**: Paused（已推送至 `WorkingHard`，明天接續定案台灣新聞男主播聲線）
+- **Done**: 完成 `07-Personal/ai-video-studio/` 活潑彩底粗框漫畫風 Remotion 元件庫、硬核開場→餐廳對位反轉 12 幕精簡自然口語腳本、3 段 ComfyUI `Wan 2.2` 小劇場影片插槽與乾淨字幕（背景注音不外顯）；完整記錄多組本地 TTS 試聽結果於子專案 `STATE.md`。
+- **Next**: 明天擇一完成台灣新聞男主播聲線（參考音檔 Voice Clone / MediaTek `BreezyVoice` / ComfyUI `FishAudio`）並輸出 EP01 1080p MP4。
+- **Blocker**: 待定案台灣新聞男主播聲音來源。
+
+### [2026-12-01 22:52] — 建立 AI Video Studio（Remotion 元件庫）與 EP01 PHP2Shell 完整 5 分鐘分鏡專案
+- **Phase**: Phase 3 — 驗證與調整（新子專案啟動）
+- **Status**: Complete（Phase 1～3 完成，待錄音進入 Phase 4）
+- **Done**: 在 `07-Personal/ai-video-studio/` 建立獨立 GSD planning、EP01（PHP2Shell：`CVE-2026-109618` / `CVE-2026-109619`）完整 5 分鐘逐字稿與 `episode.json`，並建置明亮技術簡報風 Remotion 元件庫（12 元件 + `srt-to-captions.mjs`）；通過 `tsc --noEmit` 並實際渲染 5 張 1080p 關鍵畫面完成視覺驗收。
+- **Next**: 使用者檢視 `npm run studio` 預覽並錄製旁白後，匯入 `voiceover.mp3` 與 Whisper SRT 輸出正式 5 分鐘 MP4。
+- **Blocker**: 無
 
 ### [2026-11-01] — 飛書影片製作資料研究
 - **Phase**: Phase 3 — 驗證與調整（臨時資料研究，未啟動開發）
