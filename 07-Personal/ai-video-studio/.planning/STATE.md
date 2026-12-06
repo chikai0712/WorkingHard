@@ -1,10 +1,72 @@
 # State: AI Video Studio
 
 ## Current Phase
-- **Phase**: Phase 4 — 畫面／腳本／元件庫皆已完成，待明天定案台灣新聞男主播聲線並輸出成片
-- **Status**: Paused for today (Synced to GitHub)
+- **Phase**: Phase 4 — Complete（EP01 1080p MP4 成片已輸出！）
+- **Status**: Complete
 
 ## Log
+
+### [2026-12-02 23:31] — 切換為純聲紋向量模式徹底斷根開頭「班」雜音，重出兩支最終版 1080p MP4
+- **Phase**: Phase 4（音質根治與最終輸出）
+- **Status**: Complete
+- **Done**:
+  - 查核 `mlx_audio/tts/models/qwen3_tts/qwen3_tts.py`（`_generate_icl` 行 2516–2534），確認傳入 `ref_text` 會觸發 ICL 拼接解碼並按比例裁切，導致 `anchor.wav` 尾音節「班」（約 0.25s）滲入每段新音檔開頭
+  - 改採純聲紋向量模式（僅傳 `--ref-audio public/voices/anchor.wav`，不傳 `--ref-text`），從架構上完全杜絕參考音檔字詞滲漏，並保留 `zhconv` 背景 `zh-hans` 字形轉換與英文縮寫發音映射（畫面字幕維持 100% 繁體）
+  - 同步更新 `package.json` 的 `tts:clone` 與 `tts:trailer` 腳本作為之後每集預設工作流
+  - 重跑並抽聽驗收兩支影片後完成 1080p 30fps H.264 輸出：
+    - `out/channel-trailer-30s.mp4`（3.8 MB，813 幀，27.1 秒）
+    - `out/ep01-php2shell.mp4`（25.0 MB，4,870 幀，2 分 42 秒）
+- **Next**: 請使用者驗收片頭（通用套版）與 EP01 正式片；依回饋微調片頭套版元素，確認無誤後即可推送至 GitHub `WorkingHard`
+
+### [2026-12-02 23:05] — 修復 Voice Clone 開頭「班」＋繁體誤唸問題，重出兩支 1080p MP4 並完成全 12 幕聽測驗收
+- **Phase**: Phase 4（音質修正與重新輸出）
+- **Status**: Complete
+- **Done**:
+  - 根因 1：`public/voices/anchor.wav` 原切片止於 `10.95s`，切斷參考稿尾字「班」（實際結束於 `11.184s`），導致每段開頭多唸「班」；改依 `ffmpeg silencedetect` 靜音邊界重切為 `0.78s–11.35s`（10.57s）
+  - 根因 2：`Qwen3-TTS` 遇到部分繁體字形會誤唸（如餐廳→餐天、廚房→喬房、鍋鏟→窩仙、員工→雲公、編號→電號、重啟確認→中起插卡切）；於 `.venv-mlx` 安裝純 Python `zhconv` 並在 `scripts/generate-qwen-tts.py` 背景僅對 TTS 輸入做 `zh-hans` 字形轉換（台灣用語與畫面繁體字幕完全不動），同步加入 `ASLR`、`WAF`、`php.ini`、`libphp.so`、`zval` 發音映射
+  - 全 12 幕（`S01`–`S12`）與頻道介紹 3 幕（`T01`–`T03`）逐段聽測確認零誤唸、零雜音後重新渲染 1080p 30fps MP4：
+    - `out/ep01-php2shell.mp4`（22.5 MB，4,246 幀，2 分 21 秒）
+    - `out/channel-trailer-30s.mp4`（3.3 MB，674 幀，22.5 秒）
+  - 通過 `npm run typecheck`
+- **Next**: 可直接播放驗收兩支修正版 MP4 並上架 YouTube；如需將今日全部更新推送至 GitHub `WorkingHard`，待使用者確認後執行 commit/push
+
+### [2026-12-02 22:49] — 完成頻道 30 秒介紹預告片（版本 B）並輸出 1080p MP4
+- **Phase**: Phase 4（額外交付）
+- **Status**: Complete
+- **Done**:
+  - 建立 `episodes/channel-trailer/episode.json`（版本 B 口語腳本，3 幕：AI 更新焦慮 → 頻道 3 大重點 → 訂閱收尾）並於 `src/Root.tsx` 註冊 `Channel-Trailer-30s`
+  - 以鎖定的台灣男聲（`public/voices/anchor.wav`）透過 `Qwen3-TTS 1.7B Base` 合成旁白（23.90s）並混入輕快 BGM
+  - 7 秒完成 1080p 30fps 輸出：`out/channel-trailer-30s.mp4`（3.5 MB，717 幀）
+- **Next**: 可直接播放驗收並設為 YouTube 頻道首頁預告片；如需將今日全部程式與腳本更新推送至 GitHub，隨時執行 commit/push
+
+### [2026-12-02 22:33] — EP01 PHP2Shell 正式 1080p MP4 成片輸出完成！
+- **Phase**: Phase 4
+- **Status**: Complete
+- **Done**:
+  - 修正 S05／S07「鑰匙」發音（透過 `TAIWAN_TTS_FIXES` 與 `--only S05,S07` 單幕快速重算，字幕維持繁體「鑰匙」）
+  - 以 `npm run render:ep01` 完成正式 1080p 30fps H.264 成片渲染：`out/ep01-php2shell.mp4`（22.7 MB、4,296 幀、2 分 23 秒，耗時 42 秒完成）
+  - 更新 `ROADMAP.md` 標記 Phase 1～4 全部完成
+- **Next**: 可直接播放驗收 `out/ep01-php2shell.mp4` 上架 YouTube，或同步推送今日程式碼更新至 GitHub；後續做 EP02 只需複製 `episodes/ep01-php2shell/` 並跑 `npm run tts:clone`＋`npm run render:ep01`
+
+### [2026-12-02 22:21] — 完成 Qwen3-TTS 1.7B Base 台灣男聲複製（全 12 幕鎖定單一聲線，總長 2 分 24 秒）
+- **Phase**: Phase 4
+- **Status**: Ready for Final Review & MP4 Render
+- **Done**:
+  - 從使用者提供的台灣男主播音檔擷取 9.9 秒純淨參考片段 `public/voices/anchor.wav`（`00:01–00:11`，24kHz mono WAV）
+  - 下載 `mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit` 並以 `--mode voice_clone --tempo 1.00` 一次性零重試完成全 12 幕語音合成（總長 **2 分 24 秒 / 144.45s**），徹底消除大陸腔、廣東話飄移與吼叫感
+  - 已自動同步每幕秒數、S02 反轉切點、字幕時間軸到 `episode.json` 並於 `package.json` 新增 `npm run tts:clone` 永久複用此聲線
+  - 通過 `npm run typecheck`
+- **Next**: 使用者在 Remotion Studio 試看試聽完整版（3D 餐廳場景＋BGM＋複製台灣男聲），確認滿意後執行 `npm run render:ep01` 輸出 1080p MP4 並推上 GitHub
+
+### [2026-12-02 21:28] — 完成 ComfyUI 本機 ACE-Step 1.5 背景音樂＋3 張 FLUX.2 Klein 4B 皮克斯 3D 劇場圖＋Voice Clone 管線
+- **Phase**: Phase 4
+- **Status**: In progress（視覺、BGM、3D 餐廳劇場圖與動態運鏡全部就緒，等待使用者放入 5～10 秒台灣男主播參考音檔執行 `Qwen3-TTS Base` 聲音複製）
+- **Done**:
+  - 呼叫本機 ComfyUI `ace_step_1.5_turbo_aio` 生成 90 秒輕快背景音樂 `public/episodes/ep01-php2shell/bgm.mp3`（2.84 MB）並整合至 `EpisodeVideo.tsx` 循環混音（`volume=0.11`）
+  - 驗證 `wan2.2_ti2v_5B_fp16` 在 MPS 上發生 fp16 溢位雜訊，改呼叫本機 ComfyUI `flux-2-klein-4b`（4 步極速）生成 3 張 1280×720 皮克斯風格 3D 餐廳場景圖（`S03 廚房爆單`、`S05 5 號桌鑰匙`、`S10 全體換班`）並全部視覺驗收通過
+  - 升級 `VideoStoryCard.tsx` 支援 `imagePath` 搭配平滑 Ken Burns 運鏡＋S03 警報震動效果
+  - 升級 `scripts/generate-qwen-tts.py` 支援 `--mode voice_clone`（`Qwen3-TTS-12Hz-1.7B-Base-8bit` + `--ref-audio` / `--ref-text`）
+- **Next**: 使用者放入 5～10 秒台灣新聞男主播參考音檔至 `public/voices/anchor.*`，立即執行 `--mode voice_clone` 鎖定台灣主播聲線跑完全 12 幕，最後輸出 1080p MP4 並推上 GitHub
 
 ### [2026-12-02 00:43] — 記錄試聽結果並同步至 GitHub，明天續做台灣男主播聲線
 - **Phase**: Phase 4

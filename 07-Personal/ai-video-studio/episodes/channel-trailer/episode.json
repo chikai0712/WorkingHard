@@ -1,0 +1,137 @@
+{
+  "id": "channel-trailer",
+  "channelName": "AI 時事與實作筆記",
+  "episodeTag": "頻道介紹 · 30 秒看懂我們做什麼",
+  "title": "3～5 分鐘掌握 AI 時事新聞與各類 AI 工具實作",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/channel-trailer/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "captionsPath": null,
+  "chapters": [
+    {
+      "id": "news",
+      "label": "01 AI 更新太快？",
+      "startSec": 0.0,
+      "endSec": 8.21
+    },
+    {
+      "id": "anatomy",
+      "label": "02 頻道三大重點",
+      "startSec": 8.21,
+      "endSec": 19.68
+    },
+    {
+      "id": "ops",
+      "label": "03 影片裡見",
+      "startSec": 19.68,
+      "endSec": 27.11
+    }
+  ],
+  "scenes": [
+    {
+      "id": "T01",
+      "type": "key-metrics",
+      "chapterId": "news",
+      "durationSec": 8.21,
+      "audioPath": "episodes/channel-trailer/audio/T01.mp3",
+      "popStamp": "AI 更新太快？",
+      "title": "每天都有新模型、新工具，真正有用的到底有哪些？",
+      "subtitle": "不用再花幾小時爬文焦慮，這裡直接幫你抓重點",
+      "data": {
+        "cards": [
+          {
+            "badge": "痛點 01",
+            "accent": "danger",
+            "heading": "AI 新聞天天洗版",
+            "metric": "資訊過載",
+            "description": "每天都有新模型與重大資安消息，光看標題就已經眼花撩亂。"
+          },
+          {
+            "badge": "痛點 02",
+            "accent": "warning",
+            "heading": "工具多到不知道選誰",
+            "metric": "眼花撩亂",
+            "description": "各種 AI 工具看起來都很神，但哪些才真的能拿來解決工作問題？"
+          },
+          {
+            "badge": "痛點 03",
+            "accent": "primary",
+            "heading": "看完新聞還是不會用",
+            "metric": "缺實戰流程",
+            "description": "專業術語一堆看不懂，缺少從發想到做出成品的實際操作過程。"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.89,
+          "text": "你是不是也覺得 **AI 更新**快到有點焦慮？每天都有新新聞、新工具，但真正能拿來解決問題的到底有哪些？"
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "type": "exploit-chain",
+      "chapterId": "anatomy",
+      "durationSec": 11.47,
+      "audioPath": "episodes/channel-trailer/audio/T02.mp3",
+      "popStamp": "3～5 分鐘搞懂",
+      "title": "在這裡，直接給你最實用的三個內容",
+      "subtitle": "連不懂程式的人，也能馬上聽懂、直接跟著上手",
+      "data": {
+        "stages": [
+          {
+            "step": "01 · AI 時事",
+            "title": "最新 AI 新聞與趨勢",
+            "detail": "3 到 5 分鐘剔除雜訊，快速看懂最重要的 AI 與科技資安動態"
+          },
+          {
+            "step": "02 · 工具實作",
+            "title": "各類 AI 應用與流程",
+            "detail": "實際操作各種 AI 工具，從零到做出成品的完整過程直接看"
+          },
+          {
+            "step": "03 · 白話好懂",
+            "title": "白話拆解 ＋ 實戰經驗",
+            "detail": "不用硬啃生硬術語，連新手小白都能聽懂原理、直接拿去用"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 11.149,
+          "text": "在這裡，我會用三到五分鐘，帶你快速看懂最新的 **AI 時事新聞**，同時實際操作各種 **AI 工具與應用流程**，連不懂程式的人也能馬上聽懂、直接跟著用。"
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "type": "outro",
+      "chapterId": "ops",
+      "durationSec": 7.43,
+      "audioPath": "episodes/channel-trailer/audio/T03.mp3",
+      "popStamp": "歡迎訂閱",
+      "title": "不講空話，把 AI 變成你的日常好幫手",
+      "subtitle": "真的有用的 AI 時事 × 實作流程 × 經驗分享",
+      "data": {
+        "actions": [
+          "3～5 分鐘掌握最新 AI 時事新聞與科技資安快訊",
+          "實際演練各類 AI 工具使用與成品製作流程",
+          "白話拆解複雜技術，分享真實踩坑與應用經驗"
+        ],
+        "cta": "想把 AI 變成日常好幫手？歡迎訂閱，我們影片裡見！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.11,
+          "text": "不講空話，只聊真的有用的新聞、實作跟經驗。想把 **AI 變成日常好幫手**，歡迎訂閱，我們影片裡見。"
+        }
+      ]
+    }
+  ]
+}

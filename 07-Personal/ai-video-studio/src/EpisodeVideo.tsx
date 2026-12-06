@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import {
   AbsoluteFill,
   Audio,
+  Loop,
   Sequence,
   continueRender,
   delayRender,
@@ -132,6 +133,11 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
 
   return (
     <AbsoluteFill>
+      {episode.bgmPath && (
+        <Loop durationInFrames={Math.round(90 * fps)}>
+          <Audio src={staticFile(episode.bgmPath)} volume={0.11} />
+        </Loop>
+      )}
       {!hasPerSceneAudio && episode.audioPath && !onlySceneIds && (
         <Audio src={staticFile(episode.audioPath)} />
       )}

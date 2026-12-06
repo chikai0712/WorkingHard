@@ -29,13 +29,25 @@ Read 08-Database/DB-Automation/.planning/STATE.md and ROADMAP.md, then tell me c
 
 # Adaptive WAF Closed-Loop Defense Blueprint
 Read 06-DevTools/adaptive-waf-closed-loop-defense/.planning/STATE.md and ROADMAP.md, then tell me current progress.
+
+# 10-AI-Platform（五大 AI 子專案）
+Read 10-AI-Platform/01-ai-infrastructure/.planning/STATE.md and ROADMAP.md, then tell me current progress.
+Read 10-AI-Platform/02-llm-planning/.planning/STATE.md and ROADMAP.md, then tell me current progress.
+Read 10-AI-Platform/03-gpu-replanning/.planning/STATE.md and ROADMAP.md, then tell me current progress.
+Read 10-AI-Platform/04-ai-gateway/.planning/STATE.md and ROADMAP.md, then tell me current progress.
+Read 10-AI-Platform/05-token-accounting/.planning/STATE.md and ROADMAP.md, then tell me current progress.
 ```
 
 ## 子專案索引
 
 | 專案 | 路徑 | 狀態 | 當前 Phase | 上次活動 |
 |------|------|------|-----------|----------|
-| **AI Video Studio** | `07-Personal/ai-video-studio/.planning/` | ⏸️ Paused | Phase 4 — 畫面腳本就緒，明天定案台灣男主播聲線並出片 | 2026-12-02 |
+| **AI Infrastructure** | `10-AI-Platform/01-ai-infrastructure/.planning/` | 🔲 新建立 | Phase 0 — 需求與架構定調 | 2026-12-03 |
+| **LLM Planning** | `10-AI-Platform/02-llm-planning/.planning/` | 🔲 新建立 | Phase 0 — 需求與模型選型定調 | 2026-12-03 |
+| **GPU Re-planning** | `10-AI-Platform/03-gpu-replanning/.planning/` | 🔲 新建立 | Phase 0 — 現況盤點與規劃目標 | 2026-12-03 |
+| **AI Gateway** | `10-AI-Platform/04-ai-gateway/.planning/` | 🔲 新建立 | Phase 0 — 需求與閘道選型 | 2026-12-03 |
+| **Token Accounting** | `10-AI-Platform/05-token-accounting/.planning/` | 🔲 新建立 | Phase 0 — 計量口徑與計費模型 | 2026-12-03 |
+| **AI Video Studio** | `07-Personal/ai-video-studio/.planning/` | ✅ EP01 & Trailer Rendered | Phase 4 Complete — EP01 PHP2Shell + 頻道介紹預告片 1080p MP4 已修正音質並輸出 | 2026-12-02 |
 | **Adaptive WAF Blueprint** | `06-DevTools/adaptive-waf-closed-loop-defense/.planning/` | ✅ M2 Complete | Milestone 3 — Policy Framework | 2026-08-01 |
 | **RedSaaS** | `05-Services/RedSaaS/.planning/` | 🔲 新建立 | Phase 1 — 內部工具化 | 2026-07-09 |
 | **DNS/CDN Monitor** | `01-DNS-Monitoring/.planning/` | 🔄 In progress | Phase 1 — 命名與範圍重整規格 | 2026-05-18 |
@@ -46,6 +58,20 @@ Read 06-DevTools/adaptive-waf-closed-loop-defense/.planning/STATE.md and ROADMAP
 | **Cloudflare DNS data** | `03-Data-Analytics/Cloudflare-DNS-data/.planning/` | 🔲 Pending | Phase 0 — 需求確認 | 2026-03-25 |
 | **XE-Rate-Scraper** | `03-Data-Analytics/XE-Rate-Scraper/.planning/` | ✅ Stable | Phase 1 完成，Phase 2 選配 | 2026-03 |
 | **DB-Automation** | `08-Database/DB-Automation/.planning/` | ⏸️ Paused | Phase 5 — DB AI Analysis + RAG Enablement | 2026-05-18 |
+
+### [2026-12-03 09:47] — 產出網銀集團 CTO 視角《AI 平台整合架構與分階段落地藍圖》
+- **Phase**: Phase 3 — 驗證與調整（03-07）
+- **Status**: Complete
+- **Done**: 依據網銀國際多份職缺交叉分析，產出完整 CTO 整合藍圖 `10-AI-Platform/CTO-AI-Platform-Master-Blueprint.md`（含 6 層企業架構 Mermaid 圖、端到端必經路徑治理 Sequence 圖、五大模組具體落地做法、L1/L2/L3 資料分級路由、地端 GPU 內部轉撥定價公式、跨部門 RACI 矩陣、30-60-90 天落地路線圖與經營層 KPI），並於 `10-AI-Platform/README.md` 與根目錄 `ROADMAP.md` / `STATE.md` 同步建立索引。
+- **Next**: 可進一步將藍圖轉為高管簡報（Google Slides / PPT 大綱），或挑選其中任一子專案（如 `04-ai-gateway` + `05-token-accounting` MVP、或 `03-gpu-replanning` 硬體採購與 TCO 試算表）進入細部實作規格。
+- **Blocker**: 無
+
+### [2026-12-03 09:13] — 建立 `10-AI-Platform/` 五大 AI 子專案骨架與初始規格草案
+- **Phase**: Phase 3 — 驗證與調整（03-06）
+- **Status**: Complete
+- **Done**: 建立 `10-AI-Platform/README.md`（整體架構關聯圖、建議推進順序、恢復指令）與 5 個獨立子專案：`01-ai-infrastructure`、`02-llm-planning`、`03-gpu-replanning`、`04-ai-gateway`、`05-token-accounting`，各自皆含初始規格與設計草案 `README.md` 及獨立 `.planning/{CONTEXT,ROADMAP,STATE}.md`；並同步更新根目錄 `.planning/STATE.md` 與 `.planning/ROADMAP.md`。
+- **Next**: 選定第一個要切入的 AI 子專案（建議先從 `03-gpu-replanning` 現況盤點、`01-ai-infrastructure` 底座定調，或 `04-ai-gateway` + `05-token-accounting` 統一入口與計量開始）確認 Phase 0 待決策項目（D1~D5）。
+- **Blocker**: 無
 
 ### [2026-09-23 20:35] — WorkingHard 公開 repo 同步本機（排除 Resume）
 - **Phase**: Phase 3 — 驗證與調整（工作區索引）

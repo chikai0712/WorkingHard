@@ -105,6 +105,7 @@ export interface VideoStoryData {
   sceneBadge: string;
   mappingChips?: string[];
   clipPath: string | null;
+  imagePath?: string | null;
   clipSlotHint: string;
   bubbles: Array<{
     speaker: string;
@@ -149,6 +150,7 @@ export interface EpisodeConfig {
   width: number;
   height: number;
   audioPath: string | null;
+  bgmPath?: string | null;
   captionsPath: string | null;
   chapters: ChapterDef[];
   scenes: SceneConfig[];

@@ -17,6 +17,11 @@
 | **台指期監控系統** | `03-Data-Analytics/Stock_Analize/.planning/ROADMAP.md` | 🔄 In progress | Phase A — A-06b Windows 實機測試 |
 | **Cloudflare DNS data** | `03-Data-Analytics/Cloudflare-DNS-data/.planning/ROADMAP.md` | 🔲 Pending | Phase 0 需求確認 |
 | **XE-Rate-Scraper** | `03-Data-Analytics/XE-Rate-Scraper/.planning/ROADMAP.md` | ✅ Stable | Phase 1 完成 |
+| **AI Infrastructure** | `10-AI-Platform/01-ai-infrastructure/.planning/ROADMAP.md` | 🔲 Pending | Phase 0 — 需求與架構定調 |
+| **LLM Planning** | `10-AI-Platform/02-llm-planning/.planning/ROADMAP.md` | 🔲 Pending | Phase 0 — 需求與模型選型定調 |
+| **GPU Re-planning** | `10-AI-Platform/03-gpu-replanning/.planning/ROADMAP.md` | 🔲 Pending | Phase 0 — 現況盤點與規劃目標 |
+| **AI Gateway** | `10-AI-Platform/04-ai-gateway/.planning/ROADMAP.md` | 🔲 Pending | Phase 0 — 需求與閘道選型 |
+| **Token Accounting** | `10-AI-Platform/05-token-accounting/.planning/ROADMAP.md` | 🔲 Pending | Phase 0 — 計量口徑與計費模型 |
 
 ---
 
@@ -49,6 +54,12 @@
 - [x] 03-05: 同步本機工作區到公開 `WorkingHard`，並把 Resume 排除出公開 repo  
   **Validation**: `07-Personal/Resume` 不在 `WorkingHard` 追蹤清單；履歷只存在私人 `chikai0712/resume`；其餘本機更新已 push。  
   **Files**: `.gitignore`, `.planning/STATE.md`, `.planning/ROADMAP.md`
+- [x] 03-06: 建立 `10-AI-Platform/` 五大 AI 子專案骨架、獨立 `.planning/` 與初始規格設計草案  
+  **Validation**: `10-AI-Platform/README.md` 與 5 個子專案各自的 `README.md`、`.planning/{CONTEXT,ROADMAP,STATE}.md` 建立完成，並同步更新根目錄 `.planning/STATE.md` 與 `.planning/ROADMAP.md`。  
+  **Files**: `10-AI-Platform/**`, `.planning/STATE.md`, `.planning/ROADMAP.md`
+- [x] 03-07: 產出網銀集團 CTO 視角《AI 平台整合架構與分階段落地藍圖》（`10-AI-Platform/CTO-AI-Platform-Master-Blueprint.md`）  
+  **Validation**: 藍圖涵蓋 6 層架構圖、端到端請求流程圖、五大模組具體做法、RACI 組織分工、30-60-90 天路線圖與經營層 KPI，並更新 `10-AI-Platform/README.md` 與根目錄 `STATE.md`/`ROADMAP.md`。  
+  **Files**: `10-AI-Platform/CTO-AI-Platform-Master-Blueprint.md`, `10-AI-Platform/README.md`, `.planning/STATE.md`, `.planning/ROADMAP.md`
 
 ---
 
@@ -67,4 +78,4 @@
 |-------|------|------|
 | 1. GSD 框架整合 | 2/2 | ✅ Complete |
 | 2. 子專案 Planning 目錄 | 6/6 | ✅ Complete |
-| 3. 驗證與調整 | 2/4 | 🔄 In progress |
+| 3. 驗證與調整 | 5/7 | 🔄 In progress |

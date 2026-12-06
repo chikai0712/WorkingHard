@@ -28,11 +28,19 @@ import numpy as np
 import soundfile as sf
 from mlx_audio.tts.utils import load_model
 
+try:
+    import zhconv
+except ImportError:
+    zhconv = None
+
 DEFAULT_VD_MODEL = os.environ.get(
     "QWEN_VD_MODEL", "mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-8bit"
 )
 DEFAULT_CV_MODEL = os.environ.get(
     "QWEN_CV_MODEL", "mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-8bit"
+)
+DEFAULT_BASE_MODEL = os.environ.get(
+    "QWEN_BASE_MODEL", "mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit"
 )
 DEFAULT_INSTRUCT = os.environ.get(
     "QWEN_TTS_INSTRUCT",
@@ -47,10 +55,29 @@ SCENE_LEAD_SEC = 0.14
 SCENE_TAIL_SEC = 0.32
 
 
+TAIWAN_TTS_FIXES = {
+    "php -v": "php 減 v",
+    "php.ini": "php 點 ini",
+    "libphp.so": "lib php 點 s o",
+    "ASLR": "A S L R",
+    "WAF": "W A F",
+    "zval": "z val",
+    "鑰匙": "钥匙",
+    "變成": "变成",
+}
+
+
 def clean_for_qwen(text: str) -> str:
     out = re.sub(r"\*\*", "", text)
     out = re.sub(r"([\u4e00-\u9fff])\([ㄅ-ㄩˊˇˋ˙]+\)", r"\1", out)
-    out = out.replace("php -v", "php 減 v")
+    for src, dst in TAIWAN_TTS_FIXES.items():
+        out = out.replace(src, dst)
+    # Qwen3-TTS is trained primarily on Simplified Chinese glyphs; converting
+    # Traditional -> Simplified (glyph-only zh-hans, preserving Taiwan wording)
+    # prevents misreads like 餐廳->餐天, 廚房->喬房, 鍋鏟->窩仙, 員工->雲公,
+    # 編號->電號, 確認->插卡切 while keeping on-screen subtitles Traditional.
+    if zhconv is not None:
+        out = zhconv.convert(out, "zh-hans")
     return out.strip()
 
 
@@ -152,15 +179,67 @@ def trim_and_save_mp3(
     return ffprobe_duration(out_mp3)
 
 
+def prepare_ref_wav(ref_audio: Path, tmp_dir: Path) -> Path:
+    out_wav = tmp_dir / "ref_anchor_24k.wav"
+    subprocess.run(
+        [
+            FFMPEG,
+            "-y",
+            "-i",
+            str(ref_audio),
+            "-ar",
+            "24000",
+            "-ac",
+            "1",
+            "-c:a",
+            "pcm_s16le",
+            str(out_wav),
+        ],
+        capture_output=True,
+        check=True,
+    )
+    return out_wav
+
+
 def generate_cue_audio(
-    model, text: str, mode: str, speaker: str, instruct: str, seed: int
+    model,
+    text: str,
+    mode: str,
+    speaker: str,
+    instruct: str,
+    seed: int,
+    ref_audio_path: str | None = None,
+    ref_text: str | None = None,
 ) -> tuple[np.ndarray, int]:
     mx.random.seed(seed)
     max_toks = min(420, max(120, int(len(text) * 6.5)))
-    if mode == "voice_design":
+    if mode == "voice_clone":
+        if not ref_audio_path:
+            raise ValueError("--ref-audio is required for --mode voice_clone")
+        fn = getattr(model, "generate")
+        sig = inspect.signature(fn)
+        kwargs: dict = {
+            "text": text,
+            "ref_audio": ref_audio_path,
+        }
+        if ref_text and "ref_text" in sig.parameters:
+            kwargs["ref_text"] = (
+                zhconv.convert(ref_text, "zh-hans") if zhconv is not None else ref_text
+            )
+        if "lang_code" in sig.parameters:
+            kwargs["lang_code"] = "chinese"
+        elif "language" in sig.parameters:
+            kwargs["language"] = "Chinese"
+        if "temperature" in sig.parameters:
+            kwargs["temperature"] = 0.75
+        if "repetition_penalty" in sig.parameters:
+            kwargs["repetition_penalty"] = 1.08
+        if "max_tokens" in sig.parameters:
+            kwargs["max_tokens"] = max_toks
+    elif mode == "voice_design":
         fn = getattr(model, "generate_voice_design", None) or getattr(model, "generate")
         sig = inspect.signature(fn)
-        kwargs: dict = {"text": text}
+        kwargs = {"text": text}
         if "instruct" in sig.parameters:
             kwargs["instruct"] = instruct
         if "language" in sig.parameters:
@@ -198,15 +277,29 @@ def generate_cue_audio(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate concise Taiwanese male voiceover via Qwen3-TTS MLX")
     parser.add_argument("episode_json")
-    parser.add_argument("--mode", choices=["voice_design", "custom_voice"], default="voice_design")
+    parser.add_argument(
+        "--mode",
+        choices=["voice_clone", "voice_design", "custom_voice"],
+        default="voice_clone",
+    )
     parser.add_argument("--model", default="")
     parser.add_argument("--speaker", default="dylan")
     parser.add_argument("--instruct", default=DEFAULT_INSTRUCT)
+    parser.add_argument("--ref-audio", default="", help="Path to 5-10s Taiwanese male anchor reference audio")
+    parser.add_argument("--ref-text", default="", help="Exact transcript of the reference audio clip")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--tempo", type=float, default=1.08)
+    parser.add_argument("--tempo", type=float, default=1.06)
+    parser.add_argument("--only", default="", help="Comma-separated scene IDs to regenerate (e.g. S05,S07)")
     args = parser.parse_args()
 
-    model_id = args.model or (DEFAULT_VD_MODEL if args.mode == "voice_design" else DEFAULT_CV_MODEL)
+    only_set = {s.strip() for s in args.only.split(",") if s.strip()} if args.only else set()
+
+    default_map = {
+        "voice_clone": DEFAULT_BASE_MODEL,
+        "voice_design": DEFAULT_VD_MODEL,
+        "custom_voice": DEFAULT_CV_MODEL,
+    }
+    model_id = args.model or default_map[args.mode]
     ep_path = Path(args.episode_json).resolve()
     project_root = Path(__file__).resolve().parent.parent
     episode = json.loads(ep_path.read_text(encoding="utf-8"))
@@ -220,6 +313,14 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as tmp_str:
         tmp = Path(tmp_str)
+        ref_wav_str: str | None = None
+        if args.mode == "voice_clone":
+            if not args.ref_audio:
+                raise SystemExit("Error: --ref-audio is required in voice_clone mode.")
+            ref_wav = prepare_ref_wav(Path(args.ref_audio).resolve(), tmp)
+            ref_wav_str = str(ref_wav)
+            print(f"Locked reference anchor audio: {ref_wav_str}")
+
         lead_sil = tmp / "lead.mp3"
         gap_sil = tmp / "gap.mp3"
         tail_sil = tmp / "tail.mp3"
@@ -234,6 +335,29 @@ def main() -> None:
 
         for scene in episode["scenes"]:
             sid_tag = scene["id"]
+            scene_mp3 = scene_audio_dir / f"{sid_tag}.mp3"
+            if only_set and sid_tag not in only_set and scene_mp3.exists():
+                actual_scene_dur = round(ffprobe_duration(scene_mp3), 2)
+                scene["durationSec"] = actual_scene_dur
+                scene["audioPath"] = f"episodes/{ep_id}/audio/{sid_tag}.mp3"
+                for c in scene["captions"]:
+                    all_global_captions.append(
+                        {
+                            "startSec": round(global_cursor + c["startSec"], 3),
+                            "endSec": round(global_cursor + c["endSec"], 3),
+                            "text": c["text"],
+                        }
+                    )
+                all_scene_mp3s.append(scene_mp3)
+                ch_id = scene["chapterId"]
+                if ch_id not in chapter_bounds:
+                    chapter_bounds[ch_id] = [round(global_cursor, 2), round(global_cursor + actual_scene_dur, 2)]
+                else:
+                    chapter_bounds[ch_id][1] = round(global_cursor + actual_scene_dur, 2)
+                global_cursor += actual_scene_dur
+                print(f"[{sid_tag}] Kept existing {scene_mp3.name} ({actual_scene_dur:.2f}s)")
+                continue
+
             print(f"[{sid_tag}] Generating {len(scene['captions'])} cues ({args.mode})...")
             parts: list[Path] = [lead_sil]
             local_cursor = SCENE_LEAD_SEC
@@ -246,7 +370,14 @@ def main() -> None:
                 dur = 0.0
                 for attempt in range(4):
                     audio_arr, sr = generate_cue_audio(
-                        model, spoken, args.mode, args.speaker, args.instruct, args.seed + attempt * 11
+                        model,
+                        spoken,
+                        args.mode,
+                        args.speaker,
+                        args.instruct,
+                        args.seed + attempt * 11,
+                        ref_audio_path=ref_wav_str,
+                        ref_text=args.ref_text or None,
                     )
                     dur = trim_and_save_mp3(audio_arr, sr, cue_mp3, tempo=args.tempo)
                     if dur <= max_expected:

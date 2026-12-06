@@ -13,25 +13,25 @@
       "id": "news",
       "label": "01 先看技術原版",
       "startSec": 0.0,
-      "endSec": 55.23
+      "endSec": 46.68
     },
     {
       "id": "anatomy",
       "label": "02 換成餐廳對照",
-      "startSec": 55.23,
-      "endSec": 123.25
+      "startSec": 46.68,
+      "endSec": 100.25
     },
     {
       "id": "handson",
       "label": "03 實作檢查修補",
-      "startSec": 123.25,
-      "endSec": 182.53
+      "startSec": 100.25,
+      "endSec": 148.56
     },
     {
       "id": "ops",
       "label": "04 重點整理",
-      "startSec": 182.53,
-      "endSec": 198.74
+      "startSec": 148.56,
+      "endSec": 162.31
     }
   ],
   "scenes": [
@@ -39,7 +39,7 @@
       "id": "S01",
       "type": "news-alert",
       "chapterId": "news",
-      "durationSec": 31.78,
+      "durationSec": 26.56,
       "audioPath": "episodes/ep01-php2shell/audio/S01.mp3",
       "popStamp": "CVSS 9.2 重大警報",
       "title": "PHP2Shell 核心漏洞：事件狀況與技術原理",
@@ -65,17 +65,17 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 13.465,
+          "endSec": 10.294,
           "text": "2026 年 10 月，PHP 爆出 **PHP2Shell**，CVE-2026-109618 跟 109619，**CVSS 9.2 分**，影響全球近七成網站。"
         },
         {
-          "startSec": 13.565,
-          "endSec": 19.848,
+          "startSec": 10.394,
+          "endSec": 16.936,
           "text": "攻擊者送特製 multipart 上傳，撞破 memory_limit 觸發 **OOM 跟 longjmp** 搞壞記憶體，"
         },
         {
-          "startSec": 19.948,
-          "endSec": 31.46,
+          "startSec": 17.036,
+          "endSec": 26.243,
           "text": "再靠 PHP-FPM Worker 殘留的 **UAF 指標**，洩漏 libphp.so 繞過 ASLR，偽造 zval 直接免登入 RCE。"
         }
       ]
@@ -84,7 +84,7 @@
       "id": "S02",
       "type": "mapping-board",
       "chapterId": "news",
-      "durationSec": 23.45,
+      "durationSec": 20.12,
       "audioPath": "episodes/ep01-php2shell/audio/S02.mp3",
       "popStamp": "白話對照表",
       "title": "把剛剛那堆技術名詞，一對一換成「開餐廳」",
@@ -93,7 +93,7 @@
         "shockSticker": "等一下，先暫停！",
         "shockHeadline": "是不是完全聽不懂？",
         "shockSubline": "正常。換成「開餐廳」，一分鐘你就懂",
-        "pivotDurationSec": 7.61,
+        "pivotDurationSec": 7.33,
         "items": [
           {
             "techTerm": "攻擊者（Hacker）",
@@ -136,17 +136,17 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 7.489,
+          "endSec": 7.213,
           "text": "上面這段，**是不是完全聽不懂**？正常。換成開餐廳，一分鐘你就懂。"
         },
         {
-          "startSec": 7.589,
-          "endSec": 17.398,
+          "startSec": 7.313,
+          "endSec": 16.105,
           "text": "**攻擊者**是奧客，WordPress 只是菜單，真正出包的是 **PHP 廚房**。記憶體上限是**流理台**，Worker 是重複翻桌的**服務生**。"
         },
         {
-          "startSec": 17.498,
-          "endSec": 23.134,
+          "startSec": 16.205,
+          "endSec": 19.797,
           "text": "而且這個藏(ㄘㄤˊ)了十幾年的老洞，這次是靠 **AI** 分析挖出來的。"
         }
       ]
@@ -155,7 +155,7 @@
       "id": "S03",
       "type": "video-story",
       "chapterId": "anatomy",
-      "durationSec": 18.31,
+      "durationSec": 13.8,
       "audioPath": "episodes/ep01-php2shell/audio/S03.mp3",
       "popStamp": "漏洞一：流理台爆掉",
       "title": "奧客進門就喊：十萬份炒飯，現在就要！",
@@ -187,22 +187,23 @@
             "line": "不知情進來亂掃半成品，廚房直接當機。"
           }
         ],
-        "takeaway": "塞爆流理台 → 廚師逃跑沒收尾 → 清理程序亂掃半成品，系統直接錯亂。"
+        "takeaway": "塞爆流理台 → 廚師逃跑沒收尾 → 清理程序亂掃半成品，系統直接錯亂。",
+        "imagePath": "episodes/ep01-php2shell/clips/clip-01-kitchen-panic.png"
       },
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 6.38,
+          "endSec": 4.427,
           "text": "先看第一個洞。**奧客**進門就喊：十萬份炒飯，現在就要！"
         },
         {
-          "startSec": 6.48,
-          "endSec": 13.693,
+          "startSec": 4.527,
+          "endSec": 9.494,
           "text": "流理台當場爆掉、警報大響，廚師鍋鏟一丟**直接逃跑**，這就是 **longjmp**。"
         },
         {
-          "startSec": 13.793,
-          "endSec": 17.991,
+          "startSec": 9.594,
+          "endSec": 13.477,
           "text": "清潔阿姨不知情進來亂掃半成品，廚房直接當機。"
         }
       ]
@@ -211,7 +212,7 @@
       "id": "S04",
       "type": "oom-diagram",
       "chapterId": "anatomy",
-      "durationSec": 10.83,
+      "durationSec": 9.24,
       "audioPath": "episodes/ep01-php2shell/audio/S04.mp3",
       "popStamp": "回到架構圖",
       "title": "回頭看這張圖，馬上就清楚了",
@@ -223,7 +224,7 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 10.51,
+          "endSec": 8.92,
           "text": "回頭看圖就清楚了。超大上傳塞(ㄙㄞ)爆流理台，逼廚師逃跑，善後程序亂清半成品，**記憶體**直接炸掉。"
         }
       ]
@@ -232,7 +233,7 @@
       "id": "S05",
       "type": "video-story",
       "chapterId": "anatomy",
-      "durationSec": 19.84,
+      "durationSec": 16.08,
       "audioPath": "episodes/ep01-php2shell/audio/S05.mp3",
       "popStamp": "漏洞二：舊便條沒撕",
       "title": "第一桌結帳走了，服務生口袋卻留著舊便條",
@@ -264,22 +265,23 @@
             "line": "摸出舊便條一看，真的把鑰匙交出去了。"
           }
         ],
-        "takeaway": "桌子清出來了，但舊便條忘記撕，下一桌奧客就能塞假指令。"
+        "takeaway": "桌子清出來了，但舊便條忘記撕，下一桌奧客就能塞假指令。",
+        "imagePath": "episodes/ep01-php2shell/clips/clip-02-waiter-note.png"
       },
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 5.143,
+          "endSec": 4.071,
           "text": "再看第二個洞。**服務生**送完第一桌不會離職，會繼續接下一桌。"
         },
         {
-          "startSec": 5.242,
-          "endSec": 11.325,
+          "startSec": 4.171,
+          "endSec": 8.599,
           "text": "第一桌結帳走了，他口袋卻留著**舊便條**：照五號桌紙條做事。"
         },
         {
-          "startSec": 11.425,
-          "endSec": 19.525,
+          "startSec": 8.699,
+          "endSec": 15.764,
           "text": "奧客坐進五號桌，偷放**假店長紙條**要收銀機鑰匙。服務生摸出舊便條一看，真的交出去了。"
         }
       ]
@@ -288,7 +290,7 @@
       "id": "S06",
       "type": "uaf-diagram",
       "chapterId": "anatomy",
-      "durationSec": 9.41,
+      "durationSec": 7.7,
       "audioPath": "episodes/ep01-php2shell/audio/S06.mp3",
       "popStamp": "什麼是 UAF",
       "title": "這就是「釋放後使用（UAF）」",
@@ -300,7 +302,7 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 9.094,
+          "endSec": 7.379,
           "text": "這就是**釋放後使用**：桌子空了，舊便條沒撕。只要舊員工還在翻桌，下個客人就能塞(ㄙㄞ)假指令。"
         }
       ]
@@ -309,7 +311,7 @@
       "id": "S07",
       "type": "exploit-chain",
       "chapterId": "anatomy",
-      "durationSec": 9.63,
+      "durationSec": 6.75,
       "audioPath": "episodes/ep01-php2shell/audio/S07.mp3",
       "popStamp": "三步接管",
       "title": "合起來就是這三步",
@@ -336,7 +338,7 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 9.306,
+          "endSec": 6.433,
           "text": "合起來就三步：塞(ㄙㄞ)爆廚房製造混亂、趁亂偷看鑰匙位置、塞(ㄙㄞ)假紙條**接管主機**。"
         }
       ]
@@ -345,7 +347,7 @@
       "id": "S08",
       "type": "demo-terminal",
       "chapterId": "handson",
-      "durationSec": 17.3,
+      "durationSec": 14.94,
       "audioPath": "episodes/ep01-php2shell/audio/S08.mp3",
       "popStamp": "三行快速檢查",
       "title": "怎麼檢查自己有沒有中招？跑三行指令",
@@ -388,17 +390,17 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 8.237,
+          "endSec": 7.379,
           "text": "檢查很快，開終端機跑三行(ㄏㄤˊ)指令。第一行(ㄏㄤˊ)直接看 **php-fpm** 版本，別只看 php -v。"
         },
         {
-          "startSec": 8.337,
-          "endSec": 12.923,
+          "startSec": 7.479,
+          "endSec": 11.353,
           "text": "第二行(ㄏㄤˊ)查 **upload progress** 有沒有開，這是奧客最愛的入口。"
         },
         {
-          "startSec": 13.023,
-          "endSec": 16.978,
+          "startSec": 11.453,
+          "endSec": 14.62,
           "text": "第三行(ㄏㄤˊ)記下 Worker 編號跟啟動時間，修完要對。"
         }
       ]
@@ -407,7 +409,7 @@
       "id": "S09",
       "type": "patch-matrix",
       "chapterId": "handson",
-      "durationSec": 12.0,
+      "durationSec": 10.51,
       "audioPath": "episodes/ep01-php2shell/audio/S09.mp3",
       "popStamp": "修補與止血",
       "title": "怎麼修？直接升級，或尖峰先擋著",
@@ -453,12 +455,12 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 4.934,
+          "endSec": 3.233,
           "text": "版本太舊就**升級**，至少升到左邊這四個安全版。"
         },
         {
-          "startSec": 5.034,
-          "endSec": 11.678,
+          "startSec": 3.333,
+          "endSec": 10.194,
           "text": "尖峰不能停機，先去 php.ini 把 **upload progress** 改 Off，前面掛 **WAF** 擋掉肥大上傳。"
         }
       ]
@@ -467,7 +469,7 @@
       "id": "S10",
       "type": "video-story",
       "chapterId": "handson",
-      "durationSec": 16.63,
+      "durationSec": 12.8,
       "audioPath": "episodes/ep01-php2shell/audio/S10.mp3",
       "popStamp": "最多人漏這步！",
       "title": "套件更新完不等於修好，你還沒換班！",
@@ -498,22 +500,23 @@
             "line": "讓舊員工全部下班、新班上線，才算完工。"
           }
         ],
-        "takeaway": "更新完一定要 restart 重啟服務，讓舊進程全面退場。"
+        "takeaway": "更新完一定要 restart 重啟服務，讓舊進程全面退場。",
+        "imagePath": "episodes/ep01-php2shell/clips/clip-03-shift-change.png"
       },
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 5.045,
+          "endSec": 3.56,
           "text": "最後這步最多人漏掉。套件更新完，不等於修好。"
         },
         {
-          "startSec": 5.145,
-          "endSec": 11.379,
+          "startSec": 3.66,
+          "endSec": 8.784,
           "text": "這就像新版手冊印好了，但廚房**老員工**沒換班，口袋還留著舊便條。"
         },
         {
-          "startSec": 11.479,
-          "endSec": 16.308,
+          "startSec": 8.884,
+          "endSec": 12.475,
           "text": "一定要跑 **restart**，讓舊員工全數下班、新班上線。"
         }
       ]
@@ -522,7 +525,7 @@
       "id": "S11",
       "type": "demo-terminal",
       "chapterId": "handson",
-      "durationSec": 13.35,
+      "durationSec": 10.06,
       "audioPath": "episodes/ep01-php2shell/audio/S11.mp3",
       "popStamp": "確認換班完成",
       "title": "實際修補就三行，核對編號全換新才過關",
@@ -563,12 +566,12 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 7.87,
+          "endSec": 5.235,
           "text": "實際修補就三行(ㄏㄤˊ)：升版、關掉 upload progress、**重(ㄔㄨㄥˊ)啟 php-fpm**。"
         },
         {
-          "startSec": 7.97,
-          "endSec": 13.032,
+          "startSec": 5.335,
+          "endSec": 9.736,
           "text": "再查一次名單，確認每個 Worker 編號跟時間全換新，才算過關。"
         }
       ]
@@ -577,7 +580,7 @@
       "id": "S12",
       "type": "outro",
       "chapterId": "ops",
-      "durationSec": 16.21,
+      "durationSec": 13.75,
       "audioPath": "episodes/ep01-php2shell/audio/S12.mp3",
       "popStamp": "重點回顧",
       "title": "三件事記起來就搞定",
@@ -593,15 +596,16 @@
       "captions": [
         {
           "startSec": 0.14,
-          "endSec": 9.771,
+          "endSec": 6.535,
           "text": "三件事記起來：查 php-fpm 版本、升版或關 upload progress、**重(ㄔㄨㄥˊ)啟確認全面換班**。"
         },
         {
-          "startSec": 9.871,
-          "endSec": 15.889,
+          "startSec": 6.635,
+          "endSec": 13.429,
           "text": "舊 PHP 7 一時升不了，先藏(ㄘㄤˊ)內網加 WAF。有問題下面留言，下次見。"
         }
       ]
     }
-  ]
+  ],
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3"
 }

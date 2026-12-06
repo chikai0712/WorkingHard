@@ -7,6 +7,7 @@
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
     "render:ep01": "remotion render src/index.ts EP01-PHP2Shell-Full out/ep01-php2shell.mp4 --codec=h264",
+    "render:trailer": "remotion render src/index.ts Channel-Trailer-30s out/channel-trailer-30s.mp4 --codec=h264",
     "render:ep01:preview": "remotion render src/index.ts EP01-PHP2Shell-Preview out/ep01-preview-30s.mp4 --codec=h264",
     "still:s01": "remotion still src/index.ts EP01-PHP2Shell-Full out/still-s01-news.png --frame=240",
     "still:s03": "remotion still src/index.ts EP01-PHP2Shell-Full out/still-s03-oom.png --frame=1950",
@@ -15,6 +16,10 @@
     "still:s07": "remotion still src/index.ts EP01-PHP2Shell-Full out/still-s07-patch.png --frame=5200",
     "tts:ep01": ".venv/bin/python scripts/generate-voiceover.py episodes/ep01-php2shell/episode.json",
     "tts:qwen": ".venv-mlx/bin/python scripts/generate-qwen-tts.py episodes/ep01-php2shell/episode.json",
+    "tts:clone": ".venv-mlx/bin/python scripts/generate-qwen-tts.py episodes/ep01-php2shell/episode.json --mode voice_clone --ref-audio public/voices/anchor.wav --tempo 1.06",
+    "tts:trailer": ".venv-mlx/bin/python scripts/generate-qwen-tts.py episodes/channel-trailer/episode.json --mode voice_clone --ref-audio public/voices/anchor.wav --tempo 1.00",
+    "media:bgm": ".venv/bin/python scripts/generate-comfy-media.py episodes/ep01-php2shell/episode.json --bgm",
+    "media:clips": ".venv/bin/python scripts/generate-comfy-media.py episodes/ep01-php2shell/episode.json --clips",
     "audio:sync": ".venv/bin/python scripts/sync-audio.py episodes/ep01-php2shell/episode.json",
     "captions:convert": "node scripts/srt-to-captions.mjs"
   },

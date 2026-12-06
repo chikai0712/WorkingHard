@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Img,
   Loop,
   OffthreadVideo,
   interpolate,
@@ -199,6 +200,21 @@ export const VideoStoryCard: React.FC<{ data: VideoStoryData }> = ({ data }) => 
     config: { damping: 18, stiffness: 150 },
   });
 
+  // Smooth Ken Burns cinematic motion for 3D Pixar storyboard artwork
+  const kbScale = interpolate(frame, [0, 540], [1.02, 1.14], {
+    extrapolateRight: 'clamp',
+  });
+  const kbPanX = interpolate(
+    frame,
+    [0, 540],
+    data.variant === 'kitchen-panic' ? [-14, 18] : data.variant === 'waiter-note' ? [14, -14] : [-12, 12],
+    { extrapolateRight: 'clamp' }
+  );
+  const panicShake =
+    data.variant === 'kitchen-panic' && frame > 45 && frame < 110
+      ? Math.sin(frame * 2.1) * 4
+      : 0;
+
   return (
     <div
       style={{
@@ -210,7 +226,7 @@ export const VideoStoryCard: React.FC<{ data: VideoStoryData }> = ({ data }) => 
         transform: `translateY(${interpolate(cardIn, [0, 1], [20, 0])}px)`,
       }}
     >
-      {/* Left: Video B-Roll Cinema Player (Real MP4 or Animated Comic Skit) */}
+      {/* Left: Video B-Roll Cinema Player (Real MP4, Animated 3D Pixar Storyboard, or Comic Fallback) */}
       <div
         style={{
           backgroundColor: theme.colors.bgSurface,
@@ -230,6 +246,16 @@ export const VideoStoryCard: React.FC<{ data: VideoStoryData }> = ({ data }) => 
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
           </Loop>
+        ) : data.imagePath ? (
+          <Img
+            src={staticFile(data.imagePath)}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              transform: `scale(${kbScale}) translate(${kbPanX + panicShake}px, ${panicShake * 0.5}px)`,
+            }}
+          />
         ) : (
           <AnimatedComicCanvas variant={data.variant} />
         )}
@@ -285,8 +311,8 @@ export const VideoStoryCard: React.FC<{ data: VideoStoryData }> = ({ data }) => 
           )}
         </div>
 
-        {/* Bottom-right ComfyUI clip hint when in comic fallback mode */}
-        {!data.clipPath && (
+        {/* Bottom-right ComfyUI clip hint only when neither clip nor 3D artwork is set */}
+        {!data.clipPath && !data.imagePath && (
           <div
             style={{
               position: 'absolute',

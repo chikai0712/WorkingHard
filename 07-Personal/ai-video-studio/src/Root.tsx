@@ -1,26 +1,41 @@
 import React from 'react';
 import { Composition } from 'remotion';
+import trailerRaw from '../episodes/channel-trailer/episode.json';
 import ep01Raw from '../episodes/ep01-php2shell/episode.json';
 import { EpisodeVideo } from './EpisodeVideo';
 import type { EpisodeConfig } from './types';
 
 const ep01 = ep01Raw as EpisodeConfig;
+const trailer = trailerRaw as EpisodeConfig;
 
-const sumFrames = (sceneIds?: string[]): number => {
+const sumFramesFor = (ep: EpisodeConfig, sceneIds?: string[]): number => {
   const list = sceneIds
-    ? ep01.scenes.filter((s) => sceneIds.includes(s.id))
-    : ep01.scenes;
-  return list.reduce((acc, s) => acc + Math.round(s.durationSec * ep01.fps), 0);
+    ? ep.scenes.filter((s) => sceneIds.includes(s.id))
+    : ep.scenes;
+  return list.reduce((acc, s) => acc + Math.round(s.durationSec * ep.fps), 0);
 };
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* Complete 5-minute Episode 01 */}
+      {/* 30-second Channel Introduction Trailer */}
+      <Composition
+        id="Channel-Trailer-30s"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(trailer)}
+        fps={trailer.fps}
+        width={trailer.width}
+        height={trailer.height}
+        defaultProps={{
+          episode: trailer,
+        }}
+      />
+
+      {/* Complete Episode 01 */}
       <Composition
         id="EP01-PHP2Shell-Full"
         component={EpisodeVideo}
-        durationInFrames={sumFrames()}
+        durationInFrames={sumFramesFor(ep01)}
         fps={ep01.fps}
         width={ep01.width}
         height={ep01.height}
@@ -33,7 +48,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="EP01-PHP2Shell-Preview"
         component={EpisodeVideo}
-        durationInFrames={sumFrames(['S01', 'S02', 'S03'])}
+        durationInFrames={sumFramesFor(ep01, ['S01', 'S02', 'S03'])}
         fps={ep01.fps}
         width={ep01.width}
         height={ep01.height}
