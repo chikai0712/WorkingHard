@@ -1,0 +1,69 @@
+# Tier 1 / M3 24GB PoC Docker Compose for Agentic RAG (pgvector + Confluence + Google By-User ACL)
+#
+# PoC default (runs ONLY 1 ARM64-native pgvector container, ~1.5-2GB RAM):
+#   docker compose up -d
+#
+# Full Tier 1 MVP (adds Redis for distributed cache/state):
+#   docker compose --profile full up -d
+#
+# Optional observability (adds Langfuse UI on :3000):
+#   docker compose --profile full --profile observability up -d
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: agentic-rag-pgvector
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-agentic_rag}
+      POSTGRES_USER: ${POSTGRES_USER:-rag_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rag_dev_password_change_me}
+    ports:
+      # Bind to localhost only so PostgreSQL is never exposed externally
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    command:
+      - "postgres"
+      - "-c"
+      - "shared_buffers=512MB"
+      - "-c"
+      - "effective_cache_size=1536MB"
+      - "-c"
+      - "maintenance_work_mem=256MB"
+      - "-c"
+      - "work_mem=16MB"
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+      - ./sql/001_init_pgvector.sql:/docker-entrypoint-initdb.d/001_init_pgvector.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rag_user} -d ${POSTGRES_DB:-agentic_rag}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+
+  redis:
+    image: redis:7-alpine
+    container_name: agentic-rag-redis
+    profiles: ["full"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+
+volumes:
+  pgvector_data:
+  redis_data:

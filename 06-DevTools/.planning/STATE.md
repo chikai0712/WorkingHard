@@ -1,28 +1,60 @@
 # STATE — DevTools
 
 ## Current Task
-## 任務：建立 AI 分析架構與 RAG foundation
-- 目標：為平台級 automation 與 DB 維運模組建立共用 AI 分析架構、RAG 知識層規格與最小導入 skeleton。
-- 方法：先以文件與 example config 為主，定義 data sources、metadata schema、ingestion pipeline、retrieval/orchestration、governance 與 phased rollout；不直接接真實 LLM、正式 DB 或 production data。
-- 驗證：存在 AI / RAG architecture 文件、dataset/source example config、planning 同步更新。
-- 影響範圍：`06-DevTools/.planning/*`、`06-DevTools/automation/*`、`08-Database/DB-Automation/*` 文件。
+## 任務：Phase 7 — Tier 1 Agentic RAG 升級（LangGraph + pgvector + Redis + Cloud LLM API）
+- 目標：將 `06-DevTools/automation/ai-rag/`（整合 `08-Database/DB-Automation/ai-rag/` 知識源）從本地單跳關鍵字檢索 skeleton，升級為單機可運行的檔位 1 Agentic RAG（1 台 `8C/32GB` CPU 機 + 雲端大小模型分層路由）。
+- 方法：遵循 GSD「先規格，再程式、一次一步」流程：7-01 規格定調 → 7-02 Docker Compose + pgvector Hybrid 入庫 → 7-03 Retrieval Tools + LangGraph 6 節點狀態機 → 7-04 FastAPI + Redis Cache → 7-05 Golden Eval 評測回歸。
+- 驗證：每個步驟均附離線/Mock 可驗證腳本與結構檢查，最終產出可運作的單機 Compose 專案與評測報告。
+- 影響範圍：`06-DevTools/.planning/*`、`06-DevTools/automation/ai-rag/*`。
 
 ## User Story
-身為平台 / 維運 / DBA 工程師，我希望把 IT / DB 自動化文件、事件摘要與驗證證據導入 AI 分析與 RAG 系統，以便快速檢索 SOP、輔助異常分析、判讀變更風險與提供受控建議。
+身為平台 / 維運 / DBA 工程師，我希望把既有 RAG 升級為具備意圖路由、混合檢索、證據自檢與查詢改寫能力的 Agentic RAG，並能用 1 台 CPU 機器快速部署上線，穩定輸出帶精確引用的維運建議且不產生幻覺。
 
 ## Acceptance Criteria
-1. 定義至少三類 AI / RAG 資料來源：文件知識、事件摘要、驗證證據。
-2. 定義完整 RAG pipeline：ingestion、normalization、chunking、metadata、embedding、index、retrieval、answer orchestration。
-3. 明確列出可導入與不可導入資料，涵蓋 secrets、帳密、raw production data、敏感 SQL 結果的限制。
-4. 規劃 phased rollout，至少包含文件 RAG、ops event intelligence、DB operational intelligence、AI-assisted decisioning。
+1. 單機 Docker Compose 可啟動 `pgvector` + `redis` + `agent-api`（選配 `langfuse`），並將既有 docs 與 DB summaries 寫入 `pgvector`。
+2. 檢索層封裝為 3 個只讀 Tools（`search_docs`、`search_db_summaries`、`fetch_evidence_detail`），具備 Vector + Keyword RRF 混合檢索與硬性 `sensitivity` 權限過濾。
+3. LangGraph 6 節點狀態機支援大小模型分層路由、證據評分、最多 2 次查詢改寫、防重複查詢與低信心 Fallback，且內建 Mock 模式可離線測試。
+4. API 輸出完全相容既有 Control Plane `Output Contract` 並補上 `citations` 與 `agent_trace`，同時維持 Recommendation-Only 原則。
 
 ## API / Data Notes
-- Input: automation docs、runbooks、gate results、incident summaries、DB validation templates
-- Output: AI architecture docs、RAG dataset skeletons、source catalog、metadata schema
-- Data Structure Changes: 新增 AI / RAG architecture 文件與 example config skeleton
+- Input: 使用者維運提問 + 權限過濾上下文（`allowed_sensitivities`, `project`, `module`）
+- Output: 結構化建議 JSON（含 `summary`, `possible_causes`, `recommended_checks`, `related_artifacts`, `citations`, `confidence`, `recommended_policy`, `fallback_triggered`, `agent_trace`）
+- Data Structure Changes: 新增 `rag_chunks` PostgreSQL (`pgvector` + `tsvector`) 資料表與 `agentic/` 模組目錄，不破壞既有 Phase 6 腳本
 - Estimated Impact: Medium
-- Downstream Affected Use Cases: SOP QA, alert triage, migration risk analysis, backup/restore evidence review
-- Required Verification: manual review + structure checks on markdown/yaml/json examples
+- Downstream Affected Use Cases: SOP QA、告警分診、DB Migration/Backup 證據判讀、Control Plane Recommendation Panel
+- Required Verification: SQL/Compose/Python 檢查 + Mock 閉環單元測試 + Golden Eval Set 回歸評測
+
+### [2026-12-08 20:22] — 產出 GitHub 搭建與步驟流程指南並推送 `WorkingHard`
+- **Phase**: Phase 7 — Tier 1 Agentic RAG 升級（7-02 文件整理與遠端同步）
+- **Status**: Complete
+- **Done**: 新增完整搭建與實作指南 `06-DevTools/automation/ai-rag/AGENTIC-RAG-POC-SETUP-GUIDE.md`（含 M3 24GB PoC 架構圖、三檔硬體對照、Confluence Scoped Token 申請與驗權指令、Google 情況 A 權限繼承原則、Step-by-Step 搭建流程與 4 大驗收場景），同步更新 `06-DevTools/automation/ai-rag/README.md` 與根目錄 `.planning/STATE.md`，並推送至 GitHub `origin/main`。
+- **Next**: 經使用者確認後進入 **Phase 7-03**（實作 `llm_client.py`、4 個只讀 Retrieval Tools 與 LangGraph 6 節點狀態機，並可視需求補強 Google 遞移群組展開與 Confluence 祖先鏈 Restriction 交集）。
+- **Blocker**: 無。
+
+### [2026-12-07 21:58] — 完成 Phase 7-02：M3 24GB PoC 底座、Google Workspace By-User ACL（情況 A）、Confluence 連接器與 Hybrid 入庫
+- **Phase**: Phase 7 — Tier 1 Agentic RAG 升級（7-02）
+- **Status**: Complete
+- **Done**:
+  - 更新 `AGENTIC-RAG-TIER1-SPEC.md` 納入 M3 24GB PoC 極簡拓樸與情況 A（Google Workspace OIDC + Google Groups → `allowed_principals TEXT[]`）。
+  - 建立 `docker-compose.yml`（預設單容器 ARM64 `pgvector/pgvector:pg16`，Redis 置於 `--profile full`）、`.env.example`、`sql/001_init_pgvector.sql`（含 `rag_chunks`、`rag_sync_state`、HNSW / GIN / `allowed_principals` 索引）。
+  - 建立 `agentic/` 模組：`requirements.txt`、`dev_user_groups.example.json`、`config.py`、`auth.py`（Google OIDC + Google Directory Groups API + `dev_header` PoC 模式）、`db.py`（`PgVectorStore` + `InMemoryHybridStore`，強制 `allowed_principals` + `sensitivity` 預過濾與 RRF 混合檢索）、`confluence_connector.py`（Cloud/DC/Mock、HTML→Markdown 保留表格與程式碼、麵包屑切分、去敏、Space Allowlist、TTL 即時回查 `fetch_page_live`）、`ingest_to_pgvector.py`（整合 Repo/DB/Confluence 增量寫入與 Mock/OpenAI-compatible Embedding）。
+  - 驗證：`python3 agentic/test_phase7_02.py` 5/5 通過（涵蓋 HTML 表格與 Code Block 保留、敏感 Token 脫敏、非白名單 Space 與 draft 標籤排除、SRE/DBA/Intern 三種 Google 群組身份的 By-User 權限隔離、即時回查 ACL 攔截）；`python3 agentic/ingest_to_pgvector.py --dry-run --full-sync` 正常輸出 6 chunks（DB 2 + Confluence SRE 2 + DBA 2）。
+- **Next**: 經使用者確認後執行 **Phase 7-03**：實作 `llm_client.py`（大小模型分層 + Mock）、4 個只讀 Retrieval Tools（含 `fetch_confluence_page`）與 LangGraph 6 節點受控狀態機（含單跳、自動改寫重查、Fallback 與 By-User ACL 測試）。
+- **Blocker**: 無（本機目前未偵測到 Docker CLI，待在目標 M3 MacBook 啟動 `docker compose up -d` 即可接實體 `pgvector`；目前皆可透過 Mock / `InMemoryHybridStore` 完成全流程驗證）。
+
+### [2026-12-07 21:36] — 補充 Confluence 整合規格至 Phase 7-01（動靜結合 + Cloud/DC 雙相容）
+- **Phase**: Phase 7 — Tier 1 Agentic RAG 升級（7-01 更新）
+- **Status**: Complete
+- **Done**: 依使用者需求將整合對象定案為 **Confluence**，更新 `AGENTIC-RAG-TIER1-SPEC.md` 與 `ROADMAP.md`：新增 `confluence_docs` namespace 與 `rag_sync_state` 增量水位表、Space Allowlist 與 Label 密級映射、Confluence Storage XHTML→Markdown 結構保留切分（含麵包屑路徑）、Cloud/Data Center/Mock 雙相容連接器規格，以及第 4 個只讀 Tool `fetch_confluence_page`（帶 Redis 短快取）與 `/api/v1/sync/confluence` 觸發端點。
+- **Next**: 經使用者確認後執行 **Phase 7-02**：建置 `docker-compose.yml`、`.env.example`、`sql/001_init_pgvector.sql`、`agentic/requirements.txt`、`agentic/config.py`、`agentic/db.py`、`agentic/confluence_connector.py` 與 `agentic/ingest_to_pgvector.py`。
+- **Blocker**: 無（待確認是否立即進入 7-02 實作）。
+
+### [2026-12-07 21:35] — 完成 Phase 7-01：Tier 1 Agentic RAG 落地規格書與路線圖定調
+- **Phase**: Phase 7 — Tier 1 Agentic RAG 升級（7-01）
+- **Status**: Complete
+- **Done**: 確認檔位 1 技術選型（雲端 LLM API 大小模型分層 + 升級現有 `06-DevTools/automation/ai-rag` + LangGraph + PostgreSQL `pgvector` + Redis）；建立正式規格書 `06-DevTools/automation/ai-rag/AGENTIC-RAG-TIER1-SPEC.md`，並於 `06-DevTools/.planning/ROADMAP.md` 新增 Phase 7（7-01 ~ 7-05）與驗收標準。
+- **Next**: 經使用者確認後執行 **Phase 7-02**：建置 `docker-compose.yml`、`.env.example`、`sql/001_init_pgvector.sql`、`agentic/requirements.txt`、`agentic/config.py`、`agentic/db.py` 與 `agentic/ingest_to_pgvector.py`。
+- **Blocker**: 無（待確認是否立即進入 7-02 實作）。
 
 ### [2026-05-18 02:10] — 補上 action manifest dataset/artifact 摘要
 - **Phase**: Phase 6 — AI Analysis Architecture + RAG Foundation

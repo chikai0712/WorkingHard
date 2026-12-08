@@ -59,6 +59,13 @@ Read 10-AI-Platform/05-token-accounting/.planning/STATE.md and ROADMAP.md, then 
 | **XE-Rate-Scraper** | `03-Data-Analytics/XE-Rate-Scraper/.planning/` | ✅ Stable | Phase 1 完成，Phase 2 選配 | 2026-03 |
 | **DB-Automation** | `08-Database/DB-Automation/.planning/` | ⏸️ Paused | Phase 5 — DB AI Analysis + RAG Enablement | 2026-05-18 |
 
+### [2026-12-08 20:22] — `06-DevTools` Phase 7-01/7-02 Agentic RAG × Confluence PoC 搭建指南與實作推送 GitHub
+- **Phase**: Phase 3 — 驗證與調整（子專案進度同步）
+- **Status**: Complete
+- **Done**: 在 `06-DevTools/automation/ai-rag/` 完成 Phase 7-01/7-02（`AGENTIC-RAG-TIER1-SPEC.md`、`AGENTIC-RAG-POC-SETUP-GUIDE.md`、`docker-compose.yml`、`.env.example`、`sql/001_init_pgvector.sql`、`agentic/` 核心模組含 Google 情況 A By-User ACL、Confluence 連接器、Hybrid RRF 入庫與 `test_phase7_02.py` 5/5 通過），更新 README 與 planning 後推送至 `origin/main`。
+- **Next**: 接續 `06-DevTools` Phase 7-03（LangGraph 6 節點狀態機與 4 個 Retrieval Tools）。
+- **Blocker**: 無。
+
 ### [2026-12-03 09:47] — 產出網銀集團 CTO 視角《AI 平台整合架構與分階段落地藍圖》
 - **Phase**: Phase 3 — 驗證與調整（03-07）
 - **Status**: Complete

@@ -1,0 +1,19 @@
+{
+  "_comment": "PoC dev_header user->Google Groups mapping (simulates Situation A: Google Workspace Groups synced with Confluence Cloud).",
+  "alice@company.com": {
+    "groups": ["sre@company.com"],
+    "allowed_sensitivities": ["public", "internal"]
+  },
+  "bob@company.com": {
+    "groups": ["dba@company.com"],
+    "allowed_sensitivities": ["public", "internal", "restricted"]
+  },
+  "lead@company.com": {
+    "groups": ["sre@company.com", "dba@company.com", "platform-leads@company.com"],
+    "allowed_sensitivities": ["public", "internal", "restricted"]
+  },
+  "intern@company.com": {
+    "groups": ["general-staff@company.com"],
+    "allowed_sensitivities": ["public"]
+  }
+}

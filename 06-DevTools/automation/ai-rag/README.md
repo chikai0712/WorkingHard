@@ -1,9 +1,29 @@
-# AI / RAG Skeleton
+# AI / RAG Foundation & Agentic RAG PoC
 
-此目錄提供平台級 AI 分析與 RAG foundation 的最小 skeleton。
+此目錄包含兩階段成果：
+1. **Phase 6 — 本地 RAG Foundation**：純 Python 標準庫資料治理骨架（`ingest → sanitize → validate → chunk → embed → write_pgvector`）。
+2. **Phase 7 — Agentic RAG × Confluence PoC（MacBook M3 24GB 版）**：`LangGraph + PostgreSQL (pgvector) + Cloud LLM API + Confluence 增量同步 + Google Workspace By-User ACL（情況 A）`。
+
+> 🚀 **要直接搭建 Agentic RAG PoC？** 請先看：
+> - **[AGENTIC-RAG-POC-SETUP-GUIDE.md](./AGENTIC-RAG-POC-SETUP-GUIDE.md)**（架構圖、M3 24GB 單機搭建步驟、Confluence Token 申請與 Google By-User 權限說明）
+> - **[AGENTIC-RAG-TIER1-SPEC.md](./AGENTIC-RAG-TIER1-SPEC.md)**（完整系統規格、Schema、6 節點狀態機與輸出契約）
 
 ## Files
 
+### Phase 7 — Agentic RAG PoC (`agentic/` + Docker/SQL)
+- `AGENTIC-RAG-POC-SETUP-GUIDE.md`: M3 24GB PoC 總架構、權限設定與 Step-by-Step 搭建流程
+- `AGENTIC-RAG-TIER1-SPEC.md`: Tier 1 / PoC 技術規格書（LangGraph + pgvector + Confluence + Google ACL）
+- `docker-compose.yml`: 單機 ARM64 原生 `pgvector/pgvector:pg16`（Redis 置於 `--profile full`）
+- `.env.example`: Cloud LLM 大小模型、Ollama、Confluence Cloud/DC 與 Google Workspace Auth 設定範本
+- `sql/001_init_pgvector.sql`: `rag_chunks`（HNSW + 全文 GIN + `allowed_principals` GIN）與 `rag_sync_state`
+- `agentic/config.py`: 環境變數與護欄設定載入
+- `agentic/auth.py`: Google Workspace By-User Principal 解析器（情況 A：`google_oidc` + `dev_header`）
+- `agentic/db.py`: `PgVectorStore` 與 `InMemoryHybridStore`（強制 ACL 預過濾 + RRF 混合檢索）
+- `agentic/confluence_connector.py`: Confluence（Cloud/DC/Mock）HTML→Markdown、麵包屑切分、去敏與 TTL 即時回查
+- `agentic/ingest_to_pgvector.py`: Repo / DB / Confluence 增量寫入器（支援 `--dry-run`）
+- `agentic/test_phase7_02.py`: Phase 7-02 離線驗收測試
+
+### Phase 6 — 本地 RAG Foundation Skeleton
 - `AI-RAG-ARCHITECTURE.md`: 平台級 AI / RAG 架構設計
 - `rag-datasets.example.yaml`: dataset source catalog 範例
 - `metadata-schema.example.json`: metadata schema 範例

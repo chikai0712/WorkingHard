@@ -1,0 +1,25 @@
+# Core dependencies for Tier 1 / M3 24GB PoC Agentic RAG
+# Install inside a Python 3.11+ venv:
+#   python3 -m venv .venv && source .venv/bin/activate
+#   pip install -r agentic/requirements.txt
+
+# Database & Vector
+psycopg[binary]>=3.2.0
+pgvector>=0.3.5
+
+# Orchestration & API (Phase 7-03 / 7-04)
+langgraph>=0.2.40
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+
+# Cloud LLM / Embedding (OpenAI-compatible; works with OpenAI, Gemini OpenAI endpoint, LiteLLM, Ollama)
+openai>=1.55.0
+httpx>=0.27.0
+
+# Google Workspace By-User Auth (Situation A: Google OIDC + optional Google Groups Directory API)
+google-auth>=2.35.0
+google-api-python-client>=2.150.0
+
+# Optional (enable when using --profile full with Redis)
+redis>=5.2.0

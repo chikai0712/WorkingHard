@@ -104,6 +104,25 @@
   - 驗證方式：存在 ingestion script / chunking policy / evaluation questions、DB summary schema，以及 control-plane AI recommendation API / UI 規格文件。
   - 相關路徑：`06-DevTools/automation/ai-rag/`、`06-DevTools/automation/control-plane/`、`08-Database/DB-Automation/ai-rag/`
 
+### Phase 7：Tier 1 Agentic RAG 升級（LangGraph + pgvector + Redis + Cloud LLM API + Confluence）🔄
+**Goal**: 將現有本地 RAG Foundation 升級為單機可運作的檔位 1 Agentic RAG（1 台 CPU 機 + 雲端大小模型分層路由），整合 `08-Database/DB-Automation` 與 **Confluence（Cloud / Data Center 雙相容）** 知識源並保持 Recommendation-Only 治理邊界。
+
+- [x] 7-01：建立 Tier 1 Agentic RAG 落地規格書與 Phase 7 路線圖（含 Confluence 增量同步與即時只讀 Tool 規格）
+  - 驗證方式：存在 `AGENTIC-RAG-TIER1-SPEC.md`，明確定義單機 Docker Compose 配置、`pgvector` Hybrid Search + `rag_sync_state` Schema、Confluence HTML→Markdown 與 Space Allowlist、4 個 Retrieval Tools、LangGraph 6 節點狀態機、大小模型路由與 Output Contract。
+  - 相關路徑：`06-DevTools/automation/ai-rag/AGENTIC-RAG-TIER1-SPEC.md`、`06-DevTools/.planning/ROADMAP.md`
+- [x] 7-02：建置單機基礎設施（Docker Compose + `pgvector` Schema + Redis 選配）、Google By-User ACL 解析器（情況 A）、Confluence 連接器與 Hybrid 入庫寫入器
+  - 驗證方式：`docker-compose.yml`、`.env.example`、`sql/001_init_pgvector.sql`、`agentic/{config,auth,db,confluence_connector,ingest_to_pgvector,test_phase7_02}.py` 建立完成並通過 `test_phase7_02.py`（5/5 OK）與 `--dry-run` 同步驗證。
+  - 相關路徑：`06-DevTools/automation/ai-rag/`
+- [ ] 7-03：實作 4 個 Retrieval Tools（含 `fetch_confluence_page`）與 LangGraph 6 節點狀態機（含大小模型路由與 Mock 模式）
+  - 驗證方式：`llm_client.py`、`tools.py`、`graph.py` 可在 Mock 模式下跑通「單跳回答 / Confluence 最新頁回查 / 證據不足重寫重檢 / 超限 Fallback / 敏感度過濾」測試。
+  - 相關路徑：`06-DevTools/automation/ai-rag/agentic/`
+- [ ] 7-04：建立 FastAPI 服務與 Redis Cache，對齊 Control Plane Output Contract（含 Confluence 同步觸發端點）
+  - 驗證方式：`api.py` 提供 `/api/v1/health`、`/api/v1/query`、`/api/v1/sync/confluence`，輸出包含 `citations`（含 Confluence URL）、`confidence`、`recommended_policy` 與 `agent_trace`。
+  - 相關路徑：`06-DevTools/automation/ai-rag/agentic/`
+- [ ] 7-05：建立 Golden Eval Set 與評測腳本（含 Confluence SOP 題，傳統單跳 vs Agentic 閉環對比）
+  - 驗證方式：`eval_runner.py` 可針對擴充題庫輸出 Recall、Citation 覆蓋率、Fallback 準確率與延遲摘要報告。
+  - 相關路徑：`06-DevTools/automation/ai-rag/agentic/`、`06-DevTools/automation/ai-rag/evaluation-questions.example.json`
+
 ## Progress
 
 | Phase | 完成 | 狀態 |
@@ -115,3 +134,4 @@
 | Phase 4 Cross-Project Health / Source / Security Gates | 3/3 | ✅ Complete |
 | Phase 5 Unified Automation Management UI | 5/5 | ✅ Complete |
 | Phase 6 AI Analysis Architecture + RAG Foundation | 4/4 | ✅ Complete |
+| Phase 7 Tier 1 Agentic RAG 升級 | 2/5 | 🔄 In progress |
