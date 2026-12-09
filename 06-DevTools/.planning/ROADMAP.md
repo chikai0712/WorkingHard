@@ -113,8 +113,8 @@
 - [x] 7-02：建置單機基礎設施（Docker Compose + `pgvector` Schema + Redis 選配）、Google By-User ACL 解析器（情況 A）、Confluence 連接器與 Hybrid 入庫寫入器
   - 驗證方式：`docker-compose.yml`、`.env.example`、`sql/001_init_pgvector.sql`、`agentic/{config,auth,db,confluence_connector,ingest_to_pgvector,test_phase7_02}.py` 建立完成並通過 `test_phase7_02.py`（5/5 OK）與 `--dry-run` 同步驗證。
   - 相關路徑：`06-DevTools/automation/ai-rag/`
-- [ ] 7-03：實作 4 個 Retrieval Tools（含 `fetch_confluence_page`）與 LangGraph 6 節點狀態機（含大小模型路由與 Mock 模式）
-  - 驗證方式：`llm_client.py`、`tools.py`、`graph.py` 可在 Mock 模式下跑通「單跳回答 / Confluence 最新頁回查 / 證據不足重寫重檢 / 超限 Fallback / 敏感度過濾」測試。
+- [ ] 7-03：實作 4 個 Retrieval Tools（含 `fetch_confluence_page`）、權限繼承補強與 LangGraph 6 節點狀態機（含大小模型路由與 Mock 模式）
+  - 驗證方式：`llm_client.py`、`tools.py`、`graph.py` 可在 Mock 模式下跑通「單跳回答 / Confluence 最新頁回查 / 證據不足重寫重檢 / 超限 Fallback / 敏感度與權限繼承過濾（Google 巢狀群組遞移展開 + Confluence `ancestors.restrictions.read` 父子頁交集）」測試。
   - 相關路徑：`06-DevTools/automation/ai-rag/agentic/`
 - [ ] 7-04：建立 FastAPI 服務與 Redis Cache，對齊 Control Plane Output Contract（含 Confluence 同步觸發端點）
   - 驗證方式：`api.py` 提供 `/api/v1/health`、`/api/v1/query`、`/api/v1/sync/confluence`，輸出包含 `citations`（含 Confluence URL）、`confidence`、`recommended_policy` 與 `agent_trace`。

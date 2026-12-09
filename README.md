@@ -36,7 +36,7 @@ Domain / DNS Monitoring
 GlobalpingChecker"] --> CORE["06-DevTools/automation
 Shared Gates
 Control Plane
-AI-RAG Foundation"]
+Agentic RAG (pgvector + Confluence)"]
     P2["02-Cloud-Deploy"] --> CORE
     P3["08-Database/DB-Automation"] --> CORE
 ```
@@ -50,7 +50,7 @@ AI-RAG Foundation"]
 | `01-DNS-Monitoring` | DNS / Domain monitoring 主體，包含 `GlobalpingChecker` 與區域 DNS integrity 探測能力 |
 | `02-Cloud-Deploy` | CI/CD、IaC、DNS/CDN、Network、Security automation skeleton |
 | `08-Database/DB-Automation` | Backup、migration、monitoring、remediation、evidence workflows |
-| `06-DevTools/automation` | Shared governance、control plane、AI/RAG foundation |
+| `06-DevTools/automation` | Shared governance、control plane、AI/RAG foundation 與 [Agentic RAG × Confluence PoC](06-DevTools/automation/ai-rag/AGENTIC-RAG-POC-SETUP-GUIDE.md)（[技術規格](06-DevTools/automation/ai-rag/AGENTIC-RAG-TIER1-SPEC.md)） |
 
 ---
 

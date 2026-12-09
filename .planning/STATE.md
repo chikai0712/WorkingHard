@@ -30,6 +30,9 @@ Read 08-Database/DB-Automation/.planning/STATE.md and ROADMAP.md, then tell me c
 # Adaptive WAF Closed-Loop Defense Blueprint
 Read 06-DevTools/adaptive-waf-closed-loop-defense/.planning/STATE.md and ROADMAP.md, then tell me current progress.
 
+# 06-DevTools — Agentic RAG × Confluence PoC
+Read 06-DevTools/.planning/STATE.md and ROADMAP.md, then tell me current progress.
+
 # 10-AI-Platform（五大 AI 子專案）
 Read 10-AI-Platform/01-ai-infrastructure/.planning/STATE.md and ROADMAP.md, then tell me current progress.
 Read 10-AI-Platform/02-llm-planning/.planning/STATE.md and ROADMAP.md, then tell me current progress.
@@ -42,6 +45,7 @@ Read 10-AI-Platform/05-token-accounting/.planning/STATE.md and ROADMAP.md, then 
 
 | 專案 | 路徑 | 狀態 | 當前 Phase | 上次活動 |
 |------|------|------|-----------|----------|
+| **DevTools / Agentic RAG PoC** | `06-DevTools/.planning/` | 🔄 In progress | Phase 7 — Agentic RAG × Confluence PoC（7-01/7-02 完成，待 7-03） | 2026-12-09 |
 | **AI Infrastructure** | `10-AI-Platform/01-ai-infrastructure/.planning/` | 🔲 新建立 | Phase 0 — 需求與架構定調 | 2026-12-03 |
 | **LLM Planning** | `10-AI-Platform/02-llm-planning/.planning/` | 🔲 新建立 | Phase 0 — 需求與模型選型定調 | 2026-12-03 |
 | **GPU Re-planning** | `10-AI-Platform/03-gpu-replanning/.planning/` | 🔲 新建立 | Phase 0 — 現況盤點與規劃目標 | 2026-12-03 |

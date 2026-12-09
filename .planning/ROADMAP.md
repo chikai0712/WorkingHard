@@ -12,6 +12,7 @@
 
 | 專案 | ROADMAP 位置 | 狀態 | 進度 |
 |------|-------------|------|------|
+| **DB-Automation / DevTools AI-RAG** | `06-DevTools/.planning/ROADMAP.md` | 🔄 In progress | Phase 7 — Agentic RAG × Confluence PoC（7-01/7-02 完成，待 7-03） |
 | **GlobalpingChecker V5** | `GlobalpingChecker/.planning/ROADMAP.md` | ⏸️ Paused | Phase 1 完成，Phase 2 待部署 |
 | **Cloud Deploy** | `02-Cloud-Deploy/.planning/ROADMAP.md` | 🔄 In progress | Phase 4 — EC2 實機部署驗證 |
 | **台指期監控系統** | `03-Data-Analytics/Stock_Analize/.planning/ROADMAP.md` | 🔄 In progress | Phase A — A-06b Windows 實機測試 |
