@@ -10,7 +10,7 @@
 - **Phase**: Phase 9（自訂企劃置頂選題與藍圖串接）
 - **Status**: Complete
 - **Done**:
-  - **寫入完整 EP04 方案 A 企劃藍圖**：新建 `episodes/blueprints/ai-kids-study-plan-a.md`（國小高年級～國中家長實機教學、華頓 -17%／MIT 83% 科學鉤子、14 幕分鏡、NotebookLM ＋ Gemini 引導式學習 ＋ ChatGPT 學習模式 ＋ AI 費曼／錯題本、3 組家長照抄指令、兒童隱私 3 紅線、9:16 Shorts 切角，以及**中英雙語音軌 MLA 獨立英文配音混音軌＋100% 中英雙語字幕＋中英標題／封面／角標顯著標註**規格）
+  - **寫入完整 EP04 方案 A 企劃藍圖**：新建 `episodes/blueprints/ai-kids-study-plan-a.md`（國小高年級～國中家長實機教學、華頓 -17%／MIT 83% 科學鉤子、14 幕分鏡、NotebookLM ＋ Gemini 引導式學習 ＋ ChatGPT 學習模式 ＋ AI 費曼／錯題本融入 StudyStack 2 條防流暢性錯覺心法「首斷步＋5 弱項上限＆當天寫對最高 2/5、隔天零提示才過關」、3 組家長照抄指令、兒童隱私 3 紅線、片尾 StudyStack 互動彩蛋、9:16 Shorts 切角，以及**中英雙語音軌 MLA 獨立英文配音混音軌＋100% 中英雙語字幕＋中英標題／封面／角標顯著標註**規格）
   - **新增自訂置頂選題＋藍圖自動載入機制**：
     - `scripts/publish/topic_prefs.py` 新增 `.auth/pinned-topics.json` 管理（`load_pinned_topics`、`add_pinned_topic`、`mark_pinned_topic_status`），並在選題（`pick`）或退掉（`down`）時自動解除置頂避免後續重複
     - `scripts/publish/daily-ai-topics.py` 在每日 Top-5（非 `/search`、`/want`）自動將啟用中的置頂企劃排入第 `1️⃣` 位（補齊其餘 4 則熱門 AI 話題、保留自訂切角並以 `📌` 標示）
