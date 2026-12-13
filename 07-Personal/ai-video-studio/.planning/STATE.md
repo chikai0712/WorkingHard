@@ -1,10 +1,326 @@
 # State: AI Video Studio
 
 ## Current Phase
-- **Phase**: Phase 4 — Complete（EP01 1080p MP4 成片已輸出！）
+- **Phase**: Phase 9 — 100% Complete（全自動影音工廠端到端實戰全線通關：`goodday.02270909@gmail.com` 專屬 Google Drive 審片匣 ➜ Telegram 背景監聽 ＋ 每日 09:00 5 大 AI 話題排程 ➜ YouTube `AI 條條通 (@ai條條通)` 公開上架＋自訂封面 `https://youtu.be/fIqwgBrZFFI` ➜ Threads `@goodday.02270909` 自動導流發文 `Post ID 18126852704056801` ＋ 自動清空間）
 - **Status**: Complete
 
 ## Log
+
+### [2026-12-13 21:33] — EP04《用 AI 提升孩子學習效率（方案 A）》企劃藍圖定案並加入每日 5 大話題置頂佇列
+- **Phase**: Phase 9（自訂企劃置頂選題與藍圖串接）
+- **Status**: Complete
+- **Done**:
+  - **寫入完整 EP04 方案 A 企劃藍圖**：新建 `episodes/blueprints/ai-kids-study-plan-a.md`（國小高年級～國中家長實機教學、華頓 -17%／MIT 83% 科學鉤子、14 幕分鏡、NotebookLM ＋ Gemini 引導式學習 ＋ ChatGPT 學習模式 ＋ AI 費曼／錯題本、3 組家長照抄指令、兒童隱私 3 紅線、9:16 Shorts 切角，以及**中英雙語音軌 MLA 獨立英文配音混音軌＋100% 中英雙語字幕＋中英標題／封面／角標顯著標註**規格）
+  - **新增自訂置頂選題＋藍圖自動載入機制**：
+    - `scripts/publish/topic_prefs.py` 新增 `.auth/pinned-topics.json` 管理（`load_pinned_topics`、`add_pinned_topic`、`mark_pinned_topic_status`），並在選題（`pick`）或退掉（`down`）時自動解除置頂避免後續重複
+    - `scripts/publish/daily-ai-topics.py` 在每日 Top-5（非 `/search`、`/want`）自動將啟用中的置頂企劃排入第 `1️⃣` 位（補齊其餘 4 則熱門 AI 話題、保留自訂切角並以 `📌` 標示）
+    - `scripts/publish/telegram-approval-bot.py` 新增 `load_topic_blueprint_md()`（嚴格限制於 `episodes/` 內防路徑穿越），點選「選這題」時自動將藍圖全文寫入 `episodes/NEXT_TOPIC_BRIEF.md` 並引導產片 Agent 直接照藍圖執行
+  - **已寫入明日置頂選題並通過測試**：`.auth/pinned-topics.json` 已加入 `ep04-ai-kids-study-plan-a`（同時附 `suggestions` 指向藍圖檔作雙重保險）；`py_compile` 通過，`scripts/publish/test_pinned_topics.py` 跑了 4／共 4 通過
+- **Next**: 明天 09:00 Telegram 推播 5 大話題時，第 `1️⃣` 題即是本企劃；直接點 `1️⃣ 選這題` 即可照藍圖自動開工製作 EP04（若想讓背景 Bot 同步啟用「自動內嵌完整藍圖＋選後自動取消置頂」，可於終端機重啟一次背景 Bot）。
+- **Blocker**: 無。
+
+### [2026-12-13 19:52] — EP03 核准上架（YT＋Shorts＋Threads 通關）＋修復 Facebook 永不過期粉專權杖與熱重載
+- **Phase**: Phase 9（Facebook 粉專永久權杖自動化與 EP03 補發）
+- **Status**: Complete
+- **Done**:
+  - **升級 `scripts/publish/post-facebook.py` 與 `package.json`**：
+    - 新增 `npm run auth:facebook`（`--make-permanent`），支援自動辨識「60 天長效用戶權杖」或「延長後粉專權杖」，自動換取永不過期粉專權杖並以 `0600` 原子寫入 `.env.local`（絕不印出明文）
+    - 新增 `load_fresh_env_local()`，背景 Telegram 機器人重試時會直接從磁碟重讀最新 `.env.local`，輪換 Token 後無需重啟背景機器人即可生效
+  - **完成綁定並驗證**：已成功鎖定並寫入 Facebook 粉專 **`AI 條條通`（ID: `1553797554474948`）** 之長效／永不過期粉專權杖
+  - **EP03 四平台全數上線**：
+    - YouTube 正片：`https://youtu.be/e4SN9D0xDQE`
+    - YouTube Shorts：`https://youtube.com/shorts/ayuzf8SDF9M`
+    - Threads 9:16 短片＋自回連結：`Post ID 18143684557643168` / `Reply ID 18136382851824715`
+    - Facebook 粉專 Reels：`Post ID 122099151711582263` / `Video ID 2142097839754007`
+  - **修復 FB Reels 自動首則留言 `#12` 報錯並實測上線**：Meta Graph API v25 不接受裸 `post_id` 留言（會誤判成廢棄的 singular Status API）；已升級 `post-facebook.py` 新增 `build_comment_candidates()`（優先打 `/{video_id}/comments`，備援 `/{page_id}_{post_id}/comments`）與 `--comment-only` 補留言指令（單元測試跑了 2／共 2 通過），並實測成功於 EP03 FB Reels 留下首則 YouTube 導流留言（`first_comment_id: 2142097839754007_4519074635069475`）
+- **Next**: 明天早上 09:00 Telegram 會自動推播新的 5 大熱門 AI 話題，一鍵點選即可開啟 EP04 全自動產片與四平台零手動發布！
+- **Blocker**: 無。
+
+### [2026-12-13 18:50] — 完成今日新集 EP03（`ep03-gemini-agent`）完整長片＋9:16 雙語短影音＋大廣告海報封面＋送審上線
+- **Phase**: Phase 9（EP03 端到端全規格產片與送審）
+- **Status**: Complete（待 CK 於 Telegram 核准公開）
+- **Done**:
+  - **修復 `scripts/publish/agent_engine.py` 背景偵測**：補齊 NVM Node/Claude 路徑自動掃描（`_nvm_node_bins()`），確保背景排程正確偵測本機 Claude Code 與 Antigravity 雙引擎
+  - **零動舊集嚴格隔離**：全程完全未更動 `ep01-php2shell`、`ep02-meta-muse`、`ep02-meta-muse-10min`
+  - **2026/12 最新事實查證＋全套自製與實拍視覺資產 (`public/episodes/ep03-gemini-agent/`)**：
+    - 4 張 3D Pixar 風格配圖（`thumbnail-hero.jpg`、`hero-hook.jpg`、`analogy-three-ai.jpg`、`privacy-vault.jpg`）
+    - 5 張零個資 Google 繁中官方實拍畫面（`real-ui/gemini-home-zh.png`、`workspace-ai-zh.png`、`gemini-privacy-zh.png`、`gemini-activity-guide-zh.png`、`gemini-workspace-ext-zh.png`）
+  - **全規格雙語腳本與鎖定聲線配音**：
+    - `episodes/ep03-gemini-agent/episode.json`（15 幕：`S00-COVER` 2.5s 大海報動態開場＋`S00` 4.5s M2 Logo 片頭＋`S01`–`S12` 實拍動框教學／三資料夾動畫／防誤寄與防盜刷 4 紅線＋`S13` 4 鍵動態片尾，100% 中英雙語對照字幕）
+    - MLX `Qwen3-TTS-12Hz-1.7B-Base-8bit` 鎖定 `anchor.wav` 合成 13 幕音檔，Gate 1A（腳本）／Gate 2（音訊 13/13 幕通過）／Gate 3A（Schema）／`tsc --noEmit`／8 張關鍵幀視覺抽檢全數通過
+    - 優化 `src/ShortsVideo.tsx` `extractBulletLines` 支援 `tutorial-step` 的 `steps` 陣列，並將 `EP03_SHORT_SCENES` 精準鎖定為 `['S01', 'S07']`（`59.12s < 60s`）
+  - **正式產出檔案（`ffprobe` 驗證通過）**：
+    - 完整長片：`out/ep03-gemini-agent.mp4`（`1920x1080`，`06:12` / `372.01s`，`81.5 MB`）
+    - 9:16 雙語短影音：`out/ep03-gemini-agent-shorts.mp4`（`1080x1920`，`59.12s`，`13.9 MB`）
+    - M2 Logo 大廣告海報封面：`out/ep03-gemini-agent-thumbnail.png`（`1280x720`，`948 KB`）
+    - YouTube SEO 上架包：`episodes/ep03-gemini-agent/YOUTUBE_PUBLISH_PACK.md`
+  - **送審完成（未自動公開）**：
+    - Google Drive 審片匣：`https://drive.google.com/file/d/1Sp6rEFWmg1UmcYaBxtqr7hyDu1T5oQ0F/view?usp=drivesdk`
+    - Telegram 審核卡片已推播：`job_id=5cb349833b`
+- **Next**: 等待 CK 於手機 Telegram 預覽核准（核准前若尚未重啟最新四管齊下背景機器人，建議先跑一次 `bash scripts/publish/install-bot-autostart.sh`）。
+- **Blocker**: 無。
+
+### [2026-12-12 21:48] — 升級「四管齊下」自動分發：新增 YouTube Shorts 自動上架 ＋ Threads 9:16 短影片＋自回連結
+- **Phase**: Phase 9（短影片多平台自動分發擴充）
+- **Status**: Complete
+- **Done**:
+  - **YouTube Shorts 自動上傳（`scripts/publish/upload-youtube.py --shorts`）**：自動上傳 9:16 雙語 `*-shorts.mp4` 成 YouTube Shorts（`#Shorts`），並於簡介第 1 行直接置頂完整長片連結站內導流
+  - **Threads 9:16 短影片＋防限流自回連結（`scripts/publish/post-threads.py`）**：免付費 CDN 方案——自動暫存 `*-shorts.mp4` 至 Google Drive 轉直連 HTTPS → 透過 Threads Graph API `media_type=VIDEO` 上傳短影片（正文 0 外連）→ 輪詢 `FINISHED` 發布後秒刪 Drive 暫存檔 → 自動發第 2 則自回（`reply_to_id`）附上 YouTube 完整連結（若暫存失敗自動優雅退回文字版）
+  - **四管齊下整合進 Telegram 核准按鈕（`scripts/publish/telegram-approval-bot.py`）**：按「✅ 核准公開」一次完成 **1) YouTube 正片 → 2) YouTube Shorts → 3) Threads 9:16 短影片＋自回連結 → 4) Facebook 粉專 Reels＋延遲 45 秒首則留言連結**
+  - **重出 M2 Logo 版 EP02 Shorts**：重新渲染 `out/ep02-meta-muse-shorts.mp4`（7.4 MB，嵌入官方 M2 ∞⚡ Logo），同步更新 `package.json` 與永久 Skill `.agents/skills/ai-video-production/SKILL.md`
+  - **實測全線通關（EP02 9:16 雙語短片）**：
+    - YouTube Shorts 公開上線：`https://youtube.com/shorts/aAeIyBWLJO0`（`#Shorts`＋簡介置頂長片連結＋`contains_synthetic_media: true`）
+    - Threads 9:16 短影片公開上線：`Post ID 17889597645628243`（`@goodday.02270909`，零費用 Drive 暫存發布後已秒刪）＋防限流第 1 則自回連結上線（`Reply ID 17883373257633478`），並已將 8s＋重試延遲永久寫入 `post-threads.py`
+- **Next**: 建好 FB 粉專＋重啟背景機器人即可一鍵核准 EP01 四管齊下全發！
+- **Blocker**: 無。
+
+### [2026-12-12 21:39] — 全元件嵌入定案 M2 莫比烏斯 × 閃電 Logo ＋ Telegram 審片卡升級三平台連發（YT + Threads + FB 粉專）
+- **Phase**: Phase 9（品牌 Logo 全面落地與三平台審片卡更新）
+- **Status**: Complete
+- **Done**:
+  - **專屬 M2 Logo (`public/branding/logo-transparent-1024x1024.png`) 全元件嵌入**：`ThumbnailCanvas.tsx`（封面左上角金邊招牌）、`ChannelIntro.tsx`（片頭 196px 發光主角）、`ExplainerLayout.tsx`（正片每幕左上角）、`ChannelOutro.tsx`（4 鍵動態片尾）、`ShortsVideo.tsx`（9:16 短片）
+  - **Telegram 審片卡全面升級**：`scripts/publish/telegram-approval-bot.py` 卡片文案與按鈕更新為三平台連發（`1) YouTube + 2) Threads + 3) Facebook 粉專 Reels＋延遲 45 秒首則留言連結`）
+  - **同步更新與重送審**：EP02 含 Logo 新封面已更新至線上 YouTube (`https://youtu.be/fIqwgBrZFFI`) 並傳圖至 Telegram；EP01 含 Logo 正片＋Shorts＋封面全數重出、清理舊 Drive 檔並重新推播最新三平台審片卡（`job_id=046e5c45e9`）
+- **Next**: 請使用者 1) 建好「AI 條條通」FB 粉專並重刷 Token 貼入 `.env.local`；2) 在終端機重跑一次 `bash scripts/publish/install-bot-autostart.sh` 載入最新三平台機器人；3) 在 Telegram 點核准一鍵三平台連發！
+- **Blocker**: 無。
+
+### [2026-12-12 21:32] — 定案並輸出「AI 條條通 (@ai條條通)」M2 莫比烏斯環 × 閃電官方品牌套組（`public/branding/`）
+- **Phase**: Phase 9（`09-04` 頻道官方品牌識別視覺套組）
+- **Status**: Complete
+- **Done**:
+  - 設計多款 Logo（神龍、無限環、科技貓頭鷹、靈狐、圓形與橫向莫比烏斯環），最終依使用者定案 **M2（橫向 180° 翻轉立體莫比烏斯光帶 × 電光金閃電）** 搭配純淨極簡橫幅風格
+  - 輸出全套可直接上傳 YouTube Studio 之正式品牌資產至 `07-Personal/ai-video-studio/public/branding/`：
+    - `youtube-avatar-800x800.png`（800×800 頻道大頭貼）
+    - `youtube-banner-2560x1440.png`（2560×1440 極簡橫幅封面，鎖定中央 `1546×423` 手機安全區）
+    - `youtube-watermark-150x150.png`（150×150 影片右下角透明訂閱浮水印）
+    - `logo-transparent-1024x1024.png`（1024×1024 高解析透明底 Logo，供 Remotion 片頭／封面複用）
+- **Next**: 於 YouTube Studio「自訂 → 品牌宣傳」直接上傳三件套（大頭貼／橫幅／浮水印）；後續若有需要可將 `logo-transparent-1024x1024.png` 整合進 `ChannelIntro.tsx` 與 `ThumbnailCanvas.tsx`。
+- **Blocker**: 無。
+
+### [2026-12-12 21:00] — 新增 Facebook 粉專防限流自動導流（Reels/大封面＋延遲首則留言）與台灣公開社團引流包
+- **Phase**: Phase 9（多平台自動導流擴充：YouTube ＋ Threads ＋ Facebook 粉專）
+- **Status**: Complete
+- **Done**:
+  - 新建 `scripts/publish/post-facebook.py`（支援官方 Meta Graph API v21.0：`--whoami` 驗粉專、`--mode auto|reel|photo` 自動上傳 9:16 雙語 Reels 或大廣告海報封面圖、正文 0 外部連結、延遲 45 秒自動於第一則留言附 YouTube 網址防降觸及）
+  - 串接入 `scripts/publish/telegram-approval-bot.py`（Telegram 點「✅ 核准公開」自動三平台連發：YouTube ＋ Threads ＋ Facebook 粉專）與 `package.json`（`whoami:facebook`、`publish:facebook:ep01`、`publish:facebook:ep02`）
+  - 更新 `scripts/publish/common.py`（自動解析 `shorts_path` 與無網址 `facebook_caption`）、`.env.local.example` 與永久 Skill `.agents/skills/ai-video-production/SKILL.md`
+  - 建立 `scripts/publish/FACEBOOK_GROWTH_KIT.md`（沿用「AI 條條通」Meta App 5 分鐘取粉專 Token 指南＋台灣活躍 AI／WordPress／資安公開社團直達搜尋清單＋EP01/EP02 高過審純乾貨貼文範本）
+- **Next**: 請使用者於 `.env.local` 填入 `FACEBOOK_PAGE_ID` 與 `FACEBOOK_PAGE_ACCESS_TOKEN`，即可立刻執行 `npm run publish:facebook:ep02` 測試首發！
+- **Blocker**: 無。
+
+### [2026-12-12 20:15] — 雙集全面升級「大廣告海報風」(`ad-poster`) 封面＋影片 `00:00` 2.5 秒動態大封面開場＋Telegram 自動附封面預覽圖
+- **Phase**: Phase 9（封面與開場廣告視覺大幅升級）
+- **Status**: Complete
+- **Done**:
+  - **大廣告海報風封面 (`ThumbnailCanvas.tsx`, `variant: 'ad-poster'`)**：放射狀亮藍金光海報底＋鮮明大主視覺＋頂部金底 **`⚡ AI 條條通`** 招牌＋右上斜貼紅黃促銷貼紙（`免費AI必看!`／`CVSS 9.2 急!`）＋微傾斜超大兩行主標（`152px–178px` 亮藍大數字＋電光黃粗黑描邊＋`108px` 紅底黃框大廣告橫幅）＋底部 `fit-content` 副標條
+  - **影片 `00:00` 2.5 秒動態大封面開場 (`CoverBillboardScene.tsx`)**：第 0 幀即顯示全幅大廣告海報封面（讓 Google Drive 與影片預覽第一眼就看到大封面），帶微縮放、流光掃過與漫畫貼紙脈動動畫，已加入 EP01 與 EP02 `episode.json` 並重出 `out/ep01-php2shell.mp4`（`29.4 MB`）
+  - **Telegram 送審自動附封面預覽圖 (`tg_send_photo`)**：升級 `scripts/publish/telegram-approval-bot.py`，送審時先直接傳送真實封面圖至手機，再送審片按鈕卡片；並同步更新永久 Skill `.agents/skills/ai-video-production/SKILL.md`
+  - **雙集即時更新上線**：EP02 線上 YouTube（`https://youtu.be/fIqwgBrZFFI`）已套用新版大廣告海報封面並傳圖至 Telegram；EP01 已替換 Google Drive 舊審片檔並重新推送附封面圖之審片卡片
+- **Next**: 請使用者於手機 Telegram 檢視 EP02 新封面與 EP01 附圖審片卡，確認滿意即可一鍵公開上架 EP01。
+- **Blocker**: 無。
+
+### [2026-12-12 20:02] — EP01 (`ep01-php2shell`) 全面對齊「AI 條條通」最新製作原則＋超大字標題介紹封面＋送審完成
+- **Phase**: Phase 9（EP01 規格全面升級與送審）
+- **Status**: Complete
+- **Done**:
+  - **品牌與結構升級**：更新 `episodes/ep01-php2shell/episode.json` 為 `AI 條條通`、補齊 `00:00` 固定片頭（`S00` `channel-intro` 4.5s）與 4 鍵動態片尾（`S13` `channel-outro` 12.87s，導流至 EP02 隱私教學）、掛載 BGM 自動閃避與轉場音效 `sfx/whoosh.mp3`
+  - **100% 中英雙語對照字幕**：全片 14 幕所有台詞補齊自然英文對照（`missing_en: []`）並對齊黃色重點亮標；用鎖定 `anchor.wav` 聲線補錄 `S12` 與 `S13`
+  - **超大字標題介紹型封面 (`title-card`)＋9:16 雙語 Shorts＋YouTube SEO 上架包**：
+    - 渲染 `out/ep01-php2shell-thumbnail.png`（`3 招看懂並修補` / `PHP2Shell 漏洞` / `CVSS 9.2・免登入接管 70% 網站`＋3D 爆單逃跑廚師）
+    - 新增 `EP01-PHP2Shell-Shorts` 9:16 雙語短片（`out/ep01-php2shell-shorts.mp4`，`42.7s`）與完整 `episodes/ep01-php2shell/YOUTUBE_PUBLISH_PACK.md`（章節時間軸＋15 雙語 SEO 標籤＋置頂 3 行指令）
+  - **品管全過**：Gate 1A / Gate 2 / Gate 3A / `tsc --noEmit` / 關鍵幀視覺抽檢全數通過，正式渲染 `out/ep01-php2shell.mp4`（`02:59`）並送審 Google Drive ＋ Telegram
+- **Next**: 等待使用者於 Telegram 預覽核准後自動公開上架至 `AI 條條通`＋Threads 導流（上架後自動清空間）。
+- **Blocker**: 無。
+
+### [2026-12-12 19:48] — 封面全面升級為「大字標題介紹版」(`title-card`) 並同步更新至線上 YouTube 影片
+- **Phase**: Phase 9（封面視覺優化與 Skill 標準沉澱）
+- **Status**: Complete
+- **Done**:
+  - 升級 `src/components/ThumbnailCanvas.tsx` 新增 `variant: 'title-card'` 超大字標題介紹封面模板（主標題放大至 `122px–128px` 粗黑描邊＋亮藍大數字 `5`＋`52px` 紅底白框重點條＋底部 3 個 `34px` 亮點標籤＋右下角 YouTube 片長安全留白＋右側羽化無縫融合隱私護盾紅開關 3D 圖）
+  - 重新渲染 `out/ep02-meta-muse-thumbnail.png` 並經視覺抽檢零接縫、手機小圖秒讀
+  - 同步將大字標題介紹型封面規範寫入工作區永久 Skill `.agents/skills/ai-video-production/SKILL.md`
+- **Next**: 套用更新至線上 YouTube 影片 `https://youtu.be/fIqwgBrZFFI`。
+- **Blocker**: 無。
+
+### [2026-12-12 18:55] — Windows 一鍵安裝環境 (`.bat`)＋一鍵建置開機流程 (`.bat`)＋全專案指令跨平台化完成
+- **Phase**: Phase 9（Windows 完整一鍵落地與跨平台指令統一）
+- **Status**: Complete
+- **Done**:
+  - **跨平台通用指令執行器 `scripts/run.mjs` ＋ `package.json` 全面改寫**：
+    - 將 `package.json` 內全部 15+ 個 `.venv/bin/python`、`.venv-mlx/bin/python` 與 `bash` 指令全面改寫為 `node scripts/run.mjs ...`，100% 適用 Windows PowerShell/CMD 與 macOS！
+    - 新增 `npm run tts:auto`（Windows 自動走免費免顯卡 `edge-tts` `zh-TW-YunJheNeural`，macOS 自動走 MLX `voice_clone`）、`npm run win:setup`、`npm run win:deploy`、`npm run win:bot:{start,stop,status,logs,uninstall}`、`npm run auth:drive`、`npm run whoami:{youtube,threads}`
+  - **Windows 一鍵雙擊套件（`scripts/windows/`，全面處理 UTF-8 BOM / CRLF 與 `pythonw.exe` 無視窗 Log）**：
+    - `1-安裝環境.bat` ＋ 升級版 `setup-windows.ps1`（`winget` 一鍵安裝 Git / Node.js LTS / Python 3.11 / FFmpeg / Chrome / Cloudflared，即時刷新 Session PATH、建立 `.venv` 並裝齊 Python + Remotion 套件＋`typecheck` 驗證）
+    - `2-一鍵建置並啟動開機流程.bat` ＋ `bootstrap-windows-pipeline.ps1`（自動補裝環境、檢查 4 個私密憑證檔、驗證 YouTube `AI 條條通` / Threads `@goodday.02270909` / Telegram 連線、建立並啟動兩個開機常駐排程＋Antigravity 開機啟動捷徑、立即發送上線測試訊息到手機 Telegram）
+    - `start-tunnel-bot.ps1`（Windows 原生 PowerShell Cloudflare Tunnel 腳本）、`manage-windows-bot.ps1`（狀態／Log／開關／移除管理）、更新 `WINDOWS_MIGRATION_GUIDE.md`
+  - **Windows 邊界防呆修復**：
+    - `scripts/publish/common.py` 新增 `configure_windows_safe_stdio()`（防止 Windows `cp950` Emoji 報錯與 `pythonw.exe` `sys.stdout is None` 崩潰，自動寫入 `.auth/logs/tgbot.log`）與 `utf8_subprocess_env()`
+    - `scripts/capture-muse-settings.mjs` 與 `scripts/capture-muse-tour.mjs` 補齊 Windows Chrome / Edge 自動偵測
+    - `scripts/publish/upload-gdrive.py` 新增 `--reauth` 與 `--whoami`
+  - **驗證通過**：全部 Python 腳本 `py_compile`、全部 `.mjs` `node --check`、`node scripts/run.mjs py scripts/qa-gates.py --help`、`npm run typecheck` 全數 0 錯誤。
+- **Next**: 確認 CK 的 Windows 硬體（有無 NVIDIA 顯卡）、Antigravity 開機自動登入需求與 Tunnel/Polling 偏好，並在 Windows 依序雙擊兩支 `.bat` 即可上線。
+- **Blocker**: 無。
+
+### [2026-12-12 18:45] — Telegram 一鍵點選自動喚醒產片／修復 ＋ Windows 跨平台搬家與開機自動作業套件完成
+- **Phase**: Phase 9（跨平台遷移與零接觸全自動觸發）
+- **Status**: Complete
+- **Done**:
+  - **Telegram 點選即自動啟動作業**：升級 `scripts/publish/telegram-approval-bot.py` 串接 `agentapi new-conversation`，在手機點選每日話題 `1️⃣`–`5️⃣` 或回覆退件原因時，**立即自動喚醒 Antigravity 新對話開始產片／修復**（無需回電腦手動輸入指令；若本機未開 Antigravity 則自動友善退回存檔提醒）
+  - **Mac / Windows 雙平台程式碼相容**：
+    - `scripts/publish/common.py` 新增跨平台 `get_py_bin()`（Windows `.venv\Scripts\python.exe`＋macOS `.venv/bin/python`）與 `find_agentapi_bin()`
+    - `scripts/auth-login.mjs` 與 `scripts/capture-evidence.mjs` 支援自動偵測 Windows Chrome / Edge 路徑
+    - 新建 Windows 免顯卡台灣男聲 TTS 腳本 `scripts/generate-tts-windows.py`（Edge Neural `zh-TW-YunJheNeural`，支援 `--only` 與永久保留雙語 `en` 欄位）並同步更新永久 Skill `.agents/skills/ai-video-production/SKILL.md`
+  - **Windows 開機即自動作業套件（`scripts/windows/`）**：
+    - `setup-windows.ps1`（一鍵透過 `winget` 裝齊 Node / Python / FFmpeg / `.venv` / Remotion）
+    - `install-windows-autostart.ps1`（註冊兩個無黑框 Windows 工作排程器：`AIVideoStudio-TelegramBot` 開機登入自動背景常駐＋斷線重啟、`AIVideoStudio-DailyTopics-0900` 每天 09:00 自動推 5 大 AI 話題）
+    - `WINDOWS_MIGRATION_GUIDE.md`（完整 4 步驟中文搬家手冊）
+- **Next**: 在 Mac 上重跑一次 `install-bot-autostart.sh` 即可立即生效「點選話題直接開工」；搬家到 Windows 時只要複製 `.env.local` 與 `.auth/google-*.json` 並依序執行兩個 `.ps1` 腳本即完成開機自動作業！
+- **Blocker**: 無。
+
+### [2026-12-12 18:08] — 上架成功自動清雲端與本機空間 ＋ Mac 背景常駐安裝腳本完成
+- **Phase**: Phase 9（維運自動化收尾）
+- **Status**: Complete
+- **Done**:
+  - 升級 `scripts/publish/telegram-approval-bot.py`：無論是「✅ 核准上架成功」或「❌ 退回重修」，皆自動呼叫 `cleanup_job_assets` 同步刪除 **Google Drive 審片檔與本機成片 MP4**（同步更新永久 Skill `.agents/skills/ai-video-production/SKILL.md`）
+  - 已立即清理已上架的本機 `out/ep02-meta-muse-10min-tutorial.mp4`（釋放 132 MB，保留封面圖待手機驗證後補套）
+  - 新增一鍵背景常駐腳本 `scripts/publish/install-bot-autostart.sh`（macOS LaunchAgent），無需手動保持終端機視窗即可全天候接收 Telegram 選題、審片與退件指令
+- **Next**: 使用者依指南在終端機執行一次 `bash scripts/publish/install-bot-autostart.sh`（或手動跑 `npm run publish:bot:polling`）即完成全自動背景常駐。
+- **Blocker**: 無。
+
+### [2026-12-12 17:29] — 品牌全面升級為「AI 條條通 (@ai條條通)」、隱私安全推廣 SEO 標題改版與 v4 重新送審
+- **Phase**: Phase 9（品牌定調與最終送審）
+- **Status**: Complete
+- **Done**:
+  - 透過 `upload-youtube.py --reauth --login-hint goodday.02270909@gmail.com` 完成 YouTube OAuth 重新綁定，實測驗證目標頻道為 **`AI 條條通 (@ai條條通)`**（`UCLwhqiK4ZTTIwpTngV1TVkA`）
+  - 全面將頻道品牌更名為 **`AI 條條通`**（`episode.json`、`S02` 固定片頭、`Root.tsx` 封面與 Shorts CTA、`common.py`、`.agents/skills/ai-video-production/SKILL.md`）
+  - 依「幾個小技巧幫你保住自己的隱私與安全」重寫 YouTube 推薦 SEO 標題：`Meta Muse 必學 5 個安全小技巧！保住隱私不外洩、防誤刷信用卡｜10 分鐘實機教學＋免費 AI 代理設定（AI 條條通）`，並更新 15 個頻道推廣 Tags 與 3 組 A/B 測試標題
+  - 重出「AI 條條通」品牌版封面圖（修清折行）、10:38 雙語動態長片與 9:16 雙語 Shorts，並自動上傳至 Google Drive（`https://drive.google.com/file/d/1Z-GQLm98U2ex-xY3hprgsM4WlzlLwx8x/view?usp=drivesdk`）與推播最新 Telegram 審核卡片（`job_id=52ec676a90`）
+- **Next**: 請使用者於 Telegram 點擊最新卡片（`job_id=52ec676a90`）的 **「✅ 核准公開」**（終端機保持 `npm run publish:bot:polling` 或 `npm run publish:bot`），即可一鍵實測自動公開上架至 **`AI 條條通`**！
+- **Blocker**: 無。
+
+### [2026-12-12 15:57] — 建置退件自動刪雲端與本機＋回饋工單閉環、每日 5 大熱門 AI 話題選題推播與 `ai-video-production` 永久 Skill
+- **Phase**: Phase 9（自動化營運閉環與 Skill 沉澱）
+- **Status**: Complete
+- **Done**:
+  - **退回重修自動刪除＋回饋修復閉環**：
+    - `scripts/publish/upload-gdrive.py` 新增 `--delete <file_id...>` 支援刪除 Google Drive 審片檔與封面
+    - `scripts/publish/submit-for-review.py` 改為傳遞 `drive_file_id` 與 `thumbnail_file_id` 存檔至 `.auth/pending-jobs.json`
+    - `scripts/publish/telegram-approval-bot.py` 按下「❌ 退回重修」即同步刪除 **Google Drive 雲端檔＋本機成片 MP4**，並以 `force_reply` 回收不核准原因至 `.auth/revision-requests.json` 與 `episodes/<id>/REVISION_NOTES.md`；另新增 `/topics`、`/status` 指令與每日選題按鈕處理
+  - **每日 5 大熱門 AI 話題選題推播**：
+    - 新建 `scripts/publish/daily-ai-topics.py`（`npm run topics:daily`），即時抓取 Google News 台灣 AI、TechNews、iThome、TechCrunch、The Verge 五大來源評分去重，推播 5 按鈕選題卡至 Telegram；點選後自動鎖定至 `.auth/selected-topic.json` 與 `episodes/NEXT_TOPIC_BRIEF.md`
+  - **沉澱永久影片製作 Skill**：
+    - 建立工作區 Skill `.agents/skills/ai-video-production/SKILL.md`，完整記錄今日 9 大實戰鐵律（Audio-First 純聲紋、00:00 片頭＋4 鍵片尾、反靜態 `focusSteps` 移動紅框與實體資料夾動畫、防個資外洩／防自動上傳／防盜刷三防線、100% 中英雙語字幕、YouTube SEO 推薦標題公式、Gate 1A–3B 視覺抽檢、退件刪除回饋閉環與每日選題啟動）
+- **Next**: 請使用者於 Automations Dashboard 啟用 **`Daily Top-5 AI Video Topics`**（每日 09:00 `Asia/Taipei` 自動推播），並保持 `npm run publish:bot:polling`（或 `npm run publish:bot`）監聽即可在手機完成選題、審片核准上架或退件自動刪除＋回饋修復。
+- **Blocker**: 無。
+
+### [2026-12-12 15:52] — v3 全面動態化升級：防盜刷 `S05C` 新章節、`S03/S05/S05B/S06/S07/S13` 移動紅框與微動畫、9:16 動態雙語 Shorts 與全線 100% 中英對照
+- **Phase**: Phase 9（v3 成片與短影音全面動態化升級）
+- **Status**: Complete
+- **Done**:
+  - 擷取真實繁中 `設定 ➜ 數位錢包` 截圖（`public/episodes/ep02-meta-muse/real-ui/real-10-settings-wallet.png`，0 個資外洩），新增獨立章節 **`S05C`（防盜刷與重大出包設定）** 實機示範不綁主力卡、清查「預先核可的購買」、「安全儲存空間」禁存網銀電商密碼與 4 大出包雷區紅盾
+  - 升級 `TutorialStepCard.tsx` 支援 `focusSteps`（紅框隨旁白平滑移動、點擊藍色開關變灰 OFF、多頁實機自動換頁、4 大紅盾警示卡）與 `motionStory: 'download-compare'`（`S03` 三段防山寨打叉／三端同步／台灣免 VPN 動畫）
+  - 升級 `AnalogyStage.tsx`（`S06` 雲端小電腦加入環繞任務氣泡、手機休眠 100% 不掉電 HUD、右側原理卡片輪播亮框）與 `ShortsVideo.tsx`（9:16 短影音加入脈動貼紙、逐條亮框音效與中英雙語字幕）
+  - 修復 `scripts/generate-qwen-tts.py` 永久保留字幕 `en` 欄位，合成 `S05C.mp3`（36.99s），全片 18 幕 100 句 100% 中英對照（0 遺漏），Gate 1A / 2 / 3A 與 8 張關鍵幀視覺抽檢全數通過
+  - 輸出最新版長片 `out/ep02-meta-muse-10min-tutorial.mp4`（132 MB，10:38）與短影音 `out/ep02-meta-muse-shorts.mp4`（7.0 MB，54.6s），同步更新 `YOUTUBE_PUBLISH_PACK.md` 18 章節時間軸，並成功上傳至 Google Drive（`https://drive.google.com/file/d/17GNOnYV8Hvl9eTBdopCQLYDHBk0ENlKa/view?usp=drivesdk`）與推播最新 Telegram 審核卡片（`job_id=9132bcfbd0`）
+- **Next**: 請使用者觀看 Telegram 最新卡片（`job_id=9132bcfbd0`）預覽 v3 成片與本機 Shorts，滿意即可開啟 `npm run publish:bot:polling`（或 `npm run publish:bot`）按按鈕自動上架。
+- **Blocker**: 無。
+
+### [2026-12-12 14:37] — 全片 94 句中英雙語字幕升級 ＋ YouTube SEO／推薦演算法標題與標籤全面最佳化
+- **Phase**: Phase 9（雙語字幕與 YouTube SEO 強化）
+- **Status**: Complete
+- **Done**:
+  - 升級 `src/types.ts`（`CaptionCue.en`）、`src/EpisodeVideo.tsx`（轉發 `en`）與 `src/components/SubtitleBar.tsx`（上排粗體繁中＋下排精簡自然英文、雙語重點亮黃、安全區零重疊）
+  - 為 `episodes/ep02-meta-muse-10min/episode.json` 全部 **94 句旁白字幕**補齊自然英文翻譯，並通過 `tsc --noEmit` 與 `S04`/`S05B` 視覺抽檢
+  - 調研 Meta Muse YouTube 搜尋與推薦趨勢，重構 `episodes/ep02-meta-muse-10min/YOUTUBE_PUBLISH_PACK.md`：
+    - 主推 SEO × 推薦引擎標題：`Meta Muse 免費 AI 代理完整教學！開用前必關 2 個防外洩開關，關掉手機照樣幫你比價、寄晨報（2026 實機設定）`
+    - 附 3 組 YouTube Studio A/B 測試備選標題、SEO 前兩行置頂簡介、17 個精準章節時間軸與 15 個中英高搜尋量 Tags（並修復 `scripts/publish/common.py` 標籤尾端換行清除）
+  - 重新渲染最終 1080p MP4（`out/ep02-meta-muse-10min-tutorial.mp4`，125.9 MB，10:01），抽幀實檢 `02:25` 確認雙語字幕與畫面完美呈現
+  - 自動上傳最新版成片至 Google Drive 審片匣（`https://drive.google.com/file/d/1jxZmyavLoQYTAZuTab8od0jbvST19B-6/view?usp=drivesdk`）並推播最新 SEO 標題審核卡片至 Telegram（`job_id=9861da1a84`）
+- **Next**: 使用者於 Telegram 審片後，啟動 `npm run publish:bot:polling`（或 `npm run publish:bot`）並點擊核准按鈕，即可自動以最新 SEO 標題＋15 個標籤上架 YouTube 並同步發布 Threads 導流貼文。
+- **Blocker**: 無。
+
+### [2026-12-12 14:21] — S04 三大資料夾動態動畫＋全片教學步驟亮框升級，並全線跑通 Drive ➜ Telegram 互動審核卡片推送
+- **Phase**: Phase 9（成片動態細節打磨與送審實測）
+- **Status**: Complete
+- **Done**:
+  - 升級 `src/types.ts`、`src/EpisodeVideo.tsx`、`src/components/TutorialStepCard.tsx` 與 `episodes/ep02-meta-muse-10min/episode.json`：
+    - `S04` 新增 **Soul 個性設定卡（3 標籤隨旁白彈出＋音效）** → **手勢游標點擊實機「＋建立空間」＋波紋** → **3 張實體資料夾卡（上班晨報／網購比價／旅遊吃喝）依序彈出** → **游標點開「網購比價」發光浮起與完成提示**
+    - 全片所有 `TutorialStepCard` 右側步驟卡片新增隨時間軸輪播亮起的 `▶ 重點說明` 光暈框與底部指令卡脈動強調
+  - 通過 `tsc --noEmit` 與 4 個關鍵時間點視覺抽檢，重出最終 1080p MP4（`out/ep02-meta-muse-10min-tutorial.mp4`，124.3 MB，10:01）並抽幀實檢 `01:36` 確認無誤
+  - 成功端到端跑通 `submit-for-review.py`：自動上傳新版 MP4 至 Google Drive 審片匣（`https://drive.google.com/file/d/1-AP3JWluQFqWoAHf3dYPcXiQJcj6K0Zs/view?usp=drivesdk`）並成功推播互動按鈕卡片至 Telegram `@ck_video_review_bot`（`job_id=88dde77547`）
+- **Next**: 使用者可在 Telegram 預覽影片；如要實測點按鈕自動上傳 YouTube＋Threads，於終端機啟動 `npm run publish:bot:polling`（或安裝 `cloudflared` 後跑 `npm run publish:bot`）再點 Telegram 核准按鈕即可。
+- **Blocker**: 無。
+
+### [2026-12-12 14:06] — Phase 9 完成：EP02 v2 10 分 01 秒實機截圖＋防個資外洩升級成片渲染、視覺質檢與 Google Drive 審片匣上傳完成
+- **Phase**: Phase 9 (09-01 / 09-02 / 09-03 Complete)
+- **Status**: Complete
+- **Done**:
+  - **實機繁中截圖（09-01）**：透過本機持久化登入與 `--mask-pii` 擷取 9 張真實繁體中文 `muse.ai` 操作介面截圖（`public/episodes/ep02-meta-muse/real-ui/`），視覺確認 0 個資外洩；另產出 3 張 3D 皮克斯情境插畫（`story-morning-brief.png`、`story-captcha-pause.png`、`story-privacy-shield.png`）
+  - **EP02 v2 完整重製與品管（09-02）**：
+    - `00:00` 固定片頭直出（`S02` 4.5s「十分鐘讓你了解最新的 AI」），結尾改為 4 鍵動態片尾（`S16` 按讚／訂閱／分享／小鈴鐺）
+    - 新增 `S05`＋`S05B` 兩大防個資外洩實機教學（`設定 ➜ 資料控制項` 關掉「協助改善我們的 AI 模型」＋「重設 Muse」；`設定 ➜ 瀏覽器` 鎖死「填入已儲存的憑證／下載檔案／上傳檔案 ➜ 詢問」；`設定 ➜ 權限` 設為「一律詢問」＋右側指紋「身分 ➜ 記憶」清理）
+    - 僅針對變更幕（`--only S05,S05B,S16`）重算 MLX 本地聲紋配音，總長精準 **10 分 01 秒（601.14s）**，Gate 1A / Gate 2 / Gate 3A / `tsc --noEmit` 全數 0 錯誤通過
+    - 執行 10 張 `remotion still` 關鍵幀視覺抽檢，修正 `TutorialStepCard.tsx` `focusBox` 紅框標籤在靠右／頂部位置的防裁切對齊，複檢全數通過
+    - 完成 1080p 30fps 成片渲染：`out/ep02-meta-muse-10min-tutorial.mp4`（91.7 MB），並用 `ffprobe`＋抽幀實檢 `00:02`、`02:25`、`09:56` 確認無誤，同步更新 `episodes/ep02-meta-muse-10min/YOUTUBE_PUBLISH_PACK.md` 精準 17 章節時間軸
+  - **雲端審片與自動發布管線（09-03）**：
+    - 拆分 Google Drive 與 YouTube OAuth Token 解決 `400 invalid_request` Scope 衝突，完成 Drive OAuth 授權（`.auth/google-drive-token.json`），並已實傳 EP02 v2 至 Google Drive `AI-Video-Studio-審片匣`（`https://drive.google.com/file/d/1c7Ko-oKrs0yc7faH3i2P-HuTS3lzwoWM/view?usp=drivesdk`）
+    - 修正 `telegram-approval-bot.py` 改用 HTML 安全跳脫防標題特殊字元錯誤，並將 `package.json`（`publish:bot:polling`）與 `start-tunnel-bot.sh` 統一導向 `.venv/bin/python`
+- **Next**: 使用者在手機 Telegram 打開 `@ck_video_review_bot` 按一次 **Start（開始）**，接著跑 `npm run publish:review`（或重送卡片）即可於手機點擊核准按鈕，搭配 `npm run publish:bot`（Cloudflare Tunnel）或 `npm run publish:bot:polling` 自動完成 YouTube 上傳（首次會跳一次 YouTube OAuth 授權）＋ Threads 導流發文。
+- **Blocker**: 無（僅待使用者於 Telegram 對 `@ck_video_review_bot` 點一次 `/start` 啟用私訊對話）。
+
+### [2026-12-12 09:11] — 建立安全持久化登入、截圖 PII 自動打碼與 Google Drive ➜ Telegram (Cloudflare Tunnel) ➜ YouTube + Threads 發布管線
+- **Phase**: Phase 9 (09-01 / 09-03 基礎設施完成)
+- **Status**: In progress（待使用者本機登入 Muse 與填入 `.env.local`）
+- **Done**:
+  - 更新 `.gitignore` 永久隔離 `.env.local`、`.auth/`、OAuth 憑證與瀏覽器登入 Cookie
+  - 建立零敏感資訊範本 `.env.local.example` 與空白本機設定檔 `.env.local`
+  - 建立 `scripts/auth-login.mjs`（`npm run auth:muse`）：互動開啟 Chrome 獨立設定檔 `.auth/browser-profile` 登入 Muse（零明文密碼）
+  - 升級 `scripts/capture-evidence.mjs` 支援 `--profile=.auth/browser-profile` 與 `--mask-pii`（截圖前自動 DOM 模糊所有 Email、電話、頭像與 `.env.local` 指定字詞）
+  - 建置完整發布管線 `scripts/publish/`：`common.py`、`upload_gdrive_helper.py`、`upload-gdrive.py`、`upload-youtube.py`、`post-threads.py`、`telegram-approval-bot.py`（支援 Cloudflare Tunnel Webhook ＋ Secret Token 驗證 ＋ Long-Polling 備援）、`start-tunnel-bot.sh`、`submit-for-review.py`、`SETUP_GUIDE.md`，全部通過 `py_compile` 語法驗證
+  - 同步更新 `docs/pipeline-architecture.html` 納入 Stage 7–9 雲端審核與多平台導流架構
+- **Next**: 請使用者執行 `npm run auth:muse` 完成一次登入並填好 `.env.local`，接著即自動實抓 Muse 真實設定截圖、把固定片頭移至 `00:00` 並補齊「防個資上傳與資料外洩 5 層防禦」章節重出 EP02，最後實測 Drive → Telegram → YouTube + Threads 全自動發布。
+- **Blocker**: 等待使用者本機完成 `npm run auth:muse` 登入與填入 `.env.local` Token。
+
+### [2026-12-12 08:57] — Phase 8 完成：互動架構 HTML 手冊 ＋ 固定片頭／片尾動畫 ＋ EP02 10 分鐘手把手設定教學完整成片
+- **Phase**: Phase 8
+- **Status**: Complete
+- **Done**:
+  - **互動式流程架構 HTML 手冊**：建立 `docs/pipeline-architecture.html`，完整呈現 10 階段互動流水線、本機（MLX / Remotion / ffprobe）與雲端／原生 AI Web 版模型分工表、10 分鐘實戰教學結構圖與可一鍵複製的 Gate 1B / 3B 審查 Prompt
+  - **全頻道永久固定片頭／片尾與步驟教學元件**：
+    - `src/components/ChannelIntro.tsx`（3.5s 動感品牌片頭）並輸出獨立檔 `out/channel-intro-fixed.mp4`
+    - `src/components/ChannelOutro.tsx`（12.3s 按讚👍／訂閱／小鈴鐺🔔搖晃響鈴動態點擊動畫＋雙片尾推薦框）並輸出獨立檔 `out/channel-outro-fixed.mp4`
+    - `src/components/TutorialStepCard.tsx`（支援真實官網截圖＋互動設定開關面板＋照打指令框）
+  - **真實官網截圖升級**：將 `scripts/capture-evidence.mjs` 升級為原生 Node 24 Chrome DevTools Protocol（零額外 npm 依賴、不卡 SPA 動畫），實抓 `ai.meta.com/muse/` 官方首頁與真實 Muse 介面截圖（`real-meta-muse.png`、`real-meta-muse-features.png`）
+  - **EP02 10 分鐘實戰設定教學完整成片**：
+    - 涵蓋防山寨下載、Soul 個性與 Spaces 分類、Data Controls & Always ask 安全開關、Connectors 串接、5 大必開功能（早安晨報／momo & PChome 降價雷達／IG 靈感地圖／週末餐廳先篩後訂／Activity Log & Sentinel 總控台）與 3 大避坑邊界
+    - 通過 Gate 1B 複審 **94/100**、Audio-First `Qwen3-TTS` 一次零重試合成 **9 分 25 秒（565.32s）**、Gate 2 全數 0 錯誤 0 靜音、關鍵幀視覺抽檢修正 `objectFit: 'contain'` 防官網截圖裁邊
+    - 最終輸出：`out/ep02-meta-muse-10min-tutorial.mp4`（1080p 30fps）＋ `episodes/ep02-meta-muse-10min/YOUTUBE_PUBLISH_PACK.md`
+- **Next**: 請使用者於本機開啟 HTML 手冊與 9 分 25 秒正式成片驗收；未來做 EP03 直接複用同一套固定片頭、片尾與教學元件。
+- **Blocker**: 無。
+
+### [2026-12-12 08:27] — Phase 5～7 全線打通並交付 EP02 完整成片套組（1080p 正片 + 9:16 Shorts + 封面 + 上架文字包）
+- **Phase**: Phase 5 / Phase 6 / Phase 7
+- **Status**: Complete
+- **Done**:
+  - **Phase 5 通用引擎升級**：新增 8 個可重複複用視覺元件（`MicroBumper`、`BeforeAfterSplit`、`AnalogyStage`、`PhoneChatMockup`、`ImpactMeterCard`、`MythVsFactCard`、`KenBurnsEvidenceLayer`、`ThumbnailCanvas`）＋ `ShortsVideo` 9:16 自動切片元件＋ `scripts/generate-sfx.py` 產製 4 個免版權 UI 音效＋ `EpisodeVideo.tsx` 轉場 SFX 與 BGM 自動閃避（Audio Ducking）＋ `scripts/capture-evidence.mjs`
+  - **Phase 6 多 Agent 質檢閘門**：實作 `scripts/qa-gates.py`（Gate 1A/2/3A 確定性腳本）與 `pipeline/rubrics/{mom-test-critic,visual-qa-critic}.md`（Rubric 評分卡與 `max_retries=2` 熔斷機制）
+  - **Phase 7 EP02 端到端實戰（Meta Muse 台灣上線）**：
+    - Gate 1A（0 錯誤 0 警告）＋獨立 Gate 1B《老媽測試 & 事實核查 Critic》（初審 79/100 攔截 6 項過度承諾與用語問題 → 修正後複審 **96/100** 通過）
+    - Audio-First 本地 `Qwen3-TTS 1.7B Base`（沿用 `public/voices/anchor.wav`）一次零重試完成全 9 幕配音（`178.45s` / 2 分 58 秒），通過 Gate 2（全場 4.63～5.32 字/秒、0 異常靜音）與 Gate 3A（0 錯誤）
+    - 生成 4 張無亂碼 3D 視覺與封面底圖，經獨立 Gate 3B 視覺質檢攔截並修清 5 處排版裁切（含繁中 `paintOrder: stroke fill` 描邊、S01 16:9 防裁切、S03 證據紅框、S06 單行對話氣泡、Shorts 底部避開手機 UI）
+    - 最終輸出：`out/ep02-meta-muse.mp4`（1080p 30fps 橫版正片）、`out/ep02-meta-muse-shorts.mp4`（1080×1920 豎版 Shorts）、`out/ep02-meta-muse-thumbnail.png`（1280×720 封面圖）、`episodes/ep02-meta-muse/YOUTUBE_PUBLISH_PACK.md`
+- **Next**: 請使用者進行「確認點 B」抽看成片與聽感；滿意即可直接上架 YouTube，或依回饋微調任意單幕（30 秒內重出）。
+- **Blocker**: 無。
+
+### [2026-12-12 08:10] — 定調大眾向 AI 資訊全自動多 Agent 影片工廠架構，註冊 Phase 5～7 Roadmap
+- **Phase**: Phase 5 Planning（規格定調＋獨立紅隊審查完成）
+- **Status**: Complete
+- **Done**:
+  - 呼叫獨立 `Architecture & Audience Critic` Subagent 完成架構紅隊審查，納入 4 項關鍵修正：Audio-First 時序、Playwright 網頁證據＋SFX/Ducking 過 YPP 審查、砍掉片頭目錄改 5 秒痛點冷開場、收斂為確定性程式碼閘門＋2 道獨立 Rubric AI 審查官（`max_retries=2` 熔斷）
+  - 確認使用者定調：繁體中文＋台灣自然口語、沿用 `public/voices/anchor.wav` 聲紋、零額外費用本地渲染與 3D 運鏡、僅保留 2 個輕量人工確認點（題材 3 選 1＋最終成片抽看）
+  - 更新 `ROADMAP.md` 註冊 Phase 5（6 大通用元件＋微片頭＋Shorts＋Playwright 證據）、Phase 6（確定性程式碼閘門＋雙審查官 Rubric）、Phase 7（EP02 端到端完整成片）
+- **Next**: 等待使用者於確認點 A 選定 EP02 題材（3 選 1）後，啟動 Phase 5 元件與管線實作並直接跑出 EP02 完整成片。
+- **Blocker**: 等待確認點 A 選題。
 
 ### [2026-12-02 23:31] — 切換為純聲紋向量模式徹底斷根開頭「班」雜音，重出兩支最終版 1080p MP4
 - **Phase**: Phase 4（音質根治與最終輸出）

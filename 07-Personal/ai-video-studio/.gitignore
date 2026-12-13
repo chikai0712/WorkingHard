@@ -4,8 +4,24 @@ node_modules/
 .venv-mlx/
 models/
 out/
+build/
+__pycache__/
+*.pyc
+scripts/publish/_backup/
 .DS_Store
 *.mp4
 *.mp3
 *.wav
 *.m4a
+# Small shared assets every episode needs (keep in git so a fresh Windows/Mac clone can render)
+!public/sfx/*.mp3
+!public/voices/anchor.wav
+
+# Local secrets, OAuth tokens & persistent browser login session (NEVER commit!)
+.env
+.env.local
+.auth/
+*client_secret*.json
+*credentials*.json
+*token*.json
+.env.local.lock
