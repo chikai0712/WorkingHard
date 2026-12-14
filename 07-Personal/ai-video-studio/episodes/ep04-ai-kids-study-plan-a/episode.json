@@ -1,0 +1,1125 @@
+{
+  "id": "ep04-ai-kids-study-plan-a",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP04 · 用 AI 提升孩子學習效率，別再直接問答案（中英雙語字幕）",
+  "title": "AI 幫孩子讀書別直接問答案！免費 3 招變 24 小時家教｜華頓研究成績反掉 17%【中英雙語字幕】",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep04-ai-kids-study-plan-a/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "outputs": {
+    "video": "out/ep04-ai-kids-study.mp4",
+    "shorts": "out/ep04-ai-kids-study-shorts.mp4",
+    "thumbnail": "out/ep04-ai-kids-study-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "chapters": [
+    {
+      "id": "intro",
+      "label": "01 別讓 AI 幫孩子變笨",
+      "startSec": 0.0,
+      "endSec": 67.1
+    },
+    {
+      "id": "method",
+      "label": "02 三招把 AI 變 24 小時家教",
+      "startSec": 67.1,
+      "endSec": 211.65
+    },
+    {
+      "id": "routine",
+      "label": "03 高效流程與隱私紅線",
+      "startSec": 211.65,
+      "endSec": 263.56
+    },
+    {
+      "id": "verdict",
+      "label": "04 避坑界線與馬上行動",
+      "startSec": 263.56,
+      "endSec": 303.94
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "intro",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep04-ai-kids-study-plan-a/thumbnail-hero.png",
+        "bgObjectPosition": "78% 42%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "中英雙語字幕・AI 家教實戰",
+        "topBadge": "中英雙語字幕・AI 家教實戰",
+        "promoStamp": "中英字幕!",
+        "line1": "免費3招",
+        "line2": "AI變免費家教!",
+        "highlightRibbon": "中英雙語字幕・直接問答案成績反掉 17%",
+        "bottomPill": "中英雙語字幕・直接問答案成績反掉 17%"
+      },
+      "captions": []
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "intro",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "每週精選最新免費 AI 工具 · 手把手帶你從零設好",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "最新 AI 實戰",
+          "實機操作截圖",
+          "兒童隱私避坑"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "before-after",
+      "chapterId": "intro",
+      "durationSec": 32.22,
+      "popStamp": "華頓震撼研究",
+      "title": "用 AI 幫孩子讀書，直接問答案？小心成績反而退步 17%！",
+      "subtitle": "美國長期追蹤近千名高中生：方法用錯，AI 反而讓孩子變笨",
+      "data": {
+        "beforeLabel": "直接問 AI 抄答案",
+        "beforeHeadline": "練習像開外掛，一下課腦袋卻空空",
+        "beforeMetric": "考試退步 17%",
+        "beforeBullets": [
+          "平常寫題目分數衝高 48%，看起來超神",
+          "拿掉 AI 考真正的考試，成績比完全沒用 AI 還差",
+          "MIT 腦波實驗：叫 AI 代寫，大腦活躍度掉 55%"
+        ],
+        "afterLabel": "用對引導式 AI",
+        "afterHeadline": "AI 只當教練，不當代寫機",
+        "afterMetric": "練習進步 127%",
+        "afterBullets": [
+          "AI 只給提示、不給答案，逼孩子自己想通關鍵一步",
+          "拔掉 AI 之後，考場實力完全沒有退步",
+          "今天 3 招免費設定，把 Gemini、ChatGPT、NotebookLM 變 24 小時家教"
+        ],
+        "bottomVerdict": "重點不是讓 AI 更快給答案，而是教孩子怎麼正確用 AI 學習！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.548,
+          "text": "美國**華頓商學院**追蹤近千名高中生，發現一件嚇人的事：",
+          "en": "A **Wharton** study tracked nearly 1,000 high schoolers and found something scary:"
+        },
+        {
+          "startSec": 4.648,
+          "endSec": 8.133,
+          "text": "直接叫 AI 幫忙寫作業，練習分數衝高 **48%**，",
+          "en": "Letting AI do the homework boosted practice scores by **48%**,"
+        },
+        {
+          "startSec": 8.233,
+          "endSec": 12.91,
+          "text": "但拿掉 AI 考真正的試，成績反而比完全沒用 AI 還差 **17%**！",
+          "en": "but without AI on the real test, scores dropped **17%** below kids who never used it!"
+        },
+        {
+          "startSec": 13.01,
+          "endSec": 18.379,
+          "text": "**MIT** 的腦波實驗也發現，直接叫 AI 代寫的人，大腦活躍度掉了 **55%**。",
+          "en": "**MIT** brain-scan research found AI-written essays cut brain activity by **55%**."
+        },
+        {
+          "startSec": 18.479,
+          "endSec": 24.083,
+          "text": "但同一份研究發現：引導式 AI 不直接給答案，練習反而進步 **127%**，",
+          "en": "But guided AI—no direct answers—boosted practice scores by **127%**,"
+        },
+        {
+          "startSec": 24.183,
+          "endSec": 26.308,
+          "text": "拔掉 AI 之後，實力完全沒有退步！",
+          "en": "and skills held strong even without AI!"
+        },
+        {
+          "startSec": 26.408,
+          "endSec": 31.903,
+          "text": "今天就用 3 招免費設定，把 Gemini、ChatGPT、NotebookLM 變 24 小時家教。",
+          "en": "Today: 3 free tricks to turn Gemini, ChatGPT, and NotebookLM into a 24/7 tutor."
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "analogy-stage",
+      "chapterId": "intro",
+      "durationSec": 27.88,
+      "popStamp": "一張圖秒懂原理",
+      "title": "AI 不是代寫拐杖，是站在旁邊盯動作的健身教練",
+      "subtitle": "不用背心理學名詞，用健身房比喻 30 秒聽懂差在哪",
+      "data": {
+        "badge": "學習原理圖解",
+        "analogyTitle": "代寫拐杖 vs 健身教練",
+        "analogyDesc": "拐杖幫你舉完啞鈴；教練在旁邊盯姿勢，重量還是你自己扛",
+        "mappingRows": [
+          {
+            "aiConcept": "直接問答案（代寫拐杖）",
+            "everydayRole": "AI 幫你舉完啞鈴，看起來很輕鬆，肌肉卻根本沒練到",
+            "accent": "danger"
+          },
+          {
+            "aiConcept": "引導式提示（健身教練）",
+            "everydayRole": "AI 在旁邊盯你姿勢、喊口令，重量還是你自己扛",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "保留「良性困難」",
+            "everydayRole": "學習要留一點卡關的感覺，大腦才會真的長出思考肌肉",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "教練心法：AI 負責陪練跟糾正，真正出力的永遠是孩子自己！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.382,
+          "text": "為什麼同樣用 AI，結果差這麼多？一個比喻就懂了。",
+          "en": "Why does AI give such different results? One analogy makes it click."
+        },
+        {
+          "startSec": 3.482,
+          "endSec": 6.533,
+          "text": "直接問答案的 AI，像幫你舉啞鈴的「代寫拐杖」，",
+          "en": "AI that just gives answers is like a crutch lifting the dumbbell for you—"
+        },
+        {
+          "startSec": 6.633,
+          "endSec": 9.142,
+          "text": "看起來毫不費力，但肌肉根本沒練到。",
+          "en": "it looks effortless, but your muscles never actually work."
+        },
+        {
+          "startSec": 9.242,
+          "endSec": 12.509,
+          "text": "引導式的 AI，更像站在旁邊盯你姿勢的「健身教練」，",
+          "en": "Guided AI is more like a coach watching your form,"
+        },
+        {
+          "startSec": 12.609,
+          "endSec": 15.978,
+          "text": "會喊口令、會糾正，但啞鈴永遠是你自己在扛。",
+          "en": "correcting you—but you're still the one lifting the weight."
+        },
+        {
+          "startSec": 16.078,
+          "endSec": 19.274,
+          "text": "學習心理學把這種卡關的感覺叫做「良性困難」，",
+          "en": "Learning science calls that productive struggle 'desirable difficulty,'"
+        },
+        {
+          "startSec": 19.374,
+          "endSec": 22.21,
+          "text": "留一點困難，大腦才會真的長出思考肌肉。",
+          "en": "and keeping it is how the brain actually builds thinking muscle."
+        },
+        {
+          "startSec": 22.31,
+          "endSec": 27.565,
+          "text": "教練心法很簡單：AI 負責陪練跟糾正，真正出力的永遠是孩子自己！",
+          "en": "The coach's rule: AI assists and corrects—the kid always does the lifting!"
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S02.mp3"
+    },
+    {
+      "id": "S03",
+      "type": "tutorial-step",
+      "chapterId": "method",
+      "durationSec": 34.02,
+      "popStamp": "第 1 招 · 課本庫",
+      "title": "第 1 招｜用 NotebookLM 建一座「零瞎掰」專屬課本庫",
+      "subtitle": "實拍官方真實頁面，只讀孩子自己上傳的課本，不會瞎掰課外知識",
+      "data": {
+        "screenHeader": "NotebookLM 官方頁面（真實畫面）",
+        "menuPath": "notebooklm.google.com → 新增來源 → 心智圖／語音摘要",
+        "imagePath": "episodes/ep04-ai-kids-study-plan-a/real-ui/notebooklm-home.png",
+        "calloutBanner": "只根據孩子自己上傳的課本回答，答案都能點回原文出處！",
+        "focusSteps": [
+          {
+            "startSec": 0.2,
+            "topPct": 14,
+            "leftPct": 48,
+            "widthPct": 48,
+            "heightPct": 72,
+            "label": "官方唯一入口 notebooklm.google.com",
+            "accent": "primary"
+          },
+          {
+            "startSec": 12.0,
+            "imagePath": "episodes/ep04-ai-kids-study-plan-a/real-ui/notebooklm-sources-zh.png",
+            "topPct": 26,
+            "leftPct": 12,
+            "widthPct": 62,
+            "heightPct": 48,
+            "label": "上傳課本 PDF、課堂錄影或 YouTube 教學連結",
+            "accent": "warning"
+          },
+          {
+            "startSec": 24.5,
+            "imagePath": "episodes/ep04-ai-kids-study-plan-a/real-ui/notebooklm-audio-zh.png",
+            "topPct": 27,
+            "leftPct": 12,
+            "widthPct": 65,
+            "heightPct": 36,
+            "label": "一鍵產出雙主持人語音摘要，通勤用聽的預習",
+            "accent": "success"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "建立專屬課本庫",
+            "detail": "把課本 PDF 跟上課錄影都丟進同一本筆記本",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "產出語音摘要",
+            "detail": "工作室面板按「語音摘要」生成雙主持人 Podcast",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "永遠能對出處",
+            "detail": "每個答案都能點回原文頁碼，防止 AI 亂掰",
+            "accent": "success"
+          }
+        ],
+        "promptBox": "請只根據我上傳的課本內容回答，不要用課本以外的資訊，並附上出處頁碼。"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.637,
+          "text": "第 1 招，先用 **NotebookLM** 建一座「零瞎掰」專屬課本庫。",
+          "en": "Play #1: build a 'zero hallucination' textbook library with **NotebookLM**."
+        },
+        {
+          "startSec": 3.737,
+          "endSec": 8.148,
+          "text": "打開官方網站 **notebooklm.google.com**，這是它真實的畫面。",
+          "en": "Open the official **notebooklm.google.com**—this is the real interface."
+        },
+        {
+          "startSec": 8.248,
+          "endSec": 12.798,
+          "text": "把孩子的課本 **PDF**、上課錄影，甚至 **YouTube** 教學影片都丟進去，",
+          "en": "Drop in textbook **PDFs**, class recordings, even **YouTube** lessons,"
+        },
+        {
+          "startSec": 12.898,
+          "endSec": 16.476,
+          "text": "它只會根據這些真實來源回答，不會亂掰課外知識。",
+          "en": "and it answers only from those real sources—no made-up facts."
+        },
+        {
+          "startSec": 16.576,
+          "endSec": 18.906,
+          "text": "接著在「工作室」面板按一下**語音摘要**，",
+          "en": "Next, click **Audio Overview** in the Studio panel,"
+        },
+        {
+          "startSec": 19.006,
+          "endSec": 23.945,
+          "text": "幾分鐘就生成一集雙主持人 **Podcast**，通勤路上用聽的就能預習。",
+          "en": "and in minutes you get a two-host **podcast** your kid can preview on the commute."
+        },
+        {
+          "startSec": 24.045,
+          "endSec": 26.992,
+          "text": "最重要的是，每個回答都能點回原文出處頁碼，",
+          "en": "Best part: every answer links back to the exact page it came from,"
+        },
+        {
+          "startSec": 27.092,
+          "endSec": 30.711,
+          "text": "家長隨時能核對，確保 AI 沒有亂掰課本沒教的東西。",
+          "en": "so parents can always verify nothing was made up."
+        },
+        {
+          "startSec": 30.811,
+          "endSec": 33.705,
+          "text": "照打這句指令，AI 只會乖乖根據課本回答！",
+          "en": "Use this exact prompt and AI will stick strictly to the textbook!"
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "tutorial-step",
+      "chapterId": "method",
+      "durationSec": 27.09,
+      "popStamp": "第 2 招 · 不給答案模式",
+      "title": "第 2 招｜一鍵開啟官方「不給答案模式」",
+      "subtitle": "實拍 Google 官方「引導式學習」說明頁，ChatGPT 也有同概念的「學習模式」",
+      "data": {
+        "screenHeader": "Google Gemini 官方「運用學習工具」說明頁（真實畫面）",
+        "menuPath": "gemini.google.com → ＋新增檔案 → 更多工具 → 引導式學習",
+        "imagePath": "episodes/ep04-ai-kids-study-plan-a/real-ui/gemini-guided-learning-zh.png",
+        "calloutBanner": "ChatGPT 工具列裡也有同樣概念的「學習模式 Study Mode」，兩套都一次只問一個提示問題！",
+        "focusSteps": [
+          {
+            "startSec": 0.2,
+            "topPct": 42,
+            "leftPct": 13,
+            "widthPct": 50,
+            "heightPct": 18,
+            "label": "官方 5 步驟：新增檔案 → 更多工具 → 引導式學習",
+            "accent": "primary"
+          },
+          {
+            "startSec": 16.0,
+            "topPct": 62,
+            "leftPct": 13,
+            "widthPct": 50,
+            "heightPct": 12,
+            "label": "ChatGPT 工具列選「Study Mode 學習模式」也是同樣概念",
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "開啟引導式學習",
+            "detail": "Gemini 點「更多工具→引導式學習」圖示",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "開啟學習模式",
+            "detail": "ChatGPT 工具列選「Study Mode」",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "一次只問一題",
+            "detail": "兩套都不會直接丟出完整解答",
+            "accent": "success"
+          }
+        ],
+        "promptBox": "請當我的數學家教，用引導式學習方式，先指出我卡住的那一步，一次只問我一個問題。"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 2.849,
+          "text": "第 2 招，開啟官方內建的「**不給答案模式**」。",
+          "en": "Play #2: turn on the official built-in 'no answers, just hints' mode."
+        },
+        {
+          "startSec": 2.949,
+          "endSec": 6.828,
+          "text": "在 **Gemini** 點「新增檔案」旁的更多工具，選「**引導式學習**」。",
+          "en": "In **Gemini**, open 'more tools' and pick **Guided Learning**."
+        },
+        {
+          "startSec": 6.928,
+          "endSec": 8.876,
+          "text": "輸入題目後，它不會直接給答案，",
+          "en": "Type in the question, and it won't hand over the answer—"
+        },
+        {
+          "startSec": 8.976,
+          "endSec": 12.49,
+          "text": "而是先指出卡住的那一步，一次只問一個簡單問題。",
+          "en": "it points to the step you're stuck on and asks one simple question at a time."
+        },
+        {
+          "startSec": 12.59,
+          "endSec": 15.706,
+          "text": "**ChatGPT** 工具列裡也有同樣概念的「**學習模式**」，",
+          "en": "**ChatGPT** has the same idea in its **Study Mode**,"
+        },
+        {
+          "startSec": 15.806,
+          "endSec": 18.877,
+          "text": "一樣會先問孩子哪一步卡住，而不是直接解題。",
+          "en": "asking which step is confusing instead of just solving it."
+        },
+        {
+          "startSec": 18.977,
+          "endSec": 23.264,
+          "text": "兩套模式都一樣：一次只問一個提示問題，逼孩子自己想下一步。",
+          "en": "Both modes: one hint question at a time, so the kid thinks through the next step."
+        },
+        {
+          "startSec": 23.364,
+          "endSec": 26.768,
+          "text": "照打這句指令，兩個平台都能馬上切進引導模式！",
+          "en": "Use this prompt and either platform switches straight into guided mode!"
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S04.mp3"
+    },
+    {
+      "id": "S05",
+      "type": "phone-chat",
+      "chapterId": "method",
+      "durationSec": 26.79,
+      "popStamp": "實戰對話對比",
+      "title": "數學應用題 ＋ 作文陪讀：引導提問 vs 直接代寫，一比就懂",
+      "subtitle": "手機對話實戰演練，同一題給錯指令跟給對指令，AI 反應差很多",
+      "data": {
+        "appName": "AI 家教・引導式學習對話示範",
+        "appStatus": "引導式學習模式 · 進行中",
+        "messages": [
+          {
+            "sender": "user",
+            "timestamp": "19:02",
+            "text": "❌「幫我把這題應用題的答案直接寫出來」"
+          },
+          {
+            "sender": "status",
+            "text": "⚠️ 引導式學習模式：不會直接提供最終答案"
+          },
+          {
+            "sender": "ai",
+            "timestamp": "19:02",
+            "text": "我看到你卡在「單位換算」這一步，要不要先告訴我公里要怎麼換算成公尺？"
+          },
+          {
+            "sender": "user",
+            "timestamp": "19:10",
+            "text": "✅「我這篇作文寫了開頭 50 字，可以幫我看邏輯順不順嗎？」"
+          },
+          {
+            "sender": "ai",
+            "timestamp": "19:11",
+            "text": "開頭寫得不錯！不過第二句的因果關係跳太快，要不要想想中間少了什麼理由？"
+          }
+        ],
+        "sideTitle": "引導提問 vs 直接代寫，差在哪？",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "先讓孩子動筆",
+            "detail": "寫到卡住的地方，再把過程拿去問 AI",
+            "accent": "primary"
+          },
+          {
+            "step": "02",
+            "label": "AI 只問不給答案",
+            "detail": "逼孩子自己想清楚下一步該怎麼做",
+            "accent": "warning"
+          },
+          {
+            "step": "03",
+            "label": "家長最後複查",
+            "detail": "抽查邏輯是否通順，而不是檢查有沒有抄答案",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.949,
+          "text": "同一個場景，指令下錯跟下對，AI 的反應完全不一樣。",
+          "en": "Same scenario, but the wrong vs right prompt gets totally different AI replies."
+        },
+        {
+          "startSec": 4.049,
+          "endSec": 7.753,
+          "text": "如果直接說「幫我把答案寫出來」，引導模式會直接拒絕，",
+          "en": "Ask 'just give me the answer' and guided mode simply declines,"
+        },
+        {
+          "startSec": 7.853,
+          "endSec": 10.561,
+          "text": "改成反問孩子卡在「單位換算」的那一步。",
+          "en": "and instead asks about the 'unit conversion' step you're stuck on."
+        },
+        {
+          "startSec": 10.661,
+          "endSec": 13.884,
+          "text": "寫作文也一樣，先讓孩子自己寫完開頭 **50** 個字，",
+          "en": "Same with essays—let your kid write the first **50** words themselves,"
+        },
+        {
+          "startSec": 13.984,
+          "endSec": 17.514,
+          "text": "再請 AI 檢查邏輯順不順，而不是整篇幫忙寫。",
+          "en": "then ask AI to check the logic, not write the whole thing."
+        },
+        {
+          "startSec": 17.614,
+          "endSec": 21.922,
+          "text": "AI 會點出「因果關係跳太快」，但修辭怎麼補，還是孩子自己想。",
+          "en": "AI flags 'the logic jumps too fast,' but the kid fills the gap."
+        },
+        {
+          "startSec": 22.022,
+          "endSec": 26.464,
+          "text": "家長最後複查的重點，是邏輯通不通，而不是抓有沒有抄答案。",
+          "en": "Parents should check for logic, not hunt for copied answers."
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "method",
+      "durationSec": 22.22,
+      "popStamp": "第 3 招 · 費曼學習法",
+      "title": "第 3 招｜AI 費曼學習法：角色反轉，換孩子當小老師",
+      "subtitle": "開語音模式，讓孩子把課本單元用白話講給 AI 聽，講到 AI 聽懂才算真的懂",
+      "data": {
+        "screenHeader": "AI 費曼學習法：角色反轉實戰流程",
+        "menuPath": "Gemini／ChatGPT 語音模式 → 貼上指令卡 → 孩子口說教 AI",
+        "uiRows": [
+          {
+            "label": "開啟語音模式",
+            "sub": "Gemini／ChatGPT 麥克風圖示",
+            "toggleText": "✅ 已開啟",
+            "beforeToggleText": "尚未開啟",
+            "highlighted": true,
+            "accent": "success"
+          },
+          {
+            "label": "角色設定",
+            "sub": "請 AI 扮演「完全聽不懂的小學生」",
+            "toggleText": "🎭 已設定",
+            "beforeToggleText": "預設一般對話",
+            "highlighted": true,
+            "accent": "primary"
+          },
+          {
+            "label": "孩子口說教學",
+            "sub": "用白話把課本單元講給 AI 聽",
+            "toggleText": "🗣️ 錄音中",
+            "beforeToggleText": "等待開始",
+            "highlighted": true,
+            "accent": "warning"
+          }
+        ],
+        "calloutBanner": "AI 會一直追問聽不懂的地方，直到真正聽懂為止——這就是檢驗有沒有學會的最快方法！",
+        "steps": [
+          {
+            "num": "01",
+            "title": "開語音模式",
+            "detail": "不用打字，直接用講的最自然",
+            "accent": "success"
+          },
+          {
+            "num": "02",
+            "title": "角色互換",
+            "detail": "AI 假裝聽不懂，一直追問邏輯漏洞",
+            "accent": "primary"
+          },
+          {
+            "num": "03",
+            "title": "聽懂才算過關",
+            "detail": "能讓 AI 聽懂，才證明孩子真的學會",
+            "accent": "warning"
+          }
+        ],
+        "promptBox": "請扮演一個好奇但完全不懂的小學生。我剛讀完「○○單元」，現在換我用白話講給你聽。聽完請針對我講不清楚、跳太快的地方追問，直到你完全聽懂為止，不要直接給我標準定義。"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.046,
+          "text": "第 3 招，是我最推薦的「**AI 費曼學習法**」。",
+          "en": "Play #3 is my favorite: the **AI Feynman method**."
+        },
+        {
+          "startSec": 3.146,
+          "endSec": 6.511,
+          "text": "開啟語音模式，不用打字，直接用講的最自然。",
+          "en": "Turn on voice mode—talking is more natural than typing."
+        },
+        {
+          "startSec": 6.611,
+          "endSec": 9.058,
+          "text": "先請 AI 扮演「完全聽不懂的小學生」，",
+          "en": "Ask AI to play a 'totally clueless little kid,'"
+        },
+        {
+          "startSec": 9.158,
+          "endSec": 12.678,
+          "text": "接著讓孩子把剛讀完的單元，用白話講給 AI 聽。",
+          "en": "then have your kid explain the unit they just studied, in their own words."
+        },
+        {
+          "startSec": 12.778,
+          "endSec": 15.623,
+          "text": "AI 會一直追問講不清楚、跳太快的地方，",
+          "en": "AI keeps asking about anything unclear or rushed,"
+        },
+        {
+          "startSec": 15.723,
+          "endSec": 19.269,
+          "text": "直到它完全聽懂為止，不會直接幫孩子補標準定義。",
+          "en": "until it truly understands—never handing over the textbook definition."
+        },
+        {
+          "startSec": 19.369,
+          "endSec": 21.896,
+          "text": "能讓 AI 聽懂，才證明孩子是真的學會了！",
+          "en": "If the AI gets it, that proves your kid actually learned it!"
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "tutorial-step",
+      "chapterId": "method",
+      "durationSec": 34.43,
+      "popStamp": "第 3 招進階 · 智慧錯題本",
+      "title": "第 3 招進階｜AI 智慧錯題本：5 弱項上限＋隔天零提示才過關",
+      "subtitle": "考卷錯題拍照，只抓第一個卡住的步驟，兩條防流暢性錯覺神規則免寫程式就能用",
+      "data": {
+        "screenHeader": "AI 智慧錯題本：5 弱項上限與跨天驗收儀表板",
+        "menuPath": "拍照上傳(先遮名字) → 找出首斷步 → 弱項池管理",
+        "uiRows": [
+          {
+            "label": "弱項池上限",
+            "sub": "舊的清掉才能加新的，錯題本不會越抄越厚",
+            "toggleText": "🔒 最多 5 個",
+            "beforeToggleText": "尚未設定上限",
+            "highlighted": true,
+            "accent": "danger"
+          },
+          {
+            "label": "弱項 #1：單位換算",
+            "sub": "今天第一次獨立答對變體題",
+            "toggleText": "2 / 5（部分過關）",
+            "beforeToggleText": "0 / 5",
+            "highlighted": true,
+            "accent": "warning"
+          },
+          {
+            "label": "弱項 #3：分數應用題",
+            "sub": "隔天以上零提示再次答對",
+            "toggleText": "✅ 5 / 5 真正過關",
+            "beforeToggleText": "2 / 5",
+            "highlighted": true,
+            "accent": "success"
+          }
+        ],
+        "calloutBanner": "當天寫對最高只算 2/5，一定要隔天以上零提示獨立答對，才能升級到 5/5 真正過關！",
+        "steps": [
+          {
+            "num": "01",
+            "title": "拍錯題先遮名字",
+            "detail": "只抓第一個卡住的步驟，判斷觀念／粗心／陷阱",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "5 個弱項封頂",
+            "detail": "弱項池硬上限最多留 5 個，舊的清掉才加新的",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "隔天零提示驗收",
+            "detail": "當天最高只算 2/5，隔天獨立答對才算真正過關",
+            "accent": "success"
+          }
+        ],
+        "promptBox": "這是我考卷寫錯的題目，請幫我：1) 找出我推導「第一個卡住的步驟」並判斷錯因；2) 用 3 句白話整理核心觀念；3) 出 3 題改過數字的變體題；4) 建立最多只留 5 個弱項的清單——今天答對最高只記 2/5，要等我隔天以上零提示獨立算對才升級到 5/5 過關。"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.423,
+          "text": "第 3 招進階版，是我最在意的「**AI 智慧錯題本**」。",
+          "en": "The advanced play #3: my favorite—the **AI smart error log**."
+        },
+        {
+          "startSec": 3.523,
+          "endSec": 6.871,
+          "text": "考卷錯題先遮掉姓名再拍照，上傳給 AI。",
+          "en": "Cover the name on the exam, then photograph and upload the mistakes."
+        },
+        {
+          "startSec": 6.971,
+          "endSec": 11.279,
+          "text": "請它只抓「第一個卡住的步驟」，判斷是觀念、粗心還是陷阱題。",
+          "en": "Ask it to find just the 'first stuck step' and whether it's a concept, slip, or trap."
+        },
+        {
+          "startSec": 11.379,
+          "endSec": 15.385,
+          "text": "這裡有 2 條防流暢性錯覺的神規則，免寫程式就能用。",
+          "en": "Here are 2 anti-illusion rules—no coding needed."
+        },
+        {
+          "startSec": 15.485,
+          "endSec": 19.666,
+          "text": "第一條：弱項池硬上限最多留 **5** 個，舊的清掉才加新的，",
+          "en": "Rule 1: cap the weak-spot list at **5**—clear old ones before adding new,"
+        },
+        {
+          "startSec": 19.766,
+          "endSec": 22.808,
+          "text": "錯題本才不會越抄越厚，沒人想再翻開。",
+          "en": "so the log never grows too thick to review."
+        },
+        {
+          "startSec": 22.908,
+          "endSec": 25.67,
+          "text": "第二條：當天寫對最高只算 **2/5**，",
+          "en": "Rule 2: a correct answer today caps out at **2/5**,"
+        },
+        {
+          "startSec": 25.77,
+          "endSec": 30.29,
+          "text": "一定要隔天以上零提示獨立答對，才能升級到 **5/5** 真正過關！",
+          "en": "and only an unprompted correct answer the next day unlocks true **5/5** mastery!"
+        },
+        {
+          "startSec": 30.39,
+          "endSec": 34.107,
+          "text": "照打這句指令，AI 就會幫你建好整套弱項儀表板。",
+          "en": "Use this exact prompt and AI builds the whole weak-spot dashboard for you."
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "key-metrics",
+      "chapterId": "routine",
+      "durationSec": 23.49,
+      "popStamp": "每日 15 分鐘流程",
+      "title": "每日 15 分鐘高效學習閉環，3 招串起來剛剛好",
+      "subtitle": "不用熬夜苦讀，把 3 招拆成 3 個 5 分鐘，每天睡前做完就收工",
+      "data": {
+        "cards": [
+          {
+            "badge": "流程 01 · 預習 5 分",
+            "accent": "primary",
+            "heading": "NotebookLM 聽語音摘要＋心智圖",
+            "metric": "通勤時間",
+            "description": "上學、上班路上用聽的，先建立大致印象"
+          },
+          {
+            "badge": "流程 02 · 解題 5 分",
+            "accent": "warning",
+            "heading": "Gemini／ChatGPT 引導式問答",
+            "metric": "一次一題提示",
+            "description": "卡關時只問一個問題，逼自己想下一步"
+          },
+          {
+            "badge": "流程 03 · 輸出 5 分",
+            "accent": "success",
+            "heading": "費曼口說＋錯題變體題",
+            "metric": "5 弱項上限",
+            "description": "講給 AI 聽＋做變體題，確認是否真的學會"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.118,
+          "text": "把前面 3 招串起來，其實每天只要 **15** 分鐘。",
+          "en": "Chain all 3 plays together, and it only takes **15** minutes a day."
+        },
+        {
+          "startSec": 3.218,
+          "endSec": 8.564,
+          "text": "第一個 **5** 分鐘：通勤路上聽 **NotebookLM** 的語音摘要跟心智圖，先建立印象。",
+          "en": "First **5** minutes: listen to **NotebookLM**'s audio overview and mind map on the commute."
+        },
+        {
+          "startSec": 8.664,
+          "endSec": 13.859,
+          "text": "第二個 **5** 分鐘：卡關時用 **Gemini** 或 **ChatGPT** 引導模式，一次只問一題。",
+          "en": "Second **5** minutes: hit a snag? Use **Gemini** or **ChatGPT** guided mode, one hint at a time."
+        },
+        {
+          "startSec": 13.959,
+          "endSec": 18.253,
+          "text": "第三個 **5** 分鐘：費曼口說給 AI 聽，再做幾題錯題變體題。",
+          "en": "Third **5** minutes: Feynman-explain it to AI, then try a few variant problems."
+        },
+        {
+          "startSec": 18.353,
+          "endSec": 23.174,
+          "text": "不用熬夜苦讀，睡前花 **15** 分鐘做完這套閉環，學習效率反而更高！",
+          "en": "No late-night cramming—just **15** minutes before bed, and it's more effective!"
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "tutorial-step",
+      "chapterId": "routine",
+      "durationSec": 28.42,
+      "popStamp": "兒童隱私 3 紅線",
+      "title": "兒童隱私與防變笨 3 條紅線：實機關掉「協助改善 AI 模型」",
+      "subtitle": "實拍 Google 官方「管理及刪除 Gemini 記錄」頁面，ChatGPT 設定裡也有一模一樣的開關",
+      "data": {
+        "screenHeader": "Google「管理及刪除 Gemini 系列應用程式記錄」官方頁面（真實畫面）",
+        "menuPath": "設定 ⚙️ → Gemini 記錄 → myactivity.google.com/product/gemini",
+        "imagePath": "episodes/ep04-ai-kids-study-plan-a/real-ui/gemini-activity-zh.png",
+        "calloutBanner": "ChatGPT 設定裡的「資料控制」也有一模一樣的「改善模型」開關，兩邊都建議關掉！",
+        "focusSteps": [
+          {
+            "startSec": 0.2,
+            "topPct": 38,
+            "leftPct": 13,
+            "widthPct": 60,
+            "heightPct": 10,
+            "label": "步驟 1：設定 → Gemini 記錄（或點直達網址）",
+            "accent": "danger"
+          },
+          {
+            "startSec": 11.0,
+            "topPct": 57,
+            "leftPct": 13,
+            "widthPct": 15,
+            "heightPct": 6,
+            "clickToggleOffSec": 15.5,
+            "toggleOffBadge": "已取消 AI 訓練授權",
+            "label": "步驟 2：取消勾選「用於改善 AI 模型」",
+            "accent": "danger"
+          },
+          {
+            "startSec": 23.5,
+            "topPct": 20,
+            "leftPct": 10,
+            "widthPct": 55,
+            "heightPct": 10,
+            "warningOverlaySec": 26.5,
+            "warningOverlayTitle": "兒童隱私 3 條紅線",
+            "warningOverlayItems": [
+              "📝 先動筆、再開 AI 的家庭公約",
+              "🙈 拍考卷前先遮姓名／班級／學校",
+              "📖 答案強制回核課本，防 AI 幻覺",
+              "🔒 兩平台都關閉「協助改善 AI 模型」"
+            ],
+            "label": "步驟 3：兒童隱私 3 條紅線",
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "先動筆再開 AI",
+            "detail": "家庭公約，逼孩子先自己想過一輪再求助",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "遮好名字再拍照",
+            "detail": "姓名、班級、學校先遮再上傳考卷",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "關掉 AI 訓練開關",
+            "detail": "Gemini 與 ChatGPT 都到設定裡取消勾選",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.206,
+          "text": "工具教完了，一定要補上「**兒童隱私 3 條紅線**」。",
+          "en": "Tools covered—now the essential **3 child-privacy red lines**."
+        },
+        {
+          "startSec": 3.306,
+          "endSec": 6.324,
+          "text": "紅線一：家庭公約規定「先動筆、再開 AI」，",
+          "en": "Red line 1: a family rule—'write first, open AI second,'"
+        },
+        {
+          "startSec": 6.424,
+          "endSec": 9.652,
+          "text": "逼孩子先自己想過一輪，而不是一卡關就求助。",
+          "en": "so kids try on their own before asking for help."
+        },
+        {
+          "startSec": 9.752,
+          "endSec": 13.871,
+          "text": "紅線二：拍考卷前，先把姓名、班級、學校都遮起來。",
+          "en": "Red line 2: cover the name, class, and school before photographing exams."
+        },
+        {
+          "startSec": 13.971,
+          "endSec": 16.38,
+          "text": "紅線三：到設定裡找到「**Gemini 記錄**」，",
+          "en": "Red line 3: open **Gemini Apps Activity** in Settings,"
+        },
+        {
+          "startSec": 16.48,
+          "endSec": 20.319,
+          "text": "取消勾選「用於改善 AI 模型」，把訓練授權關掉。",
+          "en": "and uncheck 'used to improve AI models' to revoke training access."
+        },
+        {
+          "startSec": 20.419,
+          "endSec": 23.973,
+          "text": "**ChatGPT** 的「資料控制」設定裡，也有一模一樣的開關，",
+          "en": "**ChatGPT**'s 'Data Controls' has the exact same switch—"
+        },
+        {
+          "startSec": 24.073,
+          "endSec": 28.104,
+          "text": "兩個平台都記得關掉，再加上強制回核課本防止 AI 幻覺！",
+          "en": "turn it off on both, and always double-check answers against the textbook!"
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S09.mp3"
+    },
+    {
+      "id": "S10",
+      "type": "myth-vs-fact",
+      "chapterId": "verdict",
+      "durationSec": 25.62,
+      "popStamp": "老實說避坑",
+      "title": "先別被震撼數據衝昏頭！AI 家教現在「還做不到」的 3 個現實界線",
+      "subtitle": "AI 條條通只講真話：把這三個迷思搞清楚，用起來才不會踩坑",
+      "data": {
+        "pairs": [
+          {
+            "badge": "界線 01 · 動筆手感",
+            "myth": "用引導式 AI 就完全不用孩子自己動筆算？",
+            "fact": "不是！引導式 AI 還是要孩子自己寫出每一步，AI 只負責卡關時搭一把手。",
+            "accent": "danger"
+          },
+          {
+            "badge": "界線 02 · 辨識準確度",
+            "myth": "手寫考卷拍照，AI 一定看得完全正確？",
+            "fact": "幾何圖形或潦草字跡偶爾會看錯，務必人眼核對 AI 抓到的題目與數字。",
+            "accent": "warning"
+          },
+          {
+            "badge": "界線 03 · 家長陪伴",
+            "myth": "設定好 AI 家教，家長就能完全放手不管？",
+            "fact": "AI 能陪練習，但情緒鼓勵與讀書習慣的養成，還是需要家長親自參與。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.68,
+          "text": "照 **AI 條條通** 慣例，老實告訴你 **3 個現實限制**！",
+          "en": "As always on **AI 條條通**, here are **3 honest limits** to know!"
+        },
+        {
+          "startSec": 3.78,
+          "endSec": 6.979,
+          "text": "第一：用引導式 AI，**不等於**孩子可以不用動筆。",
+          "en": "First: guided AI does **not** mean your kid skips writing it out."
+        },
+        {
+          "startSec": 7.079,
+          "endSec": 10.202,
+          "text": "每一步還是要自己寫，AI 只在卡關時搭一把手。",
+          "en": "Every step is still theirs—AI only steps in when they're stuck."
+        },
+        {
+          "startSec": 10.302,
+          "endSec": 15.829,
+          "text": "第二：手寫考卷拍照辨識，幾何圖形或潦草字跡偶爾會看錯，",
+          "en": "Second: handwriting recognition can misread geometry or messy writing—"
+        },
+        {
+          "startSec": 15.929,
+          "endSec": 17.794,
+          "text": "務必人眼核對題目跟數字。",
+          "en": "always double-check the question and numbers yourself."
+        },
+        {
+          "startSec": 17.894,
+          "endSec": 21.486,
+          "text": "第三：設定好 AI 家教，**不代表**家長能完全放手，",
+          "en": "Third: setting up an AI tutor does **not** mean parents can step back entirely—"
+        },
+        {
+          "startSec": 21.586,
+          "endSec": 25.298,
+          "text": "情緒鼓勵跟讀書習慣的養成，還是需要家長親自參與！",
+          "en": "emotional support and study habits still need you in the room!"
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S10.mp3"
+    },
+    {
+      "id": "S11",
+      "type": "channel-outro",
+      "chapterId": "verdict",
+      "durationSec": 14.76,
+      "hideChrome": true,
+      "title": "固定片尾",
+      "subtitle": "",
+      "data": {
+        "headline": "喜歡這支 AI 家教設定攻略，記得按讚、訂閱、分享並開啟小鈴鐺！",
+        "leftCardTitle": "Google Gemini 代理必鎖 3 大防外洩開關",
+        "leftCardSub": "10 分鐘實機設定教學，打通 Gmail／雲端硬碟前先學會保護自己",
+        "rightCardTitle": "Meta Muse 必學 5 個安全小技巧！保住隱私與防盜刷",
+        "rightCardSub": "免費 AI 生活管家上手前，務必看完這支防雷攻略"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 2.703,
+          "text": "如果這支**AI 家教設定攻略**對你有幫助，",
+          "en": "If this **AI tutor setup guide** helped you,"
+        },
+        {
+          "startSec": 2.803,
+          "endSec": 5.181,
+          "text": "別忘了**按讚、訂閱、分享並開啟小鈴鐺**！",
+          "en": "**Like, Subscribe, Share, and hit the Bell**!"
+        },
+        {
+          "startSec": 5.281,
+          "endSec": 9.447,
+          "text": "如果想看 14 歲中學生把這套規則寫成開源學習系統的實測，",
+          "en": "If you want to see a 14-year-old's open-source version of this system,"
+        },
+        {
+          "startSec": 9.547,
+          "endSec": 12.111,
+          "text": "在底下留言告訴我，下一集開箱給大家看！",
+          "en": "comment below and I'll unbox it in the next episode!"
+        },
+        {
+          "startSec": 12.211,
+          "endSec": 14.439,
+          "text": "這裡是 **AI 條條通**，我們下支影片見！",
+          "en": "This is **AI 條條通**—see you in the next one!"
+        }
+      ],
+      "audioPath": "episodes/ep04-ai-kids-study-plan-a/audio/S11.mp3"
+    }
+  ]
+}

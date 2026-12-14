@@ -1,0 +1,602 @@
+[
+  {
+    "startSec": 4.64,
+    "endSec": 10.18,
+    "text": "Meta 免費 AI 小幫手 **Muse** 剛在台灣上線，你載完是不是只聊了兩句就不知道怎麼用？",
+    "en": "Meta's free AI agent **Muse** just launched in Taiwan—did you only chat twice and stop?"
+  },
+  {
+    "startSec": 10.28,
+    "endSec": 15.377,
+    "text": "其實只要把幾個關鍵開關設好，你**關掉手機去睡覺**，它照樣在背景幫你跑腿！",
+    "en": "Flip a few key switches, and it keeps running errands even **while you sleep**!"
+  },
+  {
+    "startSec": 15.477,
+    "endSec": 21.378,
+    "text": "今天不講空泛介紹，直接用十分鐘**手把手帶你從頭設定**，認明正版、關好隱私開關。",
+    "en": "No fluff today—a **10-minute step-by-step setup** for the real app and privacy locks."
+  },
+  {
+    "startSec": 21.478,
+    "endSec": 27.372,
+    "text": "再直接教你開通 **五大最實用的生活功能**，照著畫面做，今天就能開始幫自己省時間！",
+    "en": "Plus **5 practical everyday features** you can turn on right now to save hours!"
+  },
+  {
+    "startSec": 27.83,
+    "endSec": 32.721,
+    "text": "第一步先確保你載對軟體！很多人一搜尋 Muse，會看到一堆收費的山寨 App。",
+    "en": "Step 1: Get the real app! Searching 'Muse' brings up lots of paid copycats."
+  },
+  {
+    "startSec": 32.821,
+    "endSec": 37.573,
+    "text": "不管你是用 iPhone 還是安卓手機，進商店請完整搜尋「**Muse from Meta**」。",
+    "en": "On iPhone or Android, search the exact name **'Muse from Meta'** in your app store."
+  },
+  {
+    "startSec": 37.673,
+    "endSec": 43.646,
+    "text": "按下載前一定要瞄一眼開發者名稱，確認是官方 **Meta Platforms** 才點下去，這樣最安全。",
+    "en": "Always check the developer name—make sure it says **Meta Platforms** before downloading."
+  },
+  {
+    "startSec": 43.746,
+    "endSec": 49.617,
+    "text": "平常都用電腦上班的人，可以直接開網頁版 **muse.ai**，或是裝 Chrome 側邊欄跟 Mac 桌面版。",
+    "en": "On desktop, use **muse.ai**, the Chrome sidebar extension, or the Mac desktop app."
+  },
+  {
+    "startSec": 49.717,
+    "endSec": 56.095,
+    "text": "台灣從十二月十號起已經全面免排隊、也不用開 VPN，只要年滿十八歲就能免費登入。",
+    "en": "No VPN or waitlist needed in Taiwan since Dec 10—anyone 18+ can sign in free."
+  },
+  {
+    "startSec": 56.195,
+    "endSec": 61.187,
+    "text": "用平常 Facebook 或 IG 綁定的 **Meta 帳號**直接登入，手機跟電腦的任務都會自動同步。",
+    "en": "Log in with your existing Facebook or IG **Meta account** to sync phone and desktop."
+  },
+  {
+    "startSec": 61.65,
+    "endSec": 67.471,
+    "text": "登入進去後別急著亂問，先花一分鐘把兩個基本設定弄好，後面用起來會順手十倍！",
+    "en": "Before asking random questions, spend 1 minute on two setup steps that make life 10x easier!"
+  },
+  {
+    "startSec": 67.571,
+    "endSec": 73.876,
+    "text": "第一個叫做 **Soul 個性設定**。你可以幫小幫手取個順口的名字、挑個喜歡的外觀和語氣。",
+    "en": "First is **Soul personality**. Pick a name, look, and tone for your AI assistant."
+  },
+  {
+    "startSec": 73.976,
+    "endSec": 81.583,
+    "text": "這裡有個超實用的小撇步：直接交代它「一律用**繁體中文、台灣口語、重點條列**」，它就不會每次打長篇大論。",
+    "en": "Pro tip: tell it to reply in **Traditional Chinese, casual tone, bullet points**—no walls of text."
+  },
+  {
+    "startSec": 81.683,
+    "endSec": 88.375,
+    "text": "第二個是建立 **Spaces 專屬空間**。千萬不要把上班信件跟買衛生紙全部塞在同一個聊天室！",
+    "en": "Second is creating **Spaces**. Never mix work emails and grocery shopping in one chat!"
+  },
+  {
+    "startSec": 88.475,
+    "endSec": 94.453,
+    "text": "建議一開始就開三個空間：一個放「上班晨報」、一個放「網購比價」、一個放「旅遊吃喝」。",
+    "en": "Start with three Spaces: 'Morning Brief', 'Price Tracker', and 'Food & Travel'."
+  },
+  {
+    "startSec": 94.553,
+    "endSec": 100.063,
+    "text": "以後要查紀錄或改追蹤清單，點進對應的資料夾一眼就找到，清爽非常多。",
+    "en": "Later, finding logs or editing watchlists takes one glance inside the right folder."
+  },
+  {
+    "startSec": 100.52,
+    "endSec": 106.002,
+    "text": "開始串接外部服務之前，先看實機畫面把這兩關**防個資外洩設定**全部鎖好！",
+    "en": "Before connecting external apps, lock down these two **anti-data-leak settings** on screen!"
+  },
+  {
+    "startSec": 106.102,
+    "endSec": 111.425,
+    "text": "第一關，點左下角齒輪進「**設定**」，再點左邊倒數第三個「**資料控制項**」。",
+    "en": "First, tap the gear icon for **Settings**, then select **Data Controls** on the left."
+  },
+  {
+    "startSec": 111.525,
+    "endSec": 117.396,
+    "text": "你看紅框這裡，「**協助改善我們的 AI 模型**」預設是藍色打開的，直接把它點掉關閉！",
+    "en": "See the red box? **'Help improve our AI models'** is ON by default—switch it OFF now!"
+  },
+  {
+    "startSec": 117.496,
+    "endSec": 123.704,
+    "text": "關掉之後，你跟 Muse 的互動就不會被拿去訓練 Meta AI 模型，對既有資料也同樣生效。",
+    "en": "Once off, your Muse chats won't train Meta's AI models, including existing history."
+  },
+  {
+    "startSec": 123.804,
+    "endSec": 131.199,
+    "text": "哪天想把歷史紀錄清乾淨，按最底下紅色的「**重設 Muse**」，所有聊天紀錄跟檔案都能一鍵永久刪除。",
+    "en": "Want a clean slate anytime? Tap red **'Reset Muse'** to permanently wipe all chats and files."
+  },
+  {
+    "startSec": 131.299,
+    "endSec": 138.076,
+    "text": "同時記住底線：銀行帳密、身分證、公司機密合約和醫療報表，這四類資料永遠不要直接上傳給 AI。",
+    "en": "Golden rule: never upload bank logins, IDs, confidential work contracts, or medical records."
+  },
+  {
+    "startSec": 138.54,
+    "endSec": 144.335,
+    "text": "接著看防外洩第二關！點進設定裡的「**瀏覽器**」，這裡藏著最關鍵的**防個資上傳**開關。",
+    "en": "Now for lock #2! Open **Browser** in Settings—here's the key **anti-upload switch**."
+  },
+  {
+    "startSec": 144.435,
+    "endSec": 152.292,
+    "text": "看畫面紅框裡的「寫入和刪除權限」：**填入已儲存憑證**、**下載檔案**、**上傳檔案**，這三項務必全鎖在「詢問」！",
+    "en": "Under Write & Delete: set **Fill credentials**, **Download**, and **Upload files** to 'Ask'!"
+  },
+  {
+    "startSec": 152.392,
+    "endSec": 158.48,
+    "text": "只要鎖在詢問，Muse 就不可能在你不知情的狀況下，偷偷幫你把檔案上傳到任何外部網站。",
+    "en": "Locked to 'Ask', Muse can never silently upload your local files to any external website."
+  },
+  {
+    "startSec": 158.58,
+    "endSec": 165.38,
+    "text": "接著再點「**權限**」分頁，把連接器跟網路存取預設都改選成「**一律詢問**」，每做一步都先通知你。",
+    "en": "Next, open **Permissions** and set Connectors & Web Access to **'Always ask'**."
+  },
+  {
+    "startSec": 165.48,
+    "endSec": 172.01,
+    "text": "最後點右側面板的指紋圖示進「**身分**」，就能直接打開藍色「**記憶**」卡片，隨時刪掉它記下來的個人資訊。",
+    "en": "Finally, tap the right-panel fingerprint for **Identity → Memory** to delete stored personal info."
+  },
+  {
+    "startSec": 172.11,
+    "endSec": 178.369,
+    "text": "這三道防火牆全部鎖完，你的個人資料就安全非常多，接著就能安心來連實用的外部服務！",
+    "en": "With all 3 firewalls locked, your data stays safe—now let's connect useful services!"
+  },
+  {
+    "startSec": 178.83,
+    "endSec": 184.193,
+    "text": "除了防外洩，大家最怕的是：**AI 會不會亂刷信用卡**，或沒設好搞出大問題？",
+    "en": "Beyond data leaks, everyone's #1 fear is: **could AI charge my credit card** or cause trouble?"
+  },
+  {
+    "startSec": 184.293,
+    "endSec": 190.111,
+    "text": "點進實機「**設定 ➜ 數位錢包**」！付款方式強烈建議**保持空白**，千萬別綁主力信用卡。",
+    "en": "Open **Settings → Digital Wallet**: keep payment methods **blank**—never link your main credit card."
+  },
+  {
+    "startSec": 190.211,
+    "endSec": 196.301,
+    "text": "下方「**預先核可的購買**」務必確認是空的！買東西叫它給網址自己結帳，最不怕買錯。",
+    "en": "Check **Pre-authorized Purchases** below and keep it empty—always tap the link and check out yourself."
+  },
+  {
+    "startSec": 196.401,
+    "endSec": 201.703,
+    "text": "再看「**安全儲存空間**」，網銀、券商跟電商一鍵扣款密碼，**一個字都別存進去**！",
+    "en": "Next, in **Secure Vault**, never store banking, brokerage, or 1-click shopping passwords!"
+  },
+  {
+    "startSec": 201.803,
+    "endSec": 209.24,
+    "text": "記住最易出大事的四大地雷：亂綁主力卡、存網銀密碼、Gmail 開寫入、沒鎖一律詢問。",
+    "en": "Avoid 4 big traps: linking main cards, saving bank logins, Gmail write access, skipping Always Ask."
+  },
+  {
+    "startSec": 209.34,
+    "endSec": 215.36,
+    "text": "把金流跟高風險權限徹底隔離，就能 100% 安心讓 AI 免費幫你跑腿！",
+    "en": "Keep payments and risky permissions isolated, and enjoy your free AI agent with 100% peace of mind!"
+  },
+  {
+    "startSec": 215.82,
+    "endSec": 222.086,
+    "text": "正式開功能前，花三十秒聽懂一件事：為什麼你把手機 App 滑掉，Muse 還能繼續幫你查價？",
+    "en": "Quick 30-second concept: how does Muse keep checking prices after you close the app?"
+  },
+  {
+    "startSec": 222.186,
+    "endSec": 228.668,
+    "text": "以前問 AI 像打電話找客服，掛掉就沒了；但 Muse 是 Meta 在雲端幫每人配一位**專屬實習生**。",
+    "en": "Old AI was like calling support and hanging up; Muse gives you a **cloud intern**."
+  },
+  {
+    "startSec": 228.768,
+    "endSec": 235.061,
+    "text": "每個人都會分到一台完全獨立隔離的**雲端小電腦**，有自己的瀏覽器跟空間，不會跟別人混用。",
+    "en": "Everyone gets an isolated **cloud mini-computer** with its own browser and private space."
+  },
+  {
+    "startSec": 235.161,
+    "endSec": 242.859,
+    "text": "所有開網頁、查航班、盯降價的苦工都在雲端跑，**完全不吃你手機的電量跟行動網路**，舊手機也順順用！",
+    "en": "Browsing, flight checks, and price alerts run in the cloud—**zero phone battery or data drain**!"
+  },
+  {
+    "startSec": 242.959,
+    "endSec": 249.806,
+    "text": "懂了這個原理就會發現，只要是「需要開好幾個網頁慢慢找、或每天重複做」的瑣事，丟給它就對了。",
+    "en": "So any tedious multi-tab search or daily routine is the perfect job to hand off to Muse."
+  },
+  {
+    "startSec": 250.27,
+    "endSec": 256.413,
+    "text": "接著進入最關鍵的第四步：**Connectors 連接器設定**！沒開這頁，Muse 就只是一般聊天軟體。",
+    "en": "Step 4 is the game changer: **Connectors**! Without this, Muse is just a regular chatbot."
+  },
+  {
+    "startSec": 256.513,
+    "endSec": 262.003,
+    "text": "點進 **Settings** 的 **Connectors**，同一個帳號中心的 **Instagram** 跟 Facebook 已經自動連好了。",
+    "en": "In **Settings → Connectors**, your **Instagram** and Facebook already link via Meta Accounts Center."
+  },
+  {
+    "startSec": 262.103,
+    "endSec": 267.596,
+    "text": "如果你想讓它幫你整理工作瑣事，最推薦先連這兩個：**Gmail 信箱**跟 **Google 行事曆**。",
+    "en": "For work productivity, start by connecting these two: **Gmail** and **Google Calendar**."
+  },
+  {
+    "startSec": 267.696,
+    "endSec": 274.123,
+    "text": "只要點旁邊的 **Connect**，畫面就會跳出標準 Google 登入授權框，看清楚權限按同意就連好了。",
+    "en": "Just tap **Connect**, review permissions in the standard Google sign-in prompt, and approve."
+  },
+  {
+    "startSec": 274.223,
+    "endSec": 280.337,
+    "text": "懶得找選單也沒關係！直接在聊天室打「幫我連結 Gmail 跟行事曆」，它會跳出授權按鈕給你點。",
+    "en": "Don't want to hunt menus? Just type 'connect my Gmail and Calendar' in chat for a button."
+  },
+  {
+    "startSec": 280.437,
+    "endSec": 286.031,
+    "text": "一開始不放心的話，只連一個想試的服務就好，之後想關掉也是回來這一頁一鍵斷開。",
+    "en": "Start with one service if you're cautious—you can disconnect anytime on this same page."
+  },
+  {
+    "startSec": 286.131,
+    "endSec": 290.544,
+    "text": "連接器打通之後，馬上帶你開通 **五大今天就能派上用場的超好用功能**！",
+    "en": "With Connectors live, let's unlock **5 super practical features** you can use today!"
+  },
+  {
+    "startSec": 291.0,
+    "endSec": 295.645,
+    "text": "第一個必開功能，是上班族試過就回不去的「**每天早上八點自動晨報**」！",
+    "en": "Must-have feature #1: the **8 AM Automatic Morning Brief** every office worker loves!"
+  },
+  {
+    "startSec": 295.745,
+    "endSec": 301.568,
+    "text": "打開主畫面的**定時任務**，就跟設手機鬧鐘一樣，交代一次，時間到它就會自己幫你跑腿。",
+    "en": "Open **Scheduled Tasks**—set it once like an alarm, and Muse runs on autopilot."
+  },
+  {
+    "startSec": 301.668,
+    "endSec": 306.607,
+    "text": "寫法有一個超好用的黃金公式：**固定時間 ＋ 讀取範圍 ＋ 排除雜訊**。",
+    "en": "Use this golden prompt formula: **Fixed Time + Exact Scope + Noise Filter**."
+  },
+  {
+    "startSec": 306.707,
+    "endSec": 313.758,
+    "text": "照著下方黑框打：「週一到週五早上八點，整理台北天氣、行事曆會議跟過去一天重要未回信件。」",
+    "en": "Type: 'Mon–Fri at 8 AM, summarize Taipei weather, Calendar meetings, and key unread Gmail.'"
+  },
+  {
+    "startSec": 313.858,
+    "endSec": 319.393,
+    "text": "尾巴一定要補一句「**略過促銷廣告信**」，不然它把一堆電商廣告塞進來你會看得眼花。",
+    "en": "Always add **'skip promotional ads'** at the end so shopping spam doesn't clutter your brief."
+  },
+  {
+    "startSec": 319.493,
+    "endSec": 325.623,
+    "text": "設好之後，每天早上八點前它就會自己在雲端整理好，準時推播一份清爽卡片到你手機。",
+    "en": "Every morning before 8 AM, Muse prepares a clean card in the cloud and pings your phone."
+  },
+  {
+    "startSec": 325.723,
+    "endSec": 333.179,
+    "text": "你還能請它先幫急件**寫好回信草稿**放著，進公司檢查完再親手按送出，直接省下半小時開工時間！",
+    "en": "Even better, let it **draft replies** for urgent emails—review and hit send yourself to save 30 mins!"
+  },
+  {
+    "startSec": 333.64,
+    "endSec": 338.199,
+    "text": "第二個超級省荷包的功能，就是幫你開一個「**跨網站自動降價雷達**」！",
+    "en": "Feature #2 saves real money: a **Cross-Site Auto Price-Drop Radar**!"
+  },
+  {
+    "startSec": 338.299,
+    "endSec": 344.291,
+    "text": "想買除濕機或掃地機器人，平常要在 momo、PChome 跟蝦皮天天切換比價，超浪費時間。",
+    "en": "Checking momo, PChome, and Shopee daily for a dehumidifier or robot vacuum wastes time."
+  },
+  {
+    "startSec": 344.391,
+    "endSec": 350.308,
+    "text": "進到剛剛開的「生活比價空間」，照這三個步驟打一句話，就能叫 Muse 在背景幫你巡價。",
+    "en": "Open your 'Price Tracker' Space and send one 3-part prompt so Muse watches prices for you."
+  },
+  {
+    "startSec": 350.408,
+    "endSec": 356.291,
+    "text": "第一，**把完整型號寫清楚**，還要註明「排除福利品跟單賣配件」，抓回來的價格才準確。",
+    "en": "First, give the **exact model number** and say 'exclude refurbished units or accessories'."
+  },
+  {
+    "startSec": 356.391,
+    "endSec": 363.493,
+    "text": "第二，**設好檢查頻率**，例如「每週一跟週五查一次」，既省免費額度，也抓得到週末特賣。",
+    "en": "Second, set a **check schedule** like Mon & Fri—saves weekly quota and catches weekend sales."
+  },
+  {
+    "startSec": 363.593,
+    "endSec": 369.803,
+    "text": "第三，**寫明目標預算跟請它附連結**，像畫面這樣：「低於九千五百元馬上附連結通知我」。",
+    "en": "Third, state your **target price + ask for links**: 'Notify me with a link if below NT$9,500.'"
+  },
+  {
+    "startSec": 369.903,
+    "endSec": 376.734,
+    "text": "設完直接關掉 App 去忙你的，等真的大降價手機叮一聲通知你，再自己點進去結帳賺回饋！",
+    "en": "Close the app and live your life—when prices drop, tap the alert link and check out safely!"
+  },
+  {
+    "startSec": 377.19,
+    "endSec": 382.137,
+    "text": "很多人會問：那除了剛剛講的比價，台灣還有哪些網站可以交給 Muse 幫忙查？",
+    "en": "You might wonder: besides price checks, which Taiwan websites work best with Muse?"
+  },
+  {
+    "startSec": 382.237,
+    "endSec": 388.291,
+    "text": "Meta 這次在台灣首波談下 **十一家**大家最常點開的在地與國際品牌，相關整合體驗會陸續上線。",
+    "en": "Meta partnered with **11 major local & global brands** in Taiwan, rolling out progressively."
+  },
+  {
+    "startSec": 388.391,
+    "endSec": 395.535,
+    "text": "購物零售有 **momo、PChome 24h、蝦皮、91APP** 跟 **華碩**，從買日用品到挑筆電都能跨站查價。",
+    "en": "Shopping includes **momo, PChome 24h, Shopee, 91APP**, and **ASUS** for cross-site checks."
+  },
+  {
+    "startSec": 395.635,
+    "endSec": 401.914,
+    "text": "旅遊出國有 **長榮航空、Agoda、Klook** 跟 **KKday**，能幫你比哪天飛最便宜、配好交通券。",
+    "en": "Travel covers **EVA Air, Agoda, Klook**, and **KKday** to compare flight dates and passes."
+  },
+  {
+    "startSec": 402.014,
+    "endSec": 407.759,
+    "text": "吃飯聚餐則是配合大家超熟的 **inline** 跟 **FunNow**，找餐廳看空位方便非常多。",
+    "en": "Dining integrates **inline** and **FunNow** to make finding open restaurant tables effortless."
+  },
+  {
+    "startSec": 407.859,
+    "endSec": 414.152,
+    "text": "就算目標店家不在名單裡，只要網頁是公開的，它還是能用雲端瀏覽器幫你把資料整理回來！",
+    "en": "Even for unlisted shops, if the webpage is public, Muse's cloud browser can still look it up!"
+  },
+  {
+    "startSec": 414.61,
+    "endSec": 421.037,
+    "text": "第三個是 Meta 生態才有的獨家優勢：**把你平常在 IG 看到的美食旅遊靈感變成真實行程**！",
+    "en": "Feature #3 is Meta's exclusive edge: **turn saved IG food & travel posts into real plans**!"
+  },
+  {
+    "startSec": 421.137,
+    "endSec": 427.195,
+    "text": "你是不是常常滑 **IG** 看到超棒的咖啡廳、日本景點或食譜，存下來之後卻從來沒整理過？",
+    "en": "Ever save great cafes, Japan spots, or recipes on **IG** and never organize them?"
+  },
+  {
+    "startSec": 427.295,
+    "endSec": 433.199,
+    "text": "因為透過 **Meta 帳號中心**自動連動了 Instagram、Facebook 跟 Threads，跨平台整理變得非常輕鬆。",
+    "en": "Because **Meta Accounts Center** links Instagram, Facebook, and Threads, cross-app sorting is easy."
+  },
+  {
+    "startSec": 433.299,
+    "endSec": 439.627,
+    "text": "你可以把挑好的咖啡廳貼文交給 Muse，請它抓出每間店的區域、公休日跟必點品項做成表格。",
+    "en": "Hand Muse your picked cafe posts to build a table of districts, closed days, and must-orders."
+  },
+  {
+    "startSec": 439.727,
+    "endSec": 446.372,
+    "text": "它還能照地理位置幫你排出一條週六下午最順路的散步路線，並列出 **Google Maps** 地點名稱方便導航。",
+    "en": "It even maps the smoothest Saturday walking route with **Google Maps** place names."
+  },
+  {
+    "startSec": 446.472,
+    "endSec": 453.16,
+    "text": "平常愛下廚的話，把公開的圖文食譜丟給它，也能幫你把蔥薑蒜食材合併成一張清楚的超市採買單。",
+    "en": "Love cooking? Drop in public recipes and it merges ingredients into one clean grocery list."
+  },
+  {
+    "startSec": 453.26,
+    "endSec": 458.552,
+    "text": "這招真的超有感，讓滑手機存下來的靈感不再吃灰塵，週末馬上派上用場！",
+    "en": "No more forgotten bookmarks—turn scrolling inspiration into weekend plans right away!"
+  },
+  {
+    "startSec": 459.01,
+    "endSec": 465.501,
+    "text": "第四個必學的實戰技巧，叫做「**條件式先篩後訂法**」，超適合揪聚餐或排家族旅遊的人！",
+    "en": "Feature #4 is the **'Filter First, Book Later'** prompt—perfect for dinners and family trips!"
+  },
+  {
+    "startSec": 465.601,
+    "endSec": 472.642,
+    "text": "找餐廳最煩的永遠不是沒店吃，而是有人要兒童椅、有人吃素、還要離捷運站近、預算一千元內。",
+    "en": "Finding a restaurant is hard when you need high chairs, veggie options, MRT access, under NT$1,000."
+  },
+  {
+    "startSec": 472.742,
+    "endSec": 478.441,
+    "text": "以前要自己點開十幾個網頁慢慢看留言，現在直接把這堆「囉嗦條件」一次丟給 Muse 就好！",
+    "en": "Instead of opening ten tabs, dump all those fussy requirements onto Muse at once!"
+  },
+  {
+    "startSec": 478.541,
+    "endSec": 484.626,
+    "text": "指令最後一定要加這句保命口訣：「**先列三個有空位的選項給我挑，我同意再幫我訂位**」。",
+    "en": "Always end with this safety line: **'List 3 open options first; book only after I pick one.'**"
+  },
+  {
+    "startSec": 484.726,
+    "endSec": 492.0,
+    "text": "它會在背景查好空位、整理價位跟評價雷點，等你看一眼挑好最喜歡的那間，按下確認再幫忙訂。",
+    "en": "It checks tables, prices, and review pitfalls in the background—then books after your OK."
+  },
+  {
+    "startSec": 492.1,
+    "endSec": 499.002,
+    "text": "訂完還能順手把地址跟時間自動塞進你的 **Google 行事曆**，出國查長榮機票、Agoda 飯店也同一招。",
+    "en": "It even adds the booking to **Google Calendar**—the same trick works for EVA Air & Agoda!"
+  },
+  {
+    "startSec": 499.102,
+    "endSec": 506.319,
+    "text": "把 90% 繁瑣篩選交給 AI 跑腿，最後 10% 決定權留在自己手上，這才是用 AI 最聰明的方式！",
+    "en": "Let AI do 90% of the legwork while you keep the final 10% decision—that's smart AI use!"
+  },
+  {
+    "startSec": 506.78,
+    "endSec": 511.202,
+    "text": "第五個你一定要會看的功能，不是炫技，而是保護你的「**安全總控台**」！",
+    "en": "Feature #5 isn't flashy—it's your **Safety Control Center** to protect your account!"
+  },
+  {
+    "startSec": 511.302,
+    "endSec": 516.695,
+    "text": "畫面上方有個 **Activity Log 活動日誌**圖示，你可以把它當成 AI 的**行車紀錄器**。",
+    "en": "Tap **Activity Log** at the top—think of it as your AI assistant's **dashcam**."
+  },
+  {
+    "startSec": 516.795,
+    "endSec": 523.702,
+    "text": "點進去就能清清楚楚看到：昨天半夜你睡覺時，它開了哪幾個網頁、查了幾筆資料、有沒有卡住。",
+    "en": "See every webpage Muse opened, every item checked, and any task that got stuck overnight."
+  },
+  {
+    "startSec": 523.802,
+    "endSec": 530.436,
+    "text": "再進 **Settings** 裡的 **Security & Sentinel**，這裡是獨立在雲端電腦外的守門員，專門盯高風險動作。",
+    "en": "Then check **Settings → Security & Sentinel**—an independent guard watching risky actions."
+  },
+  {
+    "startSec": 530.536,
+    "endSec": 538.303,
+    "text": "只要牽涉到幫你寄信、送出訂位或傳資料到外面，Sentinel 就會先暫停，等你親手按下同意才放行。",
+    "en": "Before sending emails, confirming bookings, or sharing data, Sentinel pauses for your approval."
+  },
+  {
+    "startSec": 538.403,
+    "endSec": 545.389,
+    "text": "還有個超實用小提醒：東西買完記得回定時任務把舊追蹤關掉，才不會白白燒掉每週免費額度！",
+    "en": "Pro tip: turn off old price trackers after buying so you don't waste your free weekly quota!"
+  },
+  {
+    "startSec": 545.489,
+    "endSec": 552.35,
+    "text": "哪天不想再連 Gmail 或 IG，也是隨時進 Connectors 一鍵撤銷授權，主導權 100% 在你手上。",
+    "en": "Disconnect Gmail or IG anytime in one click under Connectors—you stay 100% in control."
+  },
+  {
+    "startSec": 552.81,
+    "endSec": 558.178,
+    "text": "講完五個超好用功能，最後也要很誠實跟你說三件它**目前做不到**的事，幫你避坑！",
+    "en": "Before you start, here are 3 honest things Muse **can't do yet** so you avoid frustration!"
+  },
+  {
+    "startSec": 558.278,
+    "endSec": 565.712,
+    "text": "第一，**別拿它搶限量演唱會門票或自動刷卡**。自動扣款目前主要在美國，台灣還是要回原網站自己結帳。",
+    "en": "First, **don't expect concert-ticket sniping or auto-checkout**—Taiwan still requires manual payment."
+  },
+  {
+    "startSec": 565.812,
+    "endSec": 573.234,
+    "text": "第二，如果網站還沒串接，又需要收簡訊驗證碼或點圖形驗證，AI 過不去就會暫停請你手動接手。",
+    "en": "Second, on unlinked sites needing SMS OTPs or CAPTCHAs, Muse pauses and hands control back."
+  },
+  {
+    "startSec": 573.335,
+    "endSec": 580.805,
+    "text": "第三，雖然日常對話、旅遊規劃跟基本背景任務都免費，但仍有**每週額度**，開太多高頻任務會撞牆。",
+    "en": "Third, daily use is free, but there's a **weekly quota**—too many frequent tasks hit limits."
+  },
+  {
+    "startSec": 580.905,
+    "endSec": 586.742,
+    "text": "最聰明的用法是設好「每天一次晨報」加「一週兩次盯一兩樣大東西」，免費版就非常夠用！",
+    "en": "Sweet spot: 1 daily morning brief + 1–2 twice-weekly price trackers stays comfortably free!"
+  },
+  {
+    "startSec": 586.842,
+    "endSec": 593.267,
+    "text": "搞清楚工具能做什麼、不能做什麼，用起來就不會失望，反而會多了一個**超可靠的免費小助理**。",
+    "en": "Knowing what a tool can and can't do turns it into a **super reliable free assistant**."
+  },
+  {
+    "startSec": 593.73,
+    "endSec": 599.177,
+    "text": "如果今天教的五招一次看太多，不知道先開哪一個，直接對號入座挑一招開始就好！",
+    "en": "Feeling overwhelmed by all 5 features? Just pick the ONE that fits your routine today!"
+  },
+  {
+    "startSec": 599.277,
+    "endSec": 605.937,
+    "text": "每天被信件跟會議追著跑的**上班族**，先連 Gmail 跟行事曆，把早上八點自動晨報開起來最有感。",
+    "en": "**Office workers**: connect Gmail + Calendar and turn on the 8 AM Morning Brief first."
+  },
+  {
+    "startSec": 606.037,
+    "endSec": 613.259,
+    "text": "還在觀望隱私的**小資族**，完全不用連信箱，直接先設 momo 跟 PChome 降價雷達試水溫，零風險又省錢！",
+    "en": "**Privacy-first shoppers**: skip email links and try a zero-risk momo/PChome price tracker!"
+  },
+  {
+    "startSec": 613.359,
+    "endSec": 620.094,
+    "text": "愛滑 **IG** 找美食景點的人，登入完直接請它把口袋名單排成週末散步地圖，五分鐘就能玩出成就感。",
+    "en": "**IG food & travel lovers**: turn your saved cafes into a weekend walking map in 5 minutes."
+  },
+  {
+    "startSec": 620.194,
+    "endSec": 626.716,
+    "text": "記得先認明官方 App、把 **Always ask** 安全開關鎖好，今天就讓你的免費 AI 小幫手正式上工！",
+    "en": "Remember: get the real app, lock **Always ask**, and put your free AI helper to work today!"
+  },
+  {
+    "startSec": 627.18,
+    "endSec": 632.813,
+    "text": "如果這支十分鐘實機設定教學對你有幫助，別忘了**按讚、訂閱、分享並開啟小鈴鐺**！",
+    "en": "If this 10-minute hands-on guide helped you, **Like, Subscribe, Share, and hit the Bell**!"
+  },
+  {
+    "startSec": 632.913,
+    "endSec": 637.813,
+    "text": "十分鐘讓你了解最新的 AI，點旁邊這兩支影片繼續看，我們下支影片見！",
+    "en": "10 minutes to master the latest AI—click these two videos next, and see you in the next one!"
+  }
+]

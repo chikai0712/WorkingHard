@@ -60,13 +60,15 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({
   });
   const translateY = interpolate(pop, [0, 1], [10, 0]);
 
+  const hasEn = Boolean(active.en && active.en.trim());
+
   return (
     <div
       style={{
         position: 'absolute',
-        bottom: 26,
-        left: 72,
-        right: 72,
+        bottom: hasEn ? 18 : 26,
+        left: 64,
+        right: 64,
         display: 'flex',
         justifyContent: 'center',
         zIndex: 20,
@@ -81,18 +83,40 @@ export const SubtitleBar: React.FC<SubtitleBarProps> = ({
           color: '#FFFFFF',
           border: `3px solid ${theme.colors.popYellow}`,
           fontFamily: theme.fonts.sans,
-          fontSize: 29,
-          fontWeight: 700,
-          lineHeight: 1.5,
-          padding: '14px 34px',
+          padding: hasEn ? '10px 30px 11px' : '14px 34px',
           borderRadius: theme.radius.lg,
           boxShadow: '7px 7px 0px rgba(15, 23, 42, 0.35)',
           textAlign: 'center',
-          maxWidth: 1620,
-          letterSpacing: 0.4,
+          maxWidth: 1680,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: hasEn ? 4 : 0,
         }}
       >
-        {renderCleanSubtitle(active.text)}
+        <div
+          style={{
+            fontSize: hasEn ? 26 : 29,
+            fontWeight: 800,
+            lineHeight: hasEn ? 1.32 : 1.5,
+            letterSpacing: 0.4,
+          }}
+        >
+          {renderCleanSubtitle(active.text)}
+        </div>
+        {hasEn && active.en && (
+          <div
+            style={{
+              fontSize: 19,
+              fontWeight: 600,
+              lineHeight: 1.28,
+              color: '#CBD5E1',
+              letterSpacing: 0.2,
+            }}
+          >
+            {renderCleanSubtitle(active.en)}
+          </div>
+        )}
       </div>
     </div>
   );

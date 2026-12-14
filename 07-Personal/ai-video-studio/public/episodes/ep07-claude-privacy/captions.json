@@ -1,0 +1,320 @@
+[
+  {
+    "startSec": 7.14,
+    "endSec": 12.309,
+    "text": "鎖完 ChatGPT 跟 Google Gemini，今天是三大 AI 資安三部曲壓軸集：**Claude**！",
+    "en": "After locking down ChatGPT and Gemini, here's Part 3 of our AI security trilogy: **Claude**!"
+  },
+  {
+    "startSec": 12.409,
+    "endSec": 18.627,
+    "text": "Claude 現在衝上全球前三大，很多上班族跟工程師都愛用它寫報告、審合約跟寫程式。",
+    "en": "Claude is now top-3 globally—loved by professionals and developers for writing, contracts, and coding."
+  },
+  {
+    "startSec": 18.727,
+    "endSec": 24.438,
+    "text": "但它有個**全網最大誤區**：大家都聽過 Anthropic 主打安全，以為 Claude 預設絕對不訓練！",
+    "en": "Yet there's a **huge misconception**: people think Anthropic's safety focus means Claude never trains on chats!"
+  },
+  {
+    "startSec": 24.538,
+    "endSec": 31.219,
+    "text": "錯！那是企業版跟 API 才有的待遇；**你自己的個人帳號若沒關開關，對話跟程式碼最長會留 5 年**！",
+    "en": "Wrong! That's for Enterprise and API—**personal accounts can retain training chats for up to 5 years**!"
+  },
+  {
+    "startSec": 31.319,
+    "endSec": 37.978,
+    "text": "今天直接開 **2026 最新繁中實機畫面**，手把手帶你關掉這 5 道隱私設定，再守住防盜刷 4 條鐵律！",
+    "en": "Today on the **real 2026 UI**, we'll lock all 5 privacy switches plus 4 anti-fraud rules!"
+  },
+  {
+    "startSec": 38.44,
+    "endSec": 43.775,
+    "text": "為什麼網路上常看到兩種相反說法？關鍵就在你用的是**個人版**還是**公司商業版**。",
+    "en": "Why do people online say opposite things about Claude? It depends on **Personal vs. Commercial** plans."
+  },
+  {
+    "startSec": 43.875,
+    "endSec": 50.185,
+    "text": "右邊公司買的 Team、Enterprise 跟開發者 API，確實走商業合約、**預設不拿資料訓練**。",
+    "en": "Commercial Team, Enterprise, and API plans run under business terms with **zero model training by default**."
+  },
+  {
+    "startSec": 50.285,
+    "endSec": 55.678,
+    "text": "但自己註冊的 **Free、Pro、Max 個人帳號**，開關亮著的話，對話跟程式碼最長會留存 **5 年**！",
+    "en": "But on personal **Free, Pro, and Max** accounts, leaving training ON can retain chats and code for **5 years**!"
+  },
+  {
+    "startSec": 55.778,
+    "endSec": 62.59,
+    "text": "把開關關掉後，新對話就不再進訓練管線，刪掉約 **30 天內**清除——立刻進實機畫面關掉它！",
+    "en": "Turn it off and new chats stop entering training, clearing within **30 days**—let's switch it off now!"
+  },
+  {
+    "startSec": 63.05,
+    "endSec": 67.666,
+    "text": "第 1 關打開 Claude 左下角個人頭像，點進**設定**，在左欄選**隱私權**。",
+    "en": "Step 1: click your bottom-left profile, open **Settings**, and select **Privacy**."
+  },
+  {
+    "startSec": 67.766,
+    "endSec": 74.852,
+    "text": "看中間紅框這排字：**協助改善我們的 AI 模型**，下面寫「允許使用您的對話與程式設計工作階段來訓練」！",
+    "en": "Look right here: **Help improve our AI models**—allowing your chats and coding sessions to train Claude!"
+  },
+  {
+    "startSec": 74.952,
+    "endSec": 81.209,
+    "text": "你看我們實拍的個人帳號，這顆藍開關預設真的亮著！**立刻把它點掉變成灰色關閉**。",
+    "en": "Even on our test personal account, this blue toggle was ON by default—**switch it OFF right now**!"
+  },
+  {
+    "startSec": 81.309,
+    "endSec": 87.674,
+    "text": "關掉之後，你從現在開始的新對話跟寫程式紀錄，就不會再被收進最長 5 年的訓練管線裡。",
+    "en": "Once OFF, your future chats and coding sessions will no longer enter the 5-year training pipeline."
+  },
+  {
+    "startSec": 87.774,
+    "endSec": 94.476,
+    "text": "往上順手看第一項**位置中繼資料**，如果不想回傳你所在的城市地區，這顆也建議一併關掉！",
+    "en": "Right above it, consider toggling off **Location metadata** too if you don't want city-level tracking!"
+  },
+  {
+    "startSec": 94.94,
+    "endSec": 99.946,
+    "text": "第 2 關留在同一頁往下看**您的資料**，這裡藏著 3 個超容易忘記清的破口！",
+    "en": "Step 2 stays on the same page under **Your data**, where 3 forgotten leaks often hide!"
+  },
+  {
+    "startSec": 100.046,
+    "endSec": 106.509,
+    "text": "第一個是**已分享的對話**跟**已分享的成品**，只要你曾經分享過網址，快點右邊管理把過期連結撤掉。",
+    "en": "First, check **Shared chats** and **Shared artifacts**—click Manage to revoke old public links."
+  },
+  {
+    "startSec": 106.609,
+    "endSec": 113.243,
+    "text": "第二個是**已上傳的檔案**，以前傳過的合約、履歷或截圖都會留在這裡，沒用就趕快清掉。",
+    "en": "Second, open **Uploaded files** and delete old contracts, resumes, or screenshots you no longer need."
+  },
+  {
+    "startSec": 113.343,
+    "endSec": 120.968,
+    "text": "同時記住：關掉訓練開關**只影響未來的對話**，以前聊過敏感事的舊視窗也要回側邊欄手動刪除。",
+    "en": "Remember: turning off training **only affects future chats**—delete sensitive past threads manually."
+  },
+  {
+    "startSec": 121.068,
+    "endSec": 128.382,
+    "text": "最後防雷一條：只要對話裡有重要資料，**絕對別按回覆下面的讚或倒讚**，免得整段被送去回饋審查！",
+    "en": "And one final rule: **never click thumbs up or down** on sensitive chats, as feedback can be retained!"
+  },
+  {
+    "startSec": 128.84,
+    "endSec": 134.188,
+    "text": "第 3 關是很多人每天開 Claude 卻沒注意到的寶藏按鈕！看實機畫面的**右上角**。",
+    "en": "Step 3 is a hidden gem most users walk right past—look at the **top-right corner** of Claude."
+  },
+  {
+    "startSec": 134.288,
+    "endSec": 140.079,
+    "text": "那隻小小的**鬼魂圖示**就是 Claude 的**無痕對話模式**，點一下就會切進無痕視窗！",
+    "en": "That tiny **ghost icon** turns on **Incognito mode** in one click!"
+  },
+  {
+    "startSec": 140.179,
+    "endSec": 146.781,
+    "text": "在鬼魂無痕裡聊的內容，**不會出現在左邊歷史清單、不會寫進跨對話記憶、也絕對不會拿去訓練**。",
+    "en": "Incognito chats **never appear in sidebar history, never enter Memory, and never train models**."
+  },
+  {
+    "startSec": 146.881,
+    "endSec": 153.387,
+    "text": "以後只要整理公司草稿、報價結構或私人文件，養成習慣先點小鬼魂，雙重上鎖最安心！",
+    "en": "Whenever you work on drafts, quotes, or personal notes, click the ghost first for double protection!"
+  },
+  {
+    "startSec": 153.85,
+    "endSec": 159.519,
+    "text": "第 4 關超重要！點左邊的**外掛程式**，進到 Claude 的**連接器跟 Skills 管理頁**。",
+    "en": "Step 4 is crucial: open **Plugins** on the left to inspect all Claude **Connectors and Skills**."
+  },
+  {
+    "startSec": 159.619,
+    "endSec": 164.447,
+    "text": "Claude 最強的是 **MCP 連接器**，能直接連你的 **Google Drive、Slack 或 GitHub**。",
+    "en": "One of Claude's biggest powers is **MCP Connectors** linking directly to **Google Drive, Slack, or GitHub**."
+  },
+  {
+    "startSec": 164.547,
+    "endSec": 171.354,
+    "text": "但權限越大風險就越大！點右上角切到**連接器**，檢查「使用中」有沒有早就沒在用的外部服務。",
+    "en": "More access means more risk—filter by **Connectors** and check for old services you no longer use."
+  },
+  {
+    "startSec": 171.454,
+    "endSec": 177.785,
+    "text": "不需要的點右邊三個點立刻停用；像 **Google Drive** 放滿私人檔案，建議**用到才連、不用就斷**。",
+    "en": "Disable anything unused via the three-dot menu, and keep **Google Drive** disconnected when not needed."
+  },
+  {
+    "startSec": 177.885,
+    "endSec": 185.306,
+    "text": "最關鍵的一條：任何 MCP 或外掛都採**唯讀優先**，絕不開自動對外寄信、自動刪檔或自動扣款權限！",
+    "en": "And stick to **read-only first**: never grant MCP plugins automatic emailing, deletion, or payment rights!"
+  },
+  {
+    "startSec": 185.77,
+    "endSec": 191.546,
+    "text": "第 5 關切到設定最上面的**帳單**，這裡專顧你的荷包安全，外加一個工程師專屬彩蛋。",
+    "en": "Step 5 opens **Billing** at the top of Settings—protecting your wallet plus a quick developer bonus."
+  },
+  {
+    "startSec": 191.646,
+    "endSec": 199.01,
+    "text": "如果你有升級 Pro 或 Max 付費方案，綁卡時強烈建議用**獨立低額度副卡或虛擬卡**，不要綁高額主力卡。",
+    "en": "If you subscribe to Pro or Max, use a **low-limit virtual or secondary card**, never your main high-limit card."
+  },
+  {
+    "startSec": 199.11,
+    "endSec": 206.545,
+    "text": "同時養成習慣每月看一眼下方**帳單紀錄**，並打開銀行刷卡即時推播，不怕忘記退訂或出現異常扣款。",
+    "en": "Check your **Billing** history monthly and turn on instant bank push alerts to catch surprises fast."
+  },
+  {
+    "startSec": 206.645,
+    "endSec": 209.472,
+    "text": "最後送有用 **Claude Code** 寫程式的朋友一個彩蛋：",
+    "en": "One quick developer bonus if you code with **Claude Code**:"
+  },
+  {
+    "startSec": 209.572,
+    "endSec": 214.983,
+    "text": "記得把 `.env` 跟金鑰檔設進忽略規則，別讓 AI 誤把正式帳密傳上雲端！",
+    "en": "exclude `.env` and key files so production secrets never get uploaded!"
+  },
+  {
+    "startSec": 215.44,
+    "endSec": 220.867,
+    "text": "幫大家用 10 秒記住整套觀念：把 Claude 當成一位**很專業、口風緊的外部顧問**。",
+    "en": "Here's a 10-second mental model: treat Claude like a **sharp external consultant**."
+  },
+  {
+    "startSec": 220.967,
+    "endSec": 226.686,
+    "text": "就算顧問名聲再好，進辦公室前你一樣要先簽好**保密合約**——那就是剛剛關掉的訓練開關！",
+    "en": "No matter how reputable they are, you still sign an **NDA first**—that's the training switch we just turned off!"
+  },
+  {
+    "startSec": 226.786,
+    "endSec": 234.157,
+    "text": "要聊敏感草稿就進**鬼魂無痕**，像關起門用白板討論完直接擦掉，不留紀錄也不留記憶。",
+    "en": "For sensitive drafts, use **Incognito ghost mode**—like a private whiteboard wiped clean afterward."
+  },
+  {
+    "startSec": 234.257,
+    "endSec": 240.77,
+    "text": "而你自己的檔案櫃鑰匙跟信用卡，永遠鎖在旁邊的保險箱裡，來看防盜刷 4 條鐵律！",
+    "en": "And keep your file cabinet keys and credit cards locked in your own vault—here are the 4 anti-fraud rules!"
+  },
+  {
+    "startSec": 241.23,
+    "endSec": 246.45,
+    "text": "最後把整個三部曲最重要的**防亂用個資跟防盜刷 4 條鐵律**再幫大家焊死！",
+    "en": "Now let's lock in the **4 anti-fraud and payment safety rules** for Claude and every AI tool!"
+  },
+  {
+    "startSec": 246.55,
+    "endSec": 253.302,
+    "text": "第一條：對話框跟上傳附件，**永遠不貼信用卡號、背面 3 碼、網銀密碼、驗證碼跟 API 金鑰**。",
+    "en": "Rule #1: never paste **card numbers, CVV, bank logins, OTP codes, or API keys** into any chat or upload."
+  },
+  {
+    "startSec": 253.402,
+    "endSec": 260.142,
+    "text": "第二條：不管是 MCP 連接器、Cowork 還是瀏覽器外掛，**絕不開放自動付款、自動轉帳跟自動寄信**。",
+    "en": "Rule #2: never grant MCP connectors, Cowork, or browser plugins **auto-pay, transfer, or auto-send email**."
+  },
+  {
+    "startSec": 260.242,
+    "endSec": 267.003,
+    "text": "第三條：到瀏覽器設定關掉**自動填入付款方式**，防止任何 AI 工具幫你填表單時誤觸卡號。",
+    "en": "Rule #3: disable **browser payment autofill** so no AI form-filler can accidentally trigger a saved card."
+  },
+  {
+    "startSec": 267.103,
+    "endSec": 274.056,
+    "text": "第四條：所有 AI 付費訂閱統一綁一張**低額度副卡或虛擬卡**，加上銀行即時推播，睡覺都安心！",
+    "en": "Rule #4: put all AI subscriptions on a **low-limit virtual card** with instant bank push alerts!"
+  },
+  {
+    "startSec": 274.52,
+    "endSec": 280.33,
+    "text": "快速幫大家破解 **3 個最常聽到的 Claude 隱私迷思**，再也不會被半真半假的貼文誤導！",
+    "en": "Let's quickly bust the **3 biggest Claude privacy myths** so half-truths never catch you off guard!"
+  },
+  {
+    "startSec": 280.43,
+    "endSec": 286.825,
+    "text": "第一，企業版跟 API 才預設不訓練，**個人免費或付費帳號一定要自己進設定關掉**，不然最長留 5 年。",
+    "en": "Myth 1: only Enterprise and API opt out by default—**personal accounts must toggle OFF manually**."
+  },
+  {
+    "startSec": 286.925,
+    "endSec": 293.858,
+    "text": "第二，關掉開關**不會自動幫你清舊帳**，以前上傳的檔案跟分享連結都要回「您的資料」手動清乾淨。",
+    "en": "Myth 2: toggling OFF **doesn't wipe old chats**—clear past uploads and shared links under Your Data."
+  },
+  {
+    "startSec": 293.958,
+    "endSec": 302.06,
+    "text": "第三，鬼魂無痕雖然不進歷史也不訓練，但安全暫存仍留約 30 天，所以身分證跟帳密還是**先遮敏再問**！",
+    "en": "Myth 3: Incognito still keeps a ~30-day safety buffer, so **always redact IDs and passwords first**!"
+  },
+  {
+    "startSec": 302.52,
+    "endSec": 309.288,
+    "text": "實戰要請 Claude 幫你審合約或看報表，**千萬別把含統編、真名跟匯款帳號的原檔直接丟進去**。",
+    "en": "When asking Claude to review a contract, **never upload real company IDs, names, or bank accounts**."
+  },
+  {
+    "startSec": 309.388,
+    "endSec": 315.747,
+    "text": "先點右上角**鬼魂無痕**，把名稱改成「甲方A、乙方B」，Claude 一樣能精準幫你抓出條款漏洞！",
+    "en": "Click **Incognito ghost mode** and swap in **Party A / Party B**—Claude spots the exact same risks!"
+  },
+  {
+    "startSec": 315.847,
+    "endSec": 321.634,
+    "text": "到這裡，**ChatGPT、Gemini、Claude** 全球前三大 AI 的隱私防線已經全部鎖死！",
+    "en": "With that, you've locked down privacy across all top-3 AIs: **ChatGPT, Google Gemini, and Claude**!"
+  },
+  {
+    "startSec": 321.734,
+    "endSec": 327.621,
+    "text": "記得把這套三部曲收藏分享給家人跟同事，花幾分鐘就能把個資跟信用卡守得穩穩的！",
+    "en": "Bookmark and share this trilogy with family and coworkers to lock down data and cards in minutes!"
+  },
+  {
+    "startSec": 328.08,
+    "endSec": 334.181,
+    "text": "覺得這套三大 AI 資安實機教學對你有幫助，別忘了**按讚、訂閱、分享**，並打開**小鈴鐺**！",
+    "en": "Found this AI security trilogy helpful? Hit **Like, Subscribe, Share**, and the **bell**!"
+  },
+  {
+    "startSec": 334.281,
+    "endSec": 339.324,
+    "text": "我們是 **AI 條條通**，還沒補完前兩集？點左邊看 **ChatGPT**、點右邊看 **Gemini**；",
+    "en": "We're **AI 條條通**—catch **ChatGPT** on the left and **Google Gemini** on the right,"
+  },
+  {
+    "startSec": 339.424,
+    "endSec": 343.78,
+    "text": "也歡迎在底下留言許願下一個想看的 AI 實機防雷教學，我們下集見！",
+    "en": "and comment below which AI tool you want us to lock down next. See you in the next episode!"
+  }
+]

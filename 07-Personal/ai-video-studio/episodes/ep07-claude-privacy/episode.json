@@ -1,0 +1,1007 @@
+{
+  "id": "ep07-claude-privacy",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP07 · Claude 必鎖 5 大隱私與防盜刷設定（2026 實機版）",
+  "title": "連 Claude 個人版都預設拿對話訓練？2026 必關 5 個隱私開關＋無痕與防盜刷教學，避免資料留 5 年！",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep07-claude-privacy/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "outputs": {
+    "video": "out/ep07-claude-privacy.mp4",
+    "shorts": "out/ep07-claude-privacy-shorts.mp4",
+    "thumbnail": "out/ep07-claude-privacy-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "label": "01 Claude 預設留 5 年真相",
+      "startSec": 0.0,
+      "endSec": 62.91
+    },
+    {
+      "id": "privacy",
+      "label": "02 關訓練、清分享與鬼魂無痕",
+      "startSec": 62.91,
+      "endSec": 153.71
+    },
+    {
+      "id": "security",
+      "label": "03 鎖外掛連接器與防盜刷",
+      "startSec": 153.71,
+      "endSec": 274.38
+    },
+    {
+      "id": "action",
+      "label": "04 破迷思與三部曲總體檢",
+      "startSec": 274.38,
+      "endSec": 344.1
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "hook",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep07-claude-privacy/thumbnail-hero.png",
+        "bgObjectPosition": "78% 46%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "Claude 隱私防雷實戰",
+        "topBadge": "Claude 隱私防雷實戰",
+        "promoStamp": "三部曲壓軸!",
+        "line1": "必關5開關",
+        "line2": "Claude防留5年!",
+        "highlightRibbon": "關5年訓練・鬼魂無痕・鎖外掛連接器・防刷卡",
+        "bottomPill": "關5年訓練・鬼魂無痕・鎖外掛連接器・防刷卡"
+      },
+      "captions": []
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "hook",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "每週精選最新免費 AI 工具 · 手把手帶你鎖好隱私安全",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "2026 實機設定",
+          "關閉 5 年留存",
+          "鎖外掛防盜刷"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "before-after",
+      "chapterId": "hook",
+      "durationSec": 31.3,
+      "popStamp": "三部曲壓軸",
+      "title": "全網最大誤解：以為 Claude 最安全就預設不訓練，其實個人版照樣會留 5 年！",
+      "subtitle": "三大 AI 資安三部曲最終回：寫報告、整理合約、寫程式前必看",
+      "data": {
+        "beforeLabel": "誤信「預設不訓練」",
+        "beforeHeadline": "個人版「協助改善我們的 AI 模型」預設開啟，資料最長留 5 年！",
+        "beforeMetric": "最長留存 5 年",
+        "beforeBullets": [
+          "以為 Anthropic 主打安全就放心貼合約、報表與程式碼",
+          "沒關訓練開關，對話與寫程式工作階段最長留存 5 年",
+          "以前分享過的對話、成品連結跟上傳檔案從沒清過",
+          "外掛程式、MCP 連接器與帳單卡片權限全部放飛"
+        ],
+        "afterLabel": "鎖死 5 道實機防線",
+        "afterHeadline": "花 2 分鐘照實機畫面關完 5 開關＋守住 4 條防刷卡紅線！",
+        "afterMetric": "30 天內清除",
+        "afterBullets": [
+          "進設定 ➜ 隱私權，立刻關掉 AI 訓練與位置中繼資料",
+          "清查已分享對話／成品／檔案，敏感內容絕不按 👍👎",
+          "機密文件改用右上角鬼魂「無痕對話」，絕不拿去訓練",
+          "管好外掛連接器最小權限，訂閱綁低額度副卡防盜刷"
+        ],
+        "bottomVerdict": "EP05 ChatGPT、EP06 Gemini 鎖完後，壓軸第 3 集把 Claude 徹底上鎖！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.309,
+          "text": "鎖完 ChatGPT 跟 Google Gemini，今天是三大 AI 資安三部曲壓軸集：**Claude**！",
+          "en": "After locking down ChatGPT and Gemini, here's Part 3 of our AI security trilogy: **Claude**!"
+        },
+        {
+          "startSec": 5.409,
+          "endSec": 11.627,
+          "text": "Claude 現在衝上全球前三大，很多上班族跟工程師都愛用它寫報告、審合約跟寫程式。",
+          "en": "Claude is now top-3 globally—loved by professionals and developers for writing, contracts, and coding."
+        },
+        {
+          "startSec": 11.727,
+          "endSec": 17.438,
+          "text": "但它有個**全網最大誤區**：大家都聽過 Anthropic 主打安全，以為 Claude 預設絕對不訓練！",
+          "en": "Yet there's a **huge misconception**: people think Anthropic's safety focus means Claude never trains on chats!"
+        },
+        {
+          "startSec": 17.538,
+          "endSec": 24.219,
+          "text": "錯！那是企業版跟 API 才有的待遇；**你自己的個人帳號若沒關開關，對話跟程式碼最長會留 5 年**！",
+          "en": "Wrong! That's for Enterprise and API—**personal accounts can retain training chats for up to 5 years**!"
+        },
+        {
+          "startSec": 24.319,
+          "endSec": 30.978,
+          "text": "今天直接開 **2026 最新繁中實機畫面**，手把手帶你關掉這 5 道隱私設定，再守住防盜刷 4 條鐵律！",
+          "en": "Today on the **real 2026 UI**, we'll lock all 5 privacy switches plus 4 anti-fraud rules!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "key-metrics",
+      "chapterId": "hook",
+      "durationSec": 24.61,
+      "popStamp": "個人 vs 企業",
+      "title": "一張圖看懂：為什麼 Claude 個人版一定要手動關，商業版卻不用？",
+      "subtitle": "Free / Pro / Max 走消費條款；Team / Enterprise / API 才走商業保密條款",
+      "data": {
+        "cards": [
+          {
+            "badge": "個人消費版（Free / Pro / Max）",
+            "accent": "danger",
+            "heading": "沒關開關最長留 5 年",
+            "metric": "預設開啟訓練",
+            "description": "個人帳號若開啟「協助改善我們的 AI 模型」，對話與寫程式紀錄去識別化後最長留存 5 年；務必手動關閉！"
+          },
+          {
+            "badge": "關掉訓練後（消費版）",
+            "accent": "warning",
+            "heading": "新對話不再進訓練管線",
+            "metric": "刪除後 30 天清",
+            "description": "關閉後新對話與續聊不會用來訓練模型，刪除對話約 30 天內從後端清除（按 👍👎 回饋與安全審查例外）。"
+          },
+          {
+            "badge": "商業版與 API（Team / Enterprise）",
+            "accent": "success",
+            "heading": "合約保障預設不訓練",
+            "metric": "預設 0 訓練",
+            "description": "公司買的 Team、Enterprise、教育版與開發者 API 走商業條款，預設絕不拿客戶資料訓練公開模型。"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.475,
+          "text": "為什麼網路上常看到兩種相反說法？關鍵就在你用的是**個人版**還是**公司商業版**。",
+          "en": "Why do people online say opposite things about Claude? It depends on **Personal vs. Commercial** plans."
+        },
+        {
+          "startSec": 5.575,
+          "endSec": 11.885,
+          "text": "右邊公司買的 Team、Enterprise 跟開發者 API，確實走商業合約、**預設不拿資料訓練**。",
+          "en": "Commercial Team, Enterprise, and API plans run under business terms with **zero model training by default**."
+        },
+        {
+          "startSec": 11.985,
+          "endSec": 17.378,
+          "text": "但自己註冊的 **Free、Pro、Max 個人帳號**，開關亮著的話，對話跟程式碼最長會留存 **5 年**！",
+          "en": "But on personal **Free, Pro, and Max** accounts, leaving training ON can retain chats and code for **5 years**!"
+        },
+        {
+          "startSec": 17.478,
+          "endSec": 24.29,
+          "text": "把開關關掉後，新對話就不再進訓練管線，刪掉約 **30 天內**清除——立刻進實機畫面關掉它！",
+          "en": "Turn it off and new chats stop entering training, clearing within **30 days**—let's switch it off now!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S02.mp3"
+    },
+    {
+      "id": "S03",
+      "type": "tutorial-step",
+      "chapterId": "privacy",
+      "durationSec": 31.89,
+      "popStamp": "設定 #1 必關",
+      "title": "第 1 關：設定 ➜ 隱私權 ➜ 關閉「協助改善我們的 AI 模型」",
+      "subtitle": "2026 實機畫面直擊：個人帳號這顆藍開關真的亮著，立刻關掉！",
+      "data": {
+        "screenHeader": "Claude 2026 繁中實機設定 · 設定 ➜ 隱私權（已模糊側欄個資）",
+        "menuPath": "左下個人頭像 ➜ 設定 ➜ 隱私權 ➜ 關閉「協助改善我們的 AI 模型」",
+        "imagePath": "episodes/ep07-claude-privacy/real-ui/01-claude-privacy.png",
+        "calloutBanner": "🚨 關鍵開關就在中間！關掉它，對話與程式設計工作階段就不再被留存 5 年拿去訓練模型",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 41,
+            "leftPct": 15,
+            "widthPct": 14,
+            "heightPct": 5,
+            "label": "① 點進左下頭像 ➜ 設定 ➜ 左欄選「隱私權」",
+            "accent": "primary"
+          },
+          {
+            "startSec": 7.0,
+            "topPct": 52,
+            "leftPct": 30,
+            "widthPct": 56,
+            "heightPct": 8,
+            "label": "② 紅框必關：把「協助改善我們的 AI 模型」切到關閉 OFF！",
+            "accent": "danger",
+            "clickToggleOffSec": 12.0,
+            "toggleOffBadge": "已關閉 AI 訓練 OFF"
+          },
+          {
+            "startSec": 22.0,
+            "topPct": 40,
+            "leftPct": 30,
+            "widthPct": 56,
+            "heightPct": 7,
+            "label": "③ 順手關掉「位置中繼資料」，不回傳所在城市與地區",
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "關閉「協助改善我們的 AI 模型」",
+            "detail": "設定 ➜ 隱私權 ➜ 偏好設定，將藍色開關切灰，阻止對話與寫程式工作階段被留 5 年訓練。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "順手關閉「位置中繼資料」",
+            "detail": "就在正上方！不需要 Claude 知道你的概略城市或地區時，一併關掉減少定位足跡。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "檢查「您的隱私權選擇」",
+            "detail": "點擊中間「管理」可再關閉非必要分析與廣告 Cookie，把個人追蹤降到最低。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.756,
+          "text": "第 1 關打開 Claude 左下角個人頭像，點進**設定**，在左欄選**隱私權**。",
+          "en": "Step 1: click your bottom-left profile, open **Settings**, and select **Privacy**."
+        },
+        {
+          "startSec": 4.856,
+          "endSec": 11.942,
+          "text": "看中間紅框這排字：**協助改善我們的 AI 模型**，下面寫「允許使用您的對話與程式設計工作階段來訓練」！",
+          "en": "Look right here: **Help improve our AI models**—allowing your chats and coding sessions to train Claude!"
+        },
+        {
+          "startSec": 12.042,
+          "endSec": 18.299,
+          "text": "你看我們實拍的個人帳號，這顆藍開關預設真的亮著！**立刻把它點掉變成灰色關閉**。",
+          "en": "Even on our test personal account, this blue toggle was ON by default—**switch it OFF right now**!"
+        },
+        {
+          "startSec": 18.399,
+          "endSec": 24.764,
+          "text": "關掉之後，你從現在開始的新對話跟寫程式紀錄，就不會再被收進最長 5 年的訓練管線裡。",
+          "en": "Once OFF, your future chats and coding sessions will no longer enter the 5-year training pipeline."
+        },
+        {
+          "startSec": 24.864,
+          "endSec": 31.566,
+          "text": "往上順手看第一項**位置中繼資料**，如果不想回傳你所在的城市地區，這顆也建議一併關掉！",
+          "en": "Right above it, consider toggling off **Location metadata** too if you don't want city-level tracking!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "tutorial-step",
+      "chapterId": "privacy",
+      "durationSec": 33.9,
+      "popStamp": "設定 #2 清舊帳",
+      "title": "第 2 關：清理「已分享的對話、成品與檔案」＋絕不對敏感對話按 👍👎",
+      "subtitle": "關開關只管未來！舊紀錄、分享連結跟按讚回饋這 3 個破口一定要補",
+      "data": {
+        "screenHeader": "Claude 2026 繁中實機設定 · 隱私權 ➜ 您的資料",
+        "menuPath": "設定 ➜ 隱私權 ➜ 您的資料（已分享的對話／已分享的成品／已上傳的檔案）",
+        "imagePath": "episodes/ep07-claude-privacy/real-ui/01-claude-privacy.png",
+        "calloutBanner": "⚠️ 關掉訓練只影響未來！舊的分享連結、上傳檔案要點「管理」清掉，且敏感對話絕不按 👍／👎",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 73,
+            "leftPct": 30,
+            "widthPct": 56,
+            "heightPct": 11,
+            "label": "① 點「已分享的對話」與「已分享的成品」➜ 撤銷不再公開的連結",
+            "accent": "danger"
+          },
+          {
+            "startSec": 10.5,
+            "topPct": 85,
+            "leftPct": 30,
+            "widthPct": 56,
+            "heightPct": 8,
+            "label": "② 點「已上傳的檔案」管理 ➜ 刪除報價單、合約、履歷等敏感附件",
+            "accent": "warning"
+          },
+          {
+            "startSec": 19.5,
+            "topPct": 67,
+            "leftPct": 30,
+            "widthPct": 56,
+            "heightPct": 7,
+            "label": "③ 需要備份重要筆記？先點「匯出資料」再放心清除舊敏感對話",
+            "accent": "primary"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "撤銷「已分享的對話與成品」連結",
+            "detail": "曾經一鍵分享過 Artifacts 成品或對話網址？點進「管理」立刻撤銷，避免連結在外流傳。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "清空「已上傳的檔案」與舊敏感對話",
+            "detail": "關開關不會幫你自動刪舊帳！把含個資或公司資料的舊對話跟附件逐一刪除。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "敏感對話絕對不要按 👍 或 👎",
+            "detail": "跟 Gemini 一樣：只要主動送出讚／倒讚回饋，該段對話仍可能被保留供模型與安全分析！",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.146,
+          "text": "第 2 關留在同一頁往下看**您的資料**，這裡藏著 3 個超容易忘記清的破口！",
+          "en": "Step 2 stays on the same page under **Your data**, where 3 forgotten leaks often hide!"
+        },
+        {
+          "startSec": 5.246,
+          "endSec": 11.709,
+          "text": "第一個是**已分享的對話**跟**已分享的成品**，只要你曾經分享過網址，快點右邊管理把過期連結撤掉。",
+          "en": "First, check **Shared chats** and **Shared artifacts**—click Manage to revoke old public links."
+        },
+        {
+          "startSec": 11.809,
+          "endSec": 18.443,
+          "text": "第二個是**已上傳的檔案**，以前傳過的合約、履歷或截圖都會留在這裡，沒用就趕快清掉。",
+          "en": "Second, open **Uploaded files** and delete old contracts, resumes, or screenshots you no longer need."
+        },
+        {
+          "startSec": 18.543,
+          "endSec": 26.168,
+          "text": "同時記住：關掉訓練開關**只影響未來的對話**，以前聊過敏感事的舊視窗也要回側邊欄手動刪除。",
+          "en": "Remember: turning off training **only affects future chats**—delete sensitive past threads manually."
+        },
+        {
+          "startSec": 26.268,
+          "endSec": 33.582,
+          "text": "最後防雷一條：只要對話裡有重要資料，**絕對別按回覆下面的讚或倒讚**，免得整段被送去回饋審查！",
+          "en": "And one final rule: **never click thumbs up or down** on sensitive chats, as feedback can be retained!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S04.mp3"
+    },
+    {
+      "id": "S05",
+      "type": "tutorial-step",
+      "chapterId": "privacy",
+      "durationSec": 25.01,
+      "popStamp": "設定 #3 鬼魂模式",
+      "title": "第 3 關：右上角「鬼魂無痕對話」，不留紀錄、絕不用於訓練！",
+      "subtitle": "臨時要處理敏感草稿？進新對話先點右上角那隻小鬼魂圖示",
+      "data": {
+        "screenHeader": "Claude 2026 繁中實機畫面 · 新增對話 ➜ 右上角無痕鬼魂",
+        "menuPath": "新增對話 ➜ 點右上角「鬼魂圖示（無痕模式）」➜ 聊完不留痕",
+        "imagePath": "episodes/ep07-claude-privacy/real-ui/02-claude-incognito.png",
+        "calloutBanner": "👻 不論你的全域開關怎麼設，鬼魂「無痕對話」絕不進側邊欄歷史、絕不進記憶、也絕不用於訓練！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 0.5,
+            "leftPct": 93.5,
+            "widthPct": 6.2,
+            "heightPct": 7.5,
+            "label": "① 紅框聚焦右上角「小鬼魂圖示」➜ 一鍵開啟無痕對話！",
+            "accent": "danger"
+          },
+          {
+            "startSec": 12.0,
+            "topPct": 39,
+            "leftPct": 36,
+            "widthPct": 48,
+            "heightPct": 14,
+            "label": "② 開啟後再貼入草稿提問：不進側邊欄、不記記憶、30 天內自動清除",
+            "accent": "primary"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "認明右上角「鬼魂圖示」",
+            "detail": "開新對話前點右上角小鬼魂即可進入無痕對話（Incognito），介面清楚標示正在無痕狀態。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "雙重保險：不進歷史、不進記憶、不訓練",
+            "detail": "無論帳號全域開關為何，無痕對話一律不進側邊欄紀錄、不寫入跨對話記憶，也不會拿去訓練。",
+            "accent": "primary"
+          },
+          {
+            "num": "03",
+            "title": "依然需先去識別化再提問",
+            "detail": "後端仍會基於安全與防濫用暫存最多約 30 天，帳密、證件與卡號照樣絕不能貼！",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.488,
+          "text": "第 3 關是很多人每天開 Claude 卻沒注意到的寶藏按鈕！看實機畫面的**右上角**。",
+          "en": "Step 3 is a hidden gem most users walk right past—look at the **top-right corner** of Claude."
+        },
+        {
+          "startSec": 5.588,
+          "endSec": 11.379,
+          "text": "那隻小小的**鬼魂圖示**就是 Claude 的**無痕對話模式**，點一下就會切進無痕視窗！",
+          "en": "That tiny **ghost icon** turns on **Incognito mode** in one click!"
+        },
+        {
+          "startSec": 11.479,
+          "endSec": 18.081,
+          "text": "在鬼魂無痕裡聊的內容，**不會出現在左邊歷史清單、不會寫進跨對話記憶、也絕對不會拿去訓練**。",
+          "en": "Incognito chats **never appear in sidebar history, never enter Memory, and never train models**."
+        },
+        {
+          "startSec": 18.181,
+          "endSec": 24.687,
+          "text": "以後只要整理公司草稿、報價結構或私人文件，養成習慣先點小鬼魂，雙重上鎖最安心！",
+          "en": "Whenever you work on drafts, quotes, or personal notes, click the ghost first for double protection!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "security",
+      "durationSec": 31.92,
+      "popStamp": "設定 #4 鎖外掛",
+      "title": "第 4 關：清查「外掛程式與 MCP 連接器」，貫徹最小權限原則！",
+      "subtitle": "Claude 最強的是接外部工具——但權限開太大，風險也跟著放大",
+      "data": {
+        "screenHeader": "Claude 2026 繁中實機設定 · 外掛程式與 MCP 連接器（已模糊側欄）",
+        "menuPath": "左側欄 ➜ 外掛程式 ➜ 檢視「使用中」Skills 與「連接器（Google Drive 等）」",
+        "imagePath": "episodes/ep07-claude-privacy/real-ui/03-claude-connectors.png",
+        "calloutBanner": "🔌 連接器能直接存取 Google Drive、Gmail、GitHub！沒在用的立刻斷開，只開「唯讀」不開自動寫入",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 12,
+            "leftPct": 72,
+            "widthPct": 22,
+            "heightPct": 6,
+            "label": "① 進「外掛程式」點右上「連接器 / Skills」分頁逐一盤點",
+            "accent": "primary"
+          },
+          {
+            "startSec": 9.5,
+            "topPct": 20,
+            "leftPct": 25.5,
+            "widthPct": 69,
+            "heightPct": 34,
+            "label": "② 檢查「使用中」清單：不再使用的外掛點右側「⋯」立即停用",
+            "accent": "warning"
+          },
+          {
+            "startSec": 20.0,
+            "topPct": 57,
+            "leftPct": 25.5,
+            "widthPct": 69,
+            "heightPct": 12,
+            "label": "③ Google Drive 等外部連接器採「需要才開、用完即撤權」原則",
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "定期盤點「連接器」與「Skills」清單",
+            "detail": "點左側欄「外掛程式」，切到「連接器」確認連了哪些 Google Drive、Slack、GitHub 帳號。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "遵守最小權限：唯讀優先、用完撤權",
+            "detail": "只授權工作真的需要的單一工具；不常用的點右側選單停用或斷開 OAuth 授權。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "嚴防自動寄信、自動刪檔與提示詞注入",
+            "detail": "讀取外部網頁或不明文件時，絕不授權 MCP 工具自動對外寄信、改資料或動帳務！",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.809,
+          "text": "第 4 關超重要！點左邊的**外掛程式**，進到 Claude 的**連接器跟 Skills 管理頁**。",
+          "en": "Step 4 is crucial: open **Plugins** on the left to inspect all Claude **Connectors and Skills**."
+        },
+        {
+          "startSec": 5.909,
+          "endSec": 10.737,
+          "text": "Claude 最強的是 **MCP 連接器**，能直接連你的 **Google Drive、Slack 或 GitHub**。",
+          "en": "One of Claude's biggest powers is **MCP Connectors** linking directly to **Google Drive, Slack, or GitHub**."
+        },
+        {
+          "startSec": 10.837,
+          "endSec": 17.644,
+          "text": "但權限越大風險就越大！點右上角切到**連接器**，檢查「使用中」有沒有早就沒在用的外部服務。",
+          "en": "More access means more risk—filter by **Connectors** and check for old services you no longer use."
+        },
+        {
+          "startSec": 17.744,
+          "endSec": 24.075,
+          "text": "不需要的點右邊三個點立刻停用；像 **Google Drive** 放滿私人檔案，建議**用到才連、不用就斷**。",
+          "en": "Disable anything unused via the three-dot menu, and keep **Google Drive** disconnected when not needed."
+        },
+        {
+          "startSec": 24.175,
+          "endSec": 31.596,
+          "text": "最關鍵的一條：任何 MCP 或外掛都採**唯讀優先**，絕不開自動對外寄信、自動刪檔或自動扣款權限！",
+          "en": "And stick to **read-only first**: never grant MCP plugins automatic emailing, deletion, or payment rights!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "tutorial-step",
+      "chapterId": "security",
+      "durationSec": 29.67,
+      "popStamp": "設定 #5 帳單＋彩蛋",
+      "title": "第 5 關：帳單與訂閱卡防護（＋工程師 Claude Code 15 秒資安彩蛋）",
+      "subtitle": "付費升級改綁低額度副卡；有用 Claude Code 寫程式再加鎖一道 .env 防線",
+      "data": {
+        "screenHeader": "Claude 2026 繁中實機設定 · 設定 ➜ 帳單（已模糊帳單明細）",
+        "menuPath": "設定 ➜ 帳單（檢查方案與付款方式）＋ 開發者 Claude Code 彩蛋",
+        "imagePath": "episodes/ep07-claude-privacy/real-ui/04-claude-billing.png",
+        "calloutBanner": "💳 升級 Pro / Max 訂閱一律綁「低額度虛擬卡／副卡」；工程師用 Claude Code 記得隔離 .env 金鑰！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 12,
+            "leftPct": 30,
+            "widthPct": 56,
+            "heightPct": 39,
+            "label": "① 檢查目前方案與升級選項：付費訂閱請綁定獨立低額度虛擬卡／副卡",
+            "accent": "primary"
+          },
+          {
+            "startSec": 12.5,
+            "topPct": 56,
+            "leftPct": 30,
+            "widthPct": 56,
+            "heightPct": 22,
+            "label": "② 定期核對下方「帳單」紀錄，開啟銀行刷卡即時推播防異常扣款",
+            "accent": "warning"
+          },
+          {
+            "startSec": 21.0,
+            "topPct": 54,
+            "leftPct": 15,
+            "widthPct": 14,
+            "heightPct": 5,
+            "label": "③ 工程師彩蛋：Claude Code 務必設定權限控管，不讓工具讀 .env 與私鑰",
+            "accent": "success"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "付費訂閱改用低額度副卡／虛擬卡",
+            "detail": "不論訂閱 Pro、Max 或 API 儲值，設定單筆與月上限，絕不綁無上限高額主力信用卡。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "帳單明細＋銀行即時推播雙重核對",
+            "detail": "在「設定 ➜ 帳單」確認自動續約狀態，搭配銀行 App 即時刷卡通知，有異常第一時間鎖卡。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "工程師彩蛋：Claude Code 隔離機密檔",
+            "detail": "有用 Claude Code 的朋友，務必拒絕自動讀取 .env／金鑰檔，必要時關閉非必要遙測。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.916,
+          "text": "第 5 關切到設定最上面的**帳單**，這裡專顧你的荷包安全，外加一個工程師專屬彩蛋。",
+          "en": "Step 5 opens **Billing** at the top of Settings—protecting your wallet plus a quick developer bonus."
+        },
+        {
+          "startSec": 6.016,
+          "endSec": 13.38,
+          "text": "如果你有升級 Pro 或 Max 付費方案，綁卡時強烈建議用**獨立低額度副卡或虛擬卡**，不要綁高額主力卡。",
+          "en": "If you subscribe to Pro or Max, use a **low-limit virtual or secondary card**, never your main high-limit card."
+        },
+        {
+          "startSec": 13.48,
+          "endSec": 20.915,
+          "text": "同時養成習慣每月看一眼下方**帳單紀錄**，並打開銀行刷卡即時推播，不怕忘記退訂或出現異常扣款。",
+          "en": "Check your **Billing** history monthly and turn on instant bank push alerts to catch surprises fast."
+        },
+        {
+          "startSec": 21.015,
+          "endSec": 23.842,
+          "text": "最後送有用 **Claude Code** 寫程式的朋友一個彩蛋：",
+          "en": "One quick developer bonus if you code with **Claude Code**:"
+        },
+        {
+          "startSec": 23.942,
+          "endSec": 29.353,
+          "text": "記得把 .env 跟金鑰檔設進忽略規則，別讓 AI 誤把正式帳密傳上雲端！",
+          "en": "exclude .env and key files so production secrets never get uploaded!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "analogy-stage",
+      "chapterId": "security",
+      "durationSec": 25.79,
+      "popStamp": "10 秒懂本質",
+      "title": "把 Claude 當成「高水準外部顧問」：保密合約要親手簽，金庫鑰匙自己留！",
+      "subtitle": "再口風緊的顧問，沒勾保密條款草稿也會進案例庫；而且絕不交出信用卡",
+      "data": {
+        "badge": "10 秒看懂 Claude 安全心法",
+        "imagePath": "episodes/ep07-claude-privacy/analogy-advisor.png",
+        "analogyTitle": "外部顧問 NDA 原則：先上鎖、再討論",
+        "analogyDesc": "Claude 寫作跟分析能力很像超專業的外部顧問，但個人帳號不是預設簽好保密協議。把隱私開關當成親手簽下 NDA，機密與金庫永遠留在玻璃保險箱裡。",
+        "mappingRows": [
+          {
+            "aiConcept": "關閉 AI 模型訓練開關",
+            "everydayRole": "親手簽下 NDA：你可以幫我改報告，但草稿不准收進案例庫",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "右上角鬼魂無痕模式",
+            "everydayRole": "關門密談白板：討論完直接擦乾淨，不留任何會議筆記",
+            "accent": "warning"
+          },
+          {
+            "aiConcept": "鎖外掛與獨立低額度副卡",
+            "everydayRole": "顧問只看我遞給他的影本，絕不拿檔案櫃鑰匙跟信用卡",
+            "accent": "danger"
+          }
+        ],
+        "bottomTakeaway": "接下來看防亂用個資與防盜刷的 4 條鐵律，把資金風險徹底降到零！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.567,
+          "text": "幫大家用 10 秒記住整套觀念：把 Claude 當成一位**很專業、口風緊的外部顧問**。",
+          "en": "Here's a 10-second mental model: treat Claude like a **sharp external consultant**."
+        },
+        {
+          "startSec": 5.667,
+          "endSec": 11.386,
+          "text": "就算顧問名聲再好，進辦公室前你一樣要先簽好**保密合約**——那就是剛剛關掉的訓練開關！",
+          "en": "No matter how reputable they are, you still sign an **NDA first**—that's the training switch we just turned off!"
+        },
+        {
+          "startSec": 11.486,
+          "endSec": 18.857,
+          "text": "要聊敏感草稿就進**鬼魂無痕**，像關起門用白板討論完直接擦掉，不留紀錄也不留記憶。",
+          "en": "For sensitive drafts, use **Incognito ghost mode**—like a private whiteboard wiped clean afterward."
+        },
+        {
+          "startSec": 18.957,
+          "endSec": 25.47,
+          "text": "而你自己的檔案櫃鑰匙跟信用卡，永遠鎖在旁邊的保險箱裡，來看防盜刷 4 條鐵律！",
+          "en": "And keep your file cabinet keys and credit cards locked in your own vault—here are the 4 anti-fraud rules!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "tutorial-step",
+      "chapterId": "security",
+      "durationSec": 33.29,
+      "popStamp": "防盜刷 4 鐵律",
+      "title": "防亂用個資與防盜刷 4 條鐵律：讓 AI 寫作算帳，絕不碰你的錢包！",
+      "subtitle": "Artifacts、Cowork 與 MCP 工具越來越強，資金紅線更要劃清楚",
+      "data": {
+        "screenHeader": "Claude 防個資外洩與防盜刷 4 條鐵律",
+        "menuPath": "資金隔離 × 瀏覽器關閉自動填卡 × MCP 零付款授權 × 零貼機密",
+        "imagePath": "episodes/ep07-claude-privacy/payment-vault.png",
+        "calloutBanner": "🛡️ 無論用 ChatGPT、Gemini 還是 Claude，守住這 4 條資金紅線就能杜絕 99% 誤刷與盜刷！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 12,
+            "leftPct": 12,
+            "widthPct": 76,
+            "heightPct": 76,
+            "label": "🛡️ 資金與機密絕不進聊天框，付款最後一步永遠本人親手按！",
+            "accent": "danger",
+            "warningOverlaySec": 6.5,
+            "warningOverlayTitle": "Claude 防個資亂用＆防盜刷 4 條鐵律",
+            "warningOverlayItems": [
+              "① 對話與附件絕不貼信用卡號、CVV、網銀密碼、簡訊 OTP 與 API 金鑰",
+              "② MCP 連接器／Cowork／瀏覽器外掛絕不授權自動付款、轉帳或自動寄信",
+              "③ 關閉瀏覽器「自動填入付款方式」，防 AI 代理填表時誤觸已存卡片",
+              "④ 訂閱付費 AI 綁低額度副卡／虛擬卡，搭配銀行刷卡即時推播通知"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "對話框零卡號、零帳密、零 API 金鑰",
+            "detail": "任何信用卡號、背面安全碼、網銀帳密、.env 金鑰與簡訊驗證碼，永遠不貼進 AI。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "MCP／瀏覽器外掛絕不開自動扣款與寄信",
+            "detail": "讓 AI 查資料、寫草稿、列清單就好，真正按「送出」與「付款」永遠由本人親自確認。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "關自動填卡＋綁低額度副卡＋開推播",
+            "detail": "瀏覽器不存自動填卡，AI 訂閱集中到獨立限額副卡，把風險牢牢關在安全上限內。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.36,
+          "text": "最後把整個三部曲最重要的**防亂用個資跟防盜刷 4 條鐵律**再幫大家焊死！",
+          "en": "Now let's lock in the **4 anti-fraud and payment safety rules** for Claude and every AI tool!"
+        },
+        {
+          "startSec": 5.46,
+          "endSec": 12.212,
+          "text": "第一條：對話框跟上傳附件，**永遠不貼信用卡號、背面 3 碼、網銀密碼、驗證碼跟 API 金鑰**。",
+          "en": "Rule #1: never paste **card numbers, CVV, bank logins, OTP codes, or API keys** into any chat or upload."
+        },
+        {
+          "startSec": 12.312,
+          "endSec": 19.052,
+          "text": "第二條：不管是 MCP 連接器、Cowork 還是瀏覽器外掛，**絕不開放自動付款、自動轉帳跟自動寄信**。",
+          "en": "Rule #2: never grant MCP connectors, Cowork, or browser plugins **auto-pay, transfer, or auto-send email**."
+        },
+        {
+          "startSec": 19.152,
+          "endSec": 25.913,
+          "text": "第三條：到瀏覽器設定關掉**自動填入付款方式**，防止任何 AI 工具幫你填表單時誤觸卡號。",
+          "en": "Rule #3: disable **browser payment autofill** so no AI form-filler can accidentally trigger a saved card."
+        },
+        {
+          "startSec": 26.013,
+          "endSec": 32.966,
+          "text": "第四條：所有 AI 付費訂閱統一綁一張**低額度副卡或虛擬卡**，加上銀行即時推播，睡覺都安心！",
+          "en": "Rule #4: put all AI subscriptions on a **low-limit virtual card** with instant bank push alerts!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S09.mp3"
+    },
+    {
+      "id": "S10",
+      "type": "myth-vs-fact",
+      "chapterId": "action",
+      "durationSec": 28.0,
+      "popStamp": "3 迷思一次破",
+      "title": "關於 Claude 隱私，最多人被誤導的 3 個迷思一次破解！",
+      "subtitle": "別再聽信「Claude 永遠不訓練」的過時傳言，看懂 2026 真實規則",
+      "data": {
+        "pairs": [
+          {
+            "badge": "迷思 #1",
+            "myth": "「Anthropic 主打 AI 安全，所以 Claude 預設絕不會拿對話訓練吧？」",
+            "fact": "只對了一半！企業版與 API 預設不訓練，但個人 Free/Pro/Max 若開著開關，最長會留存 5 年！",
+            "accent": "danger"
+          },
+          {
+            "badge": "迷思 #2",
+            "myth": "「我剛剛把訓練開關關掉了，以前聊過的舊對話也會自動跟著消失嗎？」",
+            "fact": "不會！關開關只影響未來的新對話，以前含個資的舊對話、分享連結與上傳檔案必須手動刪除。",
+            "accent": "warning"
+          },
+          {
+            "badge": "迷思 #3",
+            "myth": "「只要點了右上角鬼魂無痕模式，是不是就能直接貼身分證跟銀行帳密？」",
+            "fact": "絕不可以！無痕對話不訓練、不進歷史，但後端仍會為安全暫存約 30 天，機密照樣先遮蔽。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.95,
+          "text": "快速幫大家破解 **3 個最常聽到的 Claude 隱私迷思**，再也不會被半真半假的貼文誤導！",
+          "en": "Let's quickly bust the **3 biggest Claude privacy myths** so half-truths never catch you off guard!"
+        },
+        {
+          "startSec": 6.05,
+          "endSec": 12.445,
+          "text": "第一，企業版跟 API 才預設不訓練，**個人免費或付費帳號一定要自己進設定關掉**，不然最長留 5 年。",
+          "en": "Myth 1: only Enterprise and API opt out by default—**personal accounts must toggle OFF manually**."
+        },
+        {
+          "startSec": 12.545,
+          "endSec": 19.478,
+          "text": "第二，關掉開關**不會自動幫你清舊帳**，以前上傳的檔案跟分享連結都要回「您的資料」手動清乾淨。",
+          "en": "Myth 2: toggling OFF **doesn't wipe old chats**—clear past uploads and shared links under Your Data."
+        },
+        {
+          "startSec": 19.578,
+          "endSec": 27.68,
+          "text": "第三，鬼魂無痕雖然不進歷史也不訓練，但安全暫存仍留約 30 天，所以身分證跟帳密還是**先遮敏再問**！",
+          "en": "Myth 3: Incognito still keeps a ~30-day safety buffer, so **always redact IDs and passwords first**!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S10.mp3"
+    },
+    {
+      "id": "S11",
+      "type": "phone-chat",
+      "chapterId": "action",
+      "durationSec": 25.56,
+      "popStamp": "安全問法示範",
+      "title": "10 秒學會安全用 Claude 審合約、整報表：鬼魂模式＋代號去識別化！",
+      "subtitle": "把真實姓名、薪資統編與帳號先換成代號，AI 照樣幫你抓出條款地雷",
+      "data": {
+        "appName": "Claude（鬼魂無痕模式）",
+        "appStatus": "已關閉 AI 訓練 · 去識別化示範",
+        "messages": [
+          {
+            "sender": "status",
+            "text": "❌ 危險問法：把含公司統編、客戶全名、薪資表與匯款帳號的合約 PDF 直接丟進普通對話"
+          },
+          {
+            "sender": "user",
+            "text": "請幫我檢查這份合作合約的付款與違約風險（已將公司與金額改為「甲方A／乙方B／金額X」）：若甲方延遲驗收超過 15 天，乙方是否需負擔違約金？",
+            "timestamp": "15:10"
+          },
+          {
+            "sender": "ai",
+            "text": "我幫你標出 3 個對乙方B不利的條款：① 第 4 條「驗收日無上限」建議補上 7 個工作天視同驗收；② 第 8 條違約金應明定不可歸責於乙方B時免責…",
+            "timestamp": "15:10"
+          }
+        ],
+        "sideTitle": "Claude 2 分鐘體檢",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "關 AI 訓練＋位置資訊",
+            "detail": "設定 ➜ 隱私權 ➜ 關閉「協助改善我們的 AI 模型」防 5 年留存。",
+            "accent": "danger"
+          },
+          {
+            "step": "02",
+            "label": "清分享連結＋用鬼魂無痕",
+            "detail": "撤銷舊分享對話／成品與上傳檔，敏感工作點右上角鬼魂無痕。",
+            "accent": "warning"
+          },
+          {
+            "step": "03",
+            "label": "鎖外掛連接器＋副卡防刷",
+            "detail": "MCP 唯讀優先用完撤權，訂閱綁低額度副卡、提問前先換代號。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.908,
+          "text": "實戰要請 Claude 幫你審合約或看報表，**千萬別把含統編、真名跟匯款帳號的原檔直接丟進去**。",
+          "en": "When asking Claude to review a contract, **never upload real company IDs, names, or bank accounts**."
+        },
+        {
+          "startSec": 7.008,
+          "endSec": 13.367,
+          "text": "先點右上角**鬼魂無痕**，把名稱改成「甲方A、乙方B」，Claude 一樣能精準幫你抓出條款漏洞！",
+          "en": "Click **Incognito ghost mode** and swap in **Party A / Party B**—Claude spots the exact same risks!"
+        },
+        {
+          "startSec": 13.467,
+          "endSec": 19.254,
+          "text": "到這裡，**ChatGPT、Gemini、Claude** 全球前三大 AI 的隱私防線已經全部鎖死！",
+          "en": "With that, you've locked down privacy across all top-3 AIs: **ChatGPT, Google Gemini, and Claude**!"
+        },
+        {
+          "startSec": 19.354,
+          "endSec": 25.241,
+          "text": "記得把這套三部曲收藏分享給家人跟同事，花幾分鐘就能把個資跟信用卡守得穩穩的！",
+          "en": "Bookmark and share this trilogy with family and coworkers to lock down data and cards in minutes!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S11.mp3"
+    },
+    {
+      "id": "S12",
+      "type": "channel-outro",
+      "chapterId": "action",
+      "durationSec": 16.16,
+      "hideChrome": true,
+      "title": "按讚、訂閱、分享並開啟小鈴鐺",
+      "subtitle": "",
+      "data": {
+        "headline": "三大 AI 資安三部曲全收齊！留言告訴我下一集想看哪一款 AI？",
+        "leftCardTitle": "EP05｜ChatGPT 必鎖 6 大隱私設定",
+        "leftCardSub": "關訓練、清記憶、撤連結與防盜刷",
+        "rightCardTitle": "EP06｜Google Gemini 必鎖 6 大設定",
+        "rightCardSub": "單獨關訓練、3個月刪、鎖 Gmail 刷卡"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.241,
+          "text": "覺得這套三大 AI 資安實機教學對你有幫助，別忘了**按讚、訂閱、分享**，並打開**小鈴鐺**！",
+          "en": "Found this AI security trilogy helpful? Hit **Like, Subscribe, Share**, and the **bell**!"
+        },
+        {
+          "startSec": 6.341,
+          "endSec": 11.384,
+          "text": "我們是 **AI 條條通**，還沒補完前兩集？點左邊看 **ChatGPT**、點右邊看 **Gemini**；",
+          "en": "We're **AI 條條通**—catch **ChatGPT** on the left and **Google Gemini** on the right,"
+        },
+        {
+          "startSec": 11.484,
+          "endSec": 15.84,
+          "text": "也歡迎在底下留言許願下一個想看的 AI 實機防雷教學，我們下集見！",
+          "en": "and comment below which AI tool you want us to lock down next. See you in the next episode!"
+        }
+      ],
+      "audioPath": "episodes/ep07-claude-privacy/audio/S12.mp3"
+    }
+  ]
+}

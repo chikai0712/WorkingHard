@@ -4,6 +4,7 @@ export interface CaptionCue {
   startSec: number;
   endSec: number;
   text: string;
+  en?: string;
 }
 
 export interface ChapterDef {
@@ -98,6 +99,8 @@ export interface ChecklistData {
 export interface OutroData {
   actions: string[];
   cta: string;
+  nextVideoTitle?: string;
+  nextVideoTag?: string;
 }
 
 export interface VideoStoryData {
@@ -115,6 +118,193 @@ export interface VideoStoryData {
   takeaway: string;
 }
 
+// === Phase 5: Mass-Market AI Explainer Generic Components ===
+
+export interface MicroBumperData {
+  tagline: string;
+  badge: string;
+  accent?: AccentKey;
+}
+
+export interface BeforeAfterSplitData {
+  beforeLabel: string;
+  beforeHeadline: string;
+  beforeBullets: string[];
+  beforeMetric: string;
+  afterLabel: string;
+  afterHeadline: string;
+  afterBullets: string[];
+  afterMetric: string;
+  bottomVerdict: string;
+  imagePath?: string | null;
+}
+
+export interface AnalogyStageData {
+  badge: string;
+  imagePath?: string | null;
+  analogyTitle: string;
+  analogyDesc: string;
+  mappingRows: Array<{
+    aiConcept: string;
+    everydayRole: string;
+    accent: AccentKey;
+  }>;
+  bottomTakeaway: string;
+}
+
+export interface PhoneChatMessage {
+  sender: 'user' | 'ai' | 'status';
+  text: string;
+  timestamp?: string;
+}
+
+export interface PhoneChatMockupData {
+  appName: string;
+  appStatus: string;
+  messages: PhoneChatMessage[];
+  sideTitle: string;
+  sideSteps: Array<{
+    step: string;
+    label: string;
+    detail: string;
+    accent: AccentKey;
+  }>;
+}
+
+export interface ImpactMeterData {
+  meters: Array<{
+    label: string;
+    score: number; // 0-100
+    scoreText: string;
+    detail: string;
+    accent: AccentKey;
+  }>;
+  verdictBadge: string;
+  verdictText: string;
+}
+
+export interface MythVsFactData {
+  pairs: Array<{
+    myth: string;
+    fact: string;
+    badge: string;
+    accent: AccentKey;
+  }>;
+}
+
+export interface KenBurnsEvidenceData {
+  sourceName: string;
+  sourceUrl: string;
+  dateTag: string;
+  imagePath?: string | null;
+  headline: string;
+  highlights: Array<{
+    tag: string;
+    text: string;
+    accent: AccentKey;
+  }>;
+  focusBox?: {
+    topPct: number;
+    leftPct: number;
+    widthPct: number;
+    heightPct: number;
+    label: string;
+  };
+}
+
+// === Phase 8: Reusable Fixed Channel Intro / Outro + Step-by-Step Tutorial ===
+
+export interface ChannelIntroData {
+  badge: string;
+  tagline: string;
+  pillars?: string[];
+  accent?: AccentKey;
+}
+
+export interface ChannelOutroData {
+  headline: string;
+  leftCardTitle: string;
+  leftCardSub: string;
+  rightCardTitle: string;
+  rightCardSub: string;
+}
+
+export interface TutorialFocusStep {
+  startSec: number;
+  topPct: number;
+  leftPct: number;
+  widthPct: number;
+  heightPct: number;
+  label: string;
+  imagePath?: string;
+  accent?: AccentKey;
+  /** Optional simulated click + toggle-OFF badge overlay (e.g. turning off AI training switch) */
+  clickToggleOffSec?: number;
+  toggleOffBadge?: string;
+  /** Optional 4-card warning overlay appearing at end of scene */
+  warningOverlaySec?: number;
+  warningOverlayTitle?: string;
+  warningOverlayItems?: string[];
+}
+
+export interface TutorialStepData {
+  screenHeader: string;
+  menuPath: string;
+  imagePath?: string | null;
+  videoPath?: string | null;
+  calloutBanner?: string;
+  motionStory?: 'download-compare';
+  focusBox?: {
+    topPct: number;
+    leftPct: number;
+    widthPct: number;
+    heightPct: number;
+    label: string;
+  };
+  focusSteps?: TutorialFocusStep[];
+  uiRows?: Array<{
+    label: string;
+    sub: string;
+    toggleText: string;
+    beforeToggleText?: string;
+    highlighted?: boolean;
+    accent: AccentKey;
+  }>;
+  steps: Array<{
+    num: string;
+    title: string;
+    detail: string;
+    accent: AccentKey;
+  }>;
+  promptBox?: string;
+  soulPreview?: {
+    startSec: number;
+    endSec: number;
+    title: string;
+    subtitle: string;
+    chips: Array<{
+      label: string;
+      appearSec: number;
+      accent: AccentKey;
+    }>;
+  };
+  animatedFolders?: {
+    clickButtonSec: number;
+    heading: string;
+    folders: Array<{
+      icon: string;
+      name: string;
+      desc: string;
+      badge: string;
+      appearSec: number;
+      accent: AccentKey;
+    }>;
+    selectFolderIndex?: number;
+    selectSec?: number;
+    doneBanner?: string;
+  };
+}
+
 export type SceneType =
   | 'news-alert'
   | 'mapping-board'
@@ -126,7 +316,18 @@ export type SceneType =
   | 'demo-terminal'
   | 'patch-matrix'
   | 'checklist'
-  | 'outro';
+  | 'outro'
+  | 'micro-bumper'
+  | 'cover-billboard'
+  | 'channel-intro'
+  | 'channel-outro'
+  | 'tutorial-step'
+  | 'before-after'
+  | 'analogy-stage'
+  | 'phone-chat'
+  | 'impact-meter'
+  | 'myth-vs-fact'
+  | 'evidence-layer';
 
 export interface SceneConfig {
   id: string;
@@ -134,6 +335,8 @@ export interface SceneConfig {
   chapterId: string;
   durationSec: number;
   audioPath?: string | null;
+  sfxPath?: string | null;
+  hideChrome?: boolean;
   popStamp?: string;
   title: string;
   subtitle: string;
@@ -151,6 +354,7 @@ export interface EpisodeConfig {
   height: number;
   audioPath: string | null;
   bgmPath?: string | null;
+  transitionSfxPath?: string | null;
   captionsPath: string | null;
   chapters: ChapterDef[];
   scenes: SceneConfig[];

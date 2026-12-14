@@ -1,0 +1,482 @@
+[
+  {
+    "startSec": 7.14,
+    "endSec": 11.548,
+    "text": "美國**華頓商學院**追蹤近千名高中生，發現一件嚇人的事：",
+    "en": "A **Wharton** study tracked nearly 1,000 high schoolers and found something scary:"
+  },
+  {
+    "startSec": 11.648,
+    "endSec": 15.133,
+    "text": "直接叫 AI 幫忙寫作業，練習分數衝高 **48%**，",
+    "en": "Letting AI do the homework boosted practice scores by **48%**,"
+  },
+  {
+    "startSec": 15.233,
+    "endSec": 19.91,
+    "text": "但拿掉 AI 考真正的試，成績反而比完全沒用 AI 還差 **17%**！",
+    "en": "but without AI on the real test, scores dropped **17%** below kids who never used it!"
+  },
+  {
+    "startSec": 20.01,
+    "endSec": 25.379,
+    "text": "**MIT** 的腦波實驗也發現，直接叫 AI 代寫的人，大腦活躍度掉了 **55%**。",
+    "en": "**MIT** brain-scan research found AI-written essays cut brain activity by **55%**."
+  },
+  {
+    "startSec": 25.479,
+    "endSec": 31.083,
+    "text": "但同一份研究發現：引導式 AI 不直接給答案，練習反而進步 **127%**，",
+    "en": "But guided AI—no direct answers—boosted practice scores by **127%**,"
+  },
+  {
+    "startSec": 31.183,
+    "endSec": 33.308,
+    "text": "拔掉 AI 之後，實力完全沒有退步！",
+    "en": "and skills held strong even without AI!"
+  },
+  {
+    "startSec": 33.408,
+    "endSec": 38.903,
+    "text": "今天就用 3 招免費設定，把 Gemini、ChatGPT、NotebookLM 變 24 小時家教。",
+    "en": "Today: 3 free tricks to turn Gemini, ChatGPT, and NotebookLM into a 24/7 tutor."
+  },
+  {
+    "startSec": 39.36,
+    "endSec": 42.602,
+    "text": "為什麼同樣用 AI，結果差這麼多？一個比喻就懂了。",
+    "en": "Why does AI give such different results? One analogy makes it click."
+  },
+  {
+    "startSec": 42.702,
+    "endSec": 45.753,
+    "text": "直接問答案的 AI，像幫你舉啞鈴的「代寫拐杖」，",
+    "en": "AI that just gives answers is like a crutch lifting the dumbbell for you—"
+  },
+  {
+    "startSec": 45.853,
+    "endSec": 48.362,
+    "text": "看起來毫不費力，但肌肉根本沒練到。",
+    "en": "it looks effortless, but your muscles never actually work."
+  },
+  {
+    "startSec": 48.462,
+    "endSec": 51.729,
+    "text": "引導式的 AI，更像站在旁邊盯你姿勢的「健身教練」，",
+    "en": "Guided AI is more like a coach watching your form,"
+  },
+  {
+    "startSec": 51.829,
+    "endSec": 55.198,
+    "text": "會喊口令、會糾正，但啞鈴永遠是你自己在扛。",
+    "en": "correcting you—but you're still the one lifting the weight."
+  },
+  {
+    "startSec": 55.298,
+    "endSec": 58.494,
+    "text": "學習心理學把這種卡關的感覺叫做「良性困難」，",
+    "en": "Learning science calls that productive struggle 'desirable difficulty,'"
+  },
+  {
+    "startSec": 58.594,
+    "endSec": 61.43,
+    "text": "留一點困難，大腦才會真的長出思考肌肉。",
+    "en": "and keeping it is how the brain actually builds thinking muscle."
+  },
+  {
+    "startSec": 61.53,
+    "endSec": 66.785,
+    "text": "教練心法很簡單：AI 負責陪練跟糾正，真正出力的永遠是孩子自己！",
+    "en": "The coach's rule: AI assists and corrects—the kid always does the lifting!"
+  },
+  {
+    "startSec": 67.24,
+    "endSec": 70.737,
+    "text": "第 1 招，先用 **NotebookLM** 建一座「零瞎掰」專屬課本庫。",
+    "en": "Play #1: build a 'zero hallucination' textbook library with **NotebookLM**."
+  },
+  {
+    "startSec": 70.837,
+    "endSec": 75.248,
+    "text": "打開官方網站 **notebooklm.google.com**，這是它真實的畫面。",
+    "en": "Open the official **notebooklm.google.com**—this is the real interface."
+  },
+  {
+    "startSec": 75.348,
+    "endSec": 79.898,
+    "text": "把孩子的課本 **PDF**、上課錄影，甚至 **YouTube** 教學影片都丟進去，",
+    "en": "Drop in textbook **PDFs**, class recordings, even **YouTube** lessons,"
+  },
+  {
+    "startSec": 79.998,
+    "endSec": 83.576,
+    "text": "它只會根據這些真實來源回答，不會亂掰課外知識。",
+    "en": "and it answers only from those real sources—no made-up facts."
+  },
+  {
+    "startSec": 83.676,
+    "endSec": 86.006,
+    "text": "接著在「工作室」面板按一下**語音摘要**，",
+    "en": "Next, click **Audio Overview** in the Studio panel,"
+  },
+  {
+    "startSec": 86.106,
+    "endSec": 91.045,
+    "text": "幾分鐘就生成一集雙主持人 **Podcast**，通勤路上用聽的就能預習。",
+    "en": "and in minutes you get a two-host **podcast** your kid can preview on the commute."
+  },
+  {
+    "startSec": 91.145,
+    "endSec": 94.092,
+    "text": "最重要的是，每個回答都能點回原文出處頁碼，",
+    "en": "Best part: every answer links back to the exact page it came from,"
+  },
+  {
+    "startSec": 94.192,
+    "endSec": 97.811,
+    "text": "家長隨時能核對，確保 AI 沒有亂掰課本沒教的東西。",
+    "en": "so parents can always verify nothing was made up."
+  },
+  {
+    "startSec": 97.911,
+    "endSec": 100.805,
+    "text": "照打這句指令，AI 只會乖乖根據課本回答！",
+    "en": "Use this exact prompt and AI will stick strictly to the textbook!"
+  },
+  {
+    "startSec": 101.26,
+    "endSec": 103.969,
+    "text": "第 2 招，開啟官方內建的「**不給答案模式**」。",
+    "en": "Play #2: turn on the official built-in 'no answers, just hints' mode."
+  },
+  {
+    "startSec": 104.069,
+    "endSec": 107.948,
+    "text": "在 **Gemini** 點「新增檔案」旁的更多工具，選「**引導式學習**」。",
+    "en": "In **Gemini**, open 'more tools' and pick **Guided Learning**."
+  },
+  {
+    "startSec": 108.048,
+    "endSec": 109.996,
+    "text": "輸入題目後，它不會直接給答案，",
+    "en": "Type in the question, and it won't hand over the answer—"
+  },
+  {
+    "startSec": 110.096,
+    "endSec": 113.61,
+    "text": "而是先指出卡住的那一步，一次只問一個簡單問題。",
+    "en": "it points to the step you're stuck on and asks one simple question at a time."
+  },
+  {
+    "startSec": 113.71,
+    "endSec": 116.826,
+    "text": "**ChatGPT** 工具列裡也有同樣概念的「**學習模式**」，",
+    "en": "**ChatGPT** has the same idea in its **Study Mode**,"
+  },
+  {
+    "startSec": 116.926,
+    "endSec": 119.997,
+    "text": "一樣會先問孩子哪一步卡住，而不是直接解題。",
+    "en": "asking which step is confusing instead of just solving it."
+  },
+  {
+    "startSec": 120.097,
+    "endSec": 124.384,
+    "text": "兩套模式都一樣：一次只問一個提示問題，逼孩子自己想下一步。",
+    "en": "Both modes: one hint question at a time, so the kid thinks through the next step."
+  },
+  {
+    "startSec": 124.484,
+    "endSec": 127.888,
+    "text": "照打這句指令，兩個平台都能馬上切進引導模式！",
+    "en": "Use this prompt and either platform switches straight into guided mode!"
+  },
+  {
+    "startSec": 128.35,
+    "endSec": 132.159,
+    "text": "同一個場景，指令下錯跟下對，AI 的反應完全不一樣。",
+    "en": "Same scenario, but the wrong vs right prompt gets totally different AI replies."
+  },
+  {
+    "startSec": 132.259,
+    "endSec": 135.963,
+    "text": "如果直接說「幫我把答案寫出來」，引導模式會直接拒絕，",
+    "en": "Ask 'just give me the answer' and guided mode simply declines,"
+  },
+  {
+    "startSec": 136.063,
+    "endSec": 138.771,
+    "text": "改成反問孩子卡在「單位換算」的那一步。",
+    "en": "and instead asks about the 'unit conversion' step you're stuck on."
+  },
+  {
+    "startSec": 138.871,
+    "endSec": 142.094,
+    "text": "寫作文也一樣，先讓孩子自己寫完開頭 **50** 個字，",
+    "en": "Same with essays—let your kid write the first **50** words themselves,"
+  },
+  {
+    "startSec": 142.194,
+    "endSec": 145.724,
+    "text": "再請 AI 檢查邏輯順不順，而不是整篇幫忙寫。",
+    "en": "then ask AI to check the logic, not write the whole thing."
+  },
+  {
+    "startSec": 145.824,
+    "endSec": 150.132,
+    "text": "AI 會點出「因果關係跳太快」，但修辭怎麼補，還是孩子自己想。",
+    "en": "AI flags 'the logic jumps too fast,' but the kid fills the gap."
+  },
+  {
+    "startSec": 150.232,
+    "endSec": 154.674,
+    "text": "家長最後複查的重點，是邏輯通不通，而不是抓有沒有抄答案。",
+    "en": "Parents should check for logic, not hunt for copied answers."
+  },
+  {
+    "startSec": 155.14,
+    "endSec": 158.046,
+    "text": "第 3 招，是我最推薦的「**AI 費曼學習法**」。",
+    "en": "Play #3 is my favorite: the **AI Feynman method**."
+  },
+  {
+    "startSec": 158.146,
+    "endSec": 161.511,
+    "text": "開啟語音模式，不用打字，直接用講的最自然。",
+    "en": "Turn on voice mode—talking is more natural than typing."
+  },
+  {
+    "startSec": 161.611,
+    "endSec": 164.058,
+    "text": "先請 AI 扮演「完全聽不懂的小學生」，",
+    "en": "Ask AI to play a 'totally clueless little kid,'"
+  },
+  {
+    "startSec": 164.158,
+    "endSec": 167.678,
+    "text": "接著讓孩子把剛讀完的單元，用白話講給 AI 聽。",
+    "en": "then have your kid explain the unit they just studied, in their own words."
+  },
+  {
+    "startSec": 167.778,
+    "endSec": 170.623,
+    "text": "AI 會一直追問講不清楚、跳太快的地方，",
+    "en": "AI keeps asking about anything unclear or rushed,"
+  },
+  {
+    "startSec": 170.723,
+    "endSec": 174.269,
+    "text": "直到它完全聽懂為止，不會直接幫孩子補標準定義。",
+    "en": "until it truly understands—never handing over the textbook definition."
+  },
+  {
+    "startSec": 174.369,
+    "endSec": 176.896,
+    "text": "能讓 AI 聽懂，才證明孩子是真的學會了！",
+    "en": "If the AI gets it, that proves your kid actually learned it!"
+  },
+  {
+    "startSec": 177.36,
+    "endSec": 180.643,
+    "text": "第 3 招進階版，是我最在意的「**AI 智慧錯題本**」。",
+    "en": "The advanced play #3: my favorite—the **AI smart error log**."
+  },
+  {
+    "startSec": 180.743,
+    "endSec": 184.091,
+    "text": "考卷錯題先遮掉姓名再拍照，上傳給 AI。",
+    "en": "Cover the name on the exam, then photograph and upload the mistakes."
+  },
+  {
+    "startSec": 184.191,
+    "endSec": 188.499,
+    "text": "請它只抓「第一個卡住的步驟」，判斷是觀念、粗心還是陷阱題。",
+    "en": "Ask it to find just the 'first stuck step' and whether it's a concept, slip, or trap."
+  },
+  {
+    "startSec": 188.599,
+    "endSec": 192.605,
+    "text": "這裡有 2 條防流暢性錯覺的神規則，免寫程式就能用。",
+    "en": "Here are 2 anti-illusion rules—no coding needed."
+  },
+  {
+    "startSec": 192.705,
+    "endSec": 196.886,
+    "text": "第一條：弱項池硬上限最多留 **5** 個，舊的清掉才加新的，",
+    "en": "Rule 1: cap the weak-spot list at **5**—clear old ones before adding new,"
+  },
+  {
+    "startSec": 196.986,
+    "endSec": 200.028,
+    "text": "錯題本才不會越抄越厚，沒人想再翻開。",
+    "en": "so the log never grows too thick to review."
+  },
+  {
+    "startSec": 200.128,
+    "endSec": 202.89,
+    "text": "第二條：當天寫對最高只算 **2/5**，",
+    "en": "Rule 2: a correct answer today caps out at **2/5**,"
+  },
+  {
+    "startSec": 202.99,
+    "endSec": 207.51,
+    "text": "一定要隔天以上零提示獨立答對，才能升級到 **5/5** 真正過關！",
+    "en": "and only an unprompted correct answer the next day unlocks true **5/5** mastery!"
+  },
+  {
+    "startSec": 207.61,
+    "endSec": 211.327,
+    "text": "照打這句指令，AI 就會幫你建好整套弱項儀表板。",
+    "en": "Use this exact prompt and AI builds the whole weak-spot dashboard for you."
+  },
+  {
+    "startSec": 211.79,
+    "endSec": 214.768,
+    "text": "把前面 3 招串起來，其實每天只要 **15** 分鐘。",
+    "en": "Chain all 3 plays together, and it only takes **15** minutes a day."
+  },
+  {
+    "startSec": 214.868,
+    "endSec": 220.214,
+    "text": "第一個 **5** 分鐘：通勤路上聽 **NotebookLM** 的語音摘要跟心智圖，先建立印象。",
+    "en": "First **5** minutes: listen to **NotebookLM**'s audio overview and mind map on the commute."
+  },
+  {
+    "startSec": 220.314,
+    "endSec": 225.509,
+    "text": "第二個 **5** 分鐘：卡關時用 **Gemini** 或 **ChatGPT** 引導模式，一次只問一題。",
+    "en": "Second **5** minutes: hit a snag? Use **Gemini** or **ChatGPT** guided mode, one hint at a time."
+  },
+  {
+    "startSec": 225.609,
+    "endSec": 229.903,
+    "text": "第三個 **5** 分鐘：費曼口說給 AI 聽，再做幾題錯題變體題。",
+    "en": "Third **5** minutes: Feynman-explain it to AI, then try a few variant problems."
+  },
+  {
+    "startSec": 230.003,
+    "endSec": 234.824,
+    "text": "不用熬夜苦讀，睡前花 **15** 分鐘做完這套閉環，學習效率反而更高！",
+    "en": "No late-night cramming—just **15** minutes before bed, and it's more effective!"
+  },
+  {
+    "startSec": 235.28,
+    "endSec": 238.346,
+    "text": "工具教完了，一定要補上「**兒童隱私 3 條紅線**」。",
+    "en": "Tools covered—now the essential **3 child-privacy red lines**."
+  },
+  {
+    "startSec": 238.446,
+    "endSec": 241.464,
+    "text": "紅線一：家庭公約規定「先動筆、再開 AI」，",
+    "en": "Red line 1: a family rule—'write first, open AI second,'"
+  },
+  {
+    "startSec": 241.564,
+    "endSec": 244.792,
+    "text": "逼孩子先自己想過一輪，而不是一卡關就求助。",
+    "en": "so kids try on their own before asking for help."
+  },
+  {
+    "startSec": 244.892,
+    "endSec": 249.011,
+    "text": "紅線二：拍考卷前，先把姓名、班級、學校都遮起來。",
+    "en": "Red line 2: cover the name, class, and school before photographing exams."
+  },
+  {
+    "startSec": 249.111,
+    "endSec": 251.52,
+    "text": "紅線三：到設定裡找到「**Gemini 記錄**」，",
+    "en": "Red line 3: open **Gemini Apps Activity** in Settings,"
+  },
+  {
+    "startSec": 251.62,
+    "endSec": 255.459,
+    "text": "取消勾選「用於改善 AI 模型」，把訓練授權關掉。",
+    "en": "and uncheck 'used to improve AI models' to revoke training access."
+  },
+  {
+    "startSec": 255.559,
+    "endSec": 259.113,
+    "text": "**ChatGPT** 的「資料控制」設定裡，也有一模一樣的開關，",
+    "en": "**ChatGPT**'s 'Data Controls' has the exact same switch—"
+  },
+  {
+    "startSec": 259.213,
+    "endSec": 263.244,
+    "text": "兩個平台都記得關掉，再加上強制回核課本防止 AI 幻覺！",
+    "en": "turn it off on both, and always double-check answers against the textbook!"
+  },
+  {
+    "startSec": 263.7,
+    "endSec": 267.24,
+    "text": "照 **AI 條條通** 慣例，老實告訴你 **3 個現實限制**！",
+    "en": "As always on **AI 條條通**, here are **3 honest limits** to know!"
+  },
+  {
+    "startSec": 267.34,
+    "endSec": 270.539,
+    "text": "第一：用引導式 AI，**不等於**孩子可以不用動筆。",
+    "en": "First: guided AI does **not** mean your kid skips writing it out."
+  },
+  {
+    "startSec": 270.639,
+    "endSec": 273.762,
+    "text": "每一步還是要自己寫，AI 只在卡關時搭一把手。",
+    "en": "Every step is still theirs—AI only steps in when they're stuck."
+  },
+  {
+    "startSec": 273.862,
+    "endSec": 279.389,
+    "text": "第二：手寫考卷拍照辨識，幾何圖形或潦草字跡偶爾會看錯，",
+    "en": "Second: handwriting recognition can misread geometry or messy writing—"
+  },
+  {
+    "startSec": 279.489,
+    "endSec": 281.354,
+    "text": "務必人眼核對題目跟數字。",
+    "en": "always double-check the question and numbers yourself."
+  },
+  {
+    "startSec": 281.454,
+    "endSec": 285.046,
+    "text": "第三：設定好 AI 家教，**不代表**家長能完全放手，",
+    "en": "Third: setting up an AI tutor does **not** mean parents can step back entirely—"
+  },
+  {
+    "startSec": 285.146,
+    "endSec": 288.858,
+    "text": "情緒鼓勵跟讀書習慣的養成，還是需要家長親自參與！",
+    "en": "emotional support and study habits still need you in the room!"
+  },
+  {
+    "startSec": 289.32,
+    "endSec": 291.883,
+    "text": "如果這支**AI 家教設定攻略**對你有幫助，",
+    "en": "If this **AI tutor setup guide** helped you,"
+  },
+  {
+    "startSec": 291.983,
+    "endSec": 294.361,
+    "text": "別忘了**按讚、訂閱、分享並開啟小鈴鐺**！",
+    "en": "**Like, Subscribe, Share, and hit the Bell**!"
+  },
+  {
+    "startSec": 294.461,
+    "endSec": 298.627,
+    "text": "如果想看 14 歲中學生把這套規則寫成開源學習系統的實測，",
+    "en": "If you want to see a 14-year-old's open-source version of this system,"
+  },
+  {
+    "startSec": 298.727,
+    "endSec": 301.291,
+    "text": "在底下留言告訴我，下一集開箱給大家看！",
+    "en": "comment below and I'll unbox it in the next episode!"
+  },
+  {
+    "startSec": 301.391,
+    "endSec": 303.619,
+    "text": "這裡是 **AI 條條通**，我們下支影片見！",
+    "en": "This is **AI 條條通**—see you in the next one!"
+  }
+]

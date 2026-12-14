@@ -1,0 +1,572 @@
+[
+  {
+    "startSec": 7.14,
+    "endSec": 10.681,
+    "text": "Google 在 2026 年底正式向全球全面開放 **Gemini 代理**，",
+    "en": "Google just rolled out **Gemini Agent** worldwide—"
+  },
+  {
+    "startSec": 10.781,
+    "endSec": 12.633,
+    "text": "這次真的不只是聊天機器人了！",
+    "en": "and it's way more than a basic chatbot!"
+  },
+  {
+    "startSec": 12.733,
+    "endSec": 17.838,
+    "text": "以前用 AI，我們要在 **Gmail、雲端硬碟跟行事曆**之間一直複製貼上，",
+    "en": "Before, we copied and pasted endlessly across **Gmail, Drive, and Calendar**,"
+  },
+  {
+    "startSec": 17.938,
+    "endSec": 19.385,
+    "text": "網頁一關掉它就停工。",
+    "en": "and the moment you closed the tab, work stopped."
+  },
+  {
+    "startSec": 19.485,
+    "endSec": 24.588,
+    "text": "現在 Gemini 代理直接住進 Google 工具裡，關掉電腦照樣在雲端跑排程。",
+    "en": "Now Gemini Agent lives inside Google tools, running cloud schedules even offline."
+  },
+  {
+    "startSec": 24.688,
+    "endSec": 28.407,
+    "text": "但在開心開通之前，免費個人帳號預設有幾個**隱私地雷**！",
+    "en": "Before you jump in, free personal accounts have default **privacy traps**!"
+  },
+  {
+    "startSec": 28.507,
+    "endSec": 32.14,
+    "text": "今天直接對比三大 AI，並一步一步帶你鎖好安全開關。",
+    "en": "Today we compare the top 3 AIs and lock your safety settings step by step."
+  },
+  {
+    "startSec": 32.6,
+    "endSec": 35.531,
+    "text": "很多人一定會問：我已經有 **ChatGPT** 跟 **Meta Muse** 了，",
+    "en": "You might ask: I already have **ChatGPT** and **Meta Muse**—"
+  },
+  {
+    "startSec": 35.631,
+    "endSec": 37.495,
+    "text": "Google 的 **Gemini 代理** 到底差在哪？",
+    "en": "how is Google's **Gemini Agent** different?"
+  },
+  {
+    "startSec": 37.595,
+    "endSec": 41.981,
+    "text": "用三種幫手來比喻最清楚！左邊的 **ChatGPT** 像**圖書館顧問**，",
+    "en": "Think of 3 helpers! Left: **ChatGPT** is a brilliant **library consultant**—"
+  },
+  {
+    "startSec": 42.081,
+    "endSec": 45.953,
+    "text": "寫企劃跟腦力激盪超強，但平常要你把資料搬進去問它。",
+    "en": "amazing at writing, though you bring your files into its window."
+  },
+  {
+    "startSec": 46.053,
+    "endSec": 48.298,
+    "text": "中間的 **Meta Muse** 像**生活跑腿管家**，",
+    "en": "Middle: **Meta Muse** is your **everyday errands runner**—"
+  },
+  {
+    "startSec": 48.398,
+    "endSec": 52.172,
+    "text": "串接 IG、Messenger 排週末行程或盯降價超順手。",
+    "en": "super handy with IG, Messenger, weekend plans, and price alerts."
+  },
+  {
+    "startSec": 52.272,
+    "endSec": 56.091,
+    "text": "右邊的 **Google Gemini 代理**，則是直接坐進辦公室的**超級特助**，",
+    "en": "Right: **Google Gemini Agent** is a **chief of staff inside your office**,"
+  },
+  {
+    "startSec": 56.191,
+    "endSec": 59.45,
+    "text": "原生打通 **Gmail、雲端硬碟、Docs 跟行事曆**！",
+    "en": "natively wired into **Gmail, Drive, Docs, and Calendar**!"
+  },
+  {
+    "startSec": 59.55,
+    "endSec": 63.621,
+    "text": "最誇張的是，Google 這次採開放路線，除了自家 **Gemini 4 Neon**，",
+    "en": "Even wilder: beyond its own **Gemini 4 Neon** model,"
+  },
+  {
+    "startSec": 63.721,
+    "endSec": 67.078,
+    "text": "企業甚至能在同平台混搭 **Claude** 跟 **OpenAI** 模型！",
+    "en": "teams can mix in **Claude** and **OpenAI** on the exact same platform!"
+  },
+  {
+    "startSec": 67.54,
+    "endSec": 70.919,
+    "text": "這次 Google 全面開放的 **Gemini 代理**，有三個超有感亮點。",
+    "en": "Google's new **Gemini Agent** brings three upgrades you'll feel right away."
+  },
+  {
+    "startSec": 71.019,
+    "endSec": 76.624,
+    "text": "第一是**雲端背景持續跑**。設好週期排程，關掉電腦也能用手機追進度。",
+    "en": "First: **24/7 cloud execution**—close your laptop and track tasks on your phone."
+  },
+  {
+    "startSec": 76.724,
+    "endSec": 79.11,
+    "text": "第二是全新推出的 **minis 協作分身**！",
+    "en": "Second: brand-new **minis** helper agents!"
+  },
+  {
+    "startSec": 79.21,
+    "endSec": 81.495,
+    "text": "個人 mini 幫你管日常報帳跟信件；",
+    "en": "Personal minis handle your daily expenses and inbox sorting;"
+  },
+  {
+    "startSec": 81.595,
+    "endSec": 86.037,
+    "text": "團隊 mini 甚至有公司信箱，在 **Google Chat** 標註它就能直接接任務！",
+    "en": "Team minis even get their own email and take @mentions in **Google Chat**!"
+  },
+  {
+    "startSec": 86.137,
+    "endSec": 89.29,
+    "text": "第三是**不綁死單一模型**，除了 **Gemini 4 Neon**，",
+    "en": "Third: **multi-model freedom**—alongside **Gemini 4 Neon**,"
+  },
+  {
+    "startSec": 89.39,
+    "endSec": 93.071,
+    "text": "還能搭 **Claude** 跟 **OpenAI**，連跨系統資料都不用搬家。",
+    "en": "you can pair **Claude** or **OpenAI** without moving your cloud data."
+  },
+  {
+    "startSec": 93.53,
+    "endSec": 96.933,
+    "text": "好，我們直接看 **Google Gemini** 的官方繁體中文實機畫面。",
+    "en": "Let's walk through the real **Google Gemini** interface."
+  },
+  {
+    "startSec": 97.033,
+    "endSec": 101.555,
+    "text": "首先網址只認明 **gemini.google.com**，千萬別點到廣告山寨站。",
+    "en": "First, verify **gemini.google.com**—never click lookalike ad clones."
+  },
+  {
+    "startSec": 101.655,
+    "endSec": 105.143,
+    "text": "看中央輸入框，寫著**輸入 @ 即可連結應用程式**，",
+    "en": "In the center box: **type @ to connect apps**—"
+  },
+  {
+    "startSec": 105.243,
+    "endSec": 108.544,
+    "text": "這就是等一下呼叫 Gmail、雲端硬碟跟日曆的開關。",
+    "en": "that's your trigger for Gmail, Drive, and Calendar."
+  },
+  {
+    "startSec": 108.644,
+    "endSec": 111.077,
+    "text": "輸入框下方有**對話**跟**任務**兩個分頁：",
+    "en": "Below it are **Chat** and **Tasks**:"
+  },
+  {
+    "startSec": 111.177,
+    "endSec": 115.075,
+    "text": "問問題用對話，要代理多步驟跑流程就切到任務。",
+    "en": "use Chat for Q&A, and switch to Tasks for multi-step agent runs."
+  },
+  {
+    "startSec": 115.175,
+    "endSec": 118.367,
+    "text": "右上角是 **Business 企業版**，資料預設不訓練 AI；",
+    "en": "Top-right is **Business**, which doesn't train on your data by default;"
+  },
+  {
+    "startSec": 118.467,
+    "endSec": 121.848,
+    "text": "免費個人帳號則一定要先點左下角**設定**鎖隱私！",
+    "en": "free personal accounts MUST click bottom-left **Settings** first!"
+  },
+  {
+    "startSec": 122.31,
+    "endSec": 125.45,
+    "text": "第一道最關鍵的安全防線，就是關掉 **AI 模型訓練**！",
+    "en": "Safety shield #1: turn off **AI model training**!"
+  },
+  {
+    "startSec": 125.55,
+    "endSec": 128.99,
+    "text": "看官方說明頁，點左下角設定再進 **Gemini 記錄**。",
+    "en": "From Settings, open **Gemini Apps Activity**."
+  },
+  {
+    "startSec": 129.09,
+    "endSec": 132.396,
+    "text": "也能直接進 **myactivity.google.com/product/gemini**。",
+    "en": "Or go straight to **myactivity.google.com/product/gemini**."
+  },
+  {
+    "startSec": 132.496,
+    "endSec": 136.526,
+    "text": "2026 新版很貼心，已經把**保留紀錄**跟**拿去訓練 AI** 拆開了！",
+    "en": "Google now separates **keeping history** from **AI model training**!"
+  },
+  {
+    "startSec": 136.626,
+    "endSec": 140.317,
+    "text": "把「對話文字與上傳檔案用於改善服務」通通**取消勾選**，",
+    "en": "Uncheck 'text & uploads used to improve services',"
+  },
+  {
+    "startSec": 140.417,
+    "endSec": 144.093,
+    "text": "也記得關掉語音與螢幕分享授權，或開啟自動刪除。",
+    "en": "plus audio & screen-share sharing—or turn on auto-delete."
+  },
+  {
+    "startSec": 144.193,
+    "endSec": 148.253,
+    "text": "但老實告訴你一個細節：免費個人版預設會抽檢給**人工審查**，",
+    "en": "One honest catch: free personal accounts default to **human review**,"
+  },
+  {
+    "startSec": 148.353,
+    "endSec": 152.309,
+    "text": "一旦被抽中，事後刪紀錄仍可能去識別化留存最長 **3 年**！",
+    "en": "and sampled chats can be kept up to **3 years** even after deletion!"
+  },
+  {
+    "startSec": 152.409,
+    "endSec": 156.626,
+    "text": "所以只有付費 **Workspace 企業版**預設不訓練、不人工審查，",
+    "en": "Only paid **Google Workspace** guarantees zero training and zero human review—"
+  },
+  {
+    "startSec": 156.726,
+    "endSec": 159.733,
+    "text": "免費個人帳號絕對不要貼公司合約或個人機密。",
+    "en": "never paste company contracts or secrets into free Gmail!"
+  },
+  {
+    "startSec": 160.19,
+    "endSec": 162.491,
+    "text": "第二道防線是控管**連結的應用程式**。",
+    "en": "Safety shield #2: control your **Connected Apps**."
+  },
+  {
+    "startSec": 162.591,
+    "endSec": 167.182,
+    "text": "先放心，Google 說明白：Gemini 預設**不會**偷掃整座雲端硬碟。",
+    "en": "Good news: Gemini does NOT scan your entire Drive by default."
+  },
+  {
+    "startSec": 167.282,
+    "endSec": 171.228,
+    "text": "只有你手動開啟 **Workspace**，並打 **@Gmail** 或 **@雲端硬碟** 點名時，",
+    "en": "It only looks after you enable **Workspace** and type **@Gmail** or **@Drive**,"
+  },
+  {
+    "startSec": 171.328,
+    "endSec": 172.642,
+    "text": "它才會讀取對應資料。",
+    "en": "fetching just the items you request."
+  },
+  {
+    "startSec": 172.742,
+    "endSec": 177.558,
+    "text": "像代打電話、傳訊息或控制智慧家電，沒用到就**一律先關掉**。",
+    "en": "If you don't need calls, messaging, or smart-home controls, toggle them **OFF**."
+  },
+  {
+    "startSec": 177.658,
+    "endSec": 181.06,
+    "text": "接著強烈建議在雲端硬碟先建這**三個資料夾**：",
+    "en": "Next, create these **3 Drive folders** right away:"
+  },
+  {
+    "startSec": 181.16,
+    "endSec": 186.328,
+    "text": "**01-AI整理工作區**放公開筆記、**02-AI草稿待審區**放待確認文件，",
+    "en": "**01-AI Workspace** for safe notes, **02-Drafts Review** for approval,"
+  },
+  {
+    "startSec": 186.428,
+    "endSec": 190.014,
+    "text": "**03-個人機密禁區**放證件合約，永遠不點名也不上傳！",
+    "en": "and **03-Private Vault** for IDs and contracts—strictly off-limits!"
+  },
+  {
+    "startSec": 190.47,
+    "endSec": 194.765,
+    "text": "第三道防線超實際：怎麼防止 AI 代理**寄錯信**或**誤刷信用卡**？",
+    "en": "Safety shield #3: stop agents from **sending wrong emails** or **surprise charges**!"
+  },
+  {
+    "startSec": 194.865,
+    "endSec": 198.03,
+    "text": "第一條紅線：要 Gemini 寫回信，尾巴永遠加一句",
+    "en": "Rule 1: whenever Gemini drafts emails, always add"
+  },
+  {
+    "startSec": 198.13,
+    "endSec": 202.171,
+    "text": "**「只產生草稿就好，不要直接寄出」**，把最後發球權留給自己。",
+    "en": "**'save as a draft only—do NOT send'** so you stay in control."
+  },
+  {
+    "startSec": 202.271,
+    "endSec": 206.77,
+    "text": "第二條紅線：**信用卡號、安全碼、網銀密碼跟簡訊驗證碼**，",
+    "en": "Rule 2: never enter **card numbers, CVVs, passwords, or OTP codes**"
+  },
+  {
+    "startSec": 206.87,
+    "endSec": 210.825,
+    "text": "絕對不要丟進對話框或 mini 記憶，結帳一律自己按最安心。",
+    "en": "into chats or minis—always check out yourself."
+  },
+  {
+    "startSec": 210.925,
+    "endSec": 215.88,
+    "text": "第三條紅線：護照證件、稅單與公司保密合約，全擋在紅開關外面。",
+    "en": "Rule 3: keep passports, tax forms, and NDAs behind the red switch."
+  },
+  {
+    "startSec": 215.98,
+    "endSec": 219.458,
+    "text": "第四條紅線：試用 **Google Cloud** 或 **Workspace 進階版**，",
+    "en": "Rule 4: when trying **Google Cloud** or **Workspace**,"
+  },
+  {
+    "startSec": 219.558,
+    "endSec": 223.638,
+    "text": "必設**預算上限警示**並開啟購買驗證，徹底杜絕意外扣款！",
+    "en": "set **budget alerts** and require purchase verification to block surprise bills!"
+  },
+  {
+    "startSec": 224.1,
+    "endSec": 228.574,
+    "text": "安全開關鎖好後，馬上來看 **3 招今天就能省半小時的實戰玩法**！",
+    "en": "With safety locked in, here are **3 workflows** that save 30 minutes today!"
+  },
+  {
+    "startSec": 228.674,
+    "endSec": 231.404,
+    "text": "第一招是上班族最有感的 **30 秒早安晨報**。",
+    "en": "Play #1: the **30-second Morning Brief**."
+  },
+  {
+    "startSec": 231.504,
+    "endSec": 235.948,
+    "text": "打開 Gemini 或點 Gmail 右側星星圖示，直接照抄下面這句指令。",
+    "en": "Open Gemini or click the star in Gmail and paste the prompt below."
+  },
+  {
+    "startSec": 236.048,
+    "endSec": 240.204,
+    "text": "請 **@Gmail** 跟 **@Google 日曆** 挑出過去 24 小時最急的三封信、",
+    "en": "Ask **@Gmail** and **@Calendar** for your 3 most urgent emails,"
+  },
+  {
+    "startSec": 240.304,
+    "endSec": 245.3,
+    "text": "列出今天會議時間，並順手寫好禮貌回覆草稿，記得不要直接寄出。",
+    "en": "today's meetings, and polite draft replies—without auto-sending."
+  },
+  {
+    "startSec": 245.4,
+    "endSec": 250.384,
+    "text": "原本要花二十分鐘翻信箱，現在喝口咖啡就整理完，漏信直接歸零！",
+    "en": "20 minutes of inbox digging now finishes over coffee—with zero missed emails!"
+  },
+  {
+    "startSec": 250.84,
+    "endSec": 254.63,
+    "text": "第二招是 Google 這次最吸睛的新功能：**minis 專屬分身**！",
+    "en": "Play #2: Google's standout new feature—**minis**!"
+  },
+  {
+    "startSec": 254.73,
+    "endSec": 258.16,
+    "text": "每週都要報帳或寫週報的人，可以設一個**個人 mini**，",
+    "en": "Handle weekly expenses or reports? Set up a **Personal mini**,"
+  },
+  {
+    "startSec": 258.26,
+    "endSec": 262.466,
+    "text": "叫它整理工作區發票，關掉電腦它照樣在雲端幫你跑完。",
+    "en": "assign your Workspace folder, and it finishes in the cloud even offline."
+  },
+  {
+    "startSec": 262.566,
+    "endSec": 265.559,
+    "text": "團隊合作還能派**團隊 mini** 進 **Google Chat** 或 **Docs**，",
+    "en": "For teams, add a **Team mini** to **Google Chat** or **Docs**—"
+  },
+  {
+    "startSec": 265.659,
+    "endSec": 269.928,
+    "text": "同事只要 **@標註它**，就能即時查進度或在文件留言給改稿建議。",
+    "en": "teammates simply **@mention it** for status updates or doc suggestions."
+  },
+  {
+    "startSec": 270.028,
+    "endSec": 274.303,
+    "text": "但一樣守住黃金原則：讓 mini **分類、統整、產草稿**，",
+    "en": "Keep the golden rule: let minis **sort, summarize, and draft**,"
+  },
+  {
+    "startSec": 274.403,
+    "endSec": 278.335,
+    "text": "最後送出報帳或對外回信，一律真人看過金額再按確定！",
+    "en": "while a real human always checks the numbers before hitting submit!"
+  },
+  {
+    "startSec": 278.79,
+    "endSec": 283.244,
+    "text": "第三招超適合常看 PDF 跟表格的人：**跨雲端硬碟自動比對**！",
+    "en": "Play #3 is gold for PDF and spreadsheet lovers: **cross-Drive comparison**!"
+  },
+  {
+    "startSec": 283.344,
+    "endSec": 287.047,
+    "text": "打 **@Google 雲端硬碟**，指定剛剛建好的「01-AI整理工作區」，",
+    "en": "Type **@Google Drive**, point to '01-AI Workspace',"
+  },
+  {
+    "startSec": 287.147,
+    "endSec": 289.343,
+    "text": "請它找出三份報價單做成比較表。",
+    "en": "and ask it to compare three vendor quotes side by side."
+  },
+  {
+    "startSec": 289.443,
+    "endSec": 293.145,
+    "text": "多步驟整理時切到**任務**模式、右邊保持**自動**模型，",
+    "en": "Switch to **Tasks** mode with model on **Auto**—"
+  },
+  {
+    "startSec": 293.245,
+    "endSec": 297.479,
+    "text": "價格、交期跟隱藏加價條款瞬間拉成一張清楚表格！",
+    "en": "prices, timelines, and hidden fees snap into one crystal-clear table!"
+  },
+  {
+    "startSec": 297.579,
+    "endSec": 302.051,
+    "text": "比完記得點開原檔核對關鍵數字，省下八成時間又零出錯。",
+    "en": "Double-check final numbers against the PDF—80% time saved, zero errors."
+  },
+  {
+    "startSec": 302.51,
+    "endSec": 306.036,
+    "text": "照 **AI 條條通** 慣例，老實告訴你目前 **3 個現實限制**！",
+    "en": "As always on **AI 條條通**, here are **3 honest limits** to know!"
+  },
+  {
+    "startSec": 306.136,
+    "endSec": 309.031,
+    "text": "第一：關掉活動記錄**不等於**資料零秒蒸發！",
+    "en": "First: turning off History does **not** mean instant erasure!"
+  },
+  {
+    "startSec": 309.131,
+    "endSec": 313.545,
+    "text": "Google 仍會安全暫存約兩個月防濫用，高危機密本來就別上傳。",
+    "en": "Google keeps safety copies for ~2 months, so keep true secrets offline."
+  },
+  {
+    "startSec": 313.645,
+    "endSec": 318.363,
+    "text": "第二：就算用 **Gemini 4 Neon** 或搭 Claude，AI 還是可能看錯數字，",
+    "en": "Second: even **Gemini 4 Neon** or Claude can misread a figure—"
+  },
+  {
+    "startSec": 318.463,
+    "endSec": 322.809,
+    "text": "凡是跟**錢、合約、對外承諾**有關的，真人一定要覆核。",
+    "en": "always human-check anything involving **money or contracts**."
+  },
+  {
+    "startSec": 322.909,
+    "endSec": 327.371,
+    "text": "第三：酷炫的**團隊 mini** 與零訓練治理主要屬於 **Workspace 企業版**，",
+    "en": "Third: full **Team minis** and zero-training controls live in paid **Workspace**—"
+  },
+  {
+    "startSec": 327.471,
+    "endSec": 331.697,
+    "text": "個人免費版先把 @ 串接跟隱私開關鎖好用順，就已經超值了！",
+    "en": "free users get huge value mastering @ apps and privacy locks first!"
+  },
+  {
+    "startSec": 332.16,
+    "endSec": 336.043,
+    "text": "最後幫大家對號入座，不用三個 AI 一次全裝搞到頭昏！",
+    "en": "Let's wrap up with a quick match—no need to juggle all three at once!"
+  },
+  {
+    "startSec": 336.143,
+    "endSec": 339.205,
+    "text": "每天泡在 **Gmail、雲端硬碟跟行事曆**的上班族，",
+    "en": "Live in **Gmail, Drive, and Calendar** every day?"
+  },
+  {
+    "startSec": 339.305,
+    "endSec": 343.906,
+    "text": "直接從 **Google Gemini** 開始最有感，鎖好三道防線就能安心上工。",
+    "en": "Start with **Google Gemini**—lock today's 3 shields and roll."
+  },
+  {
+    "startSec": 344.006,
+    "endSec": 347.398,
+    "text": "比較常滑 **IG** 找美食、盯電商降價的小資族，",
+    "en": "Love **IG** food spots and shopping price alerts?"
+  },
+  {
+    "startSec": 347.498,
+    "endSec": 351.372,
+    "text": "**Meta Muse** 更合你胃口，記得看上一集把防盜刷開關鎖好。",
+    "en": "**Meta Muse** fits best—watch our EP02 privacy guide too."
+  },
+  {
+    "startSec": 351.472,
+    "endSec": 354.867,
+    "text": "常寫長文企劃的人則繼續搭 **ChatGPT** 或 **Claude**。",
+    "en": "Heavy writers can keep **ChatGPT** or **Claude** alongside it."
+  },
+  {
+    "startSec": 354.967,
+    "endSec": 359.497,
+    "text": "今天就花 30 秒先把 **AI 訓練關掉**、試打第一句 **@Gmail 晨報**吧！",
+    "en": "Take 30 seconds today to **turn off AI training** and try your first **@Gmail brief**!"
+  },
+  {
+    "startSec": 359.96,
+    "endSec": 362.85,
+    "text": "如果這支 **Google Gemini 代理** 教學對你有幫助，",
+    "en": "If this **Google Gemini Agent** guide helped you,"
+  },
+  {
+    "startSec": 362.95,
+    "endSec": 365.328,
+    "text": "別忘了**按讚、訂閱、分享並開啟小鈴鐺**！",
+    "en": "**Like, Subscribe, Share, and hit the Bell**!"
+  },
+  {
+    "startSec": 365.428,
+    "endSec": 368.509,
+    "text": "這裡是 **AI 條條通**，十分鐘讓你了解最新的 AI，",
+    "en": "This is **AI 條條通**—10 minutes to master the latest AI."
+  },
+  {
+    "startSec": 368.609,
+    "endSec": 371.661,
+    "text": "點旁邊這兩支影片繼續看，我們下支影片見！",
+    "en": "Watch these two videos next, and see you in the next one!"
+  }
+]

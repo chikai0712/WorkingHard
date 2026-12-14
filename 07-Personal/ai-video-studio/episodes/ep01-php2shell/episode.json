@@ -1,8 +1,8 @@
 {
   "id": "ep01-php2shell",
-  "channelName": "資安白話筆記",
-  "episodeTag": "EP01 · PHP2Shell 解析",
-  "title": "用開餐廳看懂 PHP2Shell 核心大漏洞",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP01 · PHP2Shell 核心漏洞白話解析與修補",
+  "title": "PHP2Shell 核心大漏洞！全球 70% 網站恐免登入被接管｜開餐廳秒懂原理＋3 行指令自檢修補（AI 條條通）",
   "fps": 30,
   "width": 1920,
   "height": 1080,
@@ -13,28 +13,71 @@
       "id": "news",
       "label": "01 先看技術原版",
       "startSec": 0.0,
-      "endSec": 46.68
+      "endSec": 53.68
     },
     {
       "id": "anatomy",
       "label": "02 換成餐廳對照",
-      "startSec": 46.68,
-      "endSec": 100.25
+      "startSec": 53.68,
+      "endSec": 107.25
     },
     {
       "id": "handson",
       "label": "03 實作檢查修補",
-      "startSec": 100.25,
-      "endSec": 148.56
+      "startSec": 107.25,
+      "endSec": 155.56
     },
     {
       "id": "ops",
       "label": "04 重點整理",
-      "startSec": 148.56,
-      "endSec": 162.31
+      "startSec": 155.56,
+      "endSec": 181.57
     }
   ],
   "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "news",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep01-php2shell/clips/clip-01-kitchen-panic.png",
+        "bgObjectPosition": "74% 44%",
+        "channelTag": "⚡ AI 條條通",
+        "subtitleTopic": "資安白話實戰 · EP01",
+        "topBadge": "資安白話實戰 · EP01",
+        "promoStamp": "CVSS 9.2 急!",
+        "line1": "70%網站危!",
+        "line2": "3招秒補大洞!",
+        "highlightRibbon": "🔥 開餐廳秒懂 PHP2Shell｜3 行指令自檢＋重啟",
+        "bottomPill": "🔥 開餐廳秒懂 PHP2Shell｜3 行指令自檢＋重啟"
+      },
+      "captions": []
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "news",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "AI × 資安白話實戰 · 幫你聽懂重大技術事件與必做防禦",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "AI 與資安實戰",
+          "白話圖解秒懂",
+          "防個資外洩避坑"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
     {
       "id": "S01",
       "type": "news-alert",
@@ -66,17 +109,20 @@
         {
           "startSec": 0.14,
           "endSec": 10.294,
-          "text": "2026 年 10 月，PHP 爆出 **PHP2Shell**，CVE-2026-109618 跟 109619，**CVSS 9.2 分**，影響全球近七成網站。"
+          "text": "2026 年 10 月，PHP 爆出 **PHP2Shell**，CVE-2026-109618 跟 109619，**CVSS 9.2 分**，影響全球近七成網站。",
+          "en": "In Oct 2026, **PHP2Shell** hit (CVE-2026-109618/109619, **CVSS 9.2**), impacting ~70% of websites worldwide."
         },
         {
           "startSec": 10.394,
           "endSec": 16.936,
-          "text": "攻擊者送特製 multipart 上傳，撞破 memory_limit 觸發 **OOM 跟 longjmp** 搞壞記憶體，"
+          "text": "攻擊者送特製 multipart 上傳，撞破 memory_limit 觸發 **OOM 跟 longjmp** 搞壞記憶體，",
+          "en": "Attackers send crafted multipart uploads that blow past memory_limit, triggering **OOM + longjmp** corruption."
         },
         {
           "startSec": 17.036,
           "endSec": 26.243,
-          "text": "再靠 PHP-FPM Worker 殘留的 **UAF 指標**，洩漏 libphp.so 繞過 ASLR，偽造 zval 直接免登入 RCE。"
+          "text": "再靠 PHP-FPM Worker 殘留的 **UAF 指標**，洩漏 libphp.so 繞過 ASLR，偽造 zval 直接免登入 RCE。",
+          "en": "Then a stale PHP-FPM Worker **UAF pointer** leaks libphp.so, bypasses ASLR, and forges zval for unauth RCE."
         }
       ]
     },
@@ -137,17 +183,20 @@
         {
           "startSec": 0.14,
           "endSec": 7.213,
-          "text": "上面這段，**是不是完全聽不懂**？正常。換成開餐廳，一分鐘你就懂。"
+          "text": "上面這段，**是不是完全聽不懂**？正常。換成開餐廳，一分鐘你就懂。",
+          "en": "Did that **sound like complete gibberish**? Totally normal! Let's translate it into running a restaurant."
         },
         {
           "startSec": 7.313,
           "endSec": 16.105,
-          "text": "**攻擊者**是奧客，WordPress 只是菜單，真正出包的是 **PHP 廚房**。記憶體上限是**流理台**，Worker 是重複翻桌的**服務生**。"
+          "text": "**攻擊者**是奧客，WordPress 只是菜單，真正出包的是 **PHP 廚房**。記憶體上限是**流理台**，Worker 是重複翻桌的**服務生**。",
+          "en": "The **attacker** is a nightmare customer, WordPress is the menu, **PHP** is the kitchen, memory_limit is the **counter**, and Worker is a **reused waiter**."
         },
         {
           "startSec": 16.205,
           "endSec": 19.797,
-          "text": "而且這個藏(ㄘㄤˊ)了十幾年的老洞，這次是靠 **AI** 分析挖出來的。"
+          "text": "而且這個藏(ㄘㄤˊ)了十幾年的老洞，這次是靠 **AI** 分析挖出來的。",
+          "en": "Even wilder: this decade-old hidden bug was actually uncovered using **AI** analysis!"
         }
       ]
     },
@@ -194,17 +243,20 @@
         {
           "startSec": 0.14,
           "endSec": 4.427,
-          "text": "先看第一個洞。**奧客**進門就喊：十萬份炒飯，現在就要！"
+          "text": "先看第一個洞。**奧客**進門就喊：十萬份炒飯，現在就要！",
+          "en": "Bug #1: a **nightmare customer** walks in yelling, '100,000 plates of fried rice, right now!'"
         },
         {
           "startSec": 4.527,
           "endSec": 9.494,
-          "text": "流理台當場爆掉、警報大響，廚師鍋鏟一丟**直接逃跑**，這就是 **longjmp**。"
+          "text": "流理台當場爆掉、警報大響，廚師鍋鏟一丟**直接逃跑**，這就是 **longjmp**。",
+          "en": "The counter overflows, alarms blare, and the chef **runs away mid-cook**—that's **longjmp**."
         },
         {
           "startSec": 9.594,
           "endSec": 13.477,
-          "text": "清潔阿姨不知情進來亂掃半成品，廚房直接當機。"
+          "text": "清潔阿姨不知情進來亂掃半成品，廚房直接當機。",
+          "en": "The cleanup crew rushes in blindly sweeping half-cooked dishes, crashing the entire kitchen."
         }
       ]
     },
@@ -225,7 +277,8 @@
         {
           "startSec": 0.14,
           "endSec": 8.92,
-          "text": "回頭看圖就清楚了。超大上傳塞(ㄙㄞ)爆流理台，逼廚師逃跑，善後程序亂清半成品，**記憶體**直接炸掉。"
+          "text": "回頭看圖就清楚了。超大上傳塞(ㄙㄞ)爆流理台，逼廚師逃跑，善後程序亂清半成品，**記憶體**直接炸掉。",
+          "en": "Now the diagram makes sense: giant uploads jam the counter, the chef flees, and bad cleanup corrupts **memory**."
         }
       ]
     },
@@ -272,17 +325,20 @@
         {
           "startSec": 0.14,
           "endSec": 4.071,
-          "text": "再看第二個洞。**服務生**送完第一桌不會離職，會繼續接下一桌。"
+          "text": "再看第二個洞。**服務生**送完第一桌不會離職，會繼續接下一桌。",
+          "en": "Bug #2: the **waiter** doesn't quit after Table 1—they keep serving the next table."
         },
         {
           "startSec": 4.171,
           "endSec": 8.599,
-          "text": "第一桌結帳走了，他口袋卻留著**舊便條**：照五號桌紙條做事。"
+          "text": "第一桌結帳走了，他口袋卻留著**舊便條**：照五號桌紙條做事。",
+          "en": "Table 1 pays and leaves, yet the waiter keeps an **old sticky note**: 'Follow the note on Table 5.'"
         },
         {
           "startSec": 8.699,
           "endSec": 15.764,
-          "text": "奧客坐進五號桌，偷放**假店長紙條**要收銀機鑰匙。服務生摸出舊便條一看，真的交出去了。"
+          "text": "奧客坐進五號桌，偷放**假店長紙條**要收銀機鑰匙。服務生摸出舊便條一看，真的交出去了。",
+          "en": "An attacker takes Table 5 and leaves a **fake manager note** for the register key—and the waiter hands it over!"
         }
       ]
     },
@@ -303,7 +359,8 @@
         {
           "startSec": 0.14,
           "endSec": 7.379,
-          "text": "這就是**釋放後使用**：桌子空了，舊便條沒撕。只要舊員工還在翻桌，下個客人就能塞(ㄙㄞ)假指令。"
+          "text": "這就是**釋放後使用**：桌子空了，舊便條沒撕。只要舊員工還在翻桌，下個客人就能塞(ㄙㄞ)假指令。",
+          "en": "That's **Use-After-Free (UAF)**: the table is freed, the old note stays, and the next guest slips in fake orders."
         }
       ]
     },
@@ -339,7 +396,8 @@
         {
           "startSec": 0.14,
           "endSec": 6.433,
-          "text": "合起來就三步：塞(ㄙㄞ)爆廚房製造混亂、趁亂偷看鑰匙位置、塞(ㄙㄞ)假紙條**接管主機**。"
+          "text": "合起來就三步：塞(ㄙㄞ)爆廚房製造混亂、趁亂偷看鑰匙位置、塞(ㄙㄞ)假紙條**接管主機**。",
+          "en": "All together in 3 steps: jam the kitchen for chaos, peek at the key location, and plant a fake note for **full takeover**."
         }
       ]
     },
@@ -391,17 +449,20 @@
         {
           "startSec": 0.14,
           "endSec": 7.379,
-          "text": "檢查很快，開終端機跑三行(ㄏㄤˊ)指令。第一行(ㄏㄤˊ)直接看 **php-fpm** 版本，別只看 php -v。"
+          "text": "檢查很快，開終端機跑三行(ㄏㄤˊ)指令。第一行(ㄏㄤˊ)直接看 **php-fpm** 版本，別只看 php -v。",
+          "en": "Checking takes 3 terminal commands. Line 1: check your actual **php-fpm** version, not just php -v."
         },
         {
           "startSec": 7.479,
           "endSec": 11.353,
-          "text": "第二行(ㄏㄤˊ)查 **upload progress** 有沒有開，這是奧客最愛的入口。"
+          "text": "第二行(ㄏㄤˊ)查 **upload progress** 有沒有開，這是奧客最愛的入口。",
+          "en": "Line 2: check if **upload_progress** is enabled—that's the attacker's favorite front door."
         },
         {
           "startSec": 11.453,
           "endSec": 14.62,
-          "text": "第三行(ㄏㄤˊ)記下 Worker 編號跟啟動時間，修完要對。"
+          "text": "第三行(ㄏㄤˊ)記下 Worker 編號跟啟動時間，修完要對。",
+          "en": "Line 3: record every Worker PID and start time so you can verify they restarted later."
         }
       ]
     },
@@ -456,12 +517,14 @@
         {
           "startSec": 0.14,
           "endSec": 3.233,
-          "text": "版本太舊就**升級**，至少升到左邊這四個安全版。"
+          "text": "版本太舊就**升級**，至少升到左邊這四個安全版。",
+          "en": "If your PHP is outdated, **upgrade** right away to one of the four patched versions on the left."
         },
         {
           "startSec": 3.333,
           "endSec": 10.194,
-          "text": "尖峰不能停機，先去 php.ini 把 **upload progress** 改 Off，前面掛 **WAF** 擋掉肥大上傳。"
+          "text": "尖峰不能停機，先去 php.ini 把 **upload progress** 改 Off，前面掛 **WAF** 擋掉肥大上傳。",
+          "en": "Can't take downtime at peak hours? Turn off **upload_progress** in php.ini and put a **WAF** in front."
         }
       ]
     },
@@ -507,17 +570,20 @@
         {
           "startSec": 0.14,
           "endSec": 3.56,
-          "text": "最後這步最多人漏掉。套件更新完，不等於修好。"
+          "text": "最後這步最多人漏掉。套件更新完，不等於修好。",
+          "en": "Here's the step most people miss: upgrading the package alone does NOT finish the patch!"
         },
         {
           "startSec": 3.66,
           "endSec": 8.784,
-          "text": "這就像新版手冊印好了，但廚房**老員工**沒換班，口袋還留著舊便條。"
+          "text": "這就像新版手冊印好了，但廚房**老員工**沒換班，口袋還留著舊便條。",
+          "en": "It's like printing a new rulebook while the **old kitchen staff** never clock out—old notes stay in their pockets."
         },
         {
           "startSec": 8.884,
           "endSec": 12.475,
-          "text": "一定要跑 **restart**，讓舊員工全數下班、新班上線。"
+          "text": "一定要跑 **restart**，讓舊員工全數下班、新班上線。",
+          "en": "You MUST run **restart** so every old Worker clocks out and a fresh shift takes over."
         }
       ]
     },
@@ -567,12 +633,14 @@
         {
           "startSec": 0.14,
           "endSec": 5.235,
-          "text": "實際修補就三行(ㄏㄤˊ)：升版、關掉 upload progress、**重(ㄔㄨㄥˊ)啟 php-fpm**。"
+          "text": "實際修補就三行(ㄏㄤˊ)：升版、關掉 upload progress、**重(ㄔㄨㄥˊ)啟 php-fpm**。",
+          "en": "Patching takes 3 lines: upgrade PHP, disable upload_progress, and **restart php-fpm**."
         },
         {
           "startSec": 5.335,
           "endSec": 9.736,
-          "text": "再查一次名單，確認每個 Worker 編號跟時間全換新，才算過關。"
+          "text": "再查一次名單，確認每個 Worker 編號跟時間全換新，才算過關。",
+          "en": "Check the process list again—only when every Worker PID and timestamp is brand new are you safe!"
         }
       ]
     },
@@ -580,7 +648,7 @@
       "id": "S12",
       "type": "outro",
       "chapterId": "ops",
-      "durationSec": 13.75,
+      "durationSec": 13.14,
       "audioPath": "episodes/ep01-php2shell/audio/S12.mp3",
       "popStamp": "重點回顧",
       "title": "三件事記起來就搞定",
@@ -591,21 +659,55 @@
           "升到 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12+（或先關 upload_progress）",
           "重啟服務確認全部換班，核對 PID 跟時間更新"
         ],
-        "cta": "有問題或想看哪個資安事件，下面留言跟我說"
+        "cta": "把這張 3 步驟檢查清單截圖交給工程師，5 分鐘完成自檢與止血！"
       },
       "captions": [
         {
           "startSec": 0.14,
           "endSec": 6.535,
-          "text": "三件事記起來：查 php-fpm 版本、升版或關 upload progress、**重(ㄔㄨㄥˊ)啟確認全面換班**。"
+          "text": "三件事記起來：查 php-fpm 版本、升版或關 upload progress、**重(ㄔㄨㄥˊ)啟確認全面換班**。",
+          "en": "Remember 3 steps: check php-fpm version, patch or disable upload_progress, and **restart for a fresh shift**."
         },
         {
           "startSec": 6.635,
-          "endSec": 13.429,
-          "text": "舊 PHP 7 一時升不了，先藏(ㄘㄤˊ)內網加 WAF。有問題下面留言，下次見。"
+          "endSec": 12.82,
+          "text": "舊 PHP 7 一時升不了，先藏(ㄘㄤˊ)內網加 WAF，把這張清單截圖交給工程師就對了！",
+          "en": "Stuck on legacy PHP 7? Hide it behind an internal network + WAF, and screenshot this checklist for your dev team!"
         }
       ]
+    },
+    {
+      "id": "S13",
+      "type": "channel-outro",
+      "chapterId": "ops",
+      "durationSec": 12.87,
+      "hideChrome": true,
+      "title": "固定片尾",
+      "subtitle": "",
+      "data": {
+        "headline": "覺得白話講解有幫助，記得按讚、訂閱、分享並開啟小鈴鐺！",
+        "leftCardTitle": "Meta Muse 必學 5 個安全小技巧！保住隱私與防盜刷",
+        "leftCardSub": "10 分鐘實機設定教學，幫你把 AI 代理安全開關一次鎖死",
+        "rightCardTitle": "AI 條條通 · 30 秒看懂本頻道怎麼幫你省時間",
+        "rightCardSub": "每週大白話拆解最新 AI 工具與資安防禦必備知識"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.753,
+          "text": "如果這支開餐廳秒懂資安的教學對你有幫助，別忘了**按讚、訂閱、分享並開啟小鈴鐺**！",
+          "en": "If this restaurant analogy made security crystal clear, **Like, Subscribe, Share, and hit the Bell**!"
+        },
+        {
+          "startSec": 6.853,
+          "endSec": 12.551,
+          "text": "這裡是 **AI 條條通**，點旁邊看下一支防隱私外洩教學，我們下支影片見！",
+          "en": "This is **AI 條條通**—click next for our AI privacy guide, and see you in the next video!"
+        }
+      ],
+      "audioPath": "episodes/ep01-php2shell/audio/S13.mp3"
     }
   ],
-  "bgmPath": "episodes/ep01-php2shell/bgm.mp3"
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3"
 }

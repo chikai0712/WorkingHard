@@ -1,0 +1,1059 @@
+{
+  "id": "ep06-gemini-privacy",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP06 · Google Gemini 必鎖 6 大隱私與防盜刷設定（2026 實機版）",
+  "title": "Google Gemini 用前必關的 6 個隱私與防盜刷設定！綁 Gmail 與 Google Pay 最怕外洩，2026 實機教學",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep06-gemini-privacy/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "outputs": {
+    "video": "out/ep06-gemini-privacy.mp4",
+    "shorts": "out/ep06-gemini-privacy-shorts.mp4",
+    "thumbnail": "out/ep06-gemini-privacy-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "label": "01 Google 帳號全綁一起",
+      "startSec": 0.0,
+      "endSec": 67.29
+    },
+    {
+      "id": "gemini",
+      "label": "02 鎖死 Gemini 訓練與連接器",
+      "startSec": 67.29,
+      "endSec": 193.69
+    },
+    {
+      "id": "account",
+      "label": "03 鎖帳戶安全與防盜刷",
+      "startSec": 193.69,
+      "endSec": 260.14
+    },
+    {
+      "id": "action",
+      "label": "04 個人vs企業與迷思破解",
+      "startSec": 260.14,
+      "endSec": 356.16
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "hook",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep06-gemini-privacy/thumbnail-hero.png",
+        "bgObjectPosition": "78% 45%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "Gemini 隱私防雷實戰",
+        "topBadge": "Gemini 隱私防雷實戰",
+        "promoStamp": "Gemini必鎖!",
+        "line1": "必關6開關",
+        "line2": "Gemini防外洩!",
+        "highlightRibbon": "單獨關訓練・3個月自動刪・鎖Gmail與防刷卡",
+        "bottomPill": "單獨關訓練・3個月自動刪・鎖Gmail與防刷卡"
+      },
+      "captions": []
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "hook",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "每週精選最新免費 AI 工具 · 手把手帶你鎖好隱私安全",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "2026 實機設定",
+          "單獨關閉訓練",
+          "守住 Gmail 刷卡"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "before-after",
+      "chapterId": "hook",
+      "durationSec": 35.05,
+      "popStamp": "三部曲第 2 集",
+      "title": "Google Gemini 綁著 Gmail、雲端硬碟跟付款，沒鎖好影響最大！",
+      "subtitle": "2026 全球第二大 AI、月活近 10 億：別再用預設勾選裸奔",
+      "data": {
+        "beforeLabel": "預設直接用 Gemini",
+        "beforeHeadline": "一個 Google 帳號串起信箱、相簿、檔案跟信用卡",
+        "beforeMetric": "波及範圍最廣",
+        "beforeBullets": [
+          "「對話內容（含文字和附件）」預設打勾拿去訓練 AI",
+          "歷史活動預設保存 18 個月，手機借人看全曝光",
+          "按個 👍／👎 回饋，整段含附件對話可能送人工審查",
+          "第三方 App 授權跟 Chrome 自動填卡從沒清查過"
+        ],
+        "afterLabel": "鎖死 6 道實機防線",
+        "afterHeadline": "2026 新架構：保留對話紀錄，照樣能單獨關訓練！",
+        "afterMetric": "6 招徹底上鎖",
+        "afterBullets": [
+          "取消勾選文字附件與 Live 音訊訓練，不丟側邊欄紀錄",
+          "改成 3 個月自動刪除＋開啟「我的活動」驗證鎖",
+          "逐項管好 Workspace 連接器、Google 帳戶與第三方授權",
+          "關閉 Chrome 自動填卡，守住 Google Pay 防誤刷"
+        ],
+        "bottomVerdict": "上一集鎖完 ChatGPT，今天第 2 集把大家天天用的 Google Gemini 徹底上鎖！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.231,
+          "text": "上一集我們剛把 ChatGPT 鎖死，今天是三大 AI 資安第 2 集：**Google Gemini**！",
+          "en": "Last episode we locked down ChatGPT; today in Part 2, it's **Google Gemini**!"
+        },
+        {
+          "startSec": 5.331,
+          "endSec": 11.125,
+          "text": "Gemini 已經是全球第二大 AI、將近 **10 億人**在用，但它的資安風險跟別人很不一樣。",
+          "en": "Gemini is now #2 globally with nearly **1 billion** users—and its risk profile is unique."
+        },
+        {
+          "startSec": 11.225,
+          "endSec": 16.881,
+          "text": "因為它直接綁著你的 **Google 主帳號**：信箱、雲端硬碟、相簿、密碼跟 **Google Pay** 全在一起！",
+          "en": "It sits inside your main **Google Account**—linked to Gmail, Drive, Photos, and **Google Pay**!"
+        },
+        {
+          "startSec": 16.981,
+          "endSec": 22.252,
+          "text": "更關鍵的是：2026 年 Google 已經改版，現在可以**保留歷史紀錄、同時單獨關掉 AI 訓練**。",
+          "en": "The good news: Google's 2026 update lets you **keep chat history while turning off AI training**."
+        },
+        {
+          "startSec": 22.352,
+          "endSec": 29.716,
+          "text": "今天一樣帶你看 **2026 繁中真實介面**，不跟 EP03 功能介紹重複，100% 專講隱私跟防盜刷！",
+          "en": "Using the **real 2026 interface**, we'll focus 100% on privacy switches and payment safety!"
+        },
+        {
+          "startSec": 29.816,
+          "endSec": 34.728,
+          "text": "跟著紅框把這 **6 個開關**全部檢查完，就能放心用 Gemini 又不怕個資外流！",
+          "en": "Follow our red boxes through all **6 settings** to use Gemini safely without leaking data!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "analogy-stage",
+      "chapterId": "hook",
+      "durationSec": 25.24,
+      "popStamp": "先懂權限分層",
+      "title": "Google 帳號像「整棟大樓總門禁卡」，絕不能一整串交出去",
+      "subtitle": "讓數位管家拿單一房間的門卡，金庫跟信用卡永遠鎖在自己手上",
+      "data": {
+        "badge": "10 秒看懂 Google 生態風險",
+        "imagePath": "episodes/ep06-gemini-privacy/analogy-masterkey.png",
+        "analogyTitle": "分層門禁原則：只開需要的門",
+        "analogyDesc": "Google 服務串得太方便，反而最容易把信箱、雲端檔案與付款綁成同一串鑰匙。做好分層管理，就算單一功能出錯也不會連環爆。",
+        "mappingRows": [
+          {
+            "aiConcept": "Gemini 記錄與模型訓練",
+            "everydayRole": "關掉錄音抄寫：幫我辦事可以，別把內容拿去練功",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "連接器（Workspace／聯絡人）",
+            "everydayRole": "只發單一房間門禁卡，沒在用的房門全部上鎖",
+            "accent": "warning"
+          },
+          {
+            "aiConcept": "Google 安全與 Chrome 付款",
+            "everydayRole": "金庫加雙鎖，信用卡絕不留在桌上讓人自動刷",
+            "accent": "danger"
+          }
+        ],
+        "bottomTakeaway": "馬上打開 2026 最新版「Gemini 記錄」實機畫面，先關掉最隱密的那個藍勾勾！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.247,
+          "text": "開始點設定前先抓一個重點：你的 Google 帳號就像**整棟大樓的總門禁卡**。",
+          "en": "First, think of your Google Account as a **building master key**."
+        },
+        {
+          "startSec": 5.347,
+          "endSec": 10.472,
+          "text": "裡面有辦公室的 Gmail、家裡的雲端相簿、還有裝著 **Google Pay** 信用卡的小金庫。",
+          "en": "It unlocks work Gmail, family Photos, and the vault holding your **Google Pay** cards."
+        },
+        {
+          "startSec": 10.572,
+          "endSec": 16.366,
+          "text": "讓 Gemini 當你的數位管家沒問題，但你只要給他**單一房間的門卡**，絕不能交出整串鑰匙。",
+          "en": "Letting Gemini help as a digital butler is fine—just give it **one room card**, never the master ring."
+        },
+        {
+          "startSec": 16.466,
+          "endSec": 20.776,
+          "text": "接下來的 6 關從 Gemini 本身一路鎖到 Google 總帳號與瀏覽器自動填卡。",
+          "en": "These 6 steps lock down Gemini itself, your Google Account, and browser payment autofill."
+        },
+        {
+          "startSec": 20.876,
+          "endSec": 24.923,
+          "text": "立刻來看第 1 關：2026 年改版後最該立刻取消的勾選框！",
+          "en": "Let's jump into Step 1: the checkbox you must uncheck right away!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S02.mp3"
+    },
+    {
+      "id": "S03",
+      "type": "tutorial-step",
+      "chapterId": "gemini",
+      "durationSec": 36.05,
+      "popStamp": "設定 #1 必關",
+      "title": "第 1 關：Gemini 記錄 ➜ 保留歷史，單獨取消「訓練 AI 模型」",
+      "subtitle": "進入 myactivity.google.com/product/gemini，盯緊下方兩個勾選框！",
+      "data": {
+        "screenHeader": "Google Gemini 實機設定 · Gemini 記錄（已模糊個人資訊）",
+        "menuPath": "myactivity.google.com/product/gemini ➜ 允許協助訓練生成式 AI 模型",
+        "imagePath": "episodes/ep06-gemini-privacy/real-ui/01-gemini-activity.png",
+        "calloutBanner": "🔥 2026 重大更新：不用再為了關訓練而犧牲側邊欄歷史紀錄，兩個開關已完全獨立！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 46,
+            "leftPct": 29,
+            "widthPct": 42,
+            "heightPct": 11,
+            "label": "① 紅框重點：取消勾選「對話內容 (包括文字和附件)」！",
+            "accent": "danger",
+            "clickToggleOffSec": 8.0,
+            "toggleOffBadge": "已取消文字附件訓練 OFF"
+          },
+          {
+            "startSec": 16.0,
+            "topPct": 57,
+            "leftPct": 29,
+            "widthPct": 42,
+            "heightPct": 8,
+            "label": "② 順手確認「音訊資料與 Gemini Live 影片及螢幕分享內容」未勾選",
+            "accent": "warning"
+          },
+          {
+            "startSec": 25.0,
+            "topPct": 16,
+            "leftPct": 29,
+            "widthPct": 42,
+            "heightPct": 18,
+            "label": "③ 上方「歷史記錄」可維持開啟，日常查詢照樣找得到舊對話",
+            "accent": "success"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "取消「對話內容 (文字和附件)」藍勾",
+            "detail": "個人帳號預設把這格打勾！取消勾選後，你貼的文字與上傳的檔案就不再拿去訓練模型。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "確認「音訊與 Live 螢幕分享」維持空白",
+            "detail": "如果你有用 Gemini Live 語音或分享螢幕畫面，一定要確認下面這格沒有被打勾。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "歷史紀錄照樣可以保留",
+            "detail": "Google 已把紀錄和訓練分開，關掉訓練後你依然能在側邊欄翻找過去的工作筆記。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.334,
+          "text": "第 1 關打開簡介裡的連結，直接進到 Google 的**Gemini 記錄**頁面。",
+          "en": "Step 1: open the link in the description to reach **Gemini Activity**."
+        },
+        {
+          "startSec": 4.434,
+          "endSec": 10.912,
+          "text": "看中間紅框這行：**允許透過以下內容協助訓練生成式 AI 模型**，第一個框竟然預設打著藍勾！",
+          "en": "Look at **Help train generative AI models**: the first box is checked blue by default!"
+        },
+        {
+          "startSec": 11.012,
+          "endSec": 16.588,
+          "text": "它寫得很清楚：**對話內容，包括文字和附件**！立刻把這個藍色勾勾取消掉。",
+          "en": "It covers **chats, text, and attachments**—uncheck that blue box immediately!"
+        },
+        {
+          "startSec": 16.688,
+          "endSec": 23.077,
+          "text": "順手檢查下面這格：**音訊資料與 Gemini Live 影片及螢幕分享內容**，一樣確定它是空白未勾選。",
+          "en": "Check the box below too: make sure **audio and Gemini Live screen sharing** stays unchecked."
+        },
+        {
+          "startSec": 23.177,
+          "endSec": 29.638,
+          "text": "以前只要關訓練就會把所有歷史紀錄清空，但 2026 新版已拆開：上面**歷史記錄**可以繼續開著！",
+          "en": "Unlike older versions, 2026 separates them—you can keep **History** on while blocking training!"
+        },
+        {
+          "startSec": 29.738,
+          "endSec": 35.73,
+          "text": "這樣既能保留側邊欄方便回查，又不會把你上傳的 PDF 講義或工作草稿拿去練 AI。",
+          "en": "You keep your handy sidebar history without feeding your PDFs or drafts into AI training."
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "tutorial-step",
+      "chapterId": "gemini",
+      "durationSec": 30.4,
+      "popStamp": "設定 #2 自動清",
+      "title": "第 2 關：把自動刪除縮短為「3 個月」＋開活動驗證鎖",
+      "subtitle": "預設一存就是 18 個月！縮短保留期，順手幫紀錄加一把密碼鎖",
+      "data": {
+        "screenHeader": "Google Gemini 實機設定 · 自動刪除與驗證模式",
+        "menuPath": "Gemini 記錄 ➜ 刪除保存超過 18 個月的活動 ➜ 改為 3 個月",
+        "imagePath": "episodes/ep06-gemini-privacy/real-ui/01-gemini-activity.png",
+        "calloutBanner": "⏱️ 預設保存長達 18 個月！改成 3 個月自動清，並開啟「我的活動驗證模式」防偷看",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 38,
+            "leftPct": 29,
+            "widthPct": 42,
+            "heightPct": 7,
+            "label": "① 點「刪除保存超過 18 個月的活動」➜ 縮短成 3 個月！",
+            "accent": "warning"
+          },
+          {
+            "startSec": 11.0,
+            "topPct": 71,
+            "leftPct": 29,
+            "widthPct": 42,
+            "heightPct": 6,
+            "label": "② 點「管理『我的活動』驗證模式」➜ 查紀錄前必輸密碼／指紋",
+            "accent": "primary"
+          },
+          {
+            "startSec": 20.5,
+            "topPct": 79,
+            "leftPct": 28,
+            "widthPct": 11,
+            "heightPct": 6,
+            "label": "③ 曾聊過敏感資料？點「刪除」立刻清除指定日期或全部紀錄",
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "18 個月改成 3 個月自動刪除",
+            "detail": "點進自動刪除選項改為最短的 3 個月，避免一年多前的舊聊天一直躺在雲端。",
+            "accent": "warning"
+          },
+          {
+            "num": "02",
+            "title": "開啟「我的活動」驗證模式",
+            "detail": "電腦或平板常跟家人共用？打開額外驗證後，查看完整活動紀錄前須先驗證本人。",
+            "accent": "primary"
+          },
+          {
+            "num": "03",
+            "title": "知道關閉紀錄後的留存窗口",
+            "detail": "即使完全關掉歷史紀錄，Google 仍會為安全與除錯暫存對話（不參與訓練），絕不貼帳密。",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.734,
+          "text": "第 2 關留在同一頁別走開！看上面這行：**刪除保存超過 18 個月的活動**。",
+          "en": "Step 2 stays right on this page: look at **Auto-delete activity older than 18 months**."
+        },
+        {
+          "startSec": 5.834,
+          "endSec": 11.207,
+          "text": "預設一存就是一年半，建議直接點進去改成最短的 **3 個月**，定期自動幫你清舊資料。",
+          "en": "A year and a half is way too long—switch it to **3 months** so old chats clear automatically."
+        },
+        {
+          "startSec": 11.307,
+          "endSec": 16.219,
+          "text": "再看下面這行藍字：**管理「我的活動」驗證模式**，點進去打開額外驗證鎖。",
+          "en": "Next, tap **Manage My Activity verification** below and require extra verification."
+        },
+        {
+          "startSec": 16.319,
+          "endSec": 22.299,
+          "text": "只要電腦偶爾借家人或同事用，打開這道鎖，別人就無法直接翻看你的完整 Gemini 活動。",
+          "en": "If anyone else ever touches your computer, this lock keeps your full activity log private."
+        },
+        {
+          "startSec": 22.399,
+          "endSec": 30.077,
+          "text": "如果以前貼過敏感文件，記得按左下角**刪除**清掉；也要記得，就算關紀錄，系統仍會為安全暫存一小段時間。",
+          "en": "Use **Delete** below for past sensitive chats—and note Google still keeps a brief safety buffer."
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S04.mp3"
+    },
+    {
+      "id": "S05",
+      "type": "tutorial-step",
+      "chapterId": "gemini",
+      "durationSec": 29.01,
+      "popStamp": "設定 #3 別亂按讚",
+      "title": "第 3 關：最容易破功的隱藏陷阱——千萬別對敏感對話按 👍／👎",
+      "subtitle": "Google 隱私權專區明寫：送出意見回饋會繞過退出設定，交給人工審查！",
+      "data": {
+        "screenHeader": "Google 官方 · Gemini 系列應用程式隱私權專區（2026/11 更新）",
+        "menuPath": "Gemini 隱私權專區 ➜ 資料的使用方式 ➜ 意見回饋例外條款",
+        "imagePath": "episodes/ep06-gemini-privacy/real-ui/03-gemini-privacy-hub.png",
+        "calloutBanner": "🚨 超多人踩雷！就算已關模型訓練，對回答按 👍／👎 送出回饋仍可能送交人工審查員看！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 28,
+            "leftPct": 11,
+            "widthPct": 42,
+            "heightPct": 13,
+            "label": "① Google 官方隱私權專區（2026/11 最新條款）",
+            "accent": "primary"
+          },
+          {
+            "startSec": 9.0,
+            "topPct": 50,
+            "leftPct": 13,
+            "widthPct": 34,
+            "heightPct": 18,
+            "label": "② 關鍵陷阱：按 👍／👎 回饋，該段對話＋附件會送交人工審查！",
+            "accent": "danger"
+          },
+          {
+            "startSec": 18.0,
+            "topPct": 70,
+            "leftPct": 13,
+            "widthPct": 34,
+            "heightPct": 16,
+            "label": "③ 養成習慣：聊到工作、帳務或家事，看完直接關視窗不按讚",
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "關了訓練不代表按讚沒事",
+            "detail": "一旦點擊回答下方的 👍 或 👎 送出回饋，系統為了改進回答，會將該段對話與附件送交審查。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "含附件的對話更要小心",
+            "detail": "上傳合約、報表或截圖給 Gemini 分析時，千萬別手滑按倒讚抱怨答錯。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "安全習慣：只改指令，不點回饋",
+            "detail": "覺得答得不好，直接打字修正提示詞就好，把 👍／👎 留給完全公開的一般常識題。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.655,
+          "text": "第 3 關是 9 成人都會不小心破功的隱藏陷阱：**千萬別對敏感對話按讚或倒讚**！",
+          "en": "Step 3 catches 90% of users off guard: **never click thumbs up or down on private chats**!"
+        },
+        {
+          "startSec": 5.755,
+          "endSec": 12.296,
+          "text": "很多人照第 1 關關掉模型訓練就覺得高枕無憂，結果看 Gemini 答錯，順手按了個**倒讚**抱怨。",
+          "en": "You turn off training, feel safe—then hit **thumbs down** when Gemini gives a bad answer."
+        },
+        {
+          "startSec": 12.396,
+          "endSec": 18.246,
+          "text": "但 Google 官方隱私聲明寫得很明白：你主動送出的**意見回饋**，連同該段對話跟附件，",
+          "en": "Google's Privacy Hub states clearly: submitted **feedback**, along with that chat and its attachments,"
+        },
+        {
+          "startSec": 18.346,
+          "endSec": 22.396,
+          "text": "可能會直接繞過原本的退出設定，被**人工審查員**拿去檢查！",
+          "en": "can bypass your opt-out and be sent to **human reviewers**!"
+        },
+        {
+          "startSec": 22.497,
+          "endSec": 28.692,
+          "text": "所以只要對話沾到工作、帳務或家事，答不好就直接打字重問，**手千萬別按 👍 跟 👎**！",
+          "en": "So on work or personal chats, just reprompt—keep your hands off the **thumbs buttons**!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "gemini",
+      "durationSec": 30.94,
+      "popStamp": "設定 #4 管連接器",
+      "title": "第 4 關：管理 Gemini「連接器」，不用就斷開 Gmail 與聯絡人",
+      "subtitle": "進入 gemini.google.com/customize/connectors，逐項檢查已安裝權限",
+      "data": {
+        "screenHeader": "Google Gemini 實機設定 · 連接器權限管理（0 個資）",
+        "menuPath": "gemini.google.com/customize/connectors ➜ 已安裝連接器管理",
+        "imagePath": "episodes/ep06-gemini-privacy/real-ui/02-gemini-connectors.png",
+        "calloutBanner": "🔌 釐清迷思：Gemini 不會在背景偷掃整個 Gmail，但沒用到的連接器關掉最安心！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 27,
+            "leftPct": 35,
+            "widthPct": 25,
+            "heightPct": 9,
+            "label": "① 紅框重點：Google Workspace（綁 Gmail、Drive、文件）",
+            "accent": "danger"
+          },
+          {
+            "startSec": 10.5,
+            "topPct": 36,
+            "leftPct": 35,
+            "widthPct": 48,
+            "heightPct": 19,
+            "label": "② 點右側「…」可關閉不用的 YouTube、Notebook 等串接",
+            "accent": "warning"
+          },
+          {
+            "startSec": 20.5,
+            "topPct": 71,
+            "leftPct": 60,
+            "widthPct": 24,
+            "heightPct": 10,
+            "label": "③ 下面「聯絡人」等未安裝項目，沒需求千萬別亂點 ＋ 授權！",
+            "accent": "primary"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "檢查「Google Workspace」連接器",
+            "detail": "這裡串著你的 Gmail、雲端硬碟跟文件；如果平常只拿 Gemini 問問題，點右側「…」關掉最安全。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "了解實際讀取時機",
+            "detail": "Google 說明 Gemini 不會背景全掃信箱，只在開啟連接器並明確呼叫相關任務時才讀取。",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "不亂加「聯絡人」與外部連接器",
+            "detail": "下方還有「聯絡人、旅遊計畫」等項目，沒真正用到別隨手按加號多交一份個資。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.663,
+          "text": "第 4 關打開 Gemini 的**連接器**頁面，這裡管著它能不能伸手進你的其他 Google 服務。",
+          "en": "Step 4: open Gemini's **Connectors** page, which controls access to your other Google apps."
+        },
+        {
+          "startSec": 5.763,
+          "endSec": 10.254,
+          "text": "最上面就是 **Google Workspace**，裡面連著你的信箱、雲端硬碟跟文件。",
+          "en": "Right at the top is **Google Workspace**, connecting your Gmail, Drive, and Docs."
+        },
+        {
+          "startSec": 10.354,
+          "endSec": 16.834,
+          "text": "先釐清一點：它不會在背景把你整座信箱偷掃一遍，只有你開啟並呼叫它查資料時才會讀。",
+          "en": "To be fair, it doesn't silently scan your inbox—it only reads when enabled and triggered."
+        },
+        {
+          "startSec": 16.934,
+          "endSec": 22.762,
+          "text": "但如果你根本沒要用 AI 找信件，點右邊三個點把它**關閉停用**，馬上少掉一大塊風險！",
+          "en": "Still, if you don't need AI reading emails, click the three dots and **turn it off**!"
+        },
+        {
+          "startSec": 22.862,
+          "endSec": 30.616,
+          "text": "往下看還有一整排未安裝的**聯絡人、旅遊計畫**，沒有明確需求就別亂按加號，守住最小權限原則。",
+          "en": "Below are uninstalled items like **Contacts**—don't hit plus unless you truly need them."
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "tutorial-step",
+      "chapterId": "account",
+      "durationSec": 30.29,
+      "popStamp": "設定 #5 鎖總帳號",
+      "title": "第 5 關：幫 Google 總帳號上鎖＋清光「連結的應用程式」",
+      "subtitle": "帳戶一被盜，Gemini 紀錄＋信箱＋雲端全失守！兩頁一次檢查完",
+      "data": {
+        "screenHeader": "Google 帳戶實機設定 · 安全性與登入 / 連結的應用程式",
+        "menuPath": "myaccount.google.com/security ➜ 安全性與登入 ＆ 連結的應用程式",
+        "imagePath": "episodes/ep06-gemini-privacy/real-ui/04-google-security.png",
+        "calloutBanner": "🔐 檢查兩步驟驗證＋通行密鑰，再切進「連結的應用程式」撤銷不認識的舊授權！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 53,
+            "leftPct": 38,
+            "widthPct": 44,
+            "heightPct": 19,
+            "label": "① 確認「兩步驟驗證」已開啟，並加設防釣魚「密碼金鑰 (Passkey)」",
+            "accent": "success"
+          },
+          {
+            "startSec": 10.5,
+            "topPct": 80,
+            "leftPct": 38,
+            "widthPct": 44,
+            "heightPct": 16,
+            "label": "② 檢查「Google 提示」綁定的裝置數量，踢掉舊手機或陌生設備",
+            "accent": "warning"
+          },
+          {
+            "startSec": 19.5,
+            "imagePath": "episodes/ep06-gemini-privacy/real-ui/05-google-connections.png",
+            "topPct": 47,
+            "leftPct": 26,
+            "widthPct": 42,
+            "heightPct": 9,
+            "label": "③ 切到「連結的應用程式」➜ 查「有權存取的項目」，沒在用的立刻刪除！",
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "開啟兩步驟驗證＋密碼金鑰",
+            "detail": "到 myaccount.google.com/security 確認兩步驟驗證已綠勾，優先加設手機指紋／臉部密碼金鑰。",
+            "accent": "success"
+          },
+          {
+            "num": "02",
+            "title": "清查已登入裝置清單",
+            "detail": "點進 Google 提示與您的裝置，把換掉的舊手機或公司公用電腦全部移除登出。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "撤銷第三方「有權存取的項目」",
+            "detail": "打開「連結的應用程式」，特別盯住「有權存取的項目」，不知名的免費小工具馬上斷開！",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.743,
+          "text": "第 5 關回到根本：進到 Google 帳戶的**安全性與登入**，幫總帳號上鎖。",
+          "en": "Step 5 secures the root: open Google Account **Security & Login**."
+        },
+        {
+          "startSec": 4.843,
+          "endSec": 10.173,
+          "text": "第一眼先確認**兩步驟驗證**已經是綠色已啟用，並且新增防釣魚的**密碼金鑰 Passkey**。",
+          "en": "Confirm **2-Step Verification** is green, and add a phishing-resistant **Passkey**."
+        },
+        {
+          "startSec": 10.273,
+          "endSec": 16.043,
+          "text": "往下看 **Google 提示**顯示幾部裝置，如果還留著三年前賣掉的舊手機或公用電腦，立刻踢掉！",
+          "en": "Check your **Google Prompt** devices below—remove any old phones or shared computers!"
+        },
+        {
+          "startSec": 16.143,
+          "endSec": 22.592,
+          "text": "接著點左邊的**連結的應用程式**，這頁超精彩：它列出你這幾年授權過的所有第三方網站。",
+          "en": "Next, open **Third-party connections**—it lists every external site you've ever authorized."
+        },
+        {
+          "startSec": 22.692,
+          "endSec": 29.973,
+          "text": "特別點中間這顆**有權存取的項目**，只要看到早就沒在用的免費工具能讀你信箱或雲端，馬上點進去撤銷！",
+          "en": "Filter by **Access to your data** and immediately revoke any old or unknown tool!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "tutorial-step",
+      "chapterId": "account",
+      "durationSec": 36.16,
+      "popStamp": "設定 #6 防盜刷",
+      "title": "第 6 關：防亂用個資與 Google Pay／Chrome 防盜刷 4 條鐵律",
+      "subtitle": "關掉瀏覽器自動填卡＋訂閱用低額度副卡，把誤刷風險歸零！",
+      "data": {
+        "screenHeader": "Google 生態防盜刷與防個資亂用 4 條鐵律",
+        "menuPath": "Chrome 設定 ➜ 自動填入和密碼 ➜ 付款方式（關閉自動填卡）",
+        "imagePath": "episodes/ep06-gemini-privacy/payment-vault.png",
+        "calloutBanner": "💳 Google 帳號最常連動 Chrome 存好的信用卡跟 Google Pay，務必把自動填卡鎖好！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 12,
+            "leftPct": 12,
+            "widthPct": 76,
+            "heightPct": 76,
+            "label": "🛡️ 守住 4 條資金紅線：AI 幫比價，結帳永遠本人親手按！",
+            "accent": "danger",
+            "warningOverlaySec": 7.5,
+            "warningOverlayTitle": "Google Gemini 防誤刷＆防盜刷 4 條鐵律",
+            "warningOverlayItems": [
+              "① 打開 Chrome「自動填入 ➜ 付款方式」，關閉自動儲存與填入卡號",
+              "② Google Pay 訂閱 AI 改綁低額度副卡／虛擬卡，絕不綁高額主力卡",
+              "③ 請 Gemini 比價找商品可以，最後結帳一律回官方頁親手核對金額",
+              "④ 對話框與附件絕不貼信用卡號、背面 3 碼、網銀密碼與簡訊 OTP"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "關閉 Chrome 自動填入付款方式",
+            "detail": "到 Chrome 設定 ➜ 自動填入和密碼 ➜ 付款方式，關掉「儲存並填入付款方式」，防 AI 瀏覽器外掛誤觸。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "Google Pay 訂閱綁定低額度副卡",
+            "detail": "升級 Google AI 方案或任何訂閱，集中到有額度上限的虛擬卡或副卡，並開即時刷卡推播。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "結帳最後一哩路永遠自己按",
+            "detail": "只讓 Gemini 整理規格、抓優惠跟連結，刷卡與收件確認一律自己進官方加密頁面點。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.077,
+          "text": "第 6 關專治大家最擔心的：**用 Google 帳號跟 AI 瀏覽器，會不會不小心誤刷卡**？",
+          "en": "Step 6 tackles everyone's top worry: **preventing accidental charges on your Google Account**."
+        },
+        {
+          "startSec": 5.177,
+          "endSec": 10.519,
+          "text": "第一招馬上打開 Chrome 設定的**自動填入和密碼 ➜ 付款方式**，把自動填入信用卡關掉！",
+          "en": "Rule #1: open Chrome's **Autofill → Payment methods** and turn off automatic card filling!"
+        },
+        {
+          "startSec": 10.619,
+          "endSec": 16.322,
+          "text": "這樣就算以後用到任何瀏覽器 AI 代理幫你填表單，也不可能誤觸你存在瀏覽器裡的卡號。",
+          "en": "That way, no AI browser agent filling out forms can ever accidentally trigger a saved card."
+        },
+        {
+          "startSec": 16.422,
+          "endSec": 22.777,
+          "text": "第二招，**Google Pay** 訂閱付費 AI 改綁**低額度副卡或虛擬卡**，別把高額度主力卡放上面。",
+          "en": "Rule #2: use a **low-limit virtual card** in Google Pay for AI subscriptions, not your main card."
+        },
+        {
+          "startSec": 22.877,
+          "endSec": 29.396,
+          "text": "第三招，請 Gemini 幫你網購比價找連結很方便，但最後結帳金額跟確認鍵，一律回官網**親手點**。",
+          "en": "Rule #3: let Gemini compare prices, but always review totals and pay **yourself** on official sites."
+        },
+        {
+          "startSec": 29.496,
+          "endSec": 35.844,
+          "text": "第四招老規矩：聊天框跟上傳附件，永遠不貼**卡號、安全碼、網銀密碼跟簡訊驗證碼**！",
+          "en": "Rule #4: never paste **card numbers, CVV, bank logins, or SMS OTP codes** into any chat!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "key-metrics",
+      "chapterId": "action",
+      "durationSec": 24.68,
+      "popStamp": "個人 vs 企業",
+      "title": "一圖看懂：個人 Google 帳號 vs 公司 Workspace 隱私差在哪？",
+      "subtitle": "用公司發的 Google Workspace 帳號，預設保護等級完全不同！",
+      "data": {
+        "cards": [
+          {
+            "badge": "個人 Gmail 帳號",
+            "accent": "danger",
+            "heading": "必須手動取消勾選",
+            "metric": "預設打勾訓練",
+            "description": "免費版與個人 AI 方案，預設勾選「對話內容與附件協助訓練」；務必照本集第 1 關手動取消！"
+          },
+          {
+            "badge": "公司／學校 Workspace",
+            "accent": "success",
+            "heading": "商業合約預設隔離",
+            "metric": "預設不訓練",
+            "description": "企業與教育版 Google Workspace 對話與檔案預設不用於訓練外部模型，並由公司 IT 統一控管。"
+          },
+          {
+            "badge": "共用守則（兩者通用）",
+            "accent": "warning",
+            "heading": "敏感檔案先遮敏",
+            "metric": "0 帳密卡號",
+            "description": "不管個人或企業帳號，絕不對敏感對話按 👍👎，也絕不把公司機密貼進私人 Gmail 帳號的 Gemini！"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.316,
+          "text": "很多上班族常搞混：**我公司用 Google Workspace，跟家裡的私人 Gmail 一樣嗎**？",
+          "en": "Many workers ask: is a **company Google Workspace** account the same as personal Gmail?"
+        },
+        {
+          "startSec": 5.416,
+          "endSec": 12.051,
+          "text": "差別超大！左邊**個人帳號**預設會打勾拿你的文字跟附件訓練，所以一定要照剛剛手動關掉。",
+          "en": "Huge difference! **Personal accounts** default to training on chats and files—you must opt out."
+        },
+        {
+          "startSec": 12.151,
+          "endSec": 17.3,
+          "text": "中間**公司或學校 Workspace** 走企業條款，預設**不會拿你的資料去訓練公開模型**。",
+          "en": "Company or school **Workspace** runs under enterprise terms—**no external model training by default**."
+        },
+        {
+          "startSec": 17.4,
+          "endSec": 19.714,
+          "text": "所以最重要的工作紀律就是**公私分明**：",
+          "en": "So the golden work rule is **keep work and personal separate**:"
+        },
+        {
+          "startSec": 19.814,
+          "endSec": 24.364,
+          "text": "千萬別把公司報表複製回家，貼進私人免費 Gmail 的 Gemini 裡算！",
+          "en": "never paste company reports into your personal free Gmail's Gemini!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S09.mp3"
+    },
+    {
+      "id": "S10",
+      "type": "myth-vs-fact",
+      "chapterId": "action",
+      "durationSec": 30.55,
+      "popStamp": "3 迷思一次破",
+      "title": "Google Gemini 最多人誤會的 3 個隱私迷思，一次說清楚！",
+      "subtitle": "別被舊教學誤導，2026 的真實規則跟兩年前已經不一樣了",
+      "data": {
+        "pairs": [
+          {
+            "badge": "迷思 #1",
+            "myth": "「想關掉 Gemini 模型訓練，是不是就得連側邊欄歷史紀錄一起關掉？」",
+            "fact": "那是舊規則！2026 新版已將兩者拆開，你可以保留歷史紀錄，同時單獨取消勾選模型訓練。",
+            "accent": "primary"
+          },
+          {
+            "badge": "迷思 #2",
+            "myth": "「開啟 Gemini 之後，它會在背景把我的整座 Gmail 全部偷看一遍？」",
+            "fact": "不會！只有在你啟用 Workspace 連接器並明確發問要求讀取信件或雲端檔案時才會存取。",
+            "accent": "success"
+          },
+          {
+            "badge": "迷思 #3",
+            "myth": "「只要關掉歷史紀錄，對話送出就會一秒從 Google 伺服器蒸發？」",
+            "fact": "不會！Google 仍會為安全與除錯保留一段暫存期（不用於訓練），帳密證件一樣絕不能貼。",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.594,
+          "text": "最後幫大家快速破除 **3 個最常聽到的 Gemini 迷思**，免得被兩年前的舊文章誤導。",
+          "en": "Let's quickly bust **3 common Gemini privacy myths** from outdated articles."
+        },
+        {
+          "startSec": 5.694,
+          "endSec": 12.205,
+          "text": "第一，以前關訓練會沒歷史紀錄，但 **2026 新版已完全分家**，可以保留紀錄又單獨關訓練。",
+          "en": "Myth 1: you no longer lose chat history when turning off training—**2026 separates both**."
+        },
+        {
+          "startSec": 12.305,
+          "endSec": 17.577,
+          "text": "第二，Gemini 不會偷掃整座信箱，只有開連接器並呼叫時才讀，不用就關掉。",
+          "en": "Myth 2: Gemini doesn't silently scan Gmail—it only reads when enabled and asked."
+        },
+        {
+          "startSec": 17.677,
+          "endSec": 25.058,
+          "text": "第三，就算關掉紀錄，Google 仍會為安全與防濫用保留一小段暫存期，雖然不訓練，但不是一秒蒸發。",
+          "en": "Myth 3: even with history off, Google keeps a brief safety buffer—not instant deletion."
+        },
+        {
+          "startSec": 25.158,
+          "endSec": 30.225,
+          "text": "所以最穩的習慣永遠一樣：**先遮蔽個資再提問**，看下一幕 10 秒示範！",
+          "en": "So the golden rule stays the same: **anonymize before you prompt**—here's a 10-second demo!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S10.mp3"
+    },
+    {
+      "id": "S11",
+      "type": "phone-chat",
+      "chapterId": "action",
+      "durationSec": 22.63,
+      "popStamp": "安全問法示範",
+      "title": "10 秒學會安全用 Gemini 寫信、整行程：個資與卡號零暴露！",
+      "subtitle": "把真名、電話、訂單與帳號改成代號，照樣能寫出專業回覆",
+      "data": {
+        "appName": "Google Gemini",
+        "appStatus": "已取消模型訓練 · 去識別化示範",
+        "messages": [
+          {
+            "sender": "status",
+            "text": "❌ 危險問法：直接把含客戶全名、卡號末四碼、匯款帳號的信整封丟進去"
+          },
+          {
+            "sender": "user",
+            "text": "請幫我把這段退款通知改寫得更禮貌專業（已把姓名改為「王小姐」、訂單改為「ORD-XXXX」）：客戶反應商品瑕疵，我們將於 3 個工作天內全額退刷原卡。",
+            "timestamp": "12:05"
+          },
+          {
+            "sender": "ai",
+            "text": "王小姐您好，非常抱歉讓您收到有瑕疵的商品！我們已為訂單 ORD-XXXX 辦理全額退刷，預計 3 個工作天內退回原付款卡片…",
+            "timestamp": "12:05"
+          }
+        ],
+        "sideTitle": "Gemini 2 分鐘體檢",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "取消勾選 AI 訓練",
+            "detail": "myactivity.google.com/product/gemini 取消文字附件與 Live 勾選。",
+            "accent": "danger"
+          },
+          {
+            "step": "02",
+            "label": "改 3 個月刪＋關連接器",
+            "detail": "縮短保留期、開活動鎖，關掉不用的 Workspace 與第三方 App。",
+            "accent": "warning"
+          },
+          {
+            "step": "03",
+            "label": "去識別化＋關自動填卡",
+            "detail": "貼文前先換代號、不按 👍👎、Chrome 關閉自動填入付款方式。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.834,
+          "text": "像這樣要請 Gemini 幫你改退款通知或客服信，**千萬別把客戶真實電話跟卡號貼進去**。",
+          "en": "When asking Gemini to polish a refund email, **never paste real phone or card details**."
+        },
+        {
+          "startSec": 5.934,
+          "endSec": 12.364,
+          "text": "只要把姓名改成「王小姐」、編號改成 **ORD-XXXX**，Gemini 照樣幫你寫出滿分專業信，",
+          "en": "Just swap in placeholders like **ORD-XXXX**—Gemini writes the same polished reply,"
+        },
+        {
+          "startSec": 12.464,
+          "endSec": 17.903,
+          "text": "貼回信箱後再自己補上真資料，既享受 AI 速度，又完全不怕任何隱私外洩！",
+          "en": "and you fill in real details back in your email—full AI speed with zero leak risk!"
+        },
+        {
+          "startSec": 18.003,
+          "endSec": 22.311,
+          "text": "快把這支傳給有用 Gmail 的家人朋友，花 2 分鐘一起把 Gemini 徹底鎖好！",
+          "en": "Share this with family and friends on Gmail so they lock down Gemini in 2 minutes!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S11.mp3"
+    },
+    {
+      "id": "S12",
+      "type": "channel-outro",
+      "chapterId": "action",
+      "durationSec": 18.16,
+      "hideChrome": true,
+      "title": "按讚、訂閱、分享並開啟小鈴鐺",
+      "subtitle": "",
+      "data": {
+        "headline": "三部曲最終回 EP07 拆解 Claude 隱藏 5 年訓練開關！記得開小鈴鐺",
+        "leftCardTitle": "EP05｜ChatGPT 必鎖 6 大隱私設定",
+        "leftCardSub": "關訓練、清記憶、撤連結與防盜刷",
+        "rightCardTitle": "EP04｜AI 幫孩子學習不變笨",
+        "rightCardSub": "免費 3 招變 24 小時引導式家教"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.413,
+          "text": "覺得這支實機教學實用，別忘了**按讚、訂閱、分享**，並打開**小鈴鐺**才不會漏看下一集！",
+          "en": "Found this walkthrough helpful? Hit **Like, Subscribe, Share**, and the **bell**!"
+        },
+        {
+          "startSec": 6.513,
+          "endSec": 12.016,
+          "text": "我們是**AI 條條通**，還沒看 EP05 **ChatGPT 隱私攻略**的可以點左邊卡片補看；",
+          "en": "We're **AI 條條通**—catch our EP05 **ChatGPT privacy guide** on the left,"
+        },
+        {
+          "startSec": 12.116,
+          "endSec": 17.844,
+          "text": "下一集 EP07 揭開 **Claude**「個人版其實預設會留 5 年訓練」的隱藏開關，我們下集見！",
+          "en": "and next in EP07 we expose **Claude's** 5-year consumer training switch. See you there!"
+        }
+      ],
+      "audioPath": "episodes/ep06-gemini-privacy/audio/S12.mp3"
+    }
+  ]
+}

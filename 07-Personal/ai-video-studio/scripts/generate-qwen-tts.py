@@ -64,6 +64,26 @@ TAIWAN_TTS_FIXES = {
     "zval": "z val",
     "鑰匙": "钥匙",
     "變成": "变成",
+    "PChome": "P C home",
+    "Gmail": "G mail",
+    "iOS": "I O S",
+    "IG": "I G",
+    "VPN": "V P N",
+    "AI Agent": "A I Agent",
+    "Data Controls": "Data Controls",
+    "Always ask": "Always ask",
+    "Activity Log": "Activity Log",
+    "Sentinel": "Sentinel",
+    "Connectors": "Connectors",
+    "Routines": "Routines",
+    "Spaces": "Spaces",
+    "Soul": "Soul",
+    "App Store": "App Store",
+    "Google Play": "Google Play",
+    "Google Maps": "Google Maps",
+    "LINE": "LINE",
+    "Reels": "Reels",
+    "muse.ai": "muse 點 a i",
 }
 
 
@@ -336,18 +356,35 @@ def main() -> None:
         for scene in episode["scenes"]:
             sid_tag = scene["id"]
             scene_mp3 = scene_audio_dir / f"{sid_tag}.mp3"
+
+            # Skip silent / visual-only scenes (e.g., micro-bumper, channel-intro) while preserving timeline
+            if scene.get("type") in ("micro-bumper", "cover-billboard", "channel-intro") or not scene.get("captions"):
+                fixed_dur = round(float(scene.get("durationSec", 1.5)), 2)
+                bumper_sil = tmp / f"{sid_tag}_sil.mp3"
+                make_silence(bumper_sil, fixed_dur)
+                all_scene_mp3s.append(bumper_sil)
+                ch_id = scene["chapterId"]
+                if ch_id not in chapter_bounds:
+                    chapter_bounds[ch_id] = [round(global_cursor, 2), round(global_cursor + fixed_dur, 2)]
+                else:
+                    chapter_bounds[ch_id][1] = round(global_cursor + fixed_dur, 2)
+                global_cursor += fixed_dur
+                print(f"[{sid_tag}] Preserved silent/bumper scene ({fixed_dur:.2f}s)")
+                continue
+
             if only_set and sid_tag not in only_set and scene_mp3.exists():
                 actual_scene_dur = round(ffprobe_duration(scene_mp3), 2)
                 scene["durationSec"] = actual_scene_dur
                 scene["audioPath"] = f"episodes/{ep_id}/audio/{sid_tag}.mp3"
                 for c in scene["captions"]:
-                    all_global_captions.append(
-                        {
-                            "startSec": round(global_cursor + c["startSec"], 3),
-                            "endSec": round(global_cursor + c["endSec"], 3),
-                            "text": c["text"],
-                        }
-                    )
+                    g_cue = {
+                        "startSec": round(global_cursor + c["startSec"], 3),
+                        "endSec": round(global_cursor + c["endSec"], 3),
+                        "text": c["text"],
+                    }
+                    if c.get("en"):
+                        g_cue["en"] = c["en"]
+                    all_global_captions.append(g_cue)
                 all_scene_mp3s.append(scene_mp3)
                 ch_id = scene["chapterId"]
                 if ch_id not in chapter_bounds:
@@ -386,16 +423,17 @@ def main() -> None:
 
                 start_local = round(local_cursor, 3)
                 end_local = round(local_cursor + dur, 3)
-                updated_captions.append(
-                    {"startSec": start_local, "endSec": end_local, "text": cue["text"]}
-                )
-                all_global_captions.append(
-                    {
-                        "startSec": round(global_cursor + start_local, 3),
-                        "endSec": round(global_cursor + end_local, 3),
-                        "text": cue["text"],
-                    }
-                )
+                new_local = {"startSec": start_local, "endSec": end_local, "text": cue["text"]}
+                new_global = {
+                    "startSec": round(global_cursor + start_local, 3),
+                    "endSec": round(global_cursor + end_local, 3),
+                    "text": cue["text"],
+                }
+                if cue.get("en"):
+                    new_local["en"] = cue["en"]
+                    new_global["en"] = cue["en"]
+                updated_captions.append(new_local)
+                all_global_captions.append(new_global)
                 parts.append(cue_mp3)
                 local_cursor += dur
                 if idx < len(scene["captions"]) - 1:

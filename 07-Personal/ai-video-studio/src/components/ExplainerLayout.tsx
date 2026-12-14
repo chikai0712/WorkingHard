@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { theme } from '../theme';
 import type { ChapterDef } from '../types';
 
@@ -140,20 +140,20 @@ export const ExplainerLayout: React.FC<ExplainerLayoutProps> = ({
               gap: 10,
               backgroundColor: theme.colors.ink,
               color: '#FFFFFF',
-              padding: '8px 20px',
+              padding: '6px 20px 6px 12px',
               borderRadius: theme.radius.pill,
               boxShadow: '4px 4px 0px #FACC15',
             }}
           >
-            <span
+            <Img
+              src={staticFile('branding/logo-transparent-1024x1024.png')}
               style={{
-                width: 11,
-                height: 11,
-                borderRadius: 999,
-                backgroundColor: theme.colors.popYellow,
+                width: 34,
+                height: 34,
+                objectFit: 'contain',
               }}
             />
-            <span style={{ fontSize: 20, fontWeight: 900, letterSpacing: 0.4 }}>
+            <span style={{ fontSize: 20, fontWeight: 900, letterSpacing: 0.6 }}>
               {channelName}
             </span>
           </div>

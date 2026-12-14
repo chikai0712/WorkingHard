@@ -1,0 +1,1660 @@
+{
+  "id": "ep02-meta-muse-10min",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP02 完整實戰教學 · 10 分鐘從零設好 Meta 免費 AI 小幫手",
+  "title": "Meta Muse 必學 5 個安全小技巧！保住隱私不外洩、防誤刷信用卡｜10 分鐘實機教學＋免費 AI 代理設定（AI 條條通）",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep02-meta-muse-10min/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "chapters": [
+    {
+      "id": "news",
+      "label": "01 下載與初始安全設定",
+      "startSec": 0.0,
+      "endSec": 252.63
+    },
+    {
+      "id": "anatomy",
+      "label": "02 串接與早安晨報",
+      "startSec": 252.63,
+      "endSec": 336.0
+    },
+    {
+      "id": "handson",
+      "label": "03 五大必開實戰功能",
+      "startSec": 336.0,
+      "endSec": 509.14
+    },
+    {
+      "id": "ops",
+      "label": "04 安全檢查與防雷",
+      "startSec": 509.14,
+      "endSec": 640.63
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "news",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep02-meta-muse/story-privacy-shield.png",
+        "bgObjectPosition": "76% 48%",
+        "channelTag": "⚡ AI 條條通",
+        "subtitleTopic": "Meta Muse 實戰教學",
+        "topBadge": "Meta Muse 實戰教學",
+        "promoStamp": "免費AI必看!",
+        "line1": "5招鎖隱私",
+        "line2": "防外洩・防盜刷!",
+        "highlightRibbon": "🔥 10 分鐘實機教學｜關訓練・鎖上傳・護錢包",
+        "bottomPill": "🔥 10 分鐘實機教學｜關訓練・鎖上傳・護錢包"
+      },
+      "captions": []
+    },
+    {
+      "id": "S02",
+      "type": "channel-intro",
+      "chapterId": "news",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "每週精選最新免費 AI 工具 · 手把手帶你從零設好",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "最新 AI 實戰",
+          "實機操作截圖",
+          "防個資外洩避坑"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "before-after",
+      "chapterId": "news",
+      "durationSec": 23.19,
+      "popStamp": "10 分鐘全設好！",
+      "title": "別再只是看 AI 新聞！今天直接帶你 10 分鐘把 Muse 全部設好",
+      "subtitle": "從防山寨下載、必關隱私開關，到 5 大每天幫你省時間的自動功能一次教完",
+      "data": {
+        "beforeLabel": "一般人用 AI",
+        "beforeHeadline": "載完聊兩句就放著生灰塵",
+        "beforeMetric": "只用到 10%",
+        "beforeBullets": [
+          "不知道怎麼串接信箱、行事曆跟 IG",
+          "怕亂授權被扣款或洩漏隱私不敢開",
+          "只會問答，沒開背景自動執行功能"
+        ],
+        "afterLabel": "看完這集直接上手",
+        "afterHeadline": "10 分鐘設出你的 24 小時免費助手",
+        "afterMetric": "5 大實戰全開",
+        "afterBullets": [
+          "照步驟勾好安全開關，絕不怕亂扣款",
+          "設定早上 8 點自動晨報＋momo/PChome 降價雷達",
+          "整合 IG 貼文靈感，一秒排好週末吃喝行程"
+        ],
+        "bottomVerdict": "不講空泛名詞！跟著畫面一步一步點，完全不懂電腦也能 10 分鐘設完馬上用！",
+        "imagePath": "episodes/ep02-meta-muse/hero-hook.png"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.68,
+          "text": "Meta 免費 AI 小幫手 **Muse** 剛在台灣上線，你載完是不是只聊了兩句就不知道怎麼用？",
+          "en": "Meta's free AI agent **Muse** just launched in Taiwan—did you only chat twice and stop?"
+        },
+        {
+          "startSec": 5.78,
+          "endSec": 10.877,
+          "text": "其實只要把幾個關鍵開關設好，你**關掉手機去睡覺**，它照樣在背景幫你跑腿！",
+          "en": "Flip a few key switches, and it keeps running errands even **while you sleep**!"
+        },
+        {
+          "startSec": 10.977,
+          "endSec": 16.878,
+          "text": "今天不講空泛介紹，直接用十分鐘**手把手帶你從頭設定**，認明正版、關好隱私開關。",
+          "en": "No fluff today—a **10-minute step-by-step setup** for the real app and privacy locks."
+        },
+        {
+          "startSec": 16.978,
+          "endSec": 22.872,
+          "text": "再直接教你開通 **五大最實用的生活功能**，照著畫面做，今天就能開始幫自己省時間！",
+          "en": "Plus **5 practical everyday features** you can turn on right now to save hours!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S01.mp3"
+    },
+    {
+      "id": "S03",
+      "type": "tutorial-step",
+      "chapterId": "news",
+      "durationSec": 33.82,
+      "popStamp": "步驟 01 · 防山寨",
+      "title": "第一步：正確下載與登入，千萬別載到同名山寨 App！",
+      "subtitle": "台灣 12/10 已全面免 VPN 免排隊開通，認明官方開發者最安心",
+      "data": {
+        "screenHeader": "Meta 官方 Muse 頁面實證截圖（ai.meta.com/muse）",
+        "menuPath": "App Store / muse.ai",
+        "imagePath": "episodes/ep02-meta-muse/real-meta-muse.png",
+        "calloutBanner": "下載前務必確認開發者標示為「Meta Platforms, Inc.」",
+        "steps": [
+          {
+            "num": "01",
+            "title": "手機端搜尋「Muse from Meta」",
+            "detail": "iOS 進 App Store、Android 進 Google Play，認明開發者是 Meta Platforms, Inc. 再下載，避開收費山寨軟體。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "電腦端三種用法任你挑",
+            "detail": "直接開網頁版 muse.ai、安裝 Chrome 瀏覽器側邊欄擴充功能，或是下載 Mac 桌面版，資料全部雲端同步。",
+            "accent": "primary"
+          },
+          {
+            "num": "03",
+            "title": "免 VPN、免排隊免費登入",
+            "detail": "只要年滿 18 歲，用平常的 Meta 帳號（FB 或 IG 綁定的帳號）直接登入，就能開始用免費日常額度。",
+            "accent": "success"
+          }
+        ],
+        "motionStory": "download-compare"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.031,
+          "text": "第一步先確保你載對軟體！很多人一搜尋 Muse，會看到一堆收費的山寨 App。",
+          "en": "Step 1: Get the real app! Searching 'Muse' brings up lots of paid copycats."
+        },
+        {
+          "startSec": 5.131,
+          "endSec": 9.883,
+          "text": "不管你是用 iPhone 還是安卓手機，進商店請完整搜尋「**Muse from Meta**」。",
+          "en": "On iPhone or Android, search the exact name **'Muse from Meta'** in your app store."
+        },
+        {
+          "startSec": 9.983,
+          "endSec": 15.956,
+          "text": "按下載前一定要瞄一眼開發者名稱，確認是官方 **Meta Platforms** 才點下去，這樣最安全。",
+          "en": "Always check the developer name—make sure it says **Meta Platforms** before downloading."
+        },
+        {
+          "startSec": 16.056,
+          "endSec": 21.927,
+          "text": "平常都用電腦上班的人，可以直接開網頁版 **muse.ai**，或是裝 Chrome 側邊欄跟 Mac 桌面版。",
+          "en": "On desktop, use **muse.ai**, the Chrome sidebar extension, or the Mac desktop app."
+        },
+        {
+          "startSec": 22.027,
+          "endSec": 28.405,
+          "text": "台灣從十二月十號起已經全面免排隊、也不用開 VPN，只要年滿十八歲就能免費登入。",
+          "en": "No VPN or waitlist needed in Taiwan since Dec 10—anyone 18+ can sign in free."
+        },
+        {
+          "startSec": 28.505,
+          "endSec": 33.497,
+          "text": "用平常 Facebook 或 IG 綁定的 **Meta 帳號**直接登入，手機跟電腦的任務都會自動同步。",
+          "en": "Log in with your existing Facebook or IG **Meta account** to sync phone and desktop."
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "tutorial-step",
+      "chapterId": "news",
+      "durationSec": 38.87,
+      "popStamp": "步驟 02 · 個人化",
+      "title": "第二步：花 1 分鐘設好「Soul 個性」與「Spaces 專屬空間」",
+      "subtitle": "這步先做好，以後 AI 回覆才不會落落長，工作跟生活任務也不會混成一團",
+      "data": {
+        "screenHeader": "Muse 實機截圖：建立空間 & 左下角設定選單",
+        "menuPath": "左側＋建立空間 / 左下角 ⚙️ 設定",
+        "calloutBanner": "實機畫面：右上「+ 建立空間」分類任務，左下角「⚙️ 設定 ⌘,」調整所有隱私開關",
+        "uiRows": [
+          {
+            "label": "Soul 性格與說話風格",
+            "sub": "設定名字、外觀，指定「精簡俐落、繁體中文、直接給結論」",
+            "toggleText": "必設推薦",
+            "highlighted": true,
+            "accent": "primary"
+          },
+          {
+            "label": "空間 01：上班每日晨報",
+            "sub": "專門放信箱摘要、行程提醒，不會跟網購雜訊混在一起",
+            "toggleText": "建立空間",
+            "highlighted": true,
+            "accent": "success"
+          },
+          {
+            "label": "空間 02：生活採買與比價",
+            "sub": "集中追蹤 momo / PChome 降價清單與家庭日用品補貨",
+            "toggleText": "建立空間",
+            "highlighted": false,
+            "accent": "warning"
+          },
+          {
+            "label": "空間 03：週末吃喝與旅遊",
+            "sub": "專門存 IG 餐廳靈感與出國機票飯店比價清單",
+            "toggleText": "建立空間",
+            "highlighted": false,
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "設定 Soul 個性與回覆規則",
+            "detail": "初次登入幫小幫手取名字、選外觀後，建議選「專業俐落」並寫明偏好繁體中文與條列式回覆。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "善用 Spaces 把任務分門別類",
+            "detail": "別把所有問題都塞在同一個聊天室！開 3 個專屬空間，日後查紀錄或改排程乾淨十倍。",
+            "accent": "success"
+          }
+        ],
+        "promptBox": "以後請一律用繁體中文、台灣日常口語回覆，重點用條列式不超過五點，不要講廢話。",
+        "imagePath": "episodes/ep02-meta-muse/real-ui/06-muse-settings-menu.png",
+        "focusBox": {
+          "topPct": 3,
+          "leftPct": 86,
+          "widthPct": 12,
+          "heightPct": 10,
+          "label": "點這裡建立專屬空間"
+        },
+        "soulPreview": {
+          "startSec": 5.8,
+          "endSec": 19.8,
+          "title": "Soul 小幫手個性與回覆規則",
+          "subtitle": "初次設定一次交代清楚，以後回答俐落又不落落長",
+          "chips": [
+            {
+              "label": "一律繁體中文",
+              "appearSec": 12.6,
+              "accent": "primary"
+            },
+            {
+              "label": "台灣日常口語",
+              "appearSec": 14.3,
+              "accent": "success"
+            },
+            {
+              "label": "重點條列不廢話",
+              "appearSec": 16.0,
+              "accent": "warning"
+            }
+          ]
+        },
+        "animatedFolders": {
+          "clickButtonSec": 20.3,
+          "heading": "我的 Spaces 專屬空間資料夾",
+          "folders": [
+            {
+              "icon": "☀️",
+              "name": "上班晨報",
+              "desc": "信箱重點摘要、今日會議與待辦提醒",
+              "badge": "每日 08:00 自動跑",
+              "appearSec": 27.2,
+              "accent": "primary"
+            },
+            {
+              "icon": "🏷️",
+              "name": "網購比價",
+              "desc": "追蹤 momo / PChome / 蝦皮降價雷達",
+              "badge": "每週一五自動查價",
+              "appearSec": 29.2,
+              "accent": "success"
+            },
+            {
+              "icon": "🍜",
+              "name": "旅遊吃喝",
+              "desc": "整理 IG 口袋餐廳與機票飯店行程表",
+              "badge": "週末行程一鍵排",
+              "appearSec": 31.1,
+              "accent": "danger"
+            }
+          ],
+          "selectFolderIndex": 1,
+          "selectSec": 33.4,
+          "doneBanner": "三個資料夾獨立分類！以後查比價、看晨報一眼就找到"
+        }
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.961,
+          "text": "登入進去後別急著亂問，先花一分鐘把兩個基本設定弄好，後面用起來會順手十倍！",
+          "en": "Before asking random questions, spend 1 minute on two setup steps that make life 10x easier!"
+        },
+        {
+          "startSec": 6.061,
+          "endSec": 12.366,
+          "text": "第一個叫做 **Soul 個性設定**。你可以幫小幫手取個順口的名字、挑個喜歡的外觀和語氣。",
+          "en": "First is **Soul personality**. Pick a name, look, and tone for your AI assistant."
+        },
+        {
+          "startSec": 12.466,
+          "endSec": 20.073,
+          "text": "這裡有個超實用的小撇步：直接交代它「一律用**繁體中文、台灣口語、重點條列**」，它就不會每次打長篇大論。",
+          "en": "Pro tip: tell it to reply in **Traditional Chinese, casual tone, bullet points**—no walls of text."
+        },
+        {
+          "startSec": 20.173,
+          "endSec": 26.865,
+          "text": "第二個是建立 **Spaces 專屬空間**。千萬不要把上班信件跟買衛生紙全部塞在同一個聊天室！",
+          "en": "Second is creating **Spaces**. Never mix work emails and grocery shopping in one chat!"
+        },
+        {
+          "startSec": 26.965,
+          "endSec": 32.943,
+          "text": "建議一開始就開三個空間：一個放「上班晨報」、一個放「網購比價」、一個放「旅遊吃喝」。",
+          "en": "Start with three Spaces: 'Morning Brief', 'Price Tracker', and 'Food & Travel'."
+        },
+        {
+          "startSec": 33.043,
+          "endSec": 38.553,
+          "text": "以後要查紀錄或改追蹤清單，點進對應的資料夾一眼就找到，清爽非常多。",
+          "en": "Later, finding logs or editing watchlists takes one glance inside the right folder."
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S04.mp3"
+    },
+    {
+      "id": "S05",
+      "type": "tutorial-step",
+      "chapterId": "news",
+      "durationSec": 38.02,
+      "popStamp": "防外洩第 1 關",
+      "title": "防個資外洩第 1 關：立刻關掉「協助改善 AI 模型」＋學會「重設 Muse」",
+      "subtitle": "實機畫面帶你看！進「設定 ➜ 資料控制項」，這顆預設開啟的藍色開關先關掉",
+      "data": {
+        "screenHeader": "Muse 實機截圖：設定 ➜ 資料控制項",
+        "menuPath": "⚙️ 設定 ➜ 資料控制項",
+        "imagePath": "episodes/ep02-meta-muse/real-ui/real-05-settings-data-privacy.png",
+        "calloutBanner": "實機介面：關掉「協助改善我們的 AI 模型」＋ 下方紅色「重設 Muse」可一鍵清空所有資料",
+        "steps": [
+          {
+            "num": "01",
+            "title": "點左下角 ⚙️ 設定 ➜ 資料控制項",
+            "detail": "進來就能看到「協助改善我們的 AI 模型」預設是藍色開啟，不想對話被拿來訓練 Meta AI，直接按關掉！",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "善用「匯出你的資訊」與紅色「重設 Muse」",
+            "detail": "想徹底清空？點最下方紅色「重設 Muse」，即可永久刪除所有聊天紀錄、上傳檔案與背景工作。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "絕不把 4 類高危個資餵給 AI",
+            "detail": "銀行帳密／信用卡號、身分證護照掃描檔、公司機密合約與私人醫療報表，永遠不要貼進聊天室。",
+            "accent": "primary"
+          }
+        ],
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 33,
+            "leftPct": 38,
+            "widthPct": 39,
+            "heightPct": 11,
+            "label": "這顆藍色開關預設開啟！點一下關掉",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-05-settings-data-privacy.png",
+            "accent": "danger",
+            "clickToggleOffSec": 14.5,
+            "toggleOffBadge": "已點掉關閉 AI 模型訓練！"
+          },
+          {
+            "startSec": 23.4,
+            "topPct": 58,
+            "leftPct": 38,
+            "widthPct": 39,
+            "heightPct": 14,
+            "label": "按這裡「重設 Muse」一鍵清空紀錄與檔案",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-05-settings-data-privacy.png",
+            "accent": "danger",
+            "warningOverlaySec": 31.0,
+            "warningOverlayTitle": "絕不上傳給 AI 的 4 類高危個資",
+            "warningOverlayItems": [
+              "🏦 銀行帳密與信用卡卡號",
+              "🪪 身分證、護照與健保卡掃描檔",
+              "📄 公司機密合約與內部報價單",
+              "🏥 私人醫療健康檢查報表"
+            ]
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.622,
+          "text": "開始串接外部服務之前，先看實機畫面把這兩關**防個資外洩設定**全部鎖好！",
+          "en": "Before connecting external apps, lock down these two **anti-data-leak settings** on screen!"
+        },
+        {
+          "startSec": 5.722,
+          "endSec": 11.045,
+          "text": "第一關，點左下角齒輪進「**設定**」，再點左邊倒數第三個「**資料控制項**」。",
+          "en": "First, tap the gear icon for **Settings**, then select **Data Controls** on the left."
+        },
+        {
+          "startSec": 11.145,
+          "endSec": 17.016,
+          "text": "你看紅框這裡，「**協助改善我們的 AI 模型**」預設是藍色打開的，直接把它點掉關閉！",
+          "en": "See the red box? **'Help improve our AI models'** is ON by default—switch it OFF now!"
+        },
+        {
+          "startSec": 17.116,
+          "endSec": 23.324,
+          "text": "關掉之後，你跟 Muse 的互動就不會被拿去訓練 Meta AI 模型，對既有資料也同樣生效。",
+          "en": "Once off, your Muse chats won't train Meta's AI models, including existing history."
+        },
+        {
+          "startSec": 23.424,
+          "endSec": 30.819,
+          "text": "哪天想把歷史紀錄清乾淨，按最底下紅色的「**重設 Muse**」，所有聊天紀錄跟檔案都能一鍵永久刪除。",
+          "en": "Want a clean slate anytime? Tap red **'Reset Muse'** to permanently wipe all chats and files."
+        },
+        {
+          "startSec": 30.919,
+          "endSec": 37.696,
+          "text": "同時記住底線：銀行帳密、身分證、公司機密合約和醫療報表，這四類資料永遠不要直接上傳給 AI。",
+          "en": "Golden rule: never upload bank logins, IDs, confidential work contracts, or medical records."
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S05.mp3"
+    },
+    {
+      "id": "S05B",
+      "type": "tutorial-step",
+      "chapterId": "news",
+      "durationSec": 40.29,
+      "popStamp": "防個資上傳！",
+      "title": "防個資外洩第 2 關：鎖死「上傳檔案➜詢問」＋ 檢查「身分記憶」",
+      "subtitle": "Muse 實機「設定 ➜ 瀏覽器」與「設定 ➜ 權限」完整示範，絕不讓檔案或帳密偷偷外流",
+      "data": {
+        "screenHeader": "Muse 實機截圖：設定 ➜ 瀏覽器（寫入與上傳權限）",
+        "menuPath": "⚙️ 設定 ➜ 瀏覽器 / 權限",
+        "imagePath": "episodes/ep02-meta-muse/real-ui/real-09-settings-browser.png",
+        "calloutBanner": "實機必看：「填入已儲存的憑證」「下載檔案」「上傳檔案」全部維持「詢問」，防止個資被自動外傳！",
+        "steps": [
+          {
+            "num": "01",
+            "title": "檢查「設定 ➜ 瀏覽器」寫入和刪除權限",
+            "detail": "確認「填入已儲存的憑證」、「下載檔案」、「上傳檔案」三個開關全部設為「詢問」，防止擅自上傳本機檔案！",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "進「設定 ➜ 權限」改選「一律詢問」",
+            "detail": "把「連接器預設設定」與「網路存取預設設定」都切到「一律詢問」，存取任何網站或動手前都會先問你。",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "定期清點右側指紋「身分 ➜ 記憶」",
+            "detail": "點右側面板指紋圖示就能看到紅卡 SOUL 跟藍卡記憶，點進去可隨時刪掉不想讓 AI 記住的個人資訊。",
+            "accent": "primary"
+          }
+        ],
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 50,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 22,
+            "label": "填入憑證／下載／上傳全部鎖定「詢問」！",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-09-settings-browser.png",
+            "accent": "danger"
+          },
+          {
+            "startSec": 20.1,
+            "topPct": 26,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 34,
+            "label": "切到「權限」全改「一律詢問」",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-08-settings-perms.png",
+            "accent": "success"
+          },
+          {
+            "startSec": 27.0,
+            "topPct": 50,
+            "leftPct": 86,
+            "widthPct": 13,
+            "heightPct": 24,
+            "label": "點藍色「記憶」卡片隨時刪個資",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-02-identity-memory.png",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.935,
+          "text": "接著看防外洩第二關！點進設定裡的「**瀏覽器**」，這裡藏著最關鍵的**防個資上傳**開關。",
+          "en": "Now for lock #2! Open **Browser** in Settings—here's the key **anti-upload switch**."
+        },
+        {
+          "startSec": 6.035,
+          "endSec": 13.892,
+          "text": "看畫面紅框裡的「寫入和刪除權限」：**填入已儲存憑證**、**下載檔案**、**上傳檔案**，這三項務必全鎖在「詢問」！",
+          "en": "Under Write & Delete: set **Fill credentials**, **Download**, and **Upload files** to 'Ask'!"
+        },
+        {
+          "startSec": 13.992,
+          "endSec": 20.08,
+          "text": "只要鎖在詢問，Muse 就不可能在你不知情的狀況下，偷偷幫你把檔案上傳到任何外部網站。",
+          "en": "Locked to 'Ask', Muse can never silently upload your local files to any external website."
+        },
+        {
+          "startSec": 20.18,
+          "endSec": 26.98,
+          "text": "接著再點「**權限**」分頁，把連接器跟網路存取預設都改選成「**一律詢問**」，每做一步都先通知你。",
+          "en": "Next, open **Permissions** and set Connectors & Web Access to **'Always ask'**."
+        },
+        {
+          "startSec": 27.08,
+          "endSec": 33.61,
+          "text": "最後點右側面板的指紋圖示進「**身分**」，就能直接打開藍色「**記憶**」卡片，隨時刪掉它記下來的個人資訊。",
+          "en": "Finally, tap the right-panel fingerprint for **Identity → Memory** to delete stored personal info."
+        },
+        {
+          "startSec": 33.71,
+          "endSec": 39.969,
+          "text": "這三道防火牆全部鎖完，你的個人資料就安全非常多，接著就能安心來連實用的外部服務！",
+          "en": "With all 3 firewalls locked, your data stays safe—now let's connect useful services!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S05B.mp3"
+    },
+    {
+      "id": "S05C",
+      "type": "tutorial-step",
+      "chapterId": "news",
+      "durationSec": 36.99,
+      "popStamp": "防盜刷必看！",
+      "title": "防盜刷與重大出包設定：絕不亂綁信用卡＋鎖死安全儲存空間",
+      "subtitle": "實機直擊「設定 ➜ 數位錢包」與「安全儲存空間」，沒設好最容易踩到的 4 個大雷",
+      "data": {
+        "screenHeader": "Muse 實機截圖：設定 ➜ 數位錢包（防誤刷與預先核可購買）",
+        "menuPath": "⚙️ 設定 ➜ 數位錢包 / 安全儲存空間",
+        "imagePath": "episodes/ep02-meta-muse/real-ui/real-10-settings-wallet.png",
+        "calloutBanner": "實機警告：「數位錢包」別綁高額主力信用卡，「預先核可的購買」定期清查防自動扣款！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 29,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 11,
+            "label": "🚫 別綁主力高額信用卡！留白最安全",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-10-settings-wallet.png",
+            "accent": "danger"
+          },
+          {
+            "startSec": 11.5,
+            "topPct": 43,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 11,
+            "label": "⚠️ 定期點進「預先核可的購買」清查！",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-10-settings-wallet.png",
+            "accent": "warning"
+          },
+          {
+            "startSec": 17.7,
+            "topPct": 21,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 12,
+            "label": "🚫 絕不存網銀／電商一鍵結帳密碼",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-06-settings-permissions.png",
+            "accent": "danger",
+            "warningOverlaySec": 23.2,
+            "warningOverlayTitle": "沒設好最容易出大事的 4 大雷區",
+            "warningOverlayItems": [
+              "💳 綁主力卡＋預先核可：恐誤刷不可退費機票或商品",
+              "🔑 存網銀／電商密碼：安全儲存空間切勿放金融帳密",
+              "📧 Gmail 開讀寫權限：恐誤刪重要信件或幫你亂寄信",
+              "🌐 權限沒鎖一律詢問：AI 可能自動填表或上傳本機檔案"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "「數位錢包」保持空白，絕不綁主力信用卡",
+            "detail": "買東西叫 Muse 給商品連結自己結帳最安全；未來真要測試自動付款，也只綁低額度虛擬卡或預付卡。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "定期檢查「預先核可的購買」清零授權",
+            "detail": "任何授權過的自動付款都會列在這裡，養成習慣定期檢查確認是空的，絕不留免確認自動扣款。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "「安全儲存空間」禁存金融與購物密碼",
+            "detail": "網銀、券商、蝦皮 momo 一鍵付款帳號都不要存進去，搭配 Gmail 先給「唯讀」才能真正零風險。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.503,
+          "text": "除了防外洩，大家最怕的是：**AI 會不會亂刷信用卡**，或沒設好搞出大問題？",
+          "en": "Beyond data leaks, everyone's #1 fear is: **could AI charge my credit card** or cause trouble?"
+        },
+        {
+          "startSec": 5.603,
+          "endSec": 11.421,
+          "text": "點進實機「**設定 ➜ 數位錢包**」！付款方式強烈建議**保持空白**，千萬別綁主力信用卡。",
+          "en": "Open **Settings → Digital Wallet**: keep payment methods **blank**—never link your main credit card."
+        },
+        {
+          "startSec": 11.521,
+          "endSec": 17.611,
+          "text": "下方「**預先核可的購買**」務必確認是空的！買東西叫它給網址自己結帳，最不怕買錯。",
+          "en": "Check **Pre-authorized Purchases** below and keep it empty—always tap the link and check out yourself."
+        },
+        {
+          "startSec": 17.711,
+          "endSec": 23.013,
+          "text": "再看「**安全儲存空間**」，網銀、券商跟電商一鍵扣款密碼，**一個字都別存進去**！",
+          "en": "Next, in **Secure Vault**, never store banking, brokerage, or 1-click shopping passwords!"
+        },
+        {
+          "startSec": 23.113,
+          "endSec": 30.55,
+          "text": "記住最易出大事的四大地雷：亂綁主力卡、存網銀密碼、Gmail 開寫入、沒鎖一律詢問。",
+          "en": "Avoid 4 big traps: linking main cards, saving bank logins, Gmail write access, skipping Always Ask."
+        },
+        {
+          "startSec": 30.65,
+          "endSec": 36.67,
+          "text": "把金流跟高風險權限徹底隔離，就能 100% 安心讓 AI 免費幫你跑腿！",
+          "en": "Keep payments and risky permissions isolated, and enjoy your free AI agent with 100% peace of mind!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S05C.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "analogy-stage",
+      "chapterId": "news",
+      "durationSec": 34.45,
+      "popStamp": "30 秒懂原理",
+      "title": "為什麼它關掉 App 還能工作？一句話聽懂「雲端小電腦」",
+      "subtitle": "搞懂背後原理，你才知道什麼任務適合丟給它、什麼事不該交給它",
+      "data": {
+        "badge": "生活比喻秒懂",
+        "imagePath": "episodes/ep02-meta-muse/analogy-intern.png",
+        "analogyTitle": "24 小時專屬雲端實習生",
+        "analogyDesc": "Meta 幫每位使用者配了一台獨立隔離的雲端小電腦（Secure VM）",
+        "mappingRows": [
+          {
+            "aiConcept": "Muse Secure VM 虛擬電腦",
+            "everydayRole": "每個人有一間獨立玻璃辦公室＋專屬小筆電，不跟別人混用",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "背景自動接力執行任務",
+            "everydayRole": "你手機放口袋睡覺，實習生照樣開網頁比價、跑完再敲你",
+            "accent": "warning"
+          },
+          {
+            "aiConcept": "不吃你的手機電量與行動網路",
+            "everydayRole": "全部在 Meta 雲端跑，不用開著畫面耗電，舊手機也跑得動",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "舊 AI 像打電話問客服，掛掉就結束；Muse 是配一位有自己電腦的專屬實習生幫你跑腿！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.406,
+          "text": "正式開功能前，花三十秒聽懂一件事：為什麼你把手機 App 滑掉，Muse 還能繼續幫你查價？",
+          "en": "Quick 30-second concept: how does Muse keep checking prices after you close the app?"
+        },
+        {
+          "startSec": 6.506,
+          "endSec": 12.988,
+          "text": "以前問 AI 像打電話找客服，掛掉就沒了；但 Muse 是 Meta 在雲端幫每人配一位**專屬實習生**。",
+          "en": "Old AI was like calling support and hanging up; Muse gives you a **cloud intern**."
+        },
+        {
+          "startSec": 13.088,
+          "endSec": 19.381,
+          "text": "每個人都會分到一台完全獨立隔離的**雲端小電腦**，有自己的瀏覽器跟空間，不會跟別人混用。",
+          "en": "Everyone gets an isolated **cloud mini-computer** with its own browser and private space."
+        },
+        {
+          "startSec": 19.481,
+          "endSec": 27.179,
+          "text": "所有開網頁、查航班、盯降價的苦工都在雲端跑，**完全不吃你手機的電量跟行動網路**，舊手機也順順用！",
+          "en": "Browsing, flight checks, and price alerts run in the cloud—**zero phone battery or data drain**!"
+        },
+        {
+          "startSec": 27.279,
+          "endSec": 34.126,
+          "text": "懂了這個原理就會發現，只要是「需要開好幾個網頁慢慢找、或每天重複做」的瑣事，丟給它就對了。",
+          "en": "So any tedious multi-tab search or daily routine is the perfect job to hand off to Muse."
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "tutorial-step",
+      "chapterId": "anatomy",
+      "durationSec": 40.73,
+      "popStamp": "步驟 04 · 連接器",
+      "title": "第四步：打開最強核心「Connectors 連接器」串接日常 App",
+      "subtitle": "想讓它幫你整理信件、看行事曆或整合 IG，關鍵就在這一頁",
+      "data": {
+        "screenHeader": "Muse 實機截圖：設定 ➜ 連接器（Gmail／Klook／Google 日曆）",
+        "menuPath": "⚙️ 設定 ➜ 連接器 ➜ 連結",
+        "calloutBanner": "實機畫面：Gmail 明確支援「唯讀」授權，防誤刪誤寄；下方還有 Google 雲端硬碟與文件可一鍵連結",
+        "uiRows": [
+          {
+            "label": "Instagram / Facebook / Threads",
+            "sub": "同一個 Meta 帳號中心自動連動，免重複登入即可搭配社群靈感",
+            "toggleText": "自動連動 ✓",
+            "highlighted": true,
+            "accent": "danger"
+          },
+          {
+            "label": "Gmail 電子信箱",
+            "sub": "點 Connect 登入 Google 授權，用來抓重點信件、分類垃圾信與草擬回信",
+            "toggleText": "Connect ➜",
+            "highlighted": true,
+            "accent": "primary"
+          },
+          {
+            "label": "Google Calendar 行事曆",
+            "sub": "點 Connect 授權，幫你對照今日會議、把餐廳與旅遊行程直接排進日曆",
+            "toggleText": "Connect ➜",
+            "highlighted": true,
+            "accent": "success"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "點進 Settings ➜ Connectors",
+            "detail": "這裡會列出所有能串聯的服務清單，用哪個再開哪個，完全不需要一次全開。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "確認權限明細再按同意",
+            "detail": "點擊 Connect 後會跳出 Google 或 Meta 標準授權視窗，確認只給必要權限就完成連結。",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "懶人連法：直接用講的！",
+            "detail": "不想找選單？直接在聊天室打「幫我連結我的 Gmail 跟行事曆」，系統就會自動跳出安全授權按鈕。",
+            "accent": "warning"
+          }
+        ],
+        "promptBox": "請幫我連結我的 Gmail 和 Google 行事曆，並先維持每次寄信前都要詢問我的設定。",
+        "imagePath": "episodes/ep02-meta-muse/real-ui/real-04-settings-connectors.png",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 37,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 22,
+            "label": "實機可選 Gmail 唯讀權限＋Klook＋Google 日曆",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-04-settings-connectors.png",
+            "accent": "primary"
+          },
+          {
+            "startSec": 24.0,
+            "topPct": 60,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 20,
+            "label": "下方也能一鍵連結 Google 雲端硬碟與文件",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-04-settings-connectors.png",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.283,
+          "text": "接著進入最關鍵的第四步：**Connectors 連接器設定**！沒開這頁，Muse 就只是一般聊天軟體。",
+          "en": "Step 4 is the game changer: **Connectors**! Without this, Muse is just a regular chatbot."
+        },
+        {
+          "startSec": 6.383,
+          "endSec": 11.873,
+          "text": "點進 **Settings** 的 **Connectors**，同一個帳號中心的 **Instagram** 跟 Facebook 已經自動連好了。",
+          "en": "In **Settings → Connectors**, your **Instagram** and Facebook already link via Meta Accounts Center."
+        },
+        {
+          "startSec": 11.973,
+          "endSec": 17.466,
+          "text": "如果你想讓它幫你整理工作瑣事，最推薦先連這兩個：**Gmail 信箱**跟 **Google 行事曆**。",
+          "en": "For work productivity, start by connecting these two: **Gmail** and **Google Calendar**."
+        },
+        {
+          "startSec": 17.566,
+          "endSec": 23.993,
+          "text": "只要點旁邊的 **Connect**，畫面就會跳出標準 Google 登入授權框，看清楚權限按同意就連好了。",
+          "en": "Just tap **Connect**, review permissions in the standard Google sign-in prompt, and approve."
+        },
+        {
+          "startSec": 24.093,
+          "endSec": 30.207,
+          "text": "懶得找選單也沒關係！直接在聊天室打「幫我連結 Gmail 跟行事曆」，它會跳出授權按鈕給你點。",
+          "en": "Don't want to hunt menus? Just type 'connect my Gmail and Calendar' in chat for a button."
+        },
+        {
+          "startSec": 30.307,
+          "endSec": 35.901,
+          "text": "一開始不放心的話，只連一個想試的服務就好，之後想關掉也是回來這一頁一鍵斷開。",
+          "en": "Start with one service if you're cautious—you can disconnect anytime on this same page."
+        },
+        {
+          "startSec": 36.001,
+          "endSec": 40.414,
+          "text": "連接器打通之後，馬上帶你開通 **五大今天就能派上用場的超好用功能**！",
+          "en": "With Connectors live, let's unlock **5 super practical features** you can use today!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "tutorial-step",
+      "chapterId": "anatomy",
+      "durationSec": 42.64,
+      "popStamp": "必開功能 ①",
+      "title": "必開功能 1：設定「每天早上 8 點自動晨報」（定時任務）",
+      "subtitle": "像設手機鬧鐘一樣交代一次，每天醒來刷牙時，今天的重點已經全部整理好等你",
+      "data": {
+        "screenHeader": "實戰情境：每天早上 8 點自動晨報（3D 情境示範）",
+        "menuPath": "主畫面 ➜ Scheduled Tasks / Routines（定時任務）",
+        "calloutBanner": "設好定時任務，刷牙喝咖啡時就自動推播今日天氣、行事曆與重要未回信！",
+        "uiRows": [
+          {
+            "label": "觸發時間：每週一至五 08:00",
+            "sub": "像設鬧鐘一樣定好固定重複時間，睡醒前自動在雲端跑完整理",
+            "toggleText": "每日重複 ✓",
+            "highlighted": true,
+            "accent": "primary"
+          },
+          {
+            "label": "抓取範圍：Gmail 重要未讀＋行事曆",
+            "sub": "明確限制只看過去 24 小時未回信件，避免漏掉老闆或客戶急件",
+            "toggleText": "範圍鎖定",
+            "highlighted": true,
+            "accent": "success"
+          },
+          {
+            "label": "額外加值：當地天氣＋今日通勤提醒",
+            "sub": "順手附上出門要不要帶傘，一份卡片 30 秒看完一整天重點",
+            "toggleText": "已啟用",
+            "highlighted": false,
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "打開定時任務（Scheduled Tasks / Routines）",
+            "detail": "進主畫面定時任務區，或在「上班每日晨報」空間裡直接用口語交代固定時間。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "限定抓取範圍避免資訊太雜",
+            "detail": "寫明「只抓 24 小時內重要未回信件，略過促銷廣告信」，報告才會乾淨好讀。",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "進階順手請它草擬回信",
+            "detail": "叫它把急件先寫好草稿存著，你進公司檢查完按寄出就行（不會擅自發送）。",
+            "accent": "warning"
+          }
+        ],
+        "promptBox": "每天週一到週五早上 8 點，整理今日台北天氣、Google 行事曆會議，以及 Gmail 過去 24 小時內重要未回信件做成晨報通知我，略過廣告信。",
+        "imagePath": "episodes/ep02-meta-muse/story-morning-brief.png"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.785,
+          "text": "第一個必開功能，是上班族試過就回不去的「**每天早上八點自動晨報**」！",
+          "en": "Must-have feature #1: the **8 AM Automatic Morning Brief** every office worker loves!"
+        },
+        {
+          "startSec": 4.885,
+          "endSec": 10.708,
+          "text": "打開主畫面的**定時任務**，就跟設手機鬧鐘一樣，交代一次，時間到它就會自己幫你跑腿。",
+          "en": "Open **Scheduled Tasks**—set it once like an alarm, and Muse runs on autopilot."
+        },
+        {
+          "startSec": 10.808,
+          "endSec": 15.747,
+          "text": "寫法有一個超好用的黃金公式：**固定時間 ＋ 讀取範圍 ＋ 排除雜訊**。",
+          "en": "Use this golden prompt formula: **Fixed Time + Exact Scope + Noise Filter**."
+        },
+        {
+          "startSec": 15.847,
+          "endSec": 22.898,
+          "text": "照著下方黑框打：「週一到週五早上八點，整理台北天氣、行事曆會議跟過去一天重要未回信件。」",
+          "en": "Type: 'Mon–Fri at 8 AM, summarize Taipei weather, Calendar meetings, and key unread Gmail.'"
+        },
+        {
+          "startSec": 22.998,
+          "endSec": 28.533,
+          "text": "尾巴一定要補一句「**略過促銷廣告信**」，不然它把一堆電商廣告塞進來你會看得眼花。",
+          "en": "Always add **'skip promotional ads'** at the end so shopping spam doesn't clutter your brief."
+        },
+        {
+          "startSec": 28.633,
+          "endSec": 34.763,
+          "text": "設好之後，每天早上八點前它就會自己在雲端整理好，準時推播一份清爽卡片到你手機。",
+          "en": "Every morning before 8 AM, Muse prepares a clean card in the cloud and pings your phone."
+        },
+        {
+          "startSec": 34.863,
+          "endSec": 42.319,
+          "text": "你還能請它先幫急件**寫好回信草稿**放著，進公司檢查完再親手按送出，直接省下半小時開工時間！",
+          "en": "Even better, let it **draft replies** for urgent emails—review and hit send yourself to save 30 mins!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "phone-chat",
+      "chapterId": "handson",
+      "durationSec": 43.55,
+      "popStamp": "必開功能 ②",
+      "title": "必開功能 2：關機繼續跑的「momo / PChome 自動降價雷達」",
+      "subtitle": "不用天天手動刷比價網！寫清楚型號、目標價跟通知條件，省錢又省力",
+      "data": {
+        "appName": "Muse · 網購比價空間",
+        "appStatus": "背景追蹤中",
+        "messages": [
+          {
+            "sender": "user",
+            "text": "每週一五幫我查 momo、PChome 跟蝦皮這台除濕機，低於 9,500 元馬上通知我！"
+          },
+          {
+            "sender": "status",
+            "text": "背景週期任務已啟動（關閉 App 持續追蹤）"
+          },
+          {
+            "sender": "ai",
+            "text": "收到！目前最低 10,800 元（momo），我會固定比價，一降到 9,500 以下立刻附連結提醒！"
+          },
+          {
+            "sender": "user",
+            "text": "記得降價時給我商品連結就好，我自己點進去結帳！"
+          }
+        ],
+        "sideTitle": "降價雷達 3 步驟設定公式",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "寫準確型號，不寫模糊品名",
+            "detail": "寫「XX 牌 12 公升除濕機型號 ABC」，避免它把便宜配件或福利品混進來比價。",
+            "accent": "danger"
+          },
+          {
+            "step": "02",
+            "label": "指定要查的電商與檢查頻率",
+            "detail": "例如「每週一、五檢查 momo、PChome 24h 與蝦皮官方旗艦店」，省免費額度又夠精準。",
+            "accent": "primary"
+          },
+          {
+            "step": "03",
+            "label": "訂好目標價＋附上購買連結",
+            "detail": "設定明確心理預算，符合條件時附上購買網址通知你，自己點進去結帳賺信用卡回饋最安心。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.699,
+          "text": "第二個超級省荷包的功能，就是幫你開一個「**跨網站自動降價雷達**」！",
+          "en": "Feature #2 saves real money: a **Cross-Site Auto Price-Drop Radar**!"
+        },
+        {
+          "startSec": 4.799,
+          "endSec": 10.791,
+          "text": "想買除濕機或掃地機器人，平常要在 momo、PChome 跟蝦皮天天切換比價，超浪費時間。",
+          "en": "Checking momo, PChome, and Shopee daily for a dehumidifier or robot vacuum wastes time."
+        },
+        {
+          "startSec": 10.891,
+          "endSec": 16.808,
+          "text": "進到剛剛開的「生活比價空間」，照這三個步驟打一句話，就能叫 Muse 在背景幫你巡價。",
+          "en": "Open your 'Price Tracker' Space and send one 3-part prompt so Muse watches prices for you."
+        },
+        {
+          "startSec": 16.908,
+          "endSec": 22.791,
+          "text": "第一，**把完整型號寫清楚**，還要註明「排除福利品跟單賣配件」，抓回來的價格才準確。",
+          "en": "First, give the **exact model number** and say 'exclude refurbished units or accessories'."
+        },
+        {
+          "startSec": 22.891,
+          "endSec": 29.993,
+          "text": "第二，**設好檢查頻率**，例如「每週一跟週五查一次」，既省免費額度，也抓得到週末特賣。",
+          "en": "Second, set a **check schedule** like Mon & Fri—saves weekly quota and catches weekend sales."
+        },
+        {
+          "startSec": 30.093,
+          "endSec": 36.303,
+          "text": "第三，**寫明目標預算跟請它附連結**，像畫面這樣：「低於九千五百元馬上附連結通知我」。",
+          "en": "Third, state your **target price + ask for links**: 'Notify me with a link if below NT$9,500.'"
+        },
+        {
+          "startSec": 36.403,
+          "endSec": 43.234,
+          "text": "設完直接關掉 App 去忙你的，等真的大降價手機叮一聲通知你，再自己點進去結帳賺回饋！",
+          "en": "Close the app and live your life—when prices drop, tap the alert link and check out safely!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S09.mp3"
+    },
+    {
+      "id": "S10",
+      "type": "key-metrics",
+      "chapterId": "handson",
+      "durationSec": 37.42,
+      "popStamp": "11 大常用品牌",
+      "title": "台灣首波 11 大常用合作品牌總整理（陸續上線中）",
+      "subtitle": "知道哪些平台已經在名單內，派任務給 Muse 成功率立刻翻倍",
+      "data": {
+        "cards": [
+          {
+            "badge": "購物與零售",
+            "accent": "danger",
+            "heading": "momo · PChome · 蝦皮",
+            "metric": "5 大平台",
+            "description": "首波名單涵蓋 momo 購物網、PChome 24h、蝦皮購物、91APP 與華碩，適合跨站比規格、查庫存與追降價。"
+          },
+          {
+            "badge": "航空與旅遊",
+            "accent": "primary",
+            "heading": "長榮 · Agoda · Klook",
+            "metric": "4 大旅遊",
+            "description": "合作長榮航空、Agoda、Klook 與 KKday，直接整理不同日期的機票價差、飯店評分與景點票券組合。"
+          },
+          {
+            "badge": "餐飲與生活",
+            "accent": "success",
+            "heading": "inline · FunNow",
+            "metric": "2 大餐飲",
+            "description": "整合找餐廳與候位訂位體驗；若目標店家不在名單內，Muse 仍可用雲端瀏覽器幫你查公開菜單與營業時間。"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.087,
+          "text": "很多人會問：那除了剛剛講的比價，台灣還有哪些網站可以交給 Muse 幫忙查？",
+          "en": "You might wonder: besides price checks, which Taiwan websites work best with Muse?"
+        },
+        {
+          "startSec": 5.187,
+          "endSec": 11.241,
+          "text": "Meta 這次在台灣首波談下 **十一家**大家最常點開的在地與國際品牌，相關整合體驗會陸續上線。",
+          "en": "Meta partnered with **11 major local & global brands** in Taiwan, rolling out progressively."
+        },
+        {
+          "startSec": 11.341,
+          "endSec": 18.485,
+          "text": "購物零售有 **momo、PChome 24h、蝦皮、91APP** 跟 **華碩**，從買日用品到挑筆電都能跨站查價。",
+          "en": "Shopping includes **momo, PChome 24h, Shopee, 91APP**, and **ASUS** for cross-site checks."
+        },
+        {
+          "startSec": 18.585,
+          "endSec": 24.864,
+          "text": "旅遊出國有 **長榮航空、Agoda、Klook** 跟 **KKday**，能幫你比哪天飛最便宜、配好交通券。",
+          "en": "Travel covers **EVA Air, Agoda, Klook**, and **KKday** to compare flight dates and passes."
+        },
+        {
+          "startSec": 24.964,
+          "endSec": 30.709,
+          "text": "吃飯聚餐則是配合大家超熟的 **inline** 跟 **FunNow**，找餐廳看空位方便非常多。",
+          "en": "Dining integrates **inline** and **FunNow** to make finding open restaurant tables effortless."
+        },
+        {
+          "startSec": 30.809,
+          "endSec": 37.102,
+          "text": "就算目標店家不在名單裡，只要網頁是公開的，它還是能用雲端瀏覽器幫你把資料整理回來！",
+          "en": "Even for unlisted shops, if the webpage is public, Muse's cloud browser can still look it up!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S10.mp3"
+    },
+    {
+      "id": "S11",
+      "type": "tutorial-step",
+      "chapterId": "handson",
+      "durationSec": 44.4,
+      "popStamp": "必開功能 ③",
+      "title": "必開功能 3：整合「IG 美食旅遊靈感」，一秒排成週末行程與採買單",
+      "subtitle": "Meta 帳號中心自動連動的獨家優勢！不用再讓收藏或分享的店家永遠躺在手機裡",
+      "data": {
+        "screenHeader": "Meta 官方 Muse 介面與功能實證（ai.meta.com/muse）",
+        "menuPath": "Connectors ➜ Instagram / Threads",
+        "imagePath": "episodes/ep02-meta-muse/real-meta-muse-features.png",
+        "calloutBanner": "透過 Meta 帳號中心自動連動 IG / FB / Threads，把社群口袋名單變真實行動清單！",
+        "steps": [
+          {
+            "num": "01",
+            "title": "確認 IG 已在同一個 Meta 帳號中心",
+            "detail": "使用同一個 Meta 帳號登入時，Instagram、Facebook 與 Threads 會自動關聯，不用重複輸入密碼。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "把咖啡廳與景點貼文排成順路地圖",
+            "detail": "在同帳號生態下整理你互動或分享給 Muse 的台北咖啡廳、台南小吃貼文，抓出區域、公休日排順路行程。",
+            "accent": "primary"
+          },
+          {
+            "num": "03",
+            "title": "把公開圖文食譜轉成超市採買清單",
+            "detail": "看到想煮的公開圖文食譜？直接丟給 Muse 幫你合併重複食材，整理成一張整齊的採買清單。",
+            "accent": "success"
+          }
+        ],
+        "promptBox": "請幫我整理我在 IG 上挑選的這幾間台北咖啡廳貼文，做成表格列出區域、公休日跟必點品項，並排一條週六下午最順路的散步路線。"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.567,
+          "text": "第三個是 Meta 生態才有的獨家優勢：**把你平常在 IG 看到的美食旅遊靈感變成真實行程**！",
+          "en": "Feature #3 is Meta's exclusive edge: **turn saved IG food & travel posts into real plans**!"
+        },
+        {
+          "startSec": 6.667,
+          "endSec": 12.725,
+          "text": "你是不是常常滑 **IG** 看到超棒的咖啡廳、日本景點或食譜，存下來之後卻從來沒整理過？",
+          "en": "Ever save great cafes, Japan spots, or recipes on **IG** and never organize them?"
+        },
+        {
+          "startSec": 12.825,
+          "endSec": 18.729,
+          "text": "因為透過 **Meta 帳號中心**自動連動了 Instagram、Facebook 跟 Threads，跨平台整理變得非常輕鬆。",
+          "en": "Because **Meta Accounts Center** links Instagram, Facebook, and Threads, cross-app sorting is easy."
+        },
+        {
+          "startSec": 18.829,
+          "endSec": 25.157,
+          "text": "你可以把挑好的咖啡廳貼文交給 Muse，請它抓出每間店的區域、公休日跟必點品項做成表格。",
+          "en": "Hand Muse your picked cafe posts to build a table of districts, closed days, and must-orders."
+        },
+        {
+          "startSec": 25.257,
+          "endSec": 31.902,
+          "text": "它還能照地理位置幫你排出一條週六下午最順路的散步路線，並列出 **Google Maps** 地點名稱方便導航。",
+          "en": "It even maps the smoothest Saturday walking route with **Google Maps** place names."
+        },
+        {
+          "startSec": 32.002,
+          "endSec": 38.69,
+          "text": "平常愛下廚的話，把公開的圖文食譜丟給它，也能幫你把蔥薑蒜食材合併成一張清楚的超市採買單。",
+          "en": "Love cooking? Drop in public recipes and it merges ingredients into one clean grocery list."
+        },
+        {
+          "startSec": 38.79,
+          "endSec": 44.082,
+          "text": "這招真的超有感，讓滑手機存下來的靈感不再吃灰塵，週末馬上派上用場！",
+          "en": "No more forgotten bookmarks—turn scrolling inspiration into weekend plans right away!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S11.mp3"
+    },
+    {
+      "id": "S12",
+      "type": "tutorial-step",
+      "chapterId": "handson",
+      "durationSec": 47.77,
+      "popStamp": "必開功能 ④",
+      "title": "必開功能 4：週末聚餐＆旅遊「先篩後訂」一條龍指令法",
+      "subtitle": "教你怎麼下條件限制，讓 AI 幫你做完 90% 功課、最後把關權穩穩握在自己手上",
+      "data": {
+        "screenHeader": "Muse 實機截圖：對話派任務 ＋ 右側排定任務清單",
+        "menuPath": "Spaces ➜ 週末吃喝與旅遊",
+        "calloutBanner": "實機操作：左邊打字派條件任務，右邊直接追蹤排定任務與昨日搜尋紀錄！",
+        "uiRows": [
+          {
+            "label": "硬性條件：地點＋時間＋人數＋特殊需求",
+            "sub": "例如：週六晚上 6:30、信義區、4 大 1 小、必須要有兒童椅與素食選項",
+            "toggleText": "條件過濾",
+            "highlighted": true,
+            "accent": "primary"
+          },
+          {
+            "label": "跨站查評分與空位（inline / 公開評價）",
+            "sub": "自動排除評分低於 4.2 顆星與已客滿的店家，直接給你 3 家精選",
+            "toggleText": "自動篩選",
+            "highlighted": true,
+            "accent": "success"
+          },
+          {
+            "label": "確認後同步加入 Google 行事曆",
+            "sub": "你點頭選好餐廳後，順手把時間、地址與訂位資訊寫進大家的行事曆",
+            "toggleText": "人工確認後寫入",
+            "highlighted": false,
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "把「麻煩的附加條件」一次講完",
+            "detail": "有沒有兒童椅、能不能帶寵物、靠近哪個捷運站、每人預算上限，越囉嗦的條件 AI 幫你篩越省事。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "強制要求「先給 3 個候選清單」",
+            "detail": "永遠叫它先列出 3 個有空位的選項加價位比較，不要一口氣直接幫你亂訂。",
+            "accent": "danger"
+          },
+          {
+            "num": "03",
+            "title": "出國旅遊也能直接套用這招",
+            "detail": "交代天數、出發地、不搭紅眼班機，讓它跨長榮、Agoda、Klook 先排出兩套完整預算表。",
+            "accent": "success"
+          }
+        ],
+        "promptBox": "幫我找這週六晚上六點半、台北信義區有空位的 3 家義式餐廳，要有兒童椅且每人預算一千元內；先列出評分跟優缺點給我挑，我選好再幫我訂位並加入行事曆。",
+        "imagePath": "episodes/ep02-meta-muse/real-ui/01-muse-home.png",
+        "focusBox": {
+          "topPct": 38,
+          "leftPct": 76,
+          "widthPct": 22,
+          "heightPct": 38,
+          "label": "右側即時顯示排定任務與歷史紀錄"
+        }
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.631,
+          "text": "第四個必學的實戰技巧，叫做「**條件式先篩後訂法**」，超適合揪聚餐或排家族旅遊的人！",
+          "en": "Feature #4 is the **'Filter First, Book Later'** prompt—perfect for dinners and family trips!"
+        },
+        {
+          "startSec": 6.731,
+          "endSec": 13.772,
+          "text": "找餐廳最煩的永遠不是沒店吃，而是有人要兒童椅、有人吃素、還要離捷運站近、預算一千元內。",
+          "en": "Finding a restaurant is hard when you need high chairs, veggie options, MRT access, under NT$1,000."
+        },
+        {
+          "startSec": 13.872,
+          "endSec": 19.571,
+          "text": "以前要自己點開十幾個網頁慢慢看留言，現在直接把這堆「囉嗦條件」一次丟給 Muse 就好！",
+          "en": "Instead of opening ten tabs, dump all those fussy requirements onto Muse at once!"
+        },
+        {
+          "startSec": 19.671,
+          "endSec": 25.756,
+          "text": "指令最後一定要加這句保命口訣：「**先列三個有空位的選項給我挑，我同意再幫我訂位**」。",
+          "en": "Always end with this safety line: **'List 3 open options first; book only after I pick one.'**"
+        },
+        {
+          "startSec": 25.856,
+          "endSec": 33.13,
+          "text": "它會在背景查好空位、整理價位跟評價雷點，等你看一眼挑好最喜歡的那間，按下確認再幫忙訂。",
+          "en": "It checks tables, prices, and review pitfalls in the background—then books after your OK."
+        },
+        {
+          "startSec": 33.23,
+          "endSec": 40.132,
+          "text": "訂完還能順手把地址跟時間自動塞進你的 **Google 行事曆**，出國查長榮機票、Agoda 飯店也同一招。",
+          "en": "It even adds the booking to **Google Calendar**—the same trick works for EVA Air & Agoda!"
+        },
+        {
+          "startSec": 40.232,
+          "endSec": 47.449,
+          "text": "把 90% 繁瑣篩選交給 AI 跑腿，最後 10% 決定權留在自己手上，這才是用 AI 最聰明的方式！",
+          "en": "Let AI do 90% of the legwork while you keep the final 10% decision—that's smart AI use!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S12.mp3"
+    },
+    {
+      "id": "S13",
+      "type": "tutorial-step",
+      "chapterId": "ops",
+      "durationSec": 46.03,
+      "popStamp": "必開功能 ⑤ · 總控台",
+      "title": "必開功能 5：學會看「Activity Log 活動日誌」與「Sentinel 安全護欄」",
+      "subtitle": "就像車子要有行車紀錄器，這兩個畫面讓你 100% 掌握 AI 在背景做過的每一件事",
+      "data": {
+        "screenHeader": "Muse 實機截圖：設定 ➜ 權限（一律詢問與管理權限）",
+        "menuPath": "⚙️ 設定 ➜ 權限 / 右側核可工具",
+        "calloutBanner": "實機畫面：連接器與網站存取可隨時切回「一律詢問」，底部也能逐項管理單一 App 權限",
+        "uiRows": [
+          {
+            "label": "Activity Log 活動日誌（行車紀錄器）",
+            "sub": "點畫面上方 Activity 圖示，完整回放 AI 在你睡覺時開過哪些網頁、查了什麼",
+            "toggleText": "隨時查紀錄 ✓",
+            "highlighted": true,
+            "accent": "primary"
+          },
+          {
+            "label": "Sentinel 安全護欄（Settings ➜ Security & Sentinel）",
+            "sub": "獨立於雲端電腦外的守門員：寄信、訂位、購物等重要動作強制攔截等你點頭",
+            "toggleText": "強制把關 ✓",
+            "highlighted": true,
+            "accent": "success"
+          },
+          {
+            "label": "一鍵斷開授權（Settings ➜ Connectors）",
+            "sub": "哪天不想再讓它碰信箱或 IG，點進該服務按 Disconnect 立刻收回權限",
+            "toggleText": "隨時可關",
+            "highlighted": false,
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "養成每週點開 Activity Log 的習慣",
+            "detail": "點開畫面上方的活動紀錄圖示，看看背景任務有沒有跑偏或一直重複查錯網頁，順手微調指令。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "認識 Sentinel 獨立守門員",
+            "detail": "進 Settings ➜ Security & Sentinel，確認寄信、訂位、購物等重要動作都開啟人工點頭才放行。",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "不需要的排程記得隨手關掉",
+            "detail": "東西已經買完了？回到定時任務把舊的降價追蹤關掉，才不會白白消耗你的每週免費額度！",
+            "accent": "warning"
+          }
+        ],
+        "imagePath": "episodes/ep02-meta-muse/real-ui/real-08-settings-perms.png",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 26,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 34,
+            "label": "新手必勾「一律詢問」掌握所有高風險動作",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-08-settings-perms.png",
+            "accent": "primary"
+          },
+          {
+            "startSec": 31.5,
+            "topPct": 61,
+            "leftPct": 38,
+            "widthPct": 38,
+            "heightPct": 22,
+            "label": "底部「管理權限」隨時一鍵撤銷或關舊排程",
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-08-settings-perms.png",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.562,
+          "text": "第五個你一定要會看的功能，不是炫技，而是保護你的「**安全總控台**」！",
+          "en": "Feature #5 isn't flashy—it's your **Safety Control Center** to protect your account!"
+        },
+        {
+          "startSec": 4.662,
+          "endSec": 10.055,
+          "text": "畫面上方有個 **Activity Log 活動日誌**圖示，你可以把它當成 AI 的**行車紀錄器**。",
+          "en": "Tap **Activity Log** at the top—think of it as your AI assistant's **dashcam**."
+        },
+        {
+          "startSec": 10.155,
+          "endSec": 17.062,
+          "text": "點進去就能清清楚楚看到：昨天半夜你睡覺時，它開了哪幾個網頁、查了幾筆資料、有沒有卡住。",
+          "en": "See every webpage Muse opened, every item checked, and any task that got stuck overnight."
+        },
+        {
+          "startSec": 17.162,
+          "endSec": 23.796,
+          "text": "再進 **Settings** 裡的 **Security & Sentinel**，這裡是獨立在雲端電腦外的守門員，專門盯高風險動作。",
+          "en": "Then check **Settings → Security & Sentinel**—an independent guard watching risky actions."
+        },
+        {
+          "startSec": 23.896,
+          "endSec": 31.663,
+          "text": "只要牽涉到幫你寄信、送出訂位或傳資料到外面，Sentinel 就會先暫停，等你親手按下同意才放行。",
+          "en": "Before sending emails, confirming bookings, or sharing data, Sentinel pauses for your approval."
+        },
+        {
+          "startSec": 31.763,
+          "endSec": 38.749,
+          "text": "還有個超實用小提醒：東西買完記得回定時任務把舊追蹤關掉，才不會白白燒掉每週免費額度！",
+          "en": "Pro tip: turn off old price trackers after buying so you don't waste your free weekly quota!"
+        },
+        {
+          "startSec": 38.849,
+          "endSec": 45.71,
+          "text": "哪天不想再連 Gmail 或 IG，也是隨時進 Connectors 一鍵撤銷授權，主導權 100% 在你手上。",
+          "en": "Disconnect Gmail or IG anytime in one click under Connectors—you stay 100% in control."
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S13.mp3"
+    },
+    {
+      "id": "S14",
+      "type": "tutorial-step",
+      "chapterId": "ops",
+      "durationSec": 40.92,
+      "popStamp": "避坑真相！",
+      "title": "上路前最後提醒：這 3 件事 Muse「目前做不到」，別白期待！",
+      "subtitle": "誠實告訴你工具的真實邊界，才不會用一半氣到想刪掉",
+      "data": {
+        "screenHeader": "3D 情境動畫：遇到驗證碼或刷卡時 AI 會舉旗暫停",
+        "menuPath": "真實能力邊界 · 3 大避坑",
+        "imagePath": "episodes/ep02-meta-muse/story-captcha-pause.png",
+        "calloutBanner": "遇到簡訊驗證碼、圖形驗證或結帳頁，AI 會禮貌暫停等你親手接手！",
+        "steps": [
+          {
+            "num": "01",
+            "title": "金流限制：台灣初期不自動刷卡",
+            "detail": "自動扣款目前主要在美國推行，台灣仍需回原平台手動結帳，也不適合秒殺搶票。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "驗證碼限制：複雜登入需人工接手",
+            "detail": "遇到未串接且需要簡訊驗證碼或圖形驗證的網站，Muse 會暫停通知你手動完成。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "免費額度：高頻任務會碰每週上限",
+            "detail": "日常晨報加 1～2 個週追蹤最省額度，開幾十個每分鐘狂刷才會撞到付費門檻。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.508,
+          "text": "講完五個超好用功能，最後也要很誠實跟你說三件它**目前做不到**的事，幫你避坑！",
+          "en": "Before you start, here are 3 honest things Muse **can't do yet** so you avoid frustration!"
+        },
+        {
+          "startSec": 5.608,
+          "endSec": 13.042,
+          "text": "第一，**別拿它搶限量演唱會門票或自動刷卡**。自動扣款目前主要在美國，台灣還是要回原網站自己結帳。",
+          "en": "First, **don't expect concert-ticket sniping or auto-checkout**—Taiwan still requires manual payment."
+        },
+        {
+          "startSec": 13.142,
+          "endSec": 20.564,
+          "text": "第二，如果網站還沒串接，又需要收簡訊驗證碼或點圖形驗證，AI 過不去就會暫停請你手動接手。",
+          "en": "Second, on unlinked sites needing SMS OTPs or CAPTCHAs, Muse pauses and hands control back."
+        },
+        {
+          "startSec": 20.665,
+          "endSec": 28.135,
+          "text": "第三，雖然日常對話、旅遊規劃跟基本背景任務都免費，但仍有**每週額度**，開太多高頻任務會撞牆。",
+          "en": "Third, daily use is free, but there's a **weekly quota**—too many frequent tasks hit limits."
+        },
+        {
+          "startSec": 28.235,
+          "endSec": 34.072,
+          "text": "最聰明的用法是設好「每天一次晨報」加「一週兩次盯一兩樣大東西」，免費版就非常夠用！",
+          "en": "Sweet spot: 1 daily morning brief + 1–2 twice-weekly price trackers stays comfortably free!"
+        },
+        {
+          "startSec": 34.172,
+          "endSec": 40.597,
+          "text": "搞清楚工具能做什麼、不能做什麼，用起來就不會失望，反而會多了一個**超可靠的免費小助理**。",
+          "en": "Knowing what a tool can and can't do turns it into a **super reliable free assistant**."
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S14.mp3"
+    },
+    {
+      "id": "S15",
+      "type": "impact-meter",
+      "chapterId": "ops",
+      "durationSec": 33.45,
+      "popStamp": "今天馬上開！",
+      "title": "今天馬上開哪一招？照你的日常需求挑 1 個立刻試！",
+      "subtitle": "不用一次全學完，先挑最貼近你生活的一招照著設好，馬上就能感受到差別",
+      "data": {
+        "meters": [
+          {
+            "label": "上班族首選：早上 8 點自動晨報（Gmail ＋ 行事曆排程）",
+            "score": 92,
+            "scoreText": "省時 92 分",
+            "detail": "今天先連 Gmail 與 Google 行事曆，設好週一到週五 8:00 自動報重點",
+            "accent": "primary"
+          },
+          {
+            "label": "小資網購族首選：momo / PChome 週一五自動降價雷達",
+            "score": 88,
+            "scoreText": "省錢 88 分",
+            "detail": "不用連私密帳號！下載完零風險直接拿公開商品型號來試水溫",
+            "accent": "success"
+          },
+          {
+            "label": "吃喝旅遊族首選：IG 靈感轉地圖 ＋ 先篩後訂餐廳法",
+            "score": 95,
+            "scoreText": "爽度 95 分",
+            "detail": "Meta 帳號一登入直接就能玩，週末出門再也不用手忙腳亂查半天",
+            "accent": "warning"
+          }
+        ],
+        "verdictBadge": "10 分鐘行動清單",
+        "verdictText": "認明官方 App ➜ 鎖好 Always ask ➜ 挑上面任一招今天設完，讓 AI 開始替你跑腿！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.587,
+          "text": "如果今天教的五招一次看太多，不知道先開哪一個，直接對號入座挑一招開始就好！",
+          "en": "Feeling overwhelmed by all 5 features? Just pick the ONE that fits your routine today!"
+        },
+        {
+          "startSec": 5.687,
+          "endSec": 12.347,
+          "text": "每天被信件跟會議追著跑的**上班族**，先連 Gmail 跟行事曆，把早上八點自動晨報開起來最有感。",
+          "en": "**Office workers**: connect Gmail + Calendar and turn on the 8 AM Morning Brief first."
+        },
+        {
+          "startSec": 12.447,
+          "endSec": 19.669,
+          "text": "還在觀望隱私的**小資族**，完全不用連信箱，直接先設 momo 跟 PChome 降價雷達試水溫，零風險又省錢！",
+          "en": "**Privacy-first shoppers**: skip email links and try a zero-risk momo/PChome price tracker!"
+        },
+        {
+          "startSec": 19.769,
+          "endSec": 26.504,
+          "text": "愛滑 **IG** 找美食景點的人，登入完直接請它把口袋名單排成週末散步地圖，五分鐘就能玩出成就感。",
+          "en": "**IG food & travel lovers**: turn your saved cafes into a weekend walking map in 5 minutes."
+        },
+        {
+          "startSec": 26.604,
+          "endSec": 33.126,
+          "text": "記得先認明官方 App、把 **Always ask** 安全開關鎖好，今天就讓你的免費 AI 小幫手正式上工！",
+          "en": "Remember: get the real app, lock **Always ask**, and put your free AI helper to work today!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S15.mp3"
+    },
+    {
+      "id": "S16",
+      "type": "channel-outro",
+      "chapterId": "ops",
+      "durationSec": 11.09,
+      "hideChrome": true,
+      "title": "固定片尾",
+      "subtitle": "",
+      "data": {
+        "headline": "喜歡這支教學，記得按讚、訂閱、分享並開啟小鈴鐺！",
+        "leftCardTitle": "30 秒看懂本頻道能幫你省下多少時間",
+        "leftCardSub": "每週大白話拆解最新免費 AI 工具與手把手實作設定",
+        "rightCardTitle": "3 分鐘速看版：Meta Muse 核心亮點懶人包",
+        "rightCardSub": "想快速分享給親友看？直接轉傳精簡版給他們！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.773,
+          "text": "如果這支十分鐘實機設定教學對你有幫助，別忘了**按讚、訂閱、分享並開啟小鈴鐺**！",
+          "en": "If this 10-minute hands-on guide helped you, **Like, Subscribe, Share, and hit the Bell**!"
+        },
+        {
+          "startSec": 5.873,
+          "endSec": 10.773,
+          "text": "十分鐘讓你了解最新的 AI，點旁邊這兩支影片繼續看，我們下支影片見！",
+          "en": "10 minutes to master the latest AI—click these two videos next, and see you in the next one!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse-10min/audio/S16.mp3"
+    }
+  ]
+}

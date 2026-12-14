@@ -1,0 +1,507 @@
+{
+  "id": "ep02-meta-muse",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP02 · 3 分鐘看懂台灣剛上線的免費 AI 小幫手",
+  "title": "Meta 免費 AI 小幫手 Muse 登台！關掉 App 也能幫你盯降價、找餐廳？",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep02-meta-muse/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "chapters": [
+    {
+      "id": "news",
+      "label": "01 台灣免費上線",
+      "startSec": 0.0,
+      "endSec": 61.71
+    },
+    {
+      "id": "anatomy",
+      "label": "02 白話懂原理",
+      "startSec": 61.71,
+      "endSec": 113.21
+    },
+    {
+      "id": "handson",
+      "label": "03 安全與避坑",
+      "startSec": 113.21,
+      "endSec": 165.14
+    },
+    {
+      "id": "ops",
+      "label": "04 該不該下載",
+      "startSec": 165.14,
+      "endSec": 178.46
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "type": "before-after",
+      "chapterId": "news",
+      "durationSec": 14.7,
+      "popStamp": "關掉也能跑！",
+      "title": "以前用 AI 要盯著螢幕等，現在關掉手機它繼續幫你做！",
+      "subtitle": "Meta 全新免費 AI 小幫手剛在台灣開放，網購比價跟排行程都能幫",
+      "data": {
+        "beforeLabel": "以前用 AI",
+        "beforeHeadline": "你問一句、它答一句",
+        "beforeMetric": "滑掉就停",
+        "beforeBullets": [
+          "查資料要一直守在螢幕前面",
+          "比價、找餐廳還是自己點十幾個網頁",
+          "想追蹤降價只能天天手動重查"
+        ],
+        "afterLabel": "Meta Muse 上線",
+        "afterHeadline": "交代完就去忙，背景自己跑",
+        "afterMetric": "台灣免費開放",
+        "afterBullets": [
+          "關掉 App 照樣在雲端幫你盯降價",
+          "陸續串接台灣常見購物與訂位平台",
+          "查到降價或排好行程再主動通知你"
+        ],
+        "bottomVerdict": "2026 年 12 月 10 日台灣全面免排隊開放，一般人免費就能用！",
+        "imagePath": "episodes/ep02-meta-muse/hero-hook.png"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.944,
+          "text": "以前問 AI 總要守在螢幕前，App 一滑掉就停了對吧？",
+          "en": "Still copying and pasting answers from AI? Meta just launched a **free AI agent** in Taiwan!"
+        },
+        {
+          "startSec": 4.043,
+          "endSec": 10.108,
+          "text": "Meta 剛在台灣免費開放的 **Muse**，交代完你直接去睡覺，它照樣在背景幫你盯降價！",
+          "en": "Close the app and go to sleep—it keeps checking momo prices, flights, and restaurants in the cloud."
+        },
+        {
+          "startSec": 10.208,
+          "endSec": 14.384,
+          "text": "連 **momo、PChome** 跟訂位平台，也都排進首波陸續串接了。",
+          "en": "No coding needed! In 3 minutes, see what **Muse from Meta** does and how to use it safely!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "micro-bumper",
+      "chapterId": "news",
+      "durationSec": 1.5,
+      "sfxPath": "sfx/bumper.mp3",
+      "hideChrome": true,
+      "title": "AI 時事與實作筆記",
+      "subtitle": "",
+      "data": {
+        "badge": "3 分鐘大白話 AI 情報",
+        "tagline": "幫你過濾雜訊 · 只講一般人馬上能用的重點",
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03",
+      "type": "evidence-layer",
+      "chapterId": "news",
+      "durationSec": 20.88,
+      "popStamp": "12/10 正式登台",
+      "title": "Muse from Meta 台灣免排隊開通，哪裡可以下載？",
+      "subtitle": "滿 18 歲用 Meta 帳號登入就能上手，手機電腦全平台支援",
+      "data": {
+        "sourceName": "Meta 官方發布 & 台灣科技媒體查證",
+        "sourceUrl": "https://muse.ai  ·  App Store / Google Play",
+        "dateTag": "2026.12.10",
+        "imagePath": "episodes/ep02-meta-muse/evidence-muse.png",
+        "headline": "個人化 AI 小幫手「Muse from Meta」全面登台，免費提供日常任務與背景執行",
+        "focusBox": {
+          "topPct": 8,
+          "leftPct": 6,
+          "widthPct": 88,
+          "heightPct": 84,
+          "label": "免排隊！手機網頁皆可直接用"
+        },
+        "highlights": [
+          {
+            "tag": "支援裝置",
+            "text": "iOS、Android App、網頁版 muse.ai、Chrome 擴充與 Mac 桌面版",
+            "accent": "primary"
+          },
+          {
+            "tag": "使用門檻",
+            "text": "年滿 18 歲登入 Meta 帳號即可免費體驗，不用寫任何程式碼",
+            "accent": "success"
+          },
+          {
+            "tag": "最大差別",
+            "text": "不是聊天機器人，而是能自己開網頁拆步驟做事的「任務型小幫手」",
+            "accent": "warning"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.244,
+          "text": "十二月十號，Meta 正式在台灣開放全新個人 AI 小幫手，名字叫 **Muse**。"
+        },
+        {
+          "startSec": 5.344,
+          "endSec": 10.06,
+          "text": "這次不用苦等排隊，只要滿十八歲，用 **Meta 帳號**登入就能免費開始用。"
+        },
+        {
+          "startSec": 10.16,
+          "endSec": 15.528,
+          "text": "不管你是拿手機下載 App、開電腦網頁版，還是裝 Chrome 擴充功能，通通都支援。"
+        },
+        {
+          "startSec": 15.628,
+          "endSec": 20.557,
+          "text": "它跟一般聊天 AI 最大的不同，就是你給一個目標，它會**自己拆步驟去跑腿**。"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "key-metrics",
+      "chapterId": "news",
+      "durationSec": 24.63,
+      "popStamp": "11 大常用品牌",
+      "title": "為什麼台灣人特別有感？首波 11 大常用服務陸續上線",
+      "subtitle": "從網購比價、查機票到找餐廳，陸續串接日常會用的平台",
+      "data": {
+        "cards": [
+          {
+            "badge": "網購比價",
+            "accent": "danger",
+            "heading": "momo · PChome · 蝦皮",
+            "metric": "5 大零售",
+            "description": "首波名單含 momo、PChome 24h、蝦皮、91APP 與華碩，跨站比規格、天天盯降價。"
+          },
+          {
+            "badge": "旅遊訂房",
+            "accent": "primary",
+            "heading": "長榮 · Klook · Agoda",
+            "metric": "4 大旅遊",
+            "description": "合作長榮航空、Agoda、Klook 與 KKday，查航班、比飯店、排票券一次查好。"
+          },
+          {
+            "badge": "吃飯生活",
+            "accent": "success",
+            "heading": "inline · FunNow",
+            "metric": "2 大餐飲",
+            "description": "陸續整合找餐廳與候位訂位體驗，再也不用手忙腳亂狂切五六個視窗。"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.105,
+          "text": "很多國外 AI 工具在台灣不好用，但 Muse 首波找來 **十一家**台灣常用品牌陸續上線！"
+        },
+        {
+          "startSec": 6.205,
+          "endSec": 12.13,
+          "text": "買東西有 **momo、PChome、蝦皮**跟華碩，幫你跨網站比規格、盯著看什麼時候降價。"
+        },
+        {
+          "startSec": 12.23,
+          "endSec": 18.888,
+          "text": "想出國玩，**長榮航空、Agoda、Klook** 跟 KKday 也都在名單裡，機票飯店一起幫你查。"
+        },
+        {
+          "startSec": 18.988,
+          "endSec": 24.305,
+          "text": "週末聚餐也能配合 **inline** 跟 FunNow 找餐廳看空位，省下一堆查資料的時間。"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse/audio/S04.mp3"
+    },
+    {
+      "id": "S05",
+      "type": "analogy-stage",
+      "chapterId": "anatomy",
+      "durationSec": 24.98,
+      "popStamp": "白話秒懂！",
+      "title": "不用懂技術！一句話聽懂「關掉 App 還能跑」的秘密",
+      "subtitle": "其實就是 Meta 在雲端免費配了一位「有自己筆電的 24 小時實習生」",
+      "data": {
+        "badge": "生活比喻秒懂",
+        "imagePath": "episodes/ep02-meta-muse/analogy-intern.png",
+        "analogyTitle": "24 小時專屬雲端實習生",
+        "analogyDesc": "你把手機收進口袋，他在獨立辦公室裡繼續幫你開網頁查資料",
+        "mappingRows": [
+          {
+            "aiConcept": "專屬雲端虛擬電腦",
+            "everydayRole": "每個人配一台「獨立小筆電」，不跟別人混用",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "背景自動執行任務",
+            "everydayRole": "你下班睡覺、關掉 App，實習生照常值班盯進度",
+            "accent": "warning"
+          },
+          {
+            "aiConcept": "跨 App 社群整合",
+            "everydayRole": "把你在 IG 收藏的美食貼文，直接整理成週末行程",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "以前的 AI 是打電話問客服；Muse 是直接派一位專員去幫你跑完一整套流程。"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.219,
+          "text": "聽到「雲端虛擬電腦」先別頭暈，其實用生活例子一秒就能聽懂！"
+        },
+        {
+          "startSec": 4.319,
+          "endSec": 11.279,
+          "text": "以前用 AI 像打給客服，電話一掛就結束；Muse 像配給你一位**專屬雲端實習生**。"
+        },
+        {
+          "startSec": 11.379,
+          "endSec": 17.868,
+          "text": "Meta 在雲端幫每人開了一台**獨立小電腦**，你關掉手機去忙，他照樣開瀏覽器幫你查價。"
+        },
+        {
+          "startSec": 17.968,
+          "endSec": 24.659,
+          "text": "甚至連上你的 **IG** 後，以前隨手收藏卻從沒去過的咖啡廳，它能一次排成週末出遊清單！"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "phone-chat",
+      "chapterId": "anatomy",
+      "durationSec": 26.52,
+      "popStamp": "照打就能用",
+      "title": "普通人第一天打開 Muse，最推薦馬上試這 3 件事",
+      "subtitle": "完全不用學複雜指令，像傳 LINE 給朋友一樣直接講需求就好",
+      "data": {
+        "appName": "Muse from Meta",
+        "appStatus": "背景執行中",
+        "messages": [
+          {
+            "sender": "user",
+            "text": "幫我每天盯 momo、PChome 這台掃地機，低於一萬元馬上通知我！"
+          },
+          {
+            "sender": "status",
+            "text": "已在背景幫你盯價（關掉 App 也會繼續跑）"
+          },
+          {
+            "sender": "ai",
+            "text": "沒問題！目前最低 11,900 元，我會每天幫你比價，一降價就推播提醒！"
+          },
+          {
+            "sender": "user",
+            "text": "順便把我 IG 收藏的台南小吃整理成兩天一夜路線！"
+          }
+        ],
+        "sideTitle": "新手最無痛的 3 大生活用法",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "設定自動降價雷達",
+            "detail": "交代商品與預算，交給它天天跨站巡價，省錢又不浪費時間",
+            "accent": "danger"
+          },
+          {
+            "step": "02",
+            "label": "把 IG 收藏變真實行程",
+            "detail": "收藏的食譜轉成採買清單、收藏的景點直接排進週末路線",
+            "accent": "primary"
+          },
+          {
+            "step": "03",
+            "label": "整理爆滿信箱與行事曆",
+            "detail": "授權後幫忙分類雜亂垃圾信、抓出重要約會排進行事曆",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.61,
+          "text": "下載好之後怎麼用？完全不用背複雜指令，像傳 **LINE** 給朋友那樣直接講就好。",
+          "en": "Look how easy it is in real life: just send one casual message to watch prices on **momo & PChome**."
+        },
+        {
+          "startSec": 5.71,
+          "endSec": 12.373,
+          "text": "第一招叫它幫你**天天盯降價**，講清楚商品跟目標價，降到預算內它會主動跳通知。",
+          "en": "Set your target budget and close the app—when it drops, Muse pings you with the direct checkout link!"
+        },
+        {
+          "startSec": 12.473,
+          "endSec": 18.723,
+          "text": "第二招把 **IG 收藏夾**救回來，存了一堆食譜或美食店，直接變採買清單跟週末路線。",
+          "en": "You stay in control of payment—no risk of accidental charges while saving money automatically."
+        },
+        {
+          "startSec": 18.823,
+          "endSec": 26.199,
+          "text": "第三招是授權整理**電子信箱**跟行事曆，把煩人的廣告信清一清，重要約會自動幫你排進去。",
+          "en": "Free Meta Muse AI Agent—watch the full 10-min hands-on setup guide!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "myth-vs-fact",
+      "chapterId": "handson",
+      "durationSec": 31.48,
+      "popStamp": "必看避坑！",
+      "title": "用之前先冷靜！大家最擔心的 3 個隱私與收費真相",
+      "subtitle": "把權利交給 AI 之前，這三條安全底線一定要先看清楚",
+      "data": {
+        "pairs": [
+          {
+            "badge": "怕亂花錢",
+            "myth": "AI 會不會自己亂下單、亂刷我的信用卡？",
+            "fact": "不會！寄信、訂位等大事會先跳通知等你同意；台灣初期仍回原平台手動結帳。",
+            "accent": "success"
+          },
+          {
+            "badge": "怕漏隱私",
+            "myth": "授權信箱跟帳號，資料會被拿去狂推廣告嗎？",
+            "fact": "資料放在獨立安全空間，不會拿去當 Meta 廣告推播；紀錄隨時看得到、權限一鍵關閉。",
+            "accent": "primary"
+          },
+          {
+            "badge": "怕變付費坑",
+            "myth": "講免費是不是噱頭，點兩下就要我綁卡付費？",
+            "fact": "日常對話、比價與多數背景任務皆免費；只有超高頻重度用量才需要付費訂閱。",
+            "accent": "warning"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.73,
+          "text": "先別急著把全部帳號都連上去，大家最擔心的**三個問題**一定要搞清楚。"
+        },
+        {
+          "startSec": 4.83,
+          "endSec": 13.137,
+          "text": "第一，會不會自己亂刷卡？**不會**！寄信、訂位這類大事都要等你按同意，台灣初期也還是回原網站自己結帳。"
+        },
+        {
+          "startSec": 13.237,
+          "endSec": 18.938,
+          "text": "第二，官方強調資料跟推廣告分開，紀錄隨時看得到、權限也能一鍵關閉。"
+        },
+        {
+          "startSec": 19.038,
+          "endSec": 23.444,
+          "text": "不過還是建議新手先試**公開比價**，用順了再決定要不要連信箱。"
+        },
+        {
+          "startSec": 23.544,
+          "endSec": 31.157,
+          "text": "第三，日常比價、旅遊規劃跟多數背景任務通通**免費**，只有超高頻重度使用才需要付費升級！"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "impact-meter",
+      "chapterId": "handson",
+      "durationSec": 20.45,
+      "popStamp": "值不值得裝",
+      "title": "對一般上班族與小資族，Muse 到底值不值得裝？",
+      "subtitle": "三個最現實的指標，幫你決定今天要不要下載來玩",
+      "data": {
+        "meters": [
+          {
+            "label": "省時間程度（跨站查資料、排旅遊行程）",
+            "score": 88,
+            "scoreText": "88 分 · 很有感",
+            "detail": "特別適合平常要開十幾個分頁比飯店、找餐廳的人",
+            "accent": "primary"
+          },
+          {
+            "label": "省荷包潛力（自動追蹤 momo / PChome 降價）",
+            "score": 85,
+            "scoreText": "85 分 · 免費加分",
+            "detail": "免付費就能跑日常比價與降價提醒，零成本先試不吃虧",
+            "accent": "success"
+          },
+          {
+            "label": "新手上手門檻（全中文口語、免寫程式）",
+            "score": 94,
+            "scoreText": "94 分 · 超親民",
+            "detail": "只要會打字聊天就能派任務，連長輩都能快速上手",
+            "accent": "warning"
+          }
+        ],
+        "verdictBadge": "一句話結論",
+        "verdictText": "還沒用過背景 AI 小幫手的人，先拿它免費盯降價跟排週末行程，完全不吃虧！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.538,
+          "text": "不看那些花俏的廣告詞，對一般上班族來說，Muse 在**省時間跟好上手**這兩點真的很加分。"
+        },
+        {
+          "startSec": 6.638,
+          "endSec": 13.295,
+          "text": "當然如果遇到未串接、要複雜登入的網站，還是得靠你自己補點一下，沒辦法百分百全自動。"
+        },
+        {
+          "startSec": 13.395,
+          "endSec": 20.129,
+          "text": "但光衝著免費盯降價跟整理旅遊清單，今天載來當你的**第一個免費 AI 小幫手**就很划算！"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "outro",
+      "chapterId": "ops",
+      "durationSec": 13.32,
+      "popStamp": "留言許願！",
+      "title": "你最想丟哪件生活瑣事給 AI 在背景幫你做？",
+      "subtitle": "留言告訴我，最多人點名的情境我下週直接實測給你看！",
+      "data": {
+        "actions": [
+          "1. 留言寫下你最想交給 AI 自動處理的麻煩事（比價 / 查機票 / 排行程）",
+          "2. 訂閱頻道，每週 3 分鐘用大白話掌握最新、免費又實用的 AI 工具",
+          "3. 點螢幕左側推薦影片，接著看 30 秒搞懂這個頻道還能幫你省下多少時間"
+        ],
+        "cta": "點開下一支影片，我們直接繼續聊真正能幫你準時下班的 AI 玩法！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.49,
+          "text": "你最想把哪件超煩的生活瑣事丟給 AI 在背景幫你跑？**留言告訴我**，下週直接實測給你看！",
+          "en": "Want to try **Muse from Meta** today? Search the official app and turn on Always Ask first!"
+        },
+        {
+          "startSec": 6.59,
+          "endSec": 12.997,
+          "text": "想每週三分鐘無痛跟上最新 AI 實用工具，快點左邊這支影片，我們在那邊見！",
+          "en": "Check the full 10-minute step-by-step setup guide on our channel—Like and Subscribe!"
+        }
+      ],
+      "audioPath": "episodes/ep02-meta-muse/audio/S09.mp3"
+    }
+  ]
+}

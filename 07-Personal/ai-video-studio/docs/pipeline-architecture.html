@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 影片工廠全自動流程架構手冊 — AI 時事與實作筆記</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-elevated: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --border: #334155;
+      --yellow: #facc15;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --rose: #f43f5e;
+      --orange: #f97316;
+      --purple: #8b5cf6;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 52%);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: var(--yellow);
+      color: #0f172a;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .brand h1 { font-size: 20px; font-weight: 900; letter-spacing: 0.5px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    nav a:hover { color: var(--ink); border-color: var(--border); background: var(--bg-elevated); }
+
+    main { max-width: 1280px; margin: 0 auto; padding: 36px 28px; display: flex; flex-direction: column; gap: 42px; }
+
+    /* Hero Summary */
+    .hero {
+      background: linear-gradient(135deg, rgba(59,130,246,0.16), rgba(139,92,246,0.14), rgba(250,204,21,0.08));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } }
+    .hero h2 { font-size: 30px; font-weight: 900; line-height: 1.3; margin-bottom: 12px; }
+    .hero p { color: #cbd5e1; font-size: 15px; margin-bottom: 18px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.7);
+    }
+    .pill.yellow { border-color: var(--yellow); color: var(--yellow); }
+    .pill.green { border-color: var(--green); color: var(--green); }
+    .pill.cyan { border-color: var(--cyan); color: var(--cyan); }
+    .pill.rose { border-color: var(--rose); color: var(--rose); }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .kpi {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .kpi .num { font-size: 26px; font-weight: 900; color: var(--yellow); }
+    .kpi .lbl { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    /* Section Header */
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .sec-head h3 { font-size: 23px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+    .sec-head span { font-size: 14px; color: var(--muted); }
+
+    /* Interactive Pipeline Flow */
+    .pipeline-wrap {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 960px) { .pipeline-wrap { grid-template-columns: 1fr; } }
+
+    .stage-list { display: flex; flex-direction: column; gap: 10px; }
+    .stage-btn {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .stage-btn:hover { border-color: var(--blue); transform: translateX(3px); }
+    .stage-btn.active {
+      background: linear-gradient(135deg, rgba(59,130,246,0.22), rgba(15,23,42,0.95));
+      border-color: var(--yellow);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+    }
+    .stage-num {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      background: var(--bg-elevated);
+      color: var(--yellow);
+      border: 1px solid var(--border);
+    }
+    .stage-btn.gate .stage-num { background: rgba(244, 63, 94, 0.2); color: #fda4af; border-color: var(--rose); }
+    .stage-btn.human .stage-num { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border-color: var(--green); }
+    .stage-meta .t { font-size: 15px; font-weight: 800; }
+    .stage-meta .s { font-size: 12px; color: var(--muted); }
+
+    .detail-panel {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      min-height: 460px;
+    }
+    .detail-badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: #e2e8f0;
+    }
+    .tag.local { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
+    .tag.cloud { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
+    .tag.critic { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
+    .tag.web { background: rgba(249, 115, 22, 0.2); color: #fdba74; }
+
+    .detail-panel h4 { font-size: 24px; font-weight: 900; margin-bottom: 10px; }
+    .detail-panel .desc { color: #cbd5e1; font-size: 15px; margin-bottom: 20px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+    @media (max-width: 700px) { .detail-grid { grid-template-columns: 1fr; } }
+    .sub-box {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .sub-box h5 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--yellow); margin-bottom: 8px; }
+    .sub-box ul { padding-left: 18px; font-size: 14px; color: #e2e8f0; }
+    .sub-box li { margin-bottom: 6px; }
+
+    pre.code-block {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+      font-size: 13px;
+      color: #7dd3fc;
+      overflow-x: auto;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    /* Tables */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: rgba(30, 41, 59, 0.9); color: var(--yellow); font-weight: 800; font-size: 13px; letter-spacing: 0.4px; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(30, 41, 59, 0.38); }
+    code {
+      font-family: "JetBrains Mono", Menlo, monospace;
+      font-size: 12.5px;
+      background: rgba(51, 65, 85, 0.55);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #fde047;
+    }
+
+    /* Copyable Web-AI Prompt Cards */
+    .prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 900px) { .prompt-grid { grid-template-columns: 1fr; } }
+    .prompt-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .prompt-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .prompt-top h4 { font-size: 17px; font-weight: 900; }
+    .copy-btn {
+      background: var(--yellow);
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { filter: brightness(1.08); }
+    .prompt-text {
+      background: #020617;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      color: #e2e8f0;
+      max-height: 270px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      font-family: "JetBrains Mono", Menlo, monospace;
+    }
+
+    /* 10-Min Structure Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .t-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--blue);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .t-card.intro { border-top-color: var(--rose); }
+    .t-card.setup { border-top-color: var(--cyan); }
+    .t-card.demo { border-top-color: var(--yellow); }
+    .t-card.safety { border-top-color: var(--orange); }
+    .t-card.outro { border-top-color: var(--green); }
+    .t-time { font-size: 12px; font-weight: 900; color: var(--yellow); margin-bottom: 4px; }
+    .t-title { font-size: 16px; font-weight: 900; margin-bottom: 6px; }
+    .t-desc { font-size: 13px; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">VIDEO-AS-CODE v2.0</span>
+        <h1>AI 時事與實作筆記｜全自動多 Agent 影片工廠架構手冊</h1>
+      </div>
+      <nav>
+        <a href="#pipeline">互動流水線</a>
+        <a href="#publish">雲端審核與自動發布</a>
+        <a href="#models">模型與免費 Web AI 分工</a>
+        <a href="#structure">10 分鐘實戰教學架構</a>
+        <a href="#web-prompts">丟給原生 AI Web 審核指令</a>
+        <a href="#commands">一鍵指令與檔案結構</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h2>零重型顯卡、零月費訂閱也能穩定產出<br>10 分鐘實戰級 AI 教學影片</h2>
+        <p>
+          這套系統把「寫腳本 → 多 AI 交叉品管 → 本機聲紋配音 → 網頁實圖與 3D 運鏡 → 視覺逐幀檢查 → Remotion 渲染 1080p 正片＋Shorts＋封面」全部標準化。
+          <strong>核心哲學是 Audio-First（先配音再鎖幀）＋ 確定性程式碼閘門 ＋ 獨立審查官熔斷機制</strong>，徹底杜絕音畫錯位、AI 過度吹牛與「AI 念靜態 PPT」被 YouTube 限流的問題。
+        </p>
+        <div class="pill-row">
+          <span class="pill yellow">繁體中文＋台灣自然口語</span>
+          <span class="pill green">本機 Apple Silicon MLX 零費用配音</span>
+          <span class="pill cyan">永久複用固定片頭＋按讚訂閱小鈴鐺片尾</span>
+          <span class="pill rose">雙獨立 AI Critic（max_retries = 2 熔斷）</span>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="num">$0 / 集</div>
+          <div class="lbl">核心配音、音效、渲染 100% 本機離線運行</div>
+        </div>
+        <div class="kpi">
+          <div class="num">2 個確認點</div>
+          <div class="lbl">僅需「選題 3 選 1」與「成片上架抽看」</div>
+        </div>
+        <div class="kpi">
+          <div class="num">4 道硬閘門</div>
+          <div class="lbl">程式碼正則／ffprobe 音質／Schema／雙 AI 審查</div>
+        </div>
+        <div class="kpi">
+          <div class="num">4 件套交付</div>
+          <div class="lbl">10 分鐘正片 + 9:16 Shorts + 封面 + 上架包</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Pipeline -->
+    <section id="pipeline">
+      <div class="sec-head">
+        <h3>⚙️ 一、端到端 Audio-First 生產流水線（點擊左側任一階段看詳細做法）</h3>
+        <span>點擊階段切換檢視：輸入、使用的模型／工具、驗證標準與對應指令</span>
+      </div>
+
+      <div class="pipeline-wrap">
+        <div class="stage-list" id="stageList"></div>
+        <div class="detail-panel" id="detailPanel"></div>
+      </div>
+    </section>
+
+    <!-- Section 1.5: Cloud Approval & Multi-Platform Publishing -->
+    <section id="publish">
+      <div class="sec-head">
+        <h3>🚀 一之二、Google Drive 審片 ➜ Telegram / LINE 一鍵核准 ➜ YouTube 長片 ＋ Threads 導流架構</h3>
+        <span>產片完成後自動上雲、手機按一顆按鈕核准，同步發布 YouTube 10 分鐘長片並發 Threads 精簡介紹把流量導回 YouTube</span>
+      </div>
+
+      <div class="timeline" style="margin-bottom: 18px;">
+        <div class="t-card setup">
+          <div class="t-time">Stage 7｜自動上雲備份</div>
+          <div class="t-title">上傳至 Google Drive 審片匣</div>
+          <div class="t-desc">成片渲染完自動上傳 <code>10 分鐘 MP4</code>、<code>封面 PNG</code>、<code>YouTube 標題章節</code> 與 <code>Threads 導流短文</code> 到 Google Drive 專屬資料夾，並產生預覽連結。</div>
+        </div>
+        <div class="t-card demo">
+          <div class="t-time">Stage 8｜手機即時審核</div>
+          <div class="t-title">Telegram Bot / LINE 審核按鈕</div>
+          <div class="t-desc">手機收到推播卡片（附 Drive 線上看連結＋Gate 1B/3B 質檢分數），直接按 <strong>[✅ 核准發布]</strong> 或 <strong>[❌ 退回修改]</strong>。</div>
+        </div>
+        <div class="t-card intro">
+          <div class="t-time">Stage 9A｜主陣地長片發布</div>
+          <div class="t-title">YouTube Data API v3 自動上架</div>
+          <div class="t-desc">核准後自動上傳 10 分鐘 1080p MP4、掛上封面圖、寫入 SEO 簡介與 15 段精準章節，立刻取回正式 <code>youtu.be/VIDEO_ID</code> 網址。</div>
+        </div>
+        <div class="t-card outro">
+          <div class="t-time">Stage 9B｜社群短文導流</div>
+          <div class="t-title">Threads Graph API 自動發文導流</div>
+          <div class="t-desc">拿到剛出爐的 YouTube 連結後，自動在 <strong>Threads</strong> 發布「3 行痛點鉤子＋核心精華＋完整 10 分鐘教學連結」（可附封面或 30 秒預告片）把流量導回 YouTube！</div>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 18%">審核推播管道</th>
+              <th style="width: 24%">費用與門檻</th>
+              <th style="width: 28%">部署架構</th>
+              <th style="width: 30%">優缺點與建議</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Telegram Bot<br>（強烈推薦）</strong></td>
+              <td><strong>完全免費、無推播則數上限</strong></td>
+              <td>本機背景跑 1 支輕量 Python <code>long-polling</code> 腳本即可收按鈕點擊事件（<strong>免買網域、免開公網 Port</strong>）</td>
+              <td>支援原生 Inline Keyboard 實體按鈕（✅核准／❌退回）、零月費、設定只要 3 分鐘（找 <code>@BotFather</code> 領 Token）。</td>
+            </tr>
+            <tr>
+              <td><strong>LINE Messaging API</strong></td>
+              <td>免費方案限 200 則推播/月</td>
+              <td>Webhook <strong>必須具備公網 HTTPS 網址</strong>（需搭 Cloudflare Tunnel、n8n Cloud 或 Zapier）</td>
+              <td>與日常聊天軟體整合度高，Flex Message 卡片美觀；若偏好全 LINE 操作建議搭配 Cloudflare Tunnel 或 Zapier。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: Model & Native AI Web Mapping -->
+    <section id="models">
+      <div class="sec-head">
+        <h3>🧠 二、各環節使用的 AI 模型、本機引擎與「原生 AI Web 版」替代／交叉審核清單</h3>
+        <span>明確區分哪些跑在本機 Mac、哪些由 Agent／MCP 執行、哪些可直接丟給免費網頁版 AI 判斷</span>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 15%">流程階段</th>
+              <th style="width: 24%">目前自動管線使用引擎</th>
+              <th style="width: 25%">可搭配的「原生 AI Web 版」<br>（低算力／交叉把關用法）</th>
+              <th style="width: 14%">硬體／費用</th>
+              <th style="width: 22%">為什麼這樣設計？</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Stage 0<br>熱點採集與功能 Study</strong></td>
+              <td>Agent <code>search_web</code>（未來可掛 Brave Search / Firecrawl / RSS MCP）</td>
+              <td><strong>Perplexity Web</strong> 或 <strong>Gemini Web（開聯網搜尋）</strong>：搜尋「本週台灣最新 AI 工具＋官方設定教學步驟」</td>
+              <td>雲端免費額度<br>（零本機算力）</td>
+              <td>確保每個設定步驟、按鈕名稱、收費與隱私條款皆有 ≥2 個一手來源佐證，絕不瞎編。</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 1<br>大白話教學編劇</strong></td>
+              <td>主 Agent（高推理模型）直接輸出結構化 <code>episode.json</code></td>
+              <td><strong>Claude Web / Gemini Web</strong>：丟入一手資料與 10 分鐘分幕模板，產出台灣口語逐字稿</td>
+              <td>零本機算力</td>
+              <td>專攻「非技術大眾」聽得懂的生活類比＋真實操作步驟＋可直接複製的口語指令。</td>
+            </tr>
+            <tr>
+              <td><strong>Gate 1A<br>腳本程式碼閘門</strong></td>
+              <td>本機 Python <code>scripts/qa-gates.py --gate script</code></td>
+              <td>不需丟給 AI，純程式碼確定性檢查（0.1 秒完成）</td>
+              <td>本機 CPU<br>$0</td>
+              <td>硬性攔截禁用 AI 套話（「總而言之」「以上就是今天內容」）、未解釋工程黑話與過長字幕。</td>
+            </tr>
+            <tr>
+              <td><strong>Gate 1B<br>獨立老媽測試 & 事實審查官</strong></td>
+              <td>獨立隔離 <strong>Research Subagent</strong>（只看一手事實＋腳本，看不到編劇思路）</td>
+              <td><strong>強烈推薦跨廠交叉審核</strong>：若用 Gemini 寫稿，就把稿子丟進 <strong>Claude Web</strong> 或 <strong>ChatGPT Web</strong> 貼入下方「Gate 1B 評分卡 Prompt」打分（＜85 分退回）</td>
+              <td>免費 Web 版即可<br>（最多重試 2 次）</td>
+              <td>消除「同一個模型自己寫、自己說好」的盲區！實戰已成功攔截過度承諾、漏講收費與大陸用語。</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 2<br>Audio-First 語音合成</strong></td>
+              <td>本機 Apple Silicon MLX：<code>mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit</code>（純聲紋向量克隆 <code>public/voices/anchor.wav</code>）</td>
+              <td>若臨時換機無 Apple Silicon，可改用免費 Web 試用版 <strong>Fish Audio / BreezyVoice / ElevenLabs</strong> 下載音檔後跑 <code>npm run audio:sync</code></td>
+              <td>本機 Apple Metal<br>$0（10 分鐘片約跑 4～5 分鐘）</td>
+              <td>背景自動 <code>zhconv</code> 簡體字形修正防誤唸（字幕保持繁體），自動輸出 <code>-16 LUFS</code> 並回寫精準每幕秒數與字幕時間軸。</td>
+            </tr>
+            <tr>
+              <td><strong>Gate 2<br>音質與異常偵測</strong></td>
+              <td>本機 <code>ffprobe</code> + <code>ffmpeg silencedetect</code> + 語速異常比對（<code>qa-gates.py --gate audio</code>）</td>
+              <td>可選配本機 <code>mlx-whisper</code> 做回譯文字比對（抓破音字／英文縮寫唸錯）</td>
+              <td>本機 CPU<br>$0</td>
+              <td>即時揪出 TTS 偶發的重複唸字、漏句或超過 1.6 秒的死靜音，且支援 <code>--only S07</code> 單幕秒級重算。</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 3<br>真實截圖＋3D 插畫＋音效</strong></td>
+              <td>1. <code>scripts/capture-evidence.mjs</code>（本機 Headless Chrome 抓真實官網截圖）<br>2. 內建 <code>image-generator</code> 或本機 ComfyUI <code>flux-2-klein-4b</code> 4 步出 3D 情境圖<br>3. <code>scripts/generate-sfx.py</code> 合成 4 種免版權 UI 音效＋<code>ace_step_1.5</code> BGM</td>
+              <td>若手動做圖，可用 <strong>Gemini Web (Imagen / Nano Banana)</strong> 或 <strong>ChatGPT Web</strong> 生成「純無文字 3D 插畫」，中文大字一律交給 Remotion 疊加</td>
+              <td>$0（完全不跑吃顯卡的 AI 長影片生成模型）</td>
+              <td><strong>90% 網頁實圖與動態 UI 元件 ＋ 10% 3D 插畫 Ken Burns 運鏡</strong>，兼顧 YouTube 原創度政策（YPP）與零顯卡成本。</td>
+            </tr>
+            <tr>
+              <td><strong>Gate 3B<br>多模態視覺質檢審查官</strong></td>
+              <td>先用 <code>remotion still</code> 抽每幕 PNG → 獨立 <strong>Vision Subagent</strong> 逐張檢查重疊、裁切、描邊與安全區</td>
+              <td>直接把 <code>out/qa-ep02/*.png</code> 拖進 <strong>Gemini Web</strong> 或 <strong>Claude Web</strong>，貼入下方「Gate 3B 視覺質檢 Prompt」讓它抓破版</td>
+              <td>免費 Web 版即可<br>（最多重試 2 次）</td>
+              <td>實戰已精準抓出封面繁中描邊破裂、16:9 圖主體被裁切、手機氣泡孤行與 Shorts 遮擋區問題。</td>
+            </tr>
+            <tr>
+              <td><strong>Stage 6<br>最終渲染與發行打包</strong></td>
+              <td>本機 <strong>Remotion 4 + Chrome Headless Shell</strong> 渲染 1080p 正片 MP4、9:16 Shorts、1280×720 封面與 YouTube 上架文字包</td>
+              <td>進階可掛載 <code>YouTube Data API MCP</code> 自動上傳為「不公開草稿」並帶入章節時間軸</td>
+              <td>本機 CPU<br>$0（10 分鐘片約 2.5～3 分鐘出片）</td>
+              <td>程式化模板讓未來每一集（EP03、EP04…）都能直接複用固定片頭、固定片尾與所有教學元件。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: 10-Min Tutorial Formula -->
+    <section id="structure">
+      <div class="sec-head">
+        <h3>🎬 三、固定片頭／片尾 ＋ 10 分鐘實戰設定教學標準結構</h3>
+        <span>不再只是空泛介紹，而是帶觀眾一步步完成下載、設定、開通 5 大好用功能與安全護欄</span>
+      </div>
+
+      <div class="timeline">
+        <div class="t-card intro">
+          <div class="t-time">00:00 – 00:25｜痛點冷開場</div>
+          <div class="t-title">Before / After 視覺衝擊</div>
+          <div class="t-desc">0 秒切入普通人最煩的生活場景，對比舊 AI 與新工具差別，直接預告「今天手把手帶你 10 分鐘全部設好」。</div>
+        </div>
+        <div class="t-card intro">
+          <div class="t-time">00:25 – 00:29｜永久固定片頭（3.5s）</div>
+          <div class="t-title">ChannelIntro 品牌動畫</div>
+          <div class="t-desc">專屬動感幾何進場＋頻道標誌＋輕快音效（<code>ChannelIntro.tsx</code>），之後每一集共用，建立記憶點又不拖時間。</div>
+        </div>
+        <div class="t-card setup">
+          <div class="t-time">00:29 – 02:30｜第一部：正確下載與初始設定</div>
+          <div class="t-title">防山寨辨識 ＋ Soul 個性 ＋ 必關隱私開關</div>
+          <div class="t-desc">帶真實官網截圖教觀眾認明官方開發者、登入設定 Soul 個性、第一時間進 <code>Data Controls</code> 與 <code>Always Ask</code> 把安全開關設好。</div>
+        </div>
+        <div class="t-card demo">
+          <div class="t-time">02:30 – 07:40｜第二部：5 大必開超好用功能實戰</div>
+          <div class="t-title">步驟畫面 ＋ 可直接照打的實戰指令</div>
+          <div class="t-desc">
+            ① <strong>Connectors 串接設定</strong>（IG / Gmail / 行事曆）<br>
+            ② <strong>每天 8 點自動晨報</strong>（排程 Routines 設定）<br>
+            ③ <strong>關機自動降價雷達</strong>（momo / PChome 實戰）<br>
+            ④ <strong>IG 收藏一秒變週末行程</strong><br>
+            ⑤ <strong>台灣 11 品牌聚餐旅遊條件下單術</strong>
+          </div>
+        </div>
+        <div class="t-card safety">
+          <div class="t-time">07:40 – 09:35｜第三部：安全總控台與避坑清單</div>
+          <div class="t-title">Activity Log 稽核 ＋ Sentinel 護欄 ＋ 免費界線</div>
+          <div class="t-desc">教觀眾怎麼查 AI 睡覺時做過什麼、怎麼一鍵撤銷授權、防亂刷卡機制與免費／付費方案怎麼選最省錢。</div>
+        </div>
+        <div class="t-card outro">
+          <div class="t-time">09:35 – 09:50｜永久固定片尾（10s）</div>
+          <div class="t-title">按讚 👍 訂閱 🔔 開小鈴鐺動畫</div>
+          <div class="t-desc"><code>ChannelOutro.tsx</code> 動態點擊按讚、訂閱變紅、小鈴鐺搖晃響鈴（<code>ding.mp3</code>）＋左右雙推薦影片框，之後每集永久套用。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Copyable Prompts for Native AI Web -->
+    <section id="web-prompts">
+      <div class="sec-head">
+        <h3>📋 四、隨時可丟給「原生 AI Web 版（Claude / Gemini / ChatGPT）」的審查 Prompt</h3>
+        <span>就算不透過 Agent，你也可以一鍵複製貼到網頁版 AI 幫你雙重把關</span>
+      </div>
+
+      <div class="prompt-grid">
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <h4>🛡️ Gate 1B：老媽測試 & 事實核查 Prompt</h4>
+            <button class="copy-btn" onclick="copyPrompt('p1', this)">一鍵複製</button>
+          </div>
+          <div class="prompt-text" id="p1">你是獨立的「台灣大眾科普腳本審查官」。請嚴格對照【一手查證資料】審閱【待審影片腳本】，針對 55 歲不懂技術的普通觀眾打分（滿分 100，≥ 85 才通過）：
+
+1. 前 15 秒抓人度 (25分)：有無無聊問候語？是否直擊日常痛點？
+2. 老媽測試白話度 (30分)：有無未解釋的工程術語或非台灣口語（如對接、口令、下期）？
+3. 事實精準度 (25分)：任何日期、按鈕路徑、免費界線、合作名單有無誇大或幻覺？（有錯直接 passed: false）
+4. 實作教學可操作性 (20分)：觀眾照著做是否真的設得出來？有沒有把具體步驟與指令講清楚？
+
+請只輸出 JSON：
+{
+  "passed": true/false,
+  "total_score": 0-100,
+  "blocking_issues": ["具體必須修正的問題"],
+  "scene_fixes": [{"scene_id": "S01", "issue": "...", "suggested_rewrite": "台灣自然口語改寫"}]
+}
+
+【一手查證資料】：(貼上搜尋摘要)
+【待審影片腳本】：(貼上 episode.json)</div>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-top">
+            <h4>👁️ Gate 3B：多模態視覺質檢 Prompt（貼截圖用）</h4>
+            <button class="copy-btn" onclick="copyPrompt('p2', this)">一鍵複製</button>
+          </div>
+          <div class="prompt-text" id="p2">你是獨立的「YouTube 影片視覺品管審查官」。我上傳了幾張 1080p 影片關鍵幀與封面圖（由 remotion still 產出），請逐張嚴格檢查以下 5 點：
+
+1. 字幕安全區：底部黑底黃字字幕是否遮擋到卡片內容或底部重點條？
+2. 文字截斷與孤行：標題、步驟卡片、手機對話氣泡是否超出框線，或出現 1～2 字孤行斷詞？
+3. 繁中字體描邊與對比：封面或標題繁體字是否有描邊內縮吃字、與背景黏在一起的問題？
+4. 圖片裁切與焦點框：3D 插畫主角的臉/身體有無被裁掉？紅框高亮是否精準對齊截圖重點？
+5. Shorts 手機安全區：9:16 豎版底部按鈕是否高於手機介面底部 150px 以上？
+
+請只輸出 JSON：
+{
+  "passed": true/false,
+  "failed_frames": ["出問題的檔名"],
+  "fixes": [{"scene_id": "S01", "issue": "具體瑕疵", "fix": "CSS 或文案修改建議"}]
+}</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Commands & Workspace Map -->
+    <section id="commands">
+      <div class="sec-head">
+        <h3>💻 五、專案檔案地圖與一鍵執行指令</h3>
+        <span>所有檔案均位於本機 <code>/Users/ckchiu/Desktop/Project/07-Personal/ai-video-studio/</code></span>
+      </div>
+
+      <div class="detail-grid">
+        <div class="sub-box">
+          <h5>📁 核心目錄結構</h5>
+          <pre class="code-block">07-Personal/ai-video-studio/
+├── docs/pipeline-architecture.html   ← 本架構手冊
+├── pipeline/rubrics/                 ← 雙獨立 AI 審查官評分卡
+│   ├── mom-test-critic.md
+│   └── visual-qa-critic.md
+├── scripts/
+│   ├── qa-gates.py                   ← Gate 1A/2/3A 確定性程式碼閘門
+│   ├── generate-qwen-tts.py          ← 本機 MLX 台灣聲紋克隆配音
+│   ├── generate-sfx.py               ← 合成免版權轉場／響鈴音效
+│   └── capture-evidence.mjs          ← Headless Chrome 真實網頁截圖
+├── src/components/
+│   ├── ChannelIntro.tsx              ← ★ 永久固定片頭動畫 (3.5s)
+│   ├── ChannelOutro.tsx              ← ★ 永久固定片尾(按讚訂閱小鈴鐺)
+│   ├── TutorialStepCard.tsx          ← ★ 手把手設定步驟＋截圖教學卡
+│   ├── BeforeAfterSplit.tsx          ← 痛點前後對比
+│   ├── AnalogyStage.tsx              ← 3D 生活類比白話舞台
+│   ├── PhoneChatMockup.tsx           ← 手機指令實戰模擬
+│   ├── KenBurnsEvidenceLayer.tsx     ← 官網實證截圖＋紅框高亮
+│   ├── MythVsFactCard.tsx            ← 安全避坑翻牌卡
+│   ├── ImpactMeterCard.tsx           ← 實用評分儀表板
+│   └── ThumbnailCanvas.tsx           ← 封面圖繁中大字合成器
+└── out/                              ← 最終 MP4 / Shorts / 封面成品</pre>
+        </div>
+
+        <div class="sub-box">
+          <h5>⚡ 標準出片指令（單集完整 SOP）</h5>
+          <pre class="code-block"># 1. Gate 1A：腳本字數、禁用詞、術語程式碼檢查
+npm run qa:ep02:script
+
+# 2. 抓取真實官網截圖證據（可替換任意官方網址）
+node scripts/capture-evidence.mjs https://ai.meta.com/muse/ public/episodes/ep02-meta-muse/real-meta-muse.png
+
+# 3. Stage 2 (Audio-First)：本機 anchor.wav 聲紋配音並自動回寫精準秒數
+npm run tts:ep02
+
+# 4. Gate 2 & 3A：ffprobe 音質／語速檢查 ＋ JSON 資產完整性檢查
+npm run qa:ep02:audio
+npm run qa:ep02:schema
+
+# 5. Stage 5：TypeScript 編譯檢查 ＋ 抽取關鍵幀給 Gate 3B 視覺質檢
+npm run typecheck
+npx remotion still src/index.ts EP02-MetaMuse-Thumbnail out/ep02-meta-muse-thumbnail.png
+
+# 6. Stage 6：渲染最終 10 分鐘 1080p 正片 ＋ 9:16 Shorts
+npm run render:ep02
+npm run render:ep02:shorts</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STAGES = [
+      {
+        id: 'S0',
+        type: 'normal',
+        code: 'Stage 0',
+        title: '熱點採集與功能 Study',
+        sub: '多信源查證 ＋ 設定步驟研究',
+        badges: [['雲端搜尋 / Web AI', 'cloud'], ['可接 Brave/RSS MCP', 'web']],
+        desc: '利用聯網搜尋蒐集本週台灣大眾最有感的新 AI 工具或功能，並深入研究「實際下載方式、設定選單路徑、連接器授權、安全開關與免費限制」，嚴格要求 ≥2 個獨立一手來源佐證。',
+        inputs: ['本週新聞關鍵字 / 台灣科技媒體 / 官方部落格', '官方教學文件與實測回報'],
+        outputs: ['3 個通過時效與大眾切角篩選的候選題目', '核實後的設定步驟與真實官網 URL 清單'],
+        cmd: '# 由 Agent search_web 或原生 Perplexity / Gemini Web 執行\n# 輸出給人工「確認點 A（3 選 1）」'
+      },
+      {
+        id: 'H1',
+        type: 'human',
+        code: '確認 A',
+        title: '人工輕確認點 A（3 選 1）',
+        sub: '你唯一需要做的前置決策（30 秒）',
+        badges: [['Human-in-the-Loop', 'local']],
+        desc: '系統呈報 3 個已核實的新鮮題材、預估爆款潛力與教學重點，你只要點選 1 個想拍的主題，之後直到最終成片出爐前全部自動執行。',
+        inputs: ['3 個候選題材卡片'],
+        outputs: ['鎖定本集主題與目標長度（如 10 分鐘實戰教學）'],
+        cmd: '# 選定後自動鎖定並推進 Stage 1'
+      },
+      {
+        id: 'S1',
+        type: 'normal',
+        code: 'Stage 1',
+        title: '大白話教學編劇 Agent',
+        sub: '產出 10 分鐘分幕結構與台灣口語逐字稿',
+        badges: [['主 Agent / Claude / Gemini Web', 'cloud']],
+        desc: '將冷冰冰的官方文件翻譯成 55 歲長輩也聽得懂的台灣自然口語，明確規劃每一幕使用的視覺元件（前後對比、步驟教學卡、手機對話示範、安全避坑翻牌），並給出可直接照打的實用指令。',
+        inputs: ['核實後的一手設定資料', '10 分鐘教學結構模板（含固定片頭＋固定片尾）'],
+        outputs: ['完整結構化 episodes/<ep>/episode.json', '3D 情境插畫與官網截圖需求清單'],
+        cmd: '# 產出 episodes/ep02-meta-muse/episode.json'
+      },
+      {
+        id: 'G1',
+        type: 'gate',
+        code: 'Gate 1',
+        title: 'Gate 1A 程式碼閘門 ＋ Gate 1B 老媽測試審查官',
+        sub: '防 AI 吹牛、防黑話、防漏講重點（max_retries = 2）',
+        badges: [['確定性 Python 閘門', 'local'], ['獨立 AI Critic / 跨廠 Web AI', 'critic']],
+        desc: '先跑 0.1 秒 Python 正則檢查字數、禁用 AI 套話與未解釋術語；通過後送交「不看編劇思路的獨立 AI 審查官（或貼進不同家原生 AI Web 版）」依 100 分 Rubric 嚴格打分，低於 85 分自動退回修正；連修 2 次未過則熔斷交人工。',
+        inputs: ['一手查證摘要', '待審 episode.json'],
+        outputs: ['JSON 評分卡（必須 passed: true 且 ≥ 85 分）'],
+        cmd: '.venv-mlx/bin/python scripts/qa-gates.py --gate script episodes/ep02-meta-muse/episode.json'
+      },
+      {
+        id: 'S2',
+        type: 'normal',
+        code: 'Stage 2',
+        title: 'Audio-First 本機聲紋克隆配音',
+        sub: 'Qwen3-TTS 1.7B MLX 離線合成 ＋ 自動鎖定精準時間軸',
+        badges: [['Apple Silicon MLX 本機 $0', 'local']],
+        desc: '關鍵架構亮點：一定「先配音、再定幀數」！使用你的台灣男聲參考檔 anchor.wav 以純聲紋向量模式合成全集旁白（背景自動 zhconv 修正簡繁破音字，畫面維持繁體），標準化為 YouTube -16 LUFS，並把每一幕真實秒數與毫秒字幕自動寫回 episode.json。',
+        inputs: ['通過 Gate 1 的 episode.json', 'public/voices/anchor.wav'],
+        outputs: ['每幕獨立 audio/Sxx.mp3 ＋ 整集 voiceover.mp3', '精準同步每幕 durationSec 與 captions 時間軸'],
+        cmd: '.venv-mlx/bin/python scripts/generate-qwen-tts.py episodes/ep02-meta-muse/episode.json --mode voice_clone --ref-audio public/voices/anchor.wav --tempo 1.05'
+      },
+      {
+        id: 'G2',
+        type: 'gate',
+        code: 'Gate 2',
+        title: 'Gate 2 音質與異常語速偵測',
+        sub: 'ffprobe 靜音/響度檢查 ＋ 抓出 TTS 幻覺重複',
+        badges: [['ffprobe / ffmpeg 本機 $0', 'local']],
+        desc: '自動掃描每一幕 MP3 的長度、長靜音（>1.6s）與字數/秒比值（正常落於 2.4～7.5 字/秒）。若單幕發生誤唸或幻覺拖長，只需下 --only S07 單幕幾秒鐘重算，不必整集重跑。',
+        inputs: ['public/episodes/<ep>/audio/*.mp3'],
+        outputs: ['每幕語速與靜音報表（passed: true）'],
+        cmd: '.venv-mlx/bin/python scripts/qa-gates.py --gate audio episodes/ep02-meta-muse/episode.json'
+      },
+      {
+        id: 'S3',
+        type: 'normal',
+        code: 'Stage 3',
+        title: '視覺資產工廠（實圖截圖 ＋ 3D 插畫 ＋ 音效）',
+        sub: '90% 網頁實證與動畫元件 ＋ 10% 3D 運鏡（零重型顯卡）',
+        badges: [['Headless Chrome 實圖截圖', 'local'], ['3D 無文字插畫', 'cloud']],
+        desc: '1) 用 capture-evidence.mjs 打開真實官網與官方公告抓取實證截圖；2) 僅為關鍵比喻幕生成 3～4 張無文字 3D 皮克斯風格插畫搭配 Ken Burns 動態運鏡；3) 搭配本機合成的 Whoosh/Pop/Ding 音效與 BGM 自動閃避，徹底告別呆板 PPT 感。',
+        inputs: ['官方網址清單', '3D 插畫視覺腳本'],
+        outputs: ['public/episodes/<ep>/*.png 實圖與插畫', 'public/sfx/*.mp3 免版權音效'],
+        cmd: 'node scripts/capture-evidence.mjs https://ai.meta.com/muse/ public/episodes/ep02-meta-muse/real-meta-muse.png\n.venv-mlx/bin/python scripts/generate-sfx.py'
+      },
+      {
+        id: 'G3',
+        type: 'gate',
+        code: 'Gate 3',
+        title: 'Gate 3A 工程校驗 ＋ Gate 3B 獨立視覺質檢',
+        sub: '逐張抽檢 remotion still 截圖，零破版才准渲染',
+        badges: [['TypeScript / Schema', 'local'], ['獨立 Vision Critic / Web AI', 'critic']],
+        desc: '先驗證 TypeScript 0 錯誤與所有圖片音檔路徑存在；接著用 remotion still 針對每一類新畫面與封面抽出 PNG，交給獨立視覺審查官檢查文字裁切、字幕重疊、繁中描邊與手機安全區，全部修正通過才進最終渲染。',
+        inputs: ['out/qa-<ep>/*.png', 'out/<ep>-thumbnail.png'],
+        outputs: ['視覺質檢通過 JSON（failed_frames: []）'],
+        cmd: 'npm run typecheck\n.venv-mlx/bin/python scripts/qa-gates.py --gate schema episodes/ep02-meta-muse/episode.json\nnpx remotion still src/index.ts EP02-MetaMuse-Thumbnail out/ep02-meta-muse-thumbnail.png'
+      },
+      {
+        id: 'S6',
+        type: 'normal',
+        code: 'Stage 6',
+        title: '最終渲染與四件套打包交付',
+        sub: '10 分鐘 1080p 正片 ＋ 9:16 Shorts ＋ 封面 ＋ 上架包',
+        badges: [['Remotion 4 本機極速渲染 $0', 'local']],
+        desc: '一鍵編碼輸出 1920×1080 H.264 正式成片（含永久固定片頭與按讚訂閱小鈴鐺固定片尾）、自動同步輸出 9:16 豎版 Shorts 引流切片、1280×720 封面圖與對齊精準秒數的 YouTube 章節上架文字包。',
+        inputs: ['全數通過 Gate 1～3 的完整專案'],
+        outputs: ['out/<ep>.mp4', 'out/<ep>-shorts.mp4', 'out/<ep>-thumbnail.png', 'YOUTUBE_PUBLISH_PACK.md'],
+        cmd: 'npm run render:ep02\nnpm run render:ep02:shorts'
+      },
+      {
+        id: 'H2',
+        type: 'human',
+        code: '確認 B',
+        title: '人工輕確認點 B（成片抽看上架）',
+        sub: '本機播放驗收，任意單幕可 1 分鐘熱修',
+        badges: [['Human-in-the-Loop', 'local']],
+        desc: '你在本機 QuickTime 抽看成片與聽感；若發現某一幕某個字發音或畫面想微調，只需報上幕號，系統單幕重算語音與畫面，不到 1 分鐘就能覆寫出新版 MP4 直接上架 YouTube。',
+        inputs: ['最終交付四件套'],
+        outputs: ['正式上架 YouTube 頻道'],
+        cmd: 'open /Users/ckchiu/Desktop/Project/07-Personal/ai-video-studio/out'
+      }
+    ];
+
+    const listEl = document.getElementById('stageList');
+    const detailEl = document.getElementById('detailPanel');
+
+    function renderStage(idx) {
+      const s = STAGES[idx];
+      document.querySelectorAll('.stage-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      detailEl.innerHTML = `
+        <div class="detail-badge-row">
+          <span class="tag">${s.code}</span>
+          ${s.badges.map(([txt, cls]) => `<span class="tag ${cls}">${txt}</span>`).join('')}
+        </div>
+        <h4>${s.title}</h4>
+        <p class="desc">${s.desc}</p>
+        <div class="detail-grid">
+          <div class="sub-box">
+            <h5>📥 本階段輸入（Inputs）</h5>
+            <ul>${s.inputs.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+          <div class="sub-box">
+            <h5>📤 本階段產出（Outputs）</h5>
+            <ul>${s.outputs.map(x => `<li>${x}</li>`).join('')}</ul>
+          </div>
+        </div>
+        <div class="sub-box">
+          <h5>⚡ 實際執行方式 / 指令</h5>
+          <pre class="code-block">${s.cmd}</pre>
+        </div>
+      `;
+    }
+
+    STAGES.forEach((s, idx) => {
+      const btn = document.createElement('button');
+      btn.className = `stage-btn ${s.type === 'gate' ? 'gate' : s.type === 'human' ? 'human' : ''}`;
+      btn.innerHTML = `
+        <div class="stage-num">${s.code}</div>
+        <div class="stage-meta">
+          <div class="t">${s.title}</div>
+          <div class="s">${s.sub}</div>
+        </div>
+      `;
+      btn.onclick = () => renderStage(idx);
+      listEl.appendChild(btn);
+    });
+    renderStage(0);
+
+    function copyPrompt(id, btn) {
+      const txt = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const old = btn.innerText;
+        btn.innerText = '已複製 ✓';
+        setTimeout(() => btn.innerText = old, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

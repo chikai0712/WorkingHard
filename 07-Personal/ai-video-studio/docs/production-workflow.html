@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="doc-rev" content="2026-12-13-1">
+<title>AI 條條通｜影片製作流程圖</title>
+<style>
+:root{
+  --bg:#F8FAFC;--card:#FFFFFF;--ink:#0F172A;--ink2:#475569;--ink3:#94A3B8;--line:#E2E8F0;
+  --blue:#2563EB;--blue-bg:#EFF6FF;--red:#DC2626;--red-bg:#FEF2F2;--green:#059669;--green-bg:#ECFDF5;
+  --amber:#D97706;--amber-bg:#FFFBEB;--violet:#7C3AED;--violet-bg:#F5F3FF;--slate-bg:#F1F5F9;
+  --mono:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.65 var(--sans)}
+code{font-family:var(--mono);font-size:.86em;background:var(--slate-bg);border:1px solid var(--line);border-radius:5px;padding:0 5px;word-break:break-all}
+header.top{position:sticky;top:0;z-index:30;background:rgba(248,250,252,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1500px;margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:16.5px;white-space:nowrap}
+.brand small{font-weight:500;color:var(--ink3);margin-left:6px;font-size:11.5px}
+.tabs{display:flex;gap:4px;background:var(--slate-bg);padding:3px;border-radius:10px}
+.tabs button{border:0;background:transparent;padding:5px 12px;border-radius:8px;font-weight:600;color:var(--ink2)}
+.tabs button.cur{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.toolbar{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.toolbar input[type=search]{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:13.5px;width:210px;background:#fff}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:6px 11px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{color:#fff;filter:brightness(1.08)}
+button.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.editbar{display:none;background:var(--amber);color:#fff;text-align:center;font-size:13px;padding:5px}
+body.editing .editbar{display:block}
+.page{max-width:1500px;margin:0 auto;padding:16px 18px 40px}
+.view{display:none}.view.cur{display:block}
+.hint{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--ink2);margin:0 0 12px}
+.tag{white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;font-size:11px;font-weight:700;border-radius:999px;padding:0 8px;border:1px solid;line-height:18px}
+.t-auto{color:var(--blue);background:var(--blue-bg);border-color:#BFDBFE}
+.t-ai{color:var(--violet);background:var(--violet-bg);border-color:#DDD6FE}
+.t-gate{color:var(--red);background:var(--red-bg);border-color:#FECACA}
+.t-human{color:#B45309;background:var(--amber-bg);border-color:#FDE68A}
+.t-pub{color:var(--green);background:var(--green-bg);border-color:#A7F3D0}
+.t-ext{color:var(--ink2);background:var(--slate-bg);border-color:var(--line)}
+/* ---------- chart ---------- */
+.chart-wrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto}
+.chart{position:relative;display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));column-gap:34px;row-gap:42px;padding:12px 30px 30px 40px;min-width:1150px}
+.lane-bg{grid-row:1 / -1;border-radius:12px;margin:0 -14px;z-index:0}
+.lane-bg.alt{background:#F8FAFC}
+.lane-head{grid-row:1;z-index:2;text-align:center;font-weight:700;font-size:13px;color:var(--ink2);padding:8px 0 4px;position:sticky;top:0}
+svg.edges{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+svg.edges path{fill:none;stroke:#94A3B8;stroke-width:1.6;transition:stroke .15s,opacity .15s}
+svg.edges path.loop{stroke:var(--red);stroke-dasharray:6 4}
+svg.edges path.on{stroke:var(--blue);stroke-width:2.6}
+svg.edges path.loop.on{stroke:var(--red)}
+svg.edges path.dim{opacity:.25}
+.elabels{position:absolute;inset:0;pointer-events:none;z-index:3}
+.elabel{position:absolute;transform:translate(-50%,-50%);font-size:11px;font-weight:600;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 7px;white-space:nowrap}
+.elabel.loop{color:var(--red);border-color:#FECACA}
+.node{grid-row:var(--r);grid-column:var(--c);position:relative;z-index:2;background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--k,#94A3B8);border-radius:11px;padding:8px 11px 9px;cursor:pointer;transition:box-shadow .15s,transform .15s,opacity .15s;min-height:62px}
+.node:hover{box-shadow:0 4px 14px rgba(15,23,42,.10);transform:translateY(-1px)}
+.node.sel{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.node.dim{opacity:.28}
+.node .n-title{font-weight:700;font-size:13.5px;line-height:1.35;display:flex;gap:6px;align-items:flex-start;justify-content:space-between}
+.node .n-short{font-family:var(--mono);font-size:11px;color:var(--ink2);margin-top:3px;line-height:1.4;word-break:break-word}
+.node .n-lane{display:none;font-size:10.5px;color:var(--ink3);margin-bottom:2px}
+.node .n-note{display:none;position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;background:var(--amber);color:#fff;font-size:10px;text-align:center;line-height:16px}
+.node.has-note .n-note{display:block}
+.k-auto{--k:var(--blue)}.k-ai{--k:var(--violet)}.k-gate{--k:var(--red)}.k-human{--k:var(--amber)}.k-pub{--k:var(--green)}.k-ext{--k:#94A3B8}
+.node.k-gate{background:#FFFBFB}
+/* ---------- drawer ---------- */
+.drawer{position:fixed;top:var(--dtop,0px);right:0;height:calc(100vh - var(--dtop,0px));width:min(470px,100vw);background:#fff;border-left:1px solid var(--line);box-shadow:-12px 0 30px rgba(15,23,42,.10);z-index:40;transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.d-head{padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.d-head .d-meta{padding-right:28px;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:4px}
+.d-head h3{margin:0;font-size:18px;line-height:1.35}
+.d-head .d-short{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:3px}
+.d-close{position:absolute;top:10px;right:12px;border:0;font-size:18px;color:var(--ink3);background:transparent}
+.d-body{padding:12px 18px 20px;overflow:auto;flex:1}
+.d-sec{margin:0 0 14px}
+.d-sec h4{margin:0 0 4px;font-size:12px;letter-spacing:.04em;color:var(--ink3)}
+.d-sec .v{font-size:14px}
+.d-sec.adj{background:var(--amber-bg);border:1px solid #FDE68A;border-radius:10px;padding:9px 12px}
+.d-sec.adj h4{color:#92400E}
+.cmd{position:relative}
+.cmd pre{margin:0;background:#0F172A;color:#E2E8F0;border-radius:9px;padding:10px 58px 10px 12px;font:12px/1.65 var(--mono);overflow:auto;white-space:pre}
+.cmd button{position:absolute;top:6px;right:6px;font-size:11px;padding:2px 8px;background:#1E293B;color:#CBD5E1;border-color:#334155}
+.d-note textarea{width:100%;min-height:70px;border:1px dashed #FCD34D;border-radius:9px;padding:8px 10px;font:13.5px/1.6 var(--sans);background:#FFFEF7;resize:vertical}
+.d-foot{border-top:1px solid var(--line);padding:9px 18px;display:flex;justify-content:space-between;gap:8px}
+body.editing .drawer [data-f]{outline:1px dashed var(--amber);outline-offset:2px;border-radius:4px;min-height:1.4em}
+body.editing .drawer [data-f]:focus{outline:2px solid var(--amber);background:#FFFDF5}
+body.editing .drawer pre[data-f]{outline-color:#FCD34D}
+.empty{color:var(--ink3);font-size:13px}
+/* ---------- tracker & ref ---------- */
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:14px}
+section.card h2{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+section.card h2 .num{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:6px;padding:1px 7px}
+.sub{color:var(--ink2);margin:2px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--ink2);background:#F8FAFC}
+.note-area{margin-top:10px}.note-area label{font-size:12px;color:var(--ink2);font-weight:600}
+.note-area textarea{width:100%;min-height:50px;border:1px dashed var(--line);border-radius:9px;padding:8px 10px;font:13.5px/1.6 var(--sans);background:#FFFEF7}
+.tracker-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px}
+.tracker-head select,.tracker-head input{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:#fff}
+.progress{height:8px;background:var(--slate-bg);border-radius:99px;overflow:hidden;margin:6px 0 12px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));width:0;transition:width .3s}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px}
+.checks label{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;padding:4px 6px;border-radius:7px;cursor:pointer}
+.checks label:hover{background:#F8FAFC}.checks input{margin-top:5px}
+.checks label.done span{color:var(--ink3);text-decoration:line-through}
+.checks a{font-size:11.5px;margin-left:auto;color:var(--blue);cursor:pointer;white-space:nowrap}
+body.editing [data-edit]{outline:1px dashed var(--amber);outline-offset:3px;border-radius:4px}
+.hide-by-search{display:none!important}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:9px 16px;border-radius:10px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:900px){
+  header.top{position:static}
+  .toolbar input[type=search]{width:150px}
+  .chart{grid-template-columns:1fr;min-width:0;padding:14px 14px 20px 34px;row-gap:26px}
+  .lane-bg,.lane-head{display:none}
+  .node{grid-row:auto;grid-column:1;order:var(--o)}
+  .node .n-lane{display:block}
+  svg.edges,.elabels{display:none}
+  .node:not(:last-of-type)::after{content:'↓';position:absolute;left:50%;bottom:-31px;transform:translateX(-50%);color:var(--ink3);font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="editbar">✏️ 編輯模式：點方塊打開右側說明，虛線框裡的文字（含指令）都可以直接改；改完按「💾 下載更新版 HTML」覆蓋 docs/production-workflow.html 再 git commit。</div>
+<header class="top"><div class="top-inner">
+  <div class="brand">⚡ AI 條條通 製作流程圖<small id="revLabel"></small></div>
+  <div class="tabs" id="tabs">
+    <button data-view="flow" class="cur">🗺️ 流程圖</button>
+    <button data-view="tracker">✅ 本集進度</button>
+    <button data-view="ref">📚 參考表</button>
+  </div>
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="搜尋指令、檔名、設定…">
+    <button id="btnEdit">✏️ 編輯模式</button>
+    <button id="btnDownload" class="primary">💾 下載更新版 HTML</button>
+    <button id="btnReset" title="清除這台瀏覽器暫存的修改">↺</button>
+  </div>
+</div></header>
+
+<div class="page">
+  <!-- FLOW -->
+  <div class="view cur" id="view-flow">
+    <div class="hint">
+      <b>點任一方塊</b>看：要跑的指令、輸入／輸出檔、<b>要改去哪裡</b>、你的備註。
+      <span class="tag t-human">人工</span><span class="tag t-auto">自動</span><span class="tag t-ai">AI</span><span class="tag t-gate">閘門（不過就退回）</span><span class="tag t-pub">發布</span><span class="tag t-ext">外部</span>
+      <span style="color:var(--red)">- - → 退件修片迴圈</span>
+    </div>
+    <div class="chart-wrap"><div class="chart" id="chart">
+      <svg class="edges" id="edges"><defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94A3B8"/></marker>
+        <marker id="ah-on" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+        <marker id="ah-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/></marker>
+      </defs></svg>
+      <div class="elabels" id="elabels"></div>
+    </div></div>
+    <div class="note-area"><label>📝 整體備註／待辦</label><textarea data-note="overview" placeholder="例如：下一集想試 8 分鐘版本、片頭想換配樂…"></textarea></div>
+  </div>
+
+  <!-- TRACKER -->
+  <div class="view" id="view-tracker">
+    <section class="card" id="tracker">
+      <h2>✅ 本集進度檢查表</h2>
+      <p class="sub">每一集一份，勾選狀態存在這台瀏覽器。點右邊「看步驟」會跳回流程圖並打開該步驟。</p>
+      <div class="tracker-head">
+        <select id="epSelect"></select>
+        <input id="epNew" placeholder="新集數 ID，例如 ep03-xxx">
+        <button id="epAdd">＋ 新增</button>
+        <button id="epDel">刪除這份</button>
+        <span id="epPct" style="font-weight:700;color:var(--blue)"></span>
+      </div>
+      <div class="progress"><i id="epBar"></i></div>
+      <div class="checks" id="checks"></div>
+    </section>
+  </div>
+
+  <!-- REF -->
+  <div class="view" id="view-ref">
+<section class="card" id="structure">
+  <h2>🎬 10 分鐘實戰教學影片標準結構</h2>
+  <table data-edit="structure-table">
+    <tr><th>時間</th><th>段落</th><th>重點</th></tr>
+    <tr><td>00:00–00:04</td><td>固定片頭（ChannelIntro）</td><td>「十分鐘讓你了解最新的 AI」品牌動畫，每集共用</td></tr>
+    <tr><td>00:04–00:30</td><td>痛點冷開場</td><td>Before／After 對比，直接預告今天帶你做完什麼；不打招呼、不念目錄</td></tr>
+    <tr><td>00:30–02:30</td><td>第一部：正確下載與初始設定</td><td>防山寨辨識、必關隱私開關（真實截圖＋紅框）</td></tr>
+    <tr><td>02:30–07:40</td><td>第二部：5 大必開實戰功能</td><td>每個功能一個 tutorial-step，附可直接照打的指令</td></tr>
+    <tr><td>07:40–09:35</td><td>第三部：安全總控台與避坑清單</td><td>稽核紀錄、撤銷授權、免費／付費界線</td></tr>
+    <tr><td>最後約 12 秒</td><td>固定片尾（ChannelOutro）</td><td>按讚👍 訂閱 分享 小鈴鐺🔔 四鍵動畫＋推薦影片框</td></tr>
+  </table>
+  <div class="note-area"><label>📝 我的備註</label><textarea data-note="structure"></textarea></div>
+</section>
+<section class="card" id="scenes">
+  <h2>🧩 畫面元件（episode.json 的 scene <code>type</code>）</h2>
+  <p class="sub">新增元件時，要同時加到 <code>src/types.ts</code> 的 <code>SceneType</code>、<code>EpisodeVideo.tsx</code> 的對應渲染，以及 <code>qa-gates.py</code> 的 <code>VALID_SCENE_TYPES</code>。</p>
+  <table data-edit="scenes-table">
+    <tr><th>type</th><th>用途</th></tr>
+    <tr><td><code>channel-intro</code> / <code>channel-outro</code></td><td>固定片頭／片尾</td></tr>
+    <tr><td><code>cover-billboard</code></td><td>00:00 大封面開場（讓預覽第一幀就是封面）</td></tr>
+    <tr><td><code>micro-bumper</code></td><td>1.5 秒段落轉場</td></tr>
+    <tr><td><code>tutorial-step</code></td><td>步驟教學（截圖＋紅框＋步驟標籤）</td></tr>
+    <tr><td><code>evidence-layer</code></td><td>真實網頁截圖 Ken Burns 運鏡</td></tr>
+    <tr><td><code>news-alert</code> / <code>key-metrics</code> / <code>impact-meter</code></td><td>快訊卡、關鍵數字、影響程度</td></tr>
+    <tr><td><code>before-after</code> / <code>myth-vs-fact</code> / <code>analogy-stage</code></td><td>對比、迷思破解、生活比喻</td></tr>
+    <tr><td><code>phone-chat</code></td><td>手機聊天畫面</td></tr>
+    <tr><td><code>video-story</code> / <code>mapping-board</code></td><td>3D 情境故事、名詞對照表</td></tr>
+    <tr><td><code>checklist</code> / <code>outro</code></td><td>檢查清單、總結</td></tr>
+    <tr><td><code>demo-terminal</code> / <code>patch-matrix</code> / <code>exploit-chain</code> / <code>oom-diagram</code> / <code>uaf-diagram</code></td><td>資安題材專用（終端機示範、修補表、攻擊鏈、原理圖）</td></tr>
+  </table>
+</section>
+<section class="card" id="env">
+  <h2>⚙️ <code>.env.local</code> 設定總表</h2>
+  <p class="sub">這個檔案有密碼與 Token，不在 git 裡；搬電腦時要手動複製。</p>
+  <table data-edit="env-table">
+    <tr><th>設定</th><th>用途</th></tr>
+    <tr><td><code>PII_BLUR_STRINGS</code></td><td>截圖時要模糊的字（姓名、帳號…，逗號分隔）</td></tr>
+    <tr><td><code>GOOGLE_DRIVE_REVIEW_FOLDER_ID</code></td><td>審片匣資料夾（留空自動建立）</td></tr>
+    <tr><td><code>TELEGRAM_BOT_TOKEN</code> / <code>TELEGRAM_ALLOWED_CHAT_ID</code></td><td>機器人與唯一允許操作的你</td></tr>
+    <tr><td><code>BILIBILI_TOPICS</code></td><td>B站熱門當選題來源（預設 on，<code>off</code> 關閉）</td></tr>
+    <tr><td><code>AGENT_ENGINE</code></td><td>產片引擎：auto（預設，Antigravity 優先、不行換 Claude）／antigravity／claude</td></tr>
+    <tr><td><code>AGENT_STALL_HOURS</code> / <code>ANTIGRAVITY_COOLDOWN_HOURS</code></td><td>幾小時沒送審算卡住（預設 3）／判定額度用完後直接用 Claude 幾小時（預設 12）</td></tr>
+    <tr><td><code>CLAUDE_MODEL</code> / <code>CLAUDE_EXTRA_ALLOWED_TOOLS</code></td><td>Claude Code 使用的模型（留空用預設）／額外允許的指令（分號分隔）</td></tr>
+    <tr><td><code>DAILY_TOPICS_TIME</code></td><td>每日選題推播時間（預設 09:00，<code>off</code> 關閉）</td></tr>
+    <tr><td><code>YOUTUBE_DEFAULT_PRIVACY</code> / <code>YOUTUBE_CATEGORY_ID</code></td><td>預設隱私、分類（28＝科學與技術）</td></tr>
+    <tr><td><code>THREADS_ACCESS_TOKEN</code> / <code>THREADS_TOKEN_REFRESHED_AT</code></td><td>Threads（自動續期）</td></tr>
+    <tr><td><code>FACEBOOK_PAGE_ID</code> / <code>FACEBOOK_PAGE_ACCESS_TOKEN</code></td><td>Facebook 粉專</td></tr>
+    <tr><td><code>FACEBOOK_POST_MODE</code> / <code>FACEBOOK_COMMENT_DELAY_SEC</code></td><td>auto／reel／photo；第一則留言延遲秒數</td></tr>
+    <tr><td><code>META_GRAPH_API_VERSION</code></td><td>Facebook API 版本（預設 v25.0）</td></tr>
+    <tr><td><code>LINKEDIN_CLIENT_ID</code> / <code>LINKEDIN_CLIENT_SECRET</code></td><td>LinkedIn App（見 <code>scripts/publish/LINKEDIN_SETUP.md</code>）</td></tr>
+    <tr><td><code>LINKEDIN_DEFAULT</code></td><td>審片卡 LinkedIn 開關預設 on／off</td></tr>
+    <tr><td><code>LINKEDIN_API_VERSION</code></td><td>LinkedIn API 版本 YYYYMM（出現 HTTP 426 時往後調）</td></tr>
+    <tr><td><code>LINKEDIN_ACCESS_TOKEN</code> / <code>LINKEDIN_PERSON_URN</code> / <code>LINKEDIN_TOKEN_EXPIRES_AT</code></td><td><code>npm run auth:linkedin</code> 自動寫入</td></tr>
+    <tr><td><code>COMFY_URL</code>（環境變數）</td><td>ComfyUI 位址，預設 <code>http://127.0.0.1:8188</code></td></tr>
+  </table>
+</section>
+<section class="card" id="tg">
+  <h2>📱 Telegram 指令與按鈕</h2>
+  <table data-edit="tg-table">
+    <tr><th>指令</th><th>作用</th></tr>
+    <tr><td><code>/topics</code></td><td>立刻推播 5 個熱門 AI 話題</td></tr>
+    <tr><td><code>/want 一句話描述</code></td><td>依描述找 5 個符合的題目（新聞＋B站＋YouTube 熱門），標出符合哪些條件</td></tr>
+    <tr><td><code>/search 關鍵字</code></td><td>指定方向搜尋</td></tr>
+    <tr><td><code>/engine</code>（<code>auto</code>／<code>claude</code>／<code>antigravity</code>）</td><td>產片引擎狀態與切換；Antigravity 額度用完時改用 Claude Code</td></tr>
+    <tr><td><code>/focus 方向1, 方向2</code></td><td>每日固定搜尋方向（<code>/focus 清除</code>）</td></tr>
+    <tr><td><code>/note 建議</code></td><td>長期建議，每一集開工都套用</td></tr>
+    <tr><td><code>/prefs</code></td><td>查看／重設選題偏好</td></tr>
+    <tr><td><code>/status</code></td><td>選題、待審卡、失敗／卡住工單、Threads 與 LinkedIn Token 剩餘天數</td></tr>
+  </table>
+</section>
+<section class="card" id="files">
+  <h2>🗂️ 專案檔案地圖</h2>
+  <table data-edit="files-table">
+    <tr><th>位置</th><th>內容</th></tr>
+    <tr><td><code>episodes/&lt;ep&gt;/</code></td><td>每集資料：episode.json、SCRIPT.md、YOUTUBE_PUBLISH_PACK.md、REVISION_NOTES.md</td></tr>
+    <tr><td><code>public/episodes/&lt;ep&gt;/</code></td><td>每集素材：配音、截圖、插畫（音檔不進 git）</td></tr>
+    <tr><td><code>public/sfx/</code>、<code>public/voices/anchor.wav</code>、<code>public/branding/</code></td><td>全頻道共用音效、主播參考聲、品牌圖</td></tr>
+    <tr><td><code>src/</code></td><td>Remotion：Root.tsx（註冊各集）、EpisodeVideo.tsx、ShortsVideo.tsx、theme.ts、components/</td></tr>
+    <tr><td><code>scripts/</code></td><td>配音、素材、品管閘門、截圖、跨平台執行器 run.mjs</td></tr>
+    <tr><td><code>scripts/publish/</code></td><td>送審、Telegram 機器人、各平台發布、選題</td></tr>
+    <tr><td><code>scripts/windows/</code></td><td>Windows 一鍵安裝／部署／排程（見 WINDOWS_MIGRATION_GUIDE.md）</td></tr>
+    <tr><td><code>pipeline/rubrics/</code></td><td>AI 審查官評分卡（1B、3B）</td></tr>
+    <tr><td><code>out/</code>、<code>out/_archive/</code></td><td>渲染輸出；發布或退件後的正片封存 7 天</td></tr>
+    <tr><td><code>.auth/</code></td><td>OAuth Token、工單狀態、選題紀錄、機器人 log（不進 git）</td></tr>
+    <tr><td><code>.planning/</code></td><td>專案規劃與工作紀錄</td></tr>
+  </table>
+</section>
+<section class="card" id="platform">
+  <h2>🖥️ Mac ／ Windows 差異</h2>
+  <table data-edit="platform-table">
+    <tr><th>項目</th><th>Mac</th><th>Windows</th></tr>
+    <tr><td>配音</td><td>Qwen3-TTS 聲紋克隆（anchor.wav）</td><td>Edge 台灣男聲（聲音不同）</td></tr>
+    <tr><td>ComfyUI</td><td>本機 127.0.0.1:8188</td><td>需另裝（NVIDIA 顯卡）或借用 Mac</td></tr>
+    <tr><td>背景機器人</td><td><code>install-bot-autostart.sh</code>（重開機要重跑）</td><td>工作排程器：登入自動啟動、斷線重啟</td></tr>
+    <tr><td>安裝</td><td>—</td><td>雙擊 <code>1-安裝環境.bat</code> → <code>2-一鍵建置並啟動開機流程.bat</code></td></tr>
+  </table>
+  <p style="margin:8px 0 0">⚠️ 同一個 Telegram Bot 一次只能一台電腦在收訊息。</p>
+</section>
+<section class="card" id="trouble">
+  <h2>🩺 常見問題排除</h2>
+  <table data-edit="trouble-table">
+    <tr><th>狀況</th><th>處理</th></tr>
+    <tr><td>Telegram 按鈕沒反應</td><td>機器人沒在跑 → 重啟；或兩台電腦同時在跑 → 停掉一台</td></tr>
+    <tr><td><code>/status</code> 顯示「處理中」很久</td><td>發布中途被中斷；先到 YouTube Studio 確認有沒有上傳，再決定重發或標記結束</td></tr>
+    <tr><td>某平台失敗</td><td>按「🔁 重試失敗平台」；Token 過期先重新登入再重試</td></tr>
+    <tr><td>YouTube 封面沒套用</td><td>頻道要先到 youtube.com/verify 做手機驗證</td></tr>
+    <tr><td>YouTube 上傳失敗 quota</td><td>當日 API 配額用完，隔天（太平洋時間午夜後）再重試</td></tr>
+    <tr><td>LinkedIn HTTP 401</td><td>Token 過期 → <code>npm run auth:linkedin</code></td></tr>
+    <tr><td>LinkedIn HTTP 426</td><td>API 版本下線 → 調高 <code>LINKEDIN_API_VERSION</code></td></tr>
+    <tr><td>Facebook 版本錯誤</td><td>調整 <code>META_GRAPH_API_VERSION</code></td></tr>
+    <tr><td>Threads 影片失敗改發文字</td><td>短片太大或 Drive 暫存連結被擋；可手動 <code>--mode video</code> 重發</td></tr>
+    <tr><td>渲染找不到 sfx</td><td><code>npm run sfx:gen</code></td></tr>
+    <tr><td>配音唸錯字</td><td>台詞加注音 → <code>--only Sxx</code> 重配</td></tr>
+  </table>
+  <div class="note-area"><label>📝 我遇到過的問題</label><textarea data-note="trouble"></textarea></div>
+</section>
+<section class="card" id="s10">
+  <h2><span class="num">10</span> 維運與帳號 Token <span class="tag t-human">人工</span></h2>
+  <table>
+    <tr><th>項目</th><th>做法</th></tr>
+    <tr><td>重啟機器人（Mac）</td><td><code>bash scripts/publish/install-bot-autostart.sh</code>（電腦重開機後要再跑一次）</td></tr>
+    <tr><td>重啟機器人（Windows）</td><td><code>npm run win:bot:stop</code> → <code>npm run win:bot:start</code>；狀態 <code>win:bot:status</code>、記錄 <code>win:bot:logs</code></td></tr>
+    <tr><td>Threads Token</td><td>機器人每 45 天自動續期並寫回 <code>.env.local</code>；手動：<code>npm run threads:refresh</code></td></tr>
+    <tr><td>LinkedIn Token</td><td>60 天到期、不能自動續期；到期前 7 天 Telegram 提醒 → <code>npm run auth:linkedin</code></td></tr>
+    <tr><td>Google（Drive／YouTube）</td><td>過期或換帳號：<code>npm run auth:drive</code> / <code>npm run auth:youtube</code>；確認：<code>npm run whoami:youtube</code></td></tr>
+    <tr><td>Facebook 粉專</td><td>確認：<code>npm run whoami:facebook</code>；API 版本 <code>META_GRAPH_API_VERSION</code></td></tr>
+    <tr><td>Antigravity 額度用完</td><td>自動換 Claude Code；手動切換 <code>/engine claude</code>；檢查 <code>node scripts/run.mjs py scripts/publish/agent_engine.py --check</code></td></tr>
+    <tr><td>全部狀態</td><td>Telegram 傳 <code>/status</code></td></tr>
+    <tr><td>版本控管</td><td>每集完成後 <code>git add -A &amp;&amp; git commit -m "EPxx 完成"</code>；放棄未提交修改 <code>git restore .</code></td></tr>
+  </table>
+  <div class="note-area"><label>📝 我的備註</label><textarea data-note="s10"></textarea></div>
+</section>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer">
+  <div class="d-head">
+    <button class="d-close" id="dClose" title="關閉">✕</button>
+    <div class="d-meta" id="dMeta"></div>
+    <h3 data-f="title" id="dTitle"></h3>
+    <div class="d-short" data-f="short" id="dShort"></div>
+  </div>
+  <div class="d-body">
+    <div class="d-sec"><h4>做什麼</h4><div class="v" data-f="what" id="dWhat"></div></div>
+    <div class="d-sec" id="dCmdSec"><h4>指令</h4><div class="cmd"><pre data-f="cmd" id="dCmd"></pre><button id="dCopy">複製</button></div></div>
+    <div class="d-sec"><h4>輸入</h4><div class="v" data-f="inp" id="dInp"></div></div>
+    <div class="d-sec"><h4>產出</h4><div class="v" data-f="out" id="dOut"></div></div>
+    <div class="d-sec"><h4>流向</h4><div class="v" id="dFlow"></div></div>
+    <div class="d-sec adj"><h4>🔧 要調整去改哪裡</h4><div class="v" data-f="adjust" id="dAdj"></div></div>
+    <div class="d-sec d-note"><h4>📝 我的備註</h4><textarea id="dNote" placeholder="例如：被退件說語速太快 → tempo 改 1.02"></textarea></div>
+  </div>
+  <div class="d-foot"><button id="dPrev">← 上一步</button><button id="dNext">下一步 →</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script type="application/json" id="flow-data">{"lanes": ["👤 你（手機／電腦）", "🤖 Telegram 機器人", "🧠 AI（Antigravity → Claude）", "💻 本機腳本", "☁️ 外部服務／平台"], "nodes": [{"id": "rss", "lane": 4, "row": 1, "tag": "ext", "title": "新聞＋影片熱門來源", "short": "RSS 新聞 · Google News · B站熱門 · YouTube 熱門（/want）", "what": "每日選題的資料來源：RSS 新聞、Google News（含 /focus 固定方向）、\u003cb>B站科技熱門\u003c/b>（只讀標題與播放數，當題目雷達）。\u003cbr>用 \u003ccode>/want\u003c/code> 描述題目時，另外搜 YouTube 熱門（用 YouTube API 配額，每次約 2 次查詢）。\u003cbr>📺 標記的題目只當靈感：選了會重新查一手資料原創製作，不下載、不翻譯原影片。", "cmd": "", "inp": "", "out": "新聞標題＋連結", "adjust": "新聞來源：\u003ccode>scripts/publish/daily-ai-topics.py\u003c/code> 的 \u003ccode>RSS_SOURCES\u003c/code>\u003cbr>B站：\u003ccode>scripts/publish/bilibili_source.py\u003c/code>（AI 關鍵字過濾 \u003ccode>AI_PATTERN\u003c/code>、播放數加分 \u003ccode>popularity_bonus()\u003c/code>）；關閉：\u003ccode>.env.local\u003c/code> 設 \u003ccode>BILIBILI_TOPICS=off\u003c/code>\u003cbr>YouTube 熱門：\u003ccode>daily-ai-topics.py\u003c/code> 的 \u003ccode>youtube_search()\u003c/code>\u003cbr>原創規則文字：\u003ccode>bilibili_source.py\u003c/code> 的 \u003ccode>ORIGINALITY_NOTE\u003c/code>"}, {"id": "push", "lane": 1, "row": 2, "tag": "auto", "title": "每日 09:05 推播選題", "short": "daily-ai-topics.py --send", "what": "機器人每天 09:05 自動抓新聞、依你的 👍👎 偏好排序，推播 5 個題目到 Telegram（一天只推一次；電腦睡著會在醒來後補推）。", "cmd": "npm run topics:daily\nnode scripts/run.mjs py scripts/publish/daily-ai-topics.py --send --query \"AI 詐騙\"\nnode scripts/run.mjs py scripts/publish/daily-ai-topics.py --send --want \"適合上班族的免費 AI 自動化工具\"\nnode scripts/run.mjs py scripts/publish/daily-ai-topics.py --dry-run", "inp": "新聞來源、\u003ccode>.auth/topic-preferences.json\u003c/code>", "out": "Telegram 選題卡、\u003ccode>.auth/topic-batches.json\u003c/code>", "adjust": "推播時間：\u003ccode>.env.local\u003c/code> 的 \u003ccode>DAILY_TOPICS_TIME\u003c/code>（\u003ccode>off\u003c/code> 關閉）\u003cbr>加分／扣分關鍵字：\u003ccode>daily-ai-topics.py\u003c/code> 的 \u003ccode>HIGH_SIGNAL_KEYWORDS\u003c/code>、\u003ccode>score_topic()\u003c/code>\u003cbr>每題切角文字：\u003ccode>ANGLE_TEMPLATES\u003c/code>"}, {"id": "pick", "lane": 0, "row": 3, "tag": "human", "title": "你選題", "short": "1️⃣選這題 · 👍符合 · 👎不符合 · ✏️建議 · 🔎搜尋 · 🎯描述題目", "what": "在手機上：\u003cb>選這題\u003c/b>就開工；👍／👎 讓系統學你的口味（👎 的題目不再出現）；✏️ 對這題寫要求；🔎 輸入關鍵字立刻重搜；\u003cb>🎯 用一句話描述想要的題目\u003c/b>（例：適合上班族、10 分鐘學會的免費 AI 自動化工具），會列出 5 題並標出「✅ 符合：哪些條件」，你的描述會一起交給 Antigravity。\u003cbr>常用指令：\u003ccode>/want\u003c/code> \u003ccode>/search\u003c/code> \u003ccode>/focus\u003c/code> \u003ccode>/note\u003c/code> \u003ccode>/prefs\u003c/code>", "cmd": "", "inp": "Telegram 選題卡", "out": "\u003ccode>.auth/topic-preferences.json\u003c/code>（學習紀錄）", "adjust": "中文關鍵字辭典（👍👎 學習用）：\u003ccode>scripts/publish/topic_prefs.py\u003c/code> 的 \u003ccode>ZH_KEYWORDS\u003c/code>\u003cbr>👍／👎 加減分重：同檔 \u003ccode>record_feedback()\u003c/code>"}, {"id": "brief", "lane": 1, "row": 4, "tag": "auto", "title": "鎖定題目＋寫製作說明＋選引擎", "short": "Antigravity 優先 → 不行自動換 Claude Code", "what": "把題目、你的 ✏️ 建議與 /note 長期建議寫進製作說明，再交給 AI 開工：\u003cbr>① 先用 \u003ccode>agentapi\u003c/code> 開 Antigravity 對話\u003cbr>② 啟動失敗、或 Antigravity 被標記額度用完 → 自動改用 \u003cb>Claude Code\u003c/b>（\u003ccode>claude -p\u003c/code> 無人值守）\u003cbr>③ Antigravity 超過 3 小時沒送審 → Telegram 問你「🤖 改用 Claude 接手／⏳ 再等／✖ 不用了」；選 Claude 會從做到一半的地方接續，並在 12 小時內新任務直接用 Claude\u003cbr>④ Claude 額度也用完 → 通知你，可一鍵重試\u003cbr>AI 任務一律\u003cb>不能直接發布\u003c/b>（發布腳本偵測到 \u003ccode>AIVS_AGENT_RUN=1\u003c/code> 會拒絕），只能送審等你核准。\u003cbr>Telegram：\u003ccode>/engine\u003c/code> 看狀態與切換 auto／claude／antigravity。", "inp": "你選的題目＋建議", "out": "\u003ccode>.auth/selected-topic.json\u003c/code>、\u003ccode>episodes/NEXT_TOPIC_BRIEF.md\u003c/code>", "cmd": "node scripts/run.mjs py scripts/publish/agent_engine.py --check   # 檢查 Antigravity／Claude Code 是否可用\nnode scripts/run.mjs py scripts/publish/agent_engine.py           # 目前引擎與最近任務", "adjust": "開工指令內容：\u003ccode>telegram-approval-bot.py\u003c/code> 的 \u003ccode>handle_topic_selection()\u003c/code>\u003cbr>引擎切換與偵測：\u003ccode>scripts/publish/agent_engine.py\u003c/code>\u003cbr>預設引擎：\u003ccode>.env.local\u003c/code> 的 \u003ccode>AGENT_ENGINE\u003c/code>（auto／antigravity／claude）\u003cbr>幾小時沒送審算卡住：\u003ccode>AGENT_STALL_HOURS\u003c/code>（預設 3）；額度用完後直接用 Claude 的時間：\u003ccode>ANTIGRAVITY_COOLDOWN_HOURS\u003c/code>（預設 12）\u003cbr>Claude 模型：\u003ccode>CLAUDE_MODEL\u003c/code>；Claude 可用的指令清單：\u003ccode>agent_engine.py\u003c/code> 的 \u003ccode>DEFAULT_ALLOWED_TOOLS\u003c/code>／\u003ccode>DENIED_TOOLS\u003c/code>，或 \u003ccode>.env.local\u003c/code> 的 \u003ccode>CLAUDE_EXTRA_ALLOWED_TOOLS\u003c/code>（分號分隔）\u003cbr>Claude 執行記錄：\u003ccode>.auth/logs/agent-&lt;run_id&gt;.log\u003c/code>"}, {"id": "script", "lane": 2, "row": 5, "tag": "ai", "title": "研究＋編劇", "short": "產出 episodes/\u003cep>/episode.json", "what": "AI（Antigravity 或 Claude Code）依 Skill \u003ccode>ai-video-production\u003c/code> 查一手資料，寫台灣口語逐字稿、分幕、中英字幕。", "cmd": "", "inp": "\u003ccode>NEXT_TOPIC_BRIEF.md\u003c/code>、Skill \u003ccode>Project/.agents/skills/ai-video-production/SKILL.md\u003c/code>（專案外兩層）", "out": "\u003ccode>episodes/&lt;ep&gt;/episode.json\u003c/code>、\u003ccode>SCRIPT.md\u003c/code>", "adjust": "寫稿風格、結構、時長：Skill \u003ccode>SKILL.md\u003c/code>\u003cbr>單集台詞：直接改 \u003ccode>episode.json\u003c/code>（改完要重配該幕）\u003cbr>長期偏好：Telegram \u003ccode>/note\u003c/code>"}, {"id": "g1a", "lane": 3, "row": 6, "tag": "gate", "title": "閘門 1A 腳本檢查", "short": "qa-gates.py --gate script　✗ 退回編劇", "what": "程式硬性檢查：總字數 620～3,400、禁用 AI 套話（總而言之、以上就是今天全部內容…）、未解釋工程黑話、句長、開場 Hook。", "cmd": "node scripts/run.mjs py scripts/qa-gates.py --gate script episodes/\u003cep>/episode.json", "inp": "episode.json", "out": "通過／錯誤清單", "adjust": "\u003ccode>scripts/qa-gates.py\u003c/code>：\u003ccode>BANNED_AI_CLICHES\u003c/code>、\u003ccode>RAW_DEV_JARGON\u003c/code>、\u003ccode>gate_script(min_units, max_units)\u003c/code>"}, {"id": "g1b", "lane": 2, "row": 7, "tag": "gate", "title": "閘門 1B 老媽測試審查官", "short": "≥85 分才能配音　✗ 最多重寫 2 次", "what": "獨立 AI 審查官只看事實來源＋腳本打分：抓人度 25、小白看得懂 30、事實正確 25、實用收尾 20。總分 ≥85 且各項及格；重試 2 次仍不過就停下來問你。", "cmd": "", "inp": "episode.json＋一手資料摘要", "out": "評分 JSON、逐幕修改建議", "adjust": "\u003ccode>pipeline/rubrics/mom-test-critic.md\u003c/code>"}, {"id": "tts", "lane": 3, "row": 8, "tag": "auto", "title": "配音（Audio-First）", "short": "npm run tts:auto -- episodes/\u003cep>/episode.json", "what": "逐幕配音，量實際秒數後回寫 \u003ccode>durationSec\u003c/code>、字幕時間軸與章節。Mac 用 Qwen3-TTS 聲紋克隆（anchor.wav），Windows 用 Edge 台灣男聲（聲音不同）。", "cmd": "npm run tts:auto -- episodes/\u003cep>/episode.json\nnpm run tts:auto -- episodes/\u003cep>/episode.json --only S05,S07\nnode scripts/run.mjs py scripts/sync-audio.py episodes/\u003cep>/episode.json   # 外部錄好的音檔", "inp": "episode.json 台詞", "out": "\u003ccode>public/episodes/&lt;ep&gt;/audio/Sxx.mp3\u003c/code>、\u003ccode>voiceover.mp3\u003c/code>、更新後的 episode.json", "adjust": "語速：\u003ccode>scripts/run.mjs\u003c/code> 的 \u003ccode>--tempo 1.08\u003c/code>\u003cbr>主播聲：\u003ccode>public/voices/anchor.wav\u003c/code>\u003cbr>Windows 聲線：\u003ccode>generate-tts-windows.py\u003c/code> 的 \u003ccode>VOICE\u003c/code>\u003cbr>破音字：台詞加注音 \u003ccode>重(ㄔㄨㄥˊ)新\u003c/code>"}, {"id": "g2", "lane": 3, "row": 9, "tag": "gate", "title": "閘門 2 音檔檢查", "short": "qa-gates.py --gate audio　✗ --only 重配該幕", "what": "語速 2.4～7.5 字／秒（抓重複唸、漏唸）、超過 1.6 秒靜音警告、音長 ≥1 秒。", "cmd": "node scripts/run.mjs py scripts/qa-gates.py --gate audio episodes/\u003cep>/episode.json", "inp": "每幕音檔", "out": "通過／異常幕清單", "adjust": "\u003ccode>scripts/qa-gates.py\u003c/code> 的 \u003ccode>gate_audio()\u003c/code>"}, {"id": "assets", "lane": 3, "row": 10, "tag": "auto", "title": "素材：截圖／插畫／BGM／音效", "short": "capture-evidence.mjs · generate-comfy-media.py · sfx:gen", "what": "真實網頁截圖（自動模糊個資）、3D 情境插畫與 BGM（ComfyUI）、轉場音效。中文大字由 Remotion 疊加，不讓 AI 畫字。", "cmd": "node scripts/capture-evidence.mjs \u003c網址> public/episodes/\u003cep>/real-xxx.png --mask-pii\nnpm run auth:muse   # 需要登入的網站先登入一次\nnode scripts/capture-evidence.mjs \u003c網址> \u003c輸出.png> --profile=.auth/browser-profile --mask-pii --scroll=600\nnode scripts/run.mjs py scripts/generate-comfy-media.py episodes/\u003cep>/episode.json --bgm --stills\nnpm run sfx:gen", "inp": "網址、提示詞", "out": "\u003ccode>public/episodes/&lt;ep&gt;/*.png\u003c/code>、\u003ccode>bgm.mp3\u003c/code>、\u003ccode>public/sfx/*.mp3\u003c/code>", "adjust": "要模糊的字：\u003ccode>.env.local\u003c/code> 的 \u003ccode>PII_BLUR_STRINGS\u003c/code>\u003cbr>品牌圖：\u003ccode>public/branding/\u003c/code>\u003cbr>插畫提示詞：\u003ccode>episodes/&lt;ep&gt;/COMFY_VIDEO_PROMPTS.md\u003c/code>"}, {"id": "comfy", "lane": 4, "row": 10, "tag": "ext", "title": "ComfyUI／官網", "short": "127.0.0.1:8188（或 COMFY_URL）", "what": "ComfyUI 跑 FLUX 插畫與 ACE-Step BGM；官網截圖用本機 Headless Chrome。Windows 沒有 ComfyUI 時可借用 Mac（Mac 端用 \u003ccode>--listen 0.0.0.0\u003c/code> 啟動）。", "cmd": "", "inp": "", "out": "", "adjust": "ComfyUI 位址：環境變數 \u003ccode>COMFY_URL\u003c/code>"}, {"id": "g3a", "lane": 3, "row": 11, "tag": "gate", "title": "閘門 3A 結構檢查", "short": "qa-gates.py --gate schema　✗ 修 episode.json", "what": "scene type 合法、chapterId 存在、單幕 ≤34 秒（片尾除外）、字幕不超出該幕、引用的素材檔都存在。", "cmd": "node scripts/run.mjs py scripts/qa-gates.py --gate schema episodes/\u003cep>/episode.json", "inp": "episode.json＋public/", "out": "通過／錯誤清單", "adjust": "\u003ccode>scripts/qa-gates.py\u003c/code> 的 \u003ccode>gate_schema()\u003c/code>、\u003ccode>VALID_SCENE_TYPES\u003c/code>"}, {"id": "compose", "lane": 2, "row": 12, "tag": "ai", "title": "Remotion 組裝", "short": "src/Root.tsx 註冊 Full／Shorts／Thumbnail", "what": "\u003ccode>EpisodeVideo.tsx\u003c/code> 依 episode.json 自動串每一幕、旁白、BGM（自動閃避人聲）、字幕、固定片頭片尾。新集數要在 \u003ccode>Root.tsx\u003c/code> 註冊三個 Composition。", "cmd": "npm run studio      # 瀏覽器預覽與微調\nnpm run typecheck", "inp": "episode.json、素材", "out": "可渲染的 Composition", "adjust": "配色字體：\u003ccode>src/theme.ts\u003c/code>\u003cbr>字幕樣式：\u003ccode>src/components/SubtitleBar.tsx\u003c/code>\u003cbr>片頭／片尾：\u003ccode>ChannelIntro.tsx\u003c/code>／\u003ccode>ChannelOutro.tsx\u003c/code>\u003cbr>Shorts 剪哪段：\u003ccode>src/ShortsVideo.tsx\u003c/code>\u003cbr>封面樣式：\u003ccode>ThumbnailCanvas.tsx\u003c/code>（ad-poster／title-card）"}, {"id": "g3b", "lane": 2, "row": 13, "tag": "gate", "title": "閘門 3B 關鍵幀視覺質檢", "short": "remotion still 每幕抽一張　✗ 最多重修 2 次", "what": "每幕抽一張 PNG 給獨立視覺審查官：字幕蓋到重點、文字截斷、對比不足、插畫畸形、紅框位置。", "cmd": "npx remotion still src/index.ts EPxx-Name-Full out/qa-\u003cep>/S05.png --frame=\u003c該幕中間幀>", "inp": "Composition", "out": "\u003ccode>out/qa-&lt;ep&gt;/*.png\u003c/code>＋評分", "adjust": "\u003ccode>pipeline/rubrics/visual-qa-critic.md\u003c/code>"}, {"id": "render", "lane": 3, "row": 14, "tag": "auto", "title": "渲染正片／Shorts／封面", "short": "remotion render / still → out/", "what": "輸出檔名必須是 \u003ccode>out/&lt;ep&gt;.mp4\u003c/code>、\u003ccode>-shorts.mp4\u003c/code>、\u003ccode>-thumbnail.png\u003c/code>（或在 episode.json 的 \u003ccode>outputs\u003c/code> 指定），送審與發布才找得到。", "cmd": "npx remotion render src/index.ts EPxx-Name-Full   out/\u003cep>.mp4 --codec=h264\nnpx remotion render src/index.ts EPxx-Name-Shorts out/\u003cep>-shorts.mp4 --codec=h264\nnpx remotion still  src/index.ts EPxx-Name-Thumbnail out/\u003cep>-thumbnail.png", "inp": "Composition", "out": "\u003ccode>out/&lt;ep&gt;.mp4\u003c/code>、\u003ccode>out/&lt;ep&gt;-shorts.mp4\u003c/code>、\u003ccode>out/&lt;ep&gt;-thumbnail.png\u003c/code>", "adjust": "輸出設定：\u003ccode>remotion.config.ts\u003c/code>\u003cbr>自訂輸出路徑：episode.json 的 \u003ccode>outputs\u003c/code>"}, {"id": "pack", "lane": 2, "row": 15, "tag": "ai", "title": "上架文案包", "short": "episodes/\u003cep>/YOUTUBE_PUBLISH_PACK.md", "what": "發布腳本會直接解析這份檔案，格式要照寫：\u003cbr>\u003ccode>## 1. 標題\u003c/code> 下第 1 行反引號內＝YouTube 標題\u003cbr>\u003ccode>## 2. 影片簡介\u003c/code> 整段＝說明欄（含章節時間軸）\u003cbr>\u003ccode>## 4. 建議標籤\u003c/code> 逗號分隔，取前 15 個", "cmd": "", "inp": "episode.json", "out": "\u003ccode>YOUTUBE_PUBLISH_PACK.md\u003c/code>", "adjust": "解析規則與 Threads／FB 文案：\u003ccode>scripts/publish/common.py\u003c/code> 的 \u003ccode>build_publish_payload()\u003c/code>\u003cbr>LinkedIn 文案：\u003ccode>post-linkedin.py\u003c/code> 的 \u003ccode>build_texts()\u003c/code>"}, {"id": "submit", "lane": 3, "row": 16, "tag": "auto", "title": "送審", "short": "submit-for-review.py → upload-gdrive.py", "what": "上傳正片＋封面到 Drive 審片匣，再呼叫機器人送審片卡。同一集還沒處理的舊卡片會自動作廢。", "cmd": "node scripts/run.mjs py scripts/publish/submit-for-review.py episodes/\u003cep>/episode.json", "inp": "out/ 成片與封面", "out": "Drive 預覽連結、\u003ccode>.auth/pending-jobs.json\u003c/code> 新工單", "adjust": "審片資料夾：\u003ccode>.env.local\u003c/code> 的 \u003ccode>GOOGLE_DRIVE_REVIEW_FOLDER_ID\u003c/code>"}, {"id": "drive", "lane": 4, "row": 16, "tag": "ext", "title": "Google Drive 審片匣", "short": "手機上預覽成片", "what": "成片暫存在這裡給你用手機看；發布或退件後自動刪除。", "cmd": "npm run auth:drive   # 重新登入", "inp": "", "out": "", "adjust": "帳號：\u003ccode>npm run auth:drive\u003c/code>"}, {"id": "card", "lane": 1, "row": 17, "tag": "auto", "title": "審片卡＋封面圖", "short": "Drive 連結 · LinkedIn 開關 · 核准／不公開／退件", "what": "先傳封面圖，再傳審片卡。卡片最上面的 💼 LinkedIn 開關決定這支要不要發 LinkedIn（預設值 \u003ccode>LINKEDIN_DEFAULT\u003c/code>）。", "cmd": "", "inp": "工單", "out": "Telegram 訊息", "adjust": "卡片文字與按鈕：\u003ccode>telegram-approval-bot.py\u003c/code> 的 \u003ccode>send_approval_card()\u003c/code>、\u003ccode>approval_keyboard()\u003c/code>"}, {"id": "review", "lane": 0, "row": 18, "tag": "human", "title": "你在手機審片", "short": "💼 LinkedIn 要不要發 → ✅ 核准／🔒 不公開／❌ 退件", "what": "✅ 核准公開：發全部平台\u003cbr>🔒 先發 YouTube 不公開：只上傳 YouTube（unlisted）\u003cbr>❌ 退回重修：進入修片流程\u003cbr>按過的按鈕會消失，連點只處理一次。", "cmd": "", "inp": "審片卡", "out": "", "adjust": ""}, {"id": "reject", "lane": 0, "row": 19, "tag": "human", "title": "❌ 回覆退件原因", "short": "回覆那則訊息，例如「封面太小、語速太快」", "what": "退件時：Drive 審片檔刪除、本機成片移到 \u003ccode>out/_archive/\u003c/code>（保留 7 天）。你回覆的原因寫進 \u003ccode>REVISION_NOTES.md\u003c/code> 與 \u003ccode>.auth/revision-requests.json\u003c/code>。", "cmd": "", "inp": "", "out": "\u003ccode>episodes/&lt;ep&gt;/REVISION_NOTES.md\u003c/code>", "adjust": "退件流程：\u003ccode>telegram-approval-bot.py\u003c/code> 的 \u003ccode>run_rejection()\u003c/code>、\u003ccode>handle_text_message()\u003c/code>"}, {"id": "publish", "lane": 1, "row": 19, "tag": "auto", "title": "依序發布＋分平台記錄", "short": "YouTube → Shorts → Threads → FB → LinkedIn", "what": "每個平台各自記錄成功／失敗；有失敗會出現「🔁 重試失敗平台」，只重跑失敗的，不會重複上傳 YouTube。YouTube 成功後刪 Drive 審片檔、本機正片移到 \u003ccode>out/_archive/\u003c/code>。", "cmd": "", "inp": "工單", "out": "\u003ccode>.auth/pending-jobs.json\u003c/code> 的 steps", "adjust": "發布順序與平台：\u003ccode>telegram-approval-bot.py\u003c/code> 的 \u003ccode>run_publish_steps()\u003c/code>"}, {"id": "fix", "lane": 2, "row": 20, "tag": "ai", "title": "AI 修片重送", "short": "依退件原因修改 → 回到配音／渲染 → 再送審", "what": "機器人用退件原因喚醒 Antigravity，修完重新跑品管、渲染並送審，產生新的審片卡。", "cmd": "", "inp": "\u003ccode>REVISION_NOTES.md\u003c/code>、\u003ccode>out/_archive/\u003c/code> 上一版", "out": "新的審片卡", "adjust": "修片指令：\u003ccode>telegram-approval-bot.py\u003c/code> 的 \u003ccode>repair_prompt\u003c/code>"}, {"id": "pubscripts", "lane": 3, "row": 20, "tag": "auto", "title": "各平台發布腳本", "short": "upload-youtube · post-threads · post-facebook · post-linkedin", "what": "YouTube：標題／說明／標籤／封面，自動標示 AI 合成內容，中斷自動重試。\u003cbr>Shorts：說明欄置頂正片連結。\u003cbr>Threads／FB／LinkedIn：短影片，正文不放外連，第一則留言附 YouTube 連結；失敗改發文字或連結貼文。", "cmd": "node scripts/run.mjs py scripts/publish/upload-youtube.py episodes/\u003cep>/episode.json --privacy=public\nnode scripts/run.mjs py scripts/publish/post-threads.py   episodes/\u003cep>/episode.json --youtube-url https://youtu.be/xxx\nnode scripts/run.mjs py scripts/publish/post-facebook.py  episodes/\u003cep>/episode.json --youtube-url https://youtu.be/xxx\nnode scripts/run.mjs py scripts/publish/post-linkedin.py  episodes/\u003cep>/episode.json --youtube-url https://youtu.be/xxx", "inp": "out/ 成片、文案包", "out": "各平台貼文 ID／網址", "adjust": "YouTube：\u003ccode>upload-youtube.py\u003c/code>（不標示 AI：episode.json 加 \u003ccode>\"publish\": {\"containsSyntheticMedia\": false}\u003c/code>）\u003cbr>Threads：\u003ccode>post-threads.py\u003c/code>\u003cbr>Facebook：\u003ccode>post-facebook.py\u003c/code>、\u003ccode>FACEBOOK_POST_MODE\u003c/code>、\u003ccode>FACEBOOK_COMMENT_DELAY_SEC\u003c/code>、\u003ccode>META_GRAPH_API_VERSION\u003c/code>\u003cbr>LinkedIn：\u003ccode>post-linkedin.py\u003c/code>、\u003ccode>LINKEDIN_API_VERSION\u003c/code>"}, {"id": "platforms", "lane": 4, "row": 20, "tag": "pub", "title": "YouTube · Shorts · Threads · Facebook · LinkedIn", "short": "對外上架", "what": "帳號確認：\u003ccode>npm run whoami:youtube\u003c/code>／\u003ccode>whoami:threads\u003c/code>／\u003ccode>whoami:facebook\u003c/code>／\u003ccode>whoami:linkedin\u003c/code>", "cmd": "", "inp": "", "out": "", "adjust": "Token：Threads 機器人每 45 天自動續期；LinkedIn 60 天要 \u003ccode>npm run auth:linkedin\u003c/code>；YouTube \u003ccode>npm run auth:youtube\u003c/code>"}, {"id": "done", "lane": 1, "row": 21, "tag": "auto", "title": "回報結果到手機", "short": "各平台網址 · ⚠️ 失敗平台 → 🔁 重試", "what": "Telegram 收到每個平台的結果；\u003ccode>/status\u003c/code> 可看失敗／卡住的工單與 Token 剩餘天數。", "cmd": "", "inp": "", "out": "", "adjust": "完成後記得 \u003ccode>git add -A && git commit -m \"EPxx 完成\"\u003c/code>"}], "edges": [["rss", "push", "抓新聞", ""], ["push", "pick", "Telegram 推播", ""], ["pick", "brief", "選這題", ""], ["brief", "script", "Antigravity／Claude", ""], ["script", "g1a", "", ""], ["g1a", "g1b", "", ""], ["g1b", "tts", "", ""], ["tts", "g2", "", ""], ["g2", "assets", "", ""], ["assets", "comfy", "呼叫", ""], ["assets", "g3a", "", ""], ["g3a", "compose", "", ""], ["compose", "g3b", "", ""], ["g3b", "render", "", ""], ["render", "pack", "", ""], ["pack", "submit", "", ""], ["submit", "drive", "上傳", ""], ["submit", "card", "", ""], ["card", "review", "推到手機", ""], ["review", "reject", "❌ 退件", ""], ["review", "publish", "✅ 核准", ""], ["reject", "fix", "原因 → 喚醒 AI", ""], ["fix", "tts", "修好重做", "loop"], ["publish", "pubscripts", "", ""], ["pubscripts", "platforms", "發布", ""], ["pubscripts", "done", "結果", ""]]}</script>
+<script>
+(function(){
+const DATA = JSON.parse(document.getElementById('flow-data').textContent);
+const REV = document.querySelector('meta[name="doc-rev"]').content;
+const KEY = 'aivs-flow-doc';
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+let state=store.get();
+if(state.rev!==REV){state={rev:REV,edits:{},notes:{},ref:{},tracker:state.tracker||{}};store.set(state);}
+['edits','notes','ref','tracker'].forEach(k=>state[k]=state[k]||{});
+const $=s=>document.querySelector(s);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1800)};
+$('#revLabel').textContent='版本 '+REV;
+const TAGNAME={auto:'自動',ai:'AI',gate:'閘門',human:'人工',pub:'發布',ext:'外部'};
+const nodes=DATA.nodes, byId={}; nodes.forEach(n=>byId[n.id]=n);
+const field=(n,f)=> (state.edits[n.id]&&state.edits[n.id][f]!=null)? state.edits[n.id][f] : (n[f]||'');
+const noteOf=n=> state.notes['n:'+n.id]!=null ? state.notes['n:'+n.id] : (n.note||'');
+const order=[...nodes].sort((a,b)=>a.row-b.row||a.lane-b.lane);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- build chart ---------- */
+const chart=$('#chart'), maxRow=Math.max(...nodes.map(n=>n.row))+1;
+DATA.lanes.forEach((l,i)=>{
+  const bg=document.createElement('div');bg.className='lane-bg'+(i%2===0?' alt':'');bg.style.gridColumn=i+1;bg.style.gridRow='1 / '+(maxRow+1);chart.appendChild(bg);
+  const h=document.createElement('div');h.className='lane-head';h.style.gridColumn=i+1;h.textContent=l;chart.appendChild(h);
+});
+const els={};
+function renderNode(n){
+  let el=els[n.id];
+  if(!el){el=document.createElement('div');el.className='node k-'+n.tag;el.dataset.id=n.id;
+    el.style.setProperty('--r',n.row+1);el.style.setProperty('--c',n.lane+1);el.style.setProperty('--o',order.indexOf(n));
+    el.addEventListener('click',()=>openNode(n.id));chart.appendChild(el);els[n.id]=el;}
+  el.innerHTML=`<div class="n-lane">${esc(DATA.lanes[n.lane])}</div><div class="n-title"><span>${field(n,'title')}</span><span class="tag t-${n.tag}">${TAGNAME[n.tag]}</span></div><div class="n-short">${esc(field(n,'short'))}</div><span class="n-note" title="有備註">✎</span>`;
+  el.classList.toggle('has-note',!!noteOf(n).trim());
+}
+function stripTags(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent}
+nodes.forEach(renderNode);
+
+/* ---------- edges ---------- */
+const svg=$('#edges'), lab=$('#elabels'); const MID={'reject>fix':0.22,'publish>pubscripts':0.8,'pubscripts>done':0.5};
+function rect(el){const c=chart.getBoundingClientRect(),r=el.getBoundingClientRect();return{x:r.left-c.left,y:r.top-c.top,w:r.width,h:r.height,cx:r.left-c.left+r.width/2,cy:r.top-c.top+r.height/2}}
+let paths=[];
+function drawEdges(){
+  paths.forEach(p=>p.el.remove()); lab.innerHTML=''; paths=[];
+  DATA.edges.forEach(([a,b,label,type])=>{
+    const A=rect(els[a]),B=rect(els[b]); let d,lx,ly;
+    if(type==='loop'){
+      const gx=12; const sy=A.cy, ey=B.cy;
+      d=`M${A.x},${sy} H${gx} V${ey} H${B.x-2}`; lx=gx+2; ly=(sy+ey)/2;
+    } else if(Math.abs(A.cy-B.cy)<A.h/2 && Math.abs(A.cx-B.cx)>5){
+      const right=B.cx>A.cx; const sx=right?A.x+A.w:A.x, ex=right?B.x-2:B.x+B.w+2;
+      d=`M${sx},${A.cy} H${ex}`; lx=(sx+ex)/2; ly=A.cy;
+    } else {
+      const sy=A.y+A.h, ey=B.y-2, t=MID[a+'>'+b]??0.5, my=sy+(ey-sy)*t;
+      if(Math.abs(A.cx-B.cx)<4){d=`M${A.cx},${sy} V${ey}`;lx=A.cx;ly=(sy+ey)/2;}
+      else {d=`M${A.cx},${sy} V${my} H${B.cx} V${ey}`;lx=(A.cx+B.cx)/2;ly=my;}
+    }
+    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',d); if(type) p.classList.add(type);
+    p.setAttribute('marker-end',type==='loop'?'url(#ah-loop)':'url(#ah)');
+    svg.appendChild(p); paths.push({a,b,el:p,type});
+    if(label){const L=document.createElement('div');L.className='elabel'+(type==='loop'?' loop':'');L.textContent=label;
+      if(type==='loop'){L.style.left=(lx+4)+'px';L.style.top=ly+'px';L.style.transform='translate(0,-50%) rotate(-90deg)';L.style.transformOrigin='left center';}
+      else{L.style.left=lx+'px';L.style.top=ly+'px';}
+      lab.appendChild(L);}
+  });
+  highlight(curId);
+}
+function highlight(id){
+  Object.values(els).forEach(e=>e.classList.toggle('sel',e.dataset.id===id));
+  paths.forEach(p=>{const on=id&&(p.a===id||p.b===id);p.el.classList.toggle('on',!!on);p.el.classList.toggle('dim',!!id&&!on);
+    p.el.setAttribute('marker-end',p.type==='loop'?'url(#ah-loop)':(on?'url(#ah-on)':'url(#ah)'));});
+}
+let raf; const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(drawEdges)};
+window.addEventListener('resize',redraw);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(redraw);
+setTimeout(redraw,50);
+
+/* ---------- drawer ---------- */
+let curId=null; const drawer=$('#drawer');
+function placeDrawer(){const h=document.querySelector('header.top').getBoundingClientRect();drawer.style.setProperty('--dtop',Math.max(0,h.bottom)+'px')}
+window.addEventListener('scroll',()=>{if(drawer.classList.contains('open'))placeDrawer()},{passive:true});
+window.addEventListener('resize',placeDrawer);
+function openNode(id){
+  curId=id; const n=byId[id]; placeDrawer();
+  $('#dMeta').innerHTML=`<span>${esc(DATA.lanes[n.lane])}</span><span class="tag t-${n.tag}">${TAGNAME[n.tag]}</span><span style="margin-left:auto;color:var(--ink3)">步驟 ${order.indexOf(n)+1} / ${order.length}</span>`;
+  $('#dTitle').innerHTML=field(n,'title'); $('#dShort').textContent=field(n,'short');
+  $('#dWhat').innerHTML=field(n,'what')||'<span class="empty">—</span>';
+  const cmd=field(n,'cmd'); $('#dCmd').textContent=cmd; $('#dCmdSec').style.display=(cmd||editing)?'':'none';
+  $('#dInp').innerHTML=field(n,'inp')||'<span class="empty">—</span>';
+  $('#dOut').innerHTML=field(n,'out')||'<span class="empty">—</span>';
+  $('#dAdj').innerHTML=field(n,'adjust')||'<span class="empty">（無需調整）</span>';
+  const ins=DATA.edges.filter(e=>e[1]===id), outs=DATA.edges.filter(e=>e[0]===id);
+  const lk=(nid,lbl)=>`<a href="#" data-go="${nid}" style="text-decoration:none">${stripTags(field(byId[nid],'title'))}</a>${lbl?` <span style="color:var(--ink3);font-size:12px">（${esc(lbl)}）</span>`:''}`;
+  $('#dFlow').innerHTML=(ins.length?'⬅ 從：'+ins.map(e=>lk(e[0],e[2])).join('、')+'<br>':'')+(outs.length?'➡ 接到：'+outs.map(e=>lk(e[1],e[2])).join('、'):'（流程終點）');
+  $('#dFlow').querySelectorAll('[data-go]').forEach(a=>a.onclick=ev=>{ev.preventDefault();openNode(a.dataset.go)});
+  $('#dNote').value=noteOf(n);
+  setEditable(); drawer.classList.add('open'); highlight(id);
+  const el=els[id]; const r=el.getBoundingClientRect(); if(r.top<80||r.bottom>innerHeight-20) el.scrollIntoView({block:'center',behavior:'smooth'});
+}
+function closeDrawer(){drawer.classList.remove('open');curId=null;highlight(null)}
+$('#dClose').onclick=closeDrawer;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+$('#dPrev').onclick=()=>{if(!curId)return;const i=order.indexOf(byId[curId]);if(i>0)openNode(order[i-1].id)};
+$('#dNext').onclick=()=>{if(!curId)return;const i=order.indexOf(byId[curId]);if(i<order.length-1)openNode(order[i+1].id)};
+$('#dNote').addEventListener('input',e=>{if(!curId)return;state.notes['n:'+curId]=e.target.value;store.set(state);els[curId].classList.toggle('has-note',!!e.target.value.trim())});
+document.querySelectorAll('.drawer [data-f]').forEach(el=>el.addEventListener('input',()=>{
+  if(!curId)return; const f=el.dataset.f; state.edits[curId]=state.edits[curId]||{};
+  state.edits[curId][f]= (f==='cmd'||f==='short')? el.innerText : el.innerHTML;
+  store.set(state); renderNode(byId[curId]); els[curId].classList.add('sel'); redraw();
+}));
+$('#dCopy').onclick=()=>copy($('#dCmd').innerText,$('#dCopy'));
+function copy(text,btn){const done=()=>{btn.textContent='已複製';setTimeout(()=>btn.textContent='複製',1200)};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(done,()=>fb());else fb();
+  function fb(){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}}
+
+/* ---------- edit mode ---------- */
+let editing=false;
+function setEditable(){document.querySelectorAll('.drawer [data-f]').forEach(el=>el.contentEditable=editing?'true':'false');
+  document.querySelectorAll('[data-edit]').forEach(el=>el.contentEditable=editing?'true':'false');
+  if(curId) $('#dCmdSec').style.display=(field(byId[curId],'cmd')||editing)?'':'none';}
+$('#btnEdit').onclick=()=>{editing=!editing;document.body.classList.toggle('editing',editing);$('#btnEdit').classList.toggle('on',editing);
+  $('#btnEdit').textContent=editing?'✔ 結束編輯':'✏️ 編輯模式';
+  if(editing){ if(curId) openNode(curId); else { const v=document.querySelector('.view.cur').id; if(v==='view-flow') openNode(order[0].id); } }
+  setEditable(); if(!editing) toast('已暫存在這台瀏覽器；記得下載更新版 HTML 保存到專案');};
+/* ref tables editable */
+document.querySelectorAll('[data-edit]').forEach(el=>{const k=el.dataset.edit;if(state.ref[k]!=null)el.innerHTML=state.ref[k];
+  el.addEventListener('input',()=>{state.ref[k]=el.innerHTML;store.set(state)})});
+document.querySelectorAll('textarea[data-note]').forEach(t=>{const k=t.dataset.note;if(state.notes[k]!=null)t.value=state.notes[k];
+  t.addEventListener('input',()=>{state.notes[k]=t.value;store.set(state)})});
+document.querySelectorAll('#view-ref .cmd button').forEach(b=>b.onclick=()=>copy(b.previousElementSibling.innerText,b));
+
+/* ---------- tabs ---------- */
+function showView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('cur',x.id==='view-'+v));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('cur',b.dataset.view===v));
+  if(v!=='flow')closeDrawer(); else redraw();}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+
+/* ---------- search ---------- */
+$('#q').addEventListener('input',e=>{
+  const t=e.target.value.trim().toLowerCase();
+  nodes.forEach(n=>{const txt=['title','what','inp','out','adjust'].map(f=>stripTags(field(n,f))).join(' ')+' '+field(n,'short')+' '+field(n,'cmd')+' '+noteOf(n);
+    els[n.id].classList.toggle('dim',!!t&&!txt.toLowerCase().includes(t))});
+  document.querySelectorAll('#view-ref section').forEach(s=>s.classList.toggle('hide-by-search',!!t&&!s.innerText.toLowerCase().includes(t)));
+});
+
+/* ---------- download baked ---------- */
+$('#btnDownload').onclick=()=>{
+  if(editing)$('#btnEdit').click();
+  const out=JSON.parse(JSON.stringify(DATA));
+  out.nodes.forEach(n=>{const e=state.edits[n.id]||{};Object.keys(e).forEach(f=>n[f]=e[f]);const nt=state.notes['n:'+n.id];if(nt!=null)n.note=nt;});
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelector('#flow-data').textContent=JSON.stringify(out).replace(/</g,'\\u003c');
+  clone.querySelectorAll('textarea[data-note]').forEach(t=>t.textContent=state.notes[t.dataset.note]||'');
+  clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+  clone.querySelectorAll('.node,.lane-bg,.lane-head,#elabels > *,svg.edges path:not(marker path)').forEach(el=>el.remove());
+  clone.querySelectorAll('.hide-by-search,.sel,.dim').forEach(el=>el.classList.remove('hide-by-search','sel','dim'));
+  clone.querySelector('body').classList.remove('editing'); clone.querySelector('#drawer').classList.remove('open');
+  ['#dMeta','#dTitle','#dShort','#dWhat','#dCmd','#dInp','#dOut','#dAdj','#dFlow'].forEach(s=>clone.querySelector(s).innerHTML='');
+  clone.querySelector('#dNote').textContent=''; clone.querySelector('#q').removeAttribute('value');
+  const d=new Date(),p=n=>String(n).padStart(2,'0'); const rev=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+  clone.querySelector('meta[name="doc-rev"]').setAttribute('content',rev); clone.querySelector('#revLabel').textContent='';
+  const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='production-workflow.html';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  state={rev,edits:{},notes:{},ref:{},tracker:state.tracker};store.set(state);
+  toast('已下載；用它覆蓋 docs/production-workflow.html 後 git commit');
+};
+$('#btnReset').onclick=()=>{if(!confirm('清除這台瀏覽器暫存的文字修改與備註？（進度檢查表會保留）'))return;
+  state={rev:REV,edits:{},notes:{},ref:{},tracker:state.tracker};store.set(state);location.reload()};
+
+/* ---------- tracker ---------- */
+const STEPS=[['pick','選題已鎖定（含 ✏️ 建議）'],['script','episode.json 與逐字稿完成'],['g1a','閘門 1A 腳本檢查 0 錯誤'],['g1b','閘門 1B 老媽測試 ≥85 分'],
+ ['tts','配音完成，秒數已回寫'],['g2','閘門 2 音檔檢查通過'],['assets','截圖／插畫／BGM 就緒（已遮個資）'],['g3a','閘門 3A 結構檢查通過'],
+ ['compose','Root.tsx 已註冊、typecheck 通過'],['g3b','閘門 3B 關鍵幀視覺質檢通過'],['render','正片、Shorts、封面已渲染到 out/'],['pack','YOUTUBE_PUBLISH_PACK.md 格式正確'],
+ ['submit','已送審（Drive＋Telegram）'],['review','手機看完、決定 LinkedIn 要不要發'],['done','各平台發布成功（無失敗平台）'],['git','git commit 完成']];
+const sel=$('#epSelect'),box=$('#checks');
+const eps=()=>Object.keys(state.tracker);
+function renderSel(cur){sel.innerHTML='';if(!eps().length){state.tracker['範例-ep03']={};store.set(state)}
+  eps().forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=id;sel.appendChild(o)});
+  sel.value=cur&&state.tracker[cur]?cur:eps()[eps().length-1];renderChecks()}
+function renderChecks(){const ep=sel.value,done=state.tracker[ep]||{};box.innerHTML='';
+  STEPS.forEach(([k,label])=>{const l=document.createElement('label');if(done[k])l.classList.add('done');
+    const c=document.createElement('input');c.type='checkbox';c.checked=!!done[k];
+    c.onchange=()=>{state.tracker[ep]=state.tracker[ep]||{};state.tracker[ep][k]=c.checked;store.set(state);renderChecks()};
+    const s=document.createElement('span');s.textContent=label;l.append(c,s);
+    if(byId[k]){const a=document.createElement('a');a.textContent='看步驟 →';a.onclick=ev=>{ev.preventDefault();showView('flow');setTimeout(()=>openNode(k),60)};l.appendChild(a)}
+    box.appendChild(l)});
+  const n=STEPS.filter(([k])=>done[k]).length,pct=Math.round(n*100/STEPS.length);
+  $('#epBar').style.width=pct+'%';$('#epPct').textContent=`${n} / ${STEPS.length}（${pct}%）`}
+sel.onchange=renderChecks;
+$('#epAdd').onclick=()=>{const v=$('#epNew').value.trim();if(!v)return;if(!state.tracker[v])state.tracker[v]={};store.set(state);$('#epNew').value='';renderSel(v)};
+$('#epDel').onclick=()=>{const ep=sel.value;if(!ep||!confirm(`刪除「${ep}」的進度檢查表？`))return;delete state.tracker[ep];store.set(state);renderSel()};
+renderSel();
+})();
+</script>
+</body>
+</html>

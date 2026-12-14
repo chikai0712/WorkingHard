@@ -6,6 +6,78 @@
 
 ## Log
 
+### [2026-12-14 21:49] — Meta API 恢復後一鍵補發完成：EP04 / EP05 / EP06 / EP07 四集「四平台全線公開上線」（8／8 成功）
+- **Phase**: Phase 9（Meta API 恢復補發與四平台全線同步）
+- **Status**: Complete
+- **Done**:
+  - 新增可重複利用補發腳本 `scripts/publish/retry-failed-social.py`（自動驗證 Threads 與 FB 粉專 `--whoami`、只補發 `partial_failed` 之失敗平台、同步以鎖定寫入將 `.auth/pending-jobs.json` 更新為 `published`）
+  - **四集補發全部一次通過（跑了 8／共 8 通過：4 Threads 9:16 短片＋自回連結 ＋ 4 Facebook 粉專 Reels＋首則留言）**：
+    - **EP04（AI 幫孩子學習）**：YT `https://youtu.be/mOnX0JsNFkM` ｜Threads `17950047774380809`（自回 `18121358896816069`）｜FB Reels `122100175923582263`（首則留言 `1324918913123079_1827281325200048`）
+    - **EP05（ChatGPT 資安）**：YT `https://youtu.be/ZHHDmyozQFk` ｜Threads `18122095940090094`（自回 `18353290375281646`）｜FB Reels `122100177321582263`（首則留言 `1078791608582406_1681188396846382`）
+    - **EP06（Gemini 資安）**：YT `https://youtu.be/I2FnAjiZmZw` ｜Threads `18126616016472197`（自回 `17920316940474178`）｜FB Reels `122100178611582263`（首則留言 `2649628328888921_1526010479403980`）
+    - **EP07（Claude 資安）**：YT `https://youtu.be/TmXRYUqyhGQ` ｜Threads `17983947636175997`（自回 `18041488127895226`）｜FB Reels `122100180039582263`（首則留言 `1485925259563160_2282996539258101`）
+- **Next**: 今日 EP04～EP07 四集已全數於 YouTube、YouTube Shorts、Threads、Facebook 粉專四平台完整上架；後續可依需要將 EP05～EP07 與補發腳本開 PR 推上 GitHub。
+- **Blocker**: 無。
+
+### [2026-12-14 16:22] — 完成 EP07（`ep07-claude-privacy`）Claude 5 大隱私與防盜刷實機教學全套成片並送審（`8afd823c46`）——三大 AI 資安三部曲全部收官！
+- **Phase**: Phase 9（前三大 AI 資安三部曲 #3 壓軸：EP07 Claude 端到端產片與送審）
+- **Status**: Complete（EP05 / EP06 / EP07 三部曲全數送審待 CK 於 Telegram 核准公開）
+- **Done**:
+  - **零動舊集嚴格隔離**：全程未修改 `ep01`～`ep06`，獨立建置 `episodes/ep07-claude-privacy/`、`public/episodes/ep07-claude-privacy/` 與 `src/Root.tsx`（`EP07-ClaudePrivacy-{Full,Shorts,Thumbnail}`）
+  - **Chrome DevTools 實機 0 個資繁中截圖（4 張）＋ 3 張 3D Pixar 配圖**：透過獨立偵錯 Chrome（`127.0.0.1:9222`）與 `scripts/capture-claude-ep07.mjs` 實拍 2026 繁中 `設定 ➜ 隱私權（協助改善我們的 AI 模型／位置中繼資料／已分享對話與成品／已上傳檔案）`、`新增對話（右上角鬼魂無痕圖示）`、`您的外掛程式（連接器／Skills／Google Drive）`、`設定 ➜ 帳單（帳單明細與側欄全面模糊）`，經 FFmpeg 精準去識別化並人工視覺確認 **0 個資外洩**；另生成 3 張無字 3D Pixar 插畫
+  - **Audio-First 配音＋全閘門過關**：鎖定 `anchor.wav` 一次零重試合成 12 幕旁白（`05:44`），Gate 1A（1,765 單位 0 錯 0 警）／Gate 2（12／12 幕 0 錯 0 靜音）／Gate 3A／`missing_en == []`／`tsc --noEmit`／7 張關鍵幀視覺抽檢（並順手清除 S07 字幕 `.env` 反引號）＋成品音軌實聽全數通過
+  - **正式產出（`-14.0 LUFS` 響度標準化＋片頭 0–6.8s 強化＋`+faststart`）**：
+    - 1080p 長片：`out/ep07-claude-privacy.mp4`（`59 MB`，`05:44`，`-14.0 LUFS`，`LRA 1.9 LU`）
+    - 9:16 雙語 Shorts：`out/ep07-claude-privacy-shorts.mp4`（`3.6 MB`，`56.9s`，`-14.2 LUFS`，`LRA 1.6 LU`，`S01 + S11`）
+    - 大廣告海報封面：`out/ep07-claude-privacy-thumbnail.png`（`1280×720`，`953 KB`）
+    - YouTube SEO 上架包：`episodes/ep07-claude-privacy/YOUTUBE_PUBLISH_PACK.md`
+  - **送審完成**：Google Drive（`https://drive.google.com/file/d/1t42Pav7njr9I93K7jcA_sZpefa1jmQQA/view?usp=drivesdk`）＋ Telegram 審片卡（`job_id=8afd823c46`）
+- **Next**: 等待 CK 於手機 Telegram 審核 EP05 / EP06 / EP07 並點擊核准上架（若之後要修復 Threads / Facebook 粉專自動同步，完成 Meta 帳號驗證後再重試即可）。
+- **Blocker**: 無。
+
+### [2026-12-14 13:20] — 完成 EP06（`ep06-gemini-privacy`）Google Gemini 6 大隱私與防盜刷實機教學全套成片並送審（`5e8a2d82ff`）
+- **Phase**: Phase 9（前三大 AI 資安三部曲 #2：EP06 Google Gemini 端到端產片與送審）
+- **Status**: Complete（待 CK 於 Telegram 核准公開；接下來待核准並登入 Claude 後進行壓軸 EP07 Claude）
+- **Done**:
+  - **零動舊集嚴格隔離**：全程未修改 `ep01`～`ep05`，獨立建置 `episodes/ep06-gemini-privacy/`、`public/episodes/ep06-gemini-privacy/` 與 `src/Root.tsx`（`EP06-GeminiPrivacy-{Full,Shorts,Thumbnail}`）
+  - **Chrome DevTools 實機 0 個資繁中截圖（5 張）＋ 3 張 3D Pixar 配圖**：透過獨立偵錯 Chrome（`127.0.0.1:9222`）與 `scripts/capture-gemini-ep06*.mjs` 實拍 2026 繁中 `Gemini 應用程式活動（對話文字與附件／音訊 Live 分開開關＋18 個月自動刪除＋管理我的活動驗證模式）`、`Gemini 連結應用程式（Workspace／YouTube／聯絡人）`、`官方隱私權中心`、`Google 帳戶安全性（2FA＋密碼金鑰）`、`第三方應用程式與服務（個人連動清單 y>56% 完整 boxblur 遮蔽）`，人工視覺確認 **0 個資外洩**；另生成 3 張無字 3D Pixar 插畫
+  - **Audio-First 配音＋全閘門過關**：鎖定 `anchor.wav` 一次零重試合成 12 幕旁白（`05:56`），Gate 1A（1,852 單位 0 錯 0 警）／Gate 2（12／12 幕 0 錯 0 靜音）／Gate 3A／`missing_en == []`／`tsc --noEmit`／7 張關鍵幀視覺抽檢＋成品音軌實聽全數通過
+  - **正式產出（`-14.0 LUFS` 響度標準化＋片頭 0–6.8s 強化＋`+faststart`）**：
+    - 1080p 長片：`out/ep06-gemini-privacy.mp4`（`61 MB`，`05:56`，`-14.0 LUFS`，`LRA 1.9 LU`）
+    - 9:16 雙語 Shorts：`out/ep06-gemini-privacy-shorts.mp4`（`3.6 MB`，`57.8s`，`-14.0 LUFS`，`LRA 1.5 LU`，`S01 + S11`）
+    - 大廣告海報封面：`out/ep06-gemini-privacy-thumbnail.png`（`1280×720`，`993 KB`）
+    - YouTube SEO 上架包：`episodes/ep06-gemini-privacy/YOUTUBE_PUBLISH_PACK.md`
+  - **送審完成**：Google Drive（`https://drive.google.com/file/d/1CwCH3VVkOi6KTDt5FQ5fYASqLKvhRK_n/view?usp=drivesdk`）＋ Telegram 審片卡（`job_id=5e8a2d82ff`）
+- **Next**: 等待 CK 審片核准 EP06；確認開始壓軸 **EP07（Claude 5 大隱私與防盜刷設定）** 並於專用 Chrome 分頁登入 `https://claude.ai` 後立刻開工。
+- **Blocker**: 無。
+
+### [2026-12-14 12:42] — 完成 EP05（`ep05-chatgpt-privacy`）ChatGPT 6 大隱私與防盜刷實機教學全套成片並送審（`c81d7ce4a0`）
+- **Phase**: Phase 9（前三大 AI 資安三部曲 #1：EP05 ChatGPT 端到端產片與送審）
+- **Status**: Complete（待 CK 於 Telegram 核准公開；接下來依核准逐片做 EP06 Gemini → EP07 Claude）
+- **Done**:
+  - **零動舊集嚴格隔離**：全程未修改 `ep01`～`ep04`，獨立建置 `episodes/ep05-chatgpt-privacy/`、`public/episodes/ep05-chatgpt-privacy/` 與 `src/Root.tsx`（`EP05-ChatGPTPrivacy-{Full,Shorts,Thumbnail}`）
+  - **Chrome DevTools 實機 0 個資繁中截圖（5 張）＋ 3 張 3D Pixar 配圖**：透過獨立偵錯 Chrome（`127.0.0.1:9222`）與 `scripts/capture-chatgpt-ep05*.mjs` 實拍 2026 繁中 `資料控制`、`個人化與記憶`、`已共享的連結（全連結標題高斯模糊）`、`安全性與登入 (MFA)`、`暫存對話（左側欄完全隱藏）`，人工視覺確認 **0 個資外洩**；另生成 3 張無字 3D Pixar 插畫
+  - **Audio-First 配音＋全閘門過關**：鎖定 `anchor.wav` 一次零重試合成 12 幕旁白（`06:24`），Gate 1A（2,015 字 0 錯 0 警）／Gate 2（12／12 幕 0 錯 0 靜音）／Gate 3A／`missing_en == []`／`tsc --noEmit`／7 張關鍵幀視覺抽檢（含封面寬度微調與 `AccentKey` 對齊）＋成品音軌實聽全數通過
+  - **正式產出（`-14 LUFS` 響度標準化＋片頭強化＋`+faststart`）**：
+    - 1080p 長片：`out/ep05-chatgpt-privacy.mp4`（`69 MB`，`06:24`，`-13.9 LUFS`）
+    - 9:16 雙語 Shorts：`out/ep05-chatgpt-privacy-shorts.mp4`（`6.8 MB`，`59.2s`，`-14.3 LUFS`，`S01 + S05`）
+    - 大廣告海報封面：`out/ep05-chatgpt-privacy-thumbnail.png`（`1280×720`，`1.0 MB`）
+    - YouTube SEO 上架包：`episodes/ep05-chatgpt-privacy/YOUTUBE_PUBLISH_PACK.md`
+  - **送審完成**：Google Drive（`https://drive.google.com/file/d/1-l0zUm6WWwfRYXukKQb6gA72c3oEbAyK/view?usp=drivesdk`）＋ Telegram 審片卡（`job_id=c81d7ce4a0`）
+- **Next**: 等待 CK 審片核准 EP05；確認開始 EP06（Google Gemini 隱私與防盜刷，專用 Chrome 分頁已登入 Gemini！）後立刻接著拍齊截圖製作 EP06。
+- **Blocker**: 無。
+
+### [2026-12-14 10:50] — EP04 音量拉升至 -14 LUFS＋移除雙語音軌字樣重送審（`f3b1df1ebf`），並完成 EP05/06/07 三部曲獨立藍圖規劃
+- **Phase**: Phase 9（EP04 修復重送審＋EP05/06/07 資安三部曲規劃）
+- **Status**: Complete（待 CK 於 Telegram 核准 EP04，並確認 EP05/06/07 規劃與實機截圖方式）
+- **Done**:
+  - **EP04 音訊診斷與修復重出**：停止背景舊修復 PID `35487`；確認原檔 13/13 幕皆有人聲但響度偏低（`-17.9 LUFS`、前 7 秒片頭僅 `-29 dB`）；依 CK 指示先放棄雙語音軌，清乾淨 `episodes/ep04-ai-kids-study-plan-a/episode.json`、`YOUTUBE_PUBLISH_PACK.md` 與 `src/Root.tsx` 全部「音軌」字樣改為「中英雙語字幕」
+  - **通過品管並重出標準化音量成片**：`tsc --noEmit`、Gate 1A / 2（11/11 幕）/ 3A 全數通過；重出封面（視覺抽檢通過）、1080p 正片（`out/ep04-ai-kids-study.mp4`，`56 MB`，`05:04`，標準化 **`-14.0 LUFS`**、前 7 秒拉升至 `-16.8 dB`、`+faststart`）與 9:16 Shorts（`out/ep04-ai-kids-study-shorts.mp4`，`13 MB`，`59.4s`，`-14.2 LUFS`）
+  - **重新送審並結案退件工單**：上傳 Google Drive（`https://drive.google.com/file/d/1UTMY8zwoeUcBw39ovMvAYZE1Lb-JSQVe/view?usp=drivesdk`）並推播最新 Telegram 審片卡（`job_id=f3b1df1ebf`）；已將退件工單 `42f050b8ec` 標記 `resolved`
+  - **完成前三大 AI 資安三部曲獨立藍圖（待核准）**：`episodes/blueprints/ep05-chatgpt-privacy-security.md`、`ep06-gemini-privacy-security.md`、`ep07-claude-privacy-security.md`
+- **Next**: 等待 CK 審核 EP04 並點核准上架；確認 EP05/06/07 規劃與 ChatGPT 6 張實機設定截圖取得方式後，逐片從 EP05 開工。
+- **Blocker**: 無。
+
 ### [2026-12-13 21:33] — EP04《用 AI 提升孩子學習效率（方案 A）》企劃藍圖定案並加入每日 5 大話題置頂佇列
 - **Phase**: Phase 9（自訂企劃置頂選題與藍圖串接）
 - **Status**: Complete

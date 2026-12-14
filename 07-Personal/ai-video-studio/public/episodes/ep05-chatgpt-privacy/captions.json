@@ -1,0 +1,380 @@
+[
+  {
+    "startSec": 7.14,
+    "endSec": 12.122,
+    "text": "你是不是常常把工作信件、帳單、甚至合約，直接丟給 **ChatGPT** 整理？",
+    "en": "Do you paste work emails, bills, or contracts straight into **ChatGPT**?"
+  },
+  {
+    "startSec": 12.222,
+    "endSec": 17.576,
+    "text": "ChatGPT 至今仍是全球市佔超過一半的第一大 AI，每週有 **12 億人**在用。",
+    "en": "ChatGPT still leads with over half the market and **1.2 billion** weekly users."
+  },
+  {
+    "startSec": 17.676,
+    "endSec": 22.559,
+    "text": "但大部分人不知道：只要沒動過設定，個人版預設會拿你的對話去**訓練模型**，",
+    "en": "Yet by default on personal plans, your chats can be used to **train models**,"
+  },
+  {
+    "startSec": 22.659,
+    "endSec": 27.821,
+    "text": "跨對話**記憶**會默默記下你的背景，以前按過的**分享連結**也還留在網路上！",
+    "en": "**Memory** profiles your life, and old **shared links** may still sit online!"
+  },
+  {
+    "startSec": 27.921,
+    "endSec": 32.813,
+    "text": "今天是「三大 AI 資安三部曲」第 1 集，我直接帶你看 2026 **繁中真實介面**，",
+    "en": "In Part 1 of our Top-3 AI Security series, let's walk through the **real 2026 UI**,"
+  },
+  {
+    "startSec": 32.913,
+    "endSec": 37.835,
+    "text": "一次鎖死 **6 個隱私開關**，再加上**防個資亂用與防盜刷 4 條鐵律**！",
+    "en": "locking down **6 privacy settings** plus **4 anti-fraud & payment rules**!"
+  },
+  {
+    "startSec": 38.3,
+    "endSec": 43.032,
+    "text": "動手設定前，只要記住一個超好懂的比喻：把 ChatGPT 當成**外包實習生**。",
+    "en": "Before we click a thing, picture ChatGPT as a super-smart **external intern**."
+  },
+  {
+    "startSec": 43.132,
+    "endSec": 49.27,
+    "text": "他幫你整理簡報、翻譯信件、上網比價都很厲害，但你不會把**提款卡跟家門鑰匙**交給他。",
+    "en": "Great for drafts and research—but you'd never hand over your **credit card or house keys**."
+  },
+  {
+    "startSec": 49.37,
+    "endSec": 55.843,
+    "text": "所以我們要做的就三件事：簽好**保密條款**不准偷練、定期**清桌面**、幫大門跟錢包**上雙鎖**。",
+    "en": "So we do three things: stop **training**, clear **saved traces**, and lock **logins & payments**."
+  },
+  {
+    "startSec": 55.943,
+    "endSec": 61.523,
+    "text": "下面全部都是 2026 最新繁體中文實機畫面，手機跟電腦的設定位置幾乎一樣。",
+    "en": "Every screen below is the real 2026 interface—almost identical on desktop and mobile."
+  },
+  {
+    "startSec": 61.623,
+    "endSec": 65.15,
+    "text": "現在馬上進到第一個最重要、也最多人漏關的開關！",
+    "en": "Let's jump straight into the #1 switch most people forget to turn off!"
+  },
+  {
+    "startSec": 65.61,
+    "endSec": 70.989,
+    "text": "第 1 關最關鍵：點左下角頭像進「設定」，點左邊最下面的**資料控制**。",
+    "en": "Step 1 is critical: open Settings and click **Data Controls** at the bottom-left."
+  },
+  {
+    "startSec": 71.089,
+    "endSec": 76.042,
+    "text": "盯住紅框這一行：**協助改善所有人的模型體驗**，立刻把它點成**灰色關閉**！",
+    "en": "Find **Improve the model for everyone** and toggle it **OFF** right now!"
+  },
+  {
+    "startSec": 76.141,
+    "endSec": 81.099,
+    "text": "很多人以為付錢買 Plus 就不會被訓練，錯！個人版預設都是打開的。",
+    "en": "Many think paid Plus accounts are opted out—wrong! Personal plans default ON."
+  },
+  {
+    "startSec": 81.199,
+    "endSec": 86.768,
+    "text": "放心，關掉這個開關**不會讓你的歷史對話消失**，它只阻止未來對話拿去練模型。",
+    "en": "Don't worry—turning this off **keeps your chat history** while stopping future training."
+  },
+  {
+    "startSec": 86.868,
+    "endSec": 93.662,
+    "text": "順手看下面兩行：沒在用「工作模式」自動上網，可以把**工作網路存取**關掉，必要時點**重置**。",
+    "en": "Also check **Work web access** below—turn it off if unused, or hit **Reset** anytime."
+  },
+  {
+    "startSec": 93.762,
+    "endSec": 101.305,
+    "text": "要注意，關訓練不會自動刪舊資料；如果以前聊過機密，記得往下滑點**刪除全部對話**或單筆刪除。",
+    "en": "Note: opting out isn't retroactive—delete past sensitive chats manually below."
+  },
+  {
+    "startSec": 101.77,
+    "endSec": 106.719,
+    "text": "第 2 關切到左邊的**個人化**，這裡藏著很多人沒清過的**ChatGPT 記憶**。",
+    "en": "Step 2: open **Personalization** to inspect your **ChatGPT Memory**."
+  },
+  {
+    "startSec": 106.819,
+    "endSec": 112.965,
+    "text": "只要**啟用記憶**開著，它就會從你的對話跟檔案裡，慢慢拼出你的工作、家人跟財務習慣。",
+    "en": "When enabled, it quietly builds a profile from your chats, files, and connected apps."
+  },
+  {
+    "startSec": 113.065,
+    "endSec": 118.873,
+    "text": "就算你想保留方便性，也一定要點開**記憶摘要的管理**，把太私密的條目全部刪掉！",
+    "en": "Even if you keep it on, click **Manage** and delete any overly personal entries!"
+  },
+  {
+    "startSec": 118.973,
+    "endSec": 125.671,
+    "text": "而且你看下面這行官方小字：它可能會用你的**記憶**，去個人化傳給 Bing 等搜尋引擎的查詢。",
+    "en": "Look at that fine print: Memory can personalize queries sent to external search like Bing."
+  },
+  {
+    "startSec": 125.771,
+    "endSec": 133.237,
+    "text": "再往下看**參考相片**跟**全身參考相片**，如果沒有生圖需求，千萬別隨便上傳本人或小孩的正臉照。",
+    "en": "Below that, skip uploading personal or kids' photos to **Reference Photos** unless needed."
+  },
+  {
+    "startSec": 133.337,
+    "endSec": 138.086,
+    "text": "如果這支帳號常處理公司機密，最乾脆的做法就是直接把**啟用記憶**關掉！",
+    "en": "If you use this account for work secrets, simply toggle **Memory** completely off!"
+  },
+  {
+    "startSec": 138.55,
+    "endSec": 143.43,
+    "text": "第 3 關超容易被忘記！回到「資料控制」最上面，點開**已共享的連結 ➜ 管理**。",
+    "en": "Step 3 is easy to forget! Back in Data Controls, click **Shared links → Manage**."
+  },
+  {
+    "startSec": 143.53,
+    "endSec": 149.337,
+    "text": "你看上面明明白白寫著：**任何擁有連結的人，都能查看你共享的對話跟圖片**。",
+    "en": "As the notice warns: **anyone with the link** can view the shared chat or image."
+  },
+  {
+    "startSec": 149.437,
+    "endSec": 155.5,
+    "text": "很多人幾個月前順手轉給同事或朋友看，結果網址一直開著沒關，早就忘了裡面有什麼。",
+    "en": "People share a chat once with a coworker, then forget that public URL stays live forever."
+  },
+  {
+    "startSec": 155.6,
+    "endSec": 161.482,
+    "text": "檢查完可以點右側垃圾桶單筆收回，或直接按右下角紅色的**刪除所有已共享的連結**。",
+    "en": "Revoke them one by one—or click the red **Delete all shared links** button at the bottom."
+  },
+  {
+    "startSec": 161.582,
+    "endSec": 166.066,
+    "text": "放心，這只會讓外面的公開網址失效，**不會刪掉你原本帳號裡的對話**！",
+    "en": "Don't worry: this only kills the public links and **keeps your original chats intact**!"
+  },
+  {
+    "startSec": 166.53,
+    "endSec": 171.96,
+    "text": "第 4 關點左上角的**安全性與登入**，這裡決定別人偷不偷得了你的帳號。",
+    "en": "Step 4: click **Security & Login**—this protects your account from takeovers."
+  },
+  {
+    "startSec": 172.06,
+    "endSec": 178.279,
+    "text": "第一步先點**查看你目前登入的裝置**，只要看到以前在公司或外面登過的電腦，馬上登出！",
+    "en": "First check **Active sessions** and immediately log out any unfamiliar or old devices!"
+  },
+  {
+    "startSec": 178.379,
+    "endSec": 184.32,
+    "text": "接著往下看**通行密鑰**跟**帳戶 PIN 碼**，手機如果會借家人用，設個 PIN 碼多一層鎖。",
+    "en": "Next, add a **Passkey** and set an **Account PIN** if family members ever share your device."
+  },
+  {
+    "startSec": 184.42,
+    "endSec": 190.88,
+    "text": "最下面這塊**多重驗證 MFA** 一定要開！看畫面原本兩個開關都是灰的，這代表裸奔中。",
+    "en": "Most important: turn on **Multi-Factor Authentication (MFA)**—leaving both grey is risky."
+  },
+  {
+    "startSec": 190.98,
+    "endSec": 197.301,
+    "text": "建議優先打開**驗證器應用程式**，綁定 Google 或微軟驗證器，比收簡訊更能防詐騙釣魚。",
+    "en": "Choose an **Authenticator App** over SMS—it's far stronger against phishing and SIM swaps."
+  },
+  {
+    "startSec": 197.401,
+    "endSec": 202.468,
+    "text": "就算密碼不小心外洩，沒有你手機上的六位數驗證碼，壞人照樣登不進來！",
+    "en": "Even if your password leaks, attackers still can't get in without your 6-digit code!"
+  },
+  {
+    "startSec": 202.93,
+    "endSec": 208.297,
+    "text": "第 5 關是日常超好用的**暫存對話**：開新對話時點右上角這個黑色**帽鏡圖示**。",
+    "en": "Step 5 is a great daily habit: click the top-right **hat-and-glasses icon** for **Temporary Chat**."
+  },
+  {
+    "startSec": 208.397,
+    "endSec": 214.191,
+    "text": "在這個模式裡聊天，**不會出現在左側歷史紀錄、不會寫入記憶、也不會拿去訓練模型**。",
+    "en": "Chats here **stay out of history, won't update memory, and aren't used for training**."
+  },
+  {
+    "startSec": 214.291,
+    "endSec": 220.424,
+    "text": "旁邊還有一個**個人化**下拉選單，如果你想完全乾淨、連舊記憶都別引用，記得先關掉它。",
+    "en": "Use the **Personalization** dropdown next to it if you want a completely clean slate."
+  },
+  {
+    "startSec": 220.524,
+    "endSec": 226.419,
+    "text": "但一定要看最下面這行灰色小字：**基於安全考量，系統仍可能保留副本最長 30 天**。",
+    "en": "Still, read the bottom line: **for safety, OpenAI may keep a copy for up to 30 days**."
+  },
+  {
+    "startSec": 226.519,
+    "endSec": 232.658,
+    "text": "所以無痕模式是拿來「減少留痕」，絕對不是讓你放心貼銀行密碼跟信用卡號的地方！",
+    "en": "So Temporary Chat reduces your footprint—it's still NOT a vault for passwords or card numbers!"
+  },
+  {
+    "startSec": 233.12,
+    "endSec": 239.218,
+    "text": "第 6 關專門防 AI **亂用個人資訊**：在資料控制中間找到**應用程式對聯絡資訊的存取權限**。",
+    "en": "Step 6 stops apps from misusing your info: check **App access to contact info** in Data Controls."
+  },
+  {
+    "startSec": 239.318,
+    "endSec": 245.783,
+    "text": "現在 ChatGPT 越接越多外掛跟工作空間，只要授權過一次，外部服務就可能拿到你的聯絡資料。",
+    "en": "With more plugins and work apps connected, one old approval can keep sharing your details."
+  },
+  {
+    "startSec": 245.883,
+    "endSec": 252.569,
+    "text": "養成每個月檢查一次的習慣：沒在用的 App 馬上撤銷，串接信箱或雲端也堅持**唯讀優先**。",
+    "en": "Audit it monthly: revoke unused apps, and keep email or Drive connectors **read-only**."
+  },
+  {
+    "startSec": 252.669,
+    "endSec": 258.195,
+    "text": "順手滑到最下面，把**Cookie 偏好設定**跟**行銷隱私權**也檢查一次，減少商業追蹤。",
+    "en": "Scroll to the bottom too—review **Cookie preferences** and **Marketing privacy** to cut tracking."
+  },
+  {
+    "startSec": 258.295,
+    "endSec": 264.451,
+    "text": "接下來是大家最擔心的重頭戲：怎麼避免用 AI 購物或訂閱時，不小心**誤刷卡或被盜刷**！",
+    "en": "Next up, everyone's biggest fear: how to stop accidental charges and **credit card fraud**!"
+  },
+  {
+    "startSec": 264.91,
+    "endSec": 270.755,
+    "text": "現在越來越多 AI 推出購物比價跟瀏覽器外掛，大家最怕的就是：**會不會亂刷我的卡**？",
+    "en": "With AI shopping and browser extensions growing fast, everyone asks: **can AI charge my card**?"
+  },
+  {
+    "startSec": 270.855,
+    "endSec": 277.793,
+    "text": "事實上正規 AI 購物都採加密權杖，不會偷刷；真正出包幾乎都是**人類自己把卡號跟權限交出去**。",
+    "en": "Legit AI checkout uses scoped tokens—real breaches happen when **users hand over card info**."
+  },
+  {
+    "startSec": 277.893,
+    "endSec": 284.879,
+    "text": "記住這 **4 條防盜刷鐵律**：第一，聊天框永遠不貼**卡號、背面三碼、網銀密碼跟簡訊驗證碼**。",
+    "en": "Follow **4 anti-fraud rules**: #1, never paste **card numbers, CVV, bank logins, or OTP codes**."
+  },
+  {
+    "startSec": 284.979,
+    "endSec": 292.059,
+    "text": "第二，網購只請 AI 幫你**比價跟找連結**，最後結帳金額跟收件地址，一律回官方頁面親手確認。",
+    "en": "#2: Let AI **compare prices and find links**, then complete checkout yourself on the official site."
+  },
+  {
+    "startSec": 292.159,
+    "endSec": 299.25,
+    "text": "第三，訂閱付費 AI 別綁額度幾十萬的主力卡，改用**低額度副卡或虛擬卡**，並打開即時刷卡通知。",
+    "en": "#3: Never bind your main high-limit card—use a **low-limit virtual card** with instant alerts."
+  },
+  {
+    "startSec": 299.35,
+    "endSec": 305.615,
+    "text": "第四，順手關掉瀏覽器的**自動填入信用卡**，就能避免任何 AI 瀏覽器代理在背景誤點結帳！",
+    "en": "#4: Turn off browser **payment autofill** so no AI browser agent can ever trigger checkout!"
+  },
+  {
+    "startSec": 306.08,
+    "endSec": 311.733,
+    "text": "很多人問：「那我照剛剛把 6 個開關全關了，是不是什麼機密都能直接貼給 ChatGPT？」",
+    "en": "People ask: once all 6 switches are off, can I paste anything confidential into ChatGPT?"
+  },
+  {
+    "startSec": 311.833,
+    "endSec": 316.416,
+    "text": "答案是**絕對不行**！有 **4 類禁區資料**不管哪家 AI 都別原封不動上傳：",
+    "en": "The answer is **no**! Keep **4 sensitive categories** out of every consumer AI:"
+  },
+  {
+    "startSec": 316.516,
+    "endSec": 323.287,
+    "text": "信用卡與網銀帳密、身分證與護照掃描、公司未公開合約與客戶名冊，以及私人醫療報告。",
+    "en": "Bank & card logins, IDs/passports, confidential contracts & client lists, and medical records."
+  },
+  {
+    "startSec": 323.387,
+    "endSec": 330.042,
+    "text": "也別誤以為刪掉對話就會一秒蒸發，後端清除通常要 **30 天**，而且個人 Plus 跟企業版條款不同。",
+    "en": "Deleted chats can take up to **30 days** to purge, and personal Plus differs from Enterprise."
+  },
+  {
+    "startSec": 330.142,
+    "endSec": 336.282,
+    "text": "那如果工作真的需要 AI 幫忙改合約或看帳單怎麼辦？下一幕教你 10 秒**去識別化安全問法**！",
+    "en": "Need AI help on a real contract or bill? Next up: the 10-second **anonymization trick**!"
+  },
+  {
+    "startSec": 336.74,
+    "endSec": 342.997,
+    "text": "看這個真實對比：想要 AI 幫你看租約或帳單有沒有陷阱，**千萬別把真名跟帳號整張貼進去**。",
+    "en": "Want AI to spot traps in a lease or bill? **Never paste real names or account numbers**."
+  },
+  {
+    "startSec": 343.097,
+    "endSec": 349.565,
+    "text": "只要花 10 秒做**去識別化**：把名字改成「房東 A、房客 B」，把電話地址跟帳號全部換成 **XXXX**。",
+    "en": "Take 10 seconds to **anonymize**: swap names for Party A/B and replace phones or IDs with **XXXX**."
+  },
+  {
+    "startSec": 349.665,
+    "endSec": 356.025,
+    "text": "再打開右上角的**暫存對話**丟進去問，你看 ChatGPT 照樣能精準抓出 3 個不合理條款！",
+    "en": "Drop that into **Temporary Chat**—ChatGPT still catches every risky clause with zero leak!"
+  },
+  {
+    "startSec": 356.125,
+    "endSec": 362.539,
+    "text": "記住這套公式：**6 個開關先鎖死 ＋ 4 條防刷卡紅線 ＋ 貼前去識別化**，就是最穩的保護罩。",
+    "en": "Lock **6 switches + 4 payment red lines + anonymize first**—that's your bulletproof shield."
+  },
+  {
+    "startSec": 362.639,
+    "endSec": 367.288,
+    "text": "快把這支傳給身邊每天用 ChatGPT 的朋友跟家人，幫他們把隱私通通關好！",
+    "en": "Share this with friends and family using ChatGPT daily so they lock down their privacy too!"
+  },
+  {
+    "startSec": 367.75,
+    "endSec": 373.574,
+    "text": "如果這支實機教學幫你守住了隱私，別忘了**按讚、訂閱、分享**，並打開**小鈴鐺**！",
+    "en": "If this walkthrough protected your privacy, hit **Like, Subscribe, Share**, and the **bell**!"
+  },
+  {
+    "startSec": 373.674,
+    "endSec": 379.71,
+    "text": "我們是**AI 條條通**，下一集 EP06 接著幫你鎖死綁滿 Gmail 跟付款的 **Google Gemini**，",
+    "en": "We're **AI 條條通**—next in EP06, we lock down **Google Gemini**, Gmail, and Google Pay,"
+  },
+  {
+    "startSec": 379.81,
+    "endSec": 384.053,
+    "text": "EP07 再拆解 **Claude** 的隱藏訓練開關，記得鎖定我們下集見！",
+    "en": "then **Claude** in EP07. Stay tuned and see you in the next episode!"
+  }
+]

@@ -1,0 +1,1108 @@
+{
+  "id": "ep05-chatgpt-privacy",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP05 · ChatGPT 必鎖 6 大隱私與防盜刷設定（2026 實機版）",
+  "title": "ChatGPT 用前必關的 6 個隱私與防盜刷設定！不關小心對話被拿去訓練、舊連結外流（2026 繁中實機教學）",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep05-chatgpt-privacy/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "outputs": {
+    "video": "out/ep05-chatgpt-privacy.mp4",
+    "shorts": "out/ep05-chatgpt-privacy-shorts.mp4",
+    "thumbnail": "out/ep05-chatgpt-privacy-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "label": "01 預設開著有多危險",
+      "startSec": 0.0,
+      "endSec": 65.47
+    },
+    {
+      "id": "privacy",
+      "label": "02 實機鎖死 6 大隱私開關",
+      "startSec": 65.47,
+      "endSec": 232.98
+    },
+    {
+      "id": "payment",
+      "label": "03 防個資亂用與防盜刷",
+      "startSec": 232.98,
+      "endSec": 305.94
+    },
+    {
+      "id": "action",
+      "label": "04 迷思破解與安全提問",
+      "startSec": 305.94,
+      "endSec": 384.37
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "hook",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep05-chatgpt-privacy/thumbnail-hero.png",
+        "bgObjectPosition": "78% 45%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "ChatGPT 隱私防雷實戰",
+        "topBadge": "ChatGPT 隱私防雷實戰",
+        "promoStamp": "必關防外洩!",
+        "line1": "必鎖6設定",
+        "line2": "ChatGPT防外洩!",
+        "highlightRibbon": "關訓練・清記憶・撤連結・開MFA・防盜刷",
+        "bottomPill": "關訓練・清記憶・撤連結・開MFA・防盜刷"
+      },
+      "captions": []
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "hook",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "每週精選最新免費 AI 工具 · 手把手帶你鎖好隱私安全",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "2026 實機設定",
+          "隱私開關鎖死",
+          "防個資與盜刷"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "before-after",
+      "chapterId": "hook",
+      "durationSec": 31.16,
+      "popStamp": "超過一半人沒關",
+      "title": "每天都在用 ChatGPT，你的隱私開關真的有關掉嗎？",
+      "subtitle": "2026 市佔第一、週活破 12 億：直接用預設值，四個風險天天開著",
+      "data": {
+        "beforeLabel": "直接用預設 ChatGPT",
+        "beforeHeadline": "聊完合約、帳單、家事，資料全留雲端",
+        "beforeMetric": "4 大外洩地雷",
+        "beforeBullets": [
+          "個人版預設開啟「協助改善所有人的模型體驗」",
+          "「記憶」悄悄拼出你的職業、家庭與財務輪廓",
+          "以前按過的「已共享連結」依然公開沒撤銷",
+          "沒開兩步驟驗證，帳號一被盜、全部對話看光光"
+        ],
+        "afterLabel": "花 10 分鐘鎖死 6 設定",
+        "afterHeadline": "照樣享受高效 AI，同時守住個資與錢包",
+        "afterMetric": "6 道實機防線",
+        "afterBullets": [
+          "實機關閉模型訓練，對話紀錄照樣能保留",
+          "檢查清光跨對話記憶＋一鍵撤銷舊分享連結",
+          "開啟通行密鑰與 MFA，加上防誤刷卡 4 條鐵律",
+          "全片 2026 繁中真實介面，紅框一步步跟著點"
+        ],
+        "bottomVerdict": "這是「前 3 大 AI 隱私防護三部曲」第 1 集：先把最多人用的 ChatGPT 徹底鎖死！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.122,
+          "text": "你是不是常常把工作信件、帳單、甚至合約，直接丟給 **ChatGPT** 整理？",
+          "en": "Do you paste work emails, bills, or contracts straight into **ChatGPT**?"
+        },
+        {
+          "startSec": 5.222,
+          "endSec": 10.576,
+          "text": "ChatGPT 至今仍是全球市佔超過一半的第一大 AI，每週有 **12 億人**在用。",
+          "en": "ChatGPT still leads with over half the market and **1.2 billion** weekly users."
+        },
+        {
+          "startSec": 10.676,
+          "endSec": 15.559,
+          "text": "但大部分人不知道：只要沒動過設定，個人版預設會拿你的對話去**訓練模型**，",
+          "en": "Yet by default on personal plans, your chats can be used to **train models**,"
+        },
+        {
+          "startSec": 15.659,
+          "endSec": 20.821,
+          "text": "跨對話**記憶**會默默記下你的背景，以前按過的**分享連結**也還留在網路上！",
+          "en": "**Memory** profiles your life, and old **shared links** may still sit online!"
+        },
+        {
+          "startSec": 20.921,
+          "endSec": 25.813,
+          "text": "今天是「三大 AI 資安三部曲」第 1 集，我直接帶你看 2026 **繁中真實介面**，",
+          "en": "In Part 1 of our Top-3 AI Security series, let's walk through the **real 2026 UI**,"
+        },
+        {
+          "startSec": 25.913,
+          "endSec": 30.835,
+          "text": "一次鎖死 **6 個隱私開關**，再加上**防個資亂用與防盜刷 4 條鐵律**！",
+          "en": "locking down **6 privacy settings** plus **4 anti-fraud & payment rules**!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "analogy-stage",
+      "chapterId": "hook",
+      "durationSec": 27.31,
+      "popStamp": "先懂核心觀念",
+      "title": "用 ChatGPT 的正確心態：當成「超強的外包實習生」",
+      "subtitle": "你可以交辦繁瑣工作，但絕不能交出保險箱鑰匙和信用卡",
+      "data": {
+        "badge": "10 秒秒懂資安邊界",
+        "imagePath": "episodes/ep05-chatgpt-privacy/analogy-intern.png",
+        "analogyTitle": "外包實習生原則：借腦力，不交鑰匙",
+        "analogyDesc": "讓 AI 幫你整理筆記、比價、擬信件草稿沒問題；但任何能直接動用金錢、帳密或真實身分的權限，永遠握在自己手上。",
+        "mappingRows": [
+          {
+            "aiConcept": "資料控制（模型訓練）",
+            "everydayRole": "保密協議 NDA：不准把你的草稿拿去當教材",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "記憶與分享連結",
+            "everydayRole": "定期碎紙清桌面，避免機密筆記外流",
+            "accent": "warning"
+          },
+          {
+            "aiConcept": "MFA 與付款紅線",
+            "everydayRole": "大門上雙鎖，提款卡絕不交給別人刷",
+            "accent": "danger"
+          }
+        ],
+        "bottomTakeaway": "接下來 6 個設定照著點一遍，5 分鐘內全部上鎖！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.872,
+          "text": "動手設定前，只要記住一個超好懂的比喻：把 ChatGPT 當成**外包實習生**。",
+          "en": "Before we click a thing, picture ChatGPT as a super-smart **external intern**."
+        },
+        {
+          "startSec": 4.972,
+          "endSec": 11.11,
+          "text": "他幫你整理簡報、翻譯信件、上網比價都很厲害，但你不會把**提款卡跟家門鑰匙**交給他。",
+          "en": "Great for drafts and research—but you'd never hand over your **credit card or house keys**."
+        },
+        {
+          "startSec": 11.21,
+          "endSec": 17.683,
+          "text": "所以我們要做的就三件事：簽好**保密條款**不准偷練、定期**清桌面**、幫大門跟錢包**上雙鎖**。",
+          "en": "So we do three things: stop **training**, clear **saved traces**, and lock **logins & payments**."
+        },
+        {
+          "startSec": 17.783,
+          "endSec": 23.363,
+          "text": "下面全部都是 2026 最新繁體中文實機畫面，手機跟電腦的設定位置幾乎一樣。",
+          "en": "Every screen below is the real 2026 interface—almost identical on desktop and mobile."
+        },
+        {
+          "startSec": 23.463,
+          "endSec": 26.99,
+          "text": "現在馬上進到第一個最重要、也最多人漏關的開關！",
+          "en": "Let's jump straight into the #1 switch most people forget to turn off!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S02.mp3"
+    },
+    {
+      "id": "S03",
+      "type": "tutorial-step",
+      "chapterId": "privacy",
+      "durationSec": 36.16,
+      "popStamp": "設定 #1 必關",
+      "title": "第 1 關：資料控制 ➜ 關掉「協助改善所有人的模型體驗」",
+      "subtitle": "付費 Plus 預設也會開！關掉後照樣保留側邊欄歷史紀錄",
+      "data": {
+        "screenHeader": "ChatGPT 實機設定 · 資料控制（已自動模糊個人資訊）",
+        "menuPath": "頭像 ➜ 設定 ➜ 資料控制 ➜ 協助改善所有人的模型體驗",
+        "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/01-data-controls.png",
+        "calloutBanner": "🛡️ 個人版 Free／Plus／Pro 都必檢查！關掉後只停止未來訓練，不會刪掉歷史紀錄",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 20,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 9,
+            "label": "① 紅框重點：關閉「協助改善所有人的模型體驗」",
+            "accent": "danger",
+            "clickToggleOffSec": 6.5,
+            "toggleOffBadge": "已關閉模型訓練 OFF"
+          },
+          {
+            "startSec": 14.0,
+            "topPct": 28,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 16,
+            "label": "② 順手檢查：工作網路存取 ＆ 重置 ChatGPT Work",
+            "accent": "warning"
+          },
+          {
+            "startSec": 23.0,
+            "topPct": 68,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 16,
+            "label": "③ 底部備用：刪除全部對話 ＆ 匯出資料備份",
+            "accent": "primary"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "進「資料控制」關掉模型訓練",
+            "detail": "點左下角頭像進設定，找到「資料控制」，把「協助改善所有人的模型體驗」撥成灰色關閉。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "不用擔心歷史紀錄不見",
+            "detail": "關閉訓練不會影響側邊欄的舊對話，只是告訴 OpenAI 不要把未來新對話拿去訓練。",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "檢查「工作網路存取」與「重置」",
+            "detail": "沒在用 ChatGPT Work 自動上網查資料可一併關閉；若曾傳入敏感檔案，可點右側紅色「重置」清空。",
+            "accent": "warning"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.519,
+          "text": "第 1 關最關鍵：點左下角頭像進「設定」，點左邊最下面的**資料控制**。",
+          "en": "Step 1 is critical: open Settings and click **Data Controls** at the bottom-left."
+        },
+        {
+          "startSec": 5.619,
+          "endSec": 10.572,
+          "text": "盯住紅框這一行：**協助改善所有人的模型體驗**，立刻把它點成**灰色關閉**！",
+          "en": "Find **Improve the model for everyone** and toggle it **OFF** right now!"
+        },
+        {
+          "startSec": 10.671,
+          "endSec": 15.629,
+          "text": "很多人以為付錢買 Plus 就不會被訓練，錯！個人版預設都是打開的。",
+          "en": "Many think paid Plus accounts are opted out—wrong! Personal plans default ON."
+        },
+        {
+          "startSec": 15.729,
+          "endSec": 21.298,
+          "text": "放心，關掉這個開關**不會讓你的歷史對話消失**，它只阻止未來對話拿去練模型。",
+          "en": "Don't worry—turning this off **keeps your chat history** while stopping future training."
+        },
+        {
+          "startSec": 21.398,
+          "endSec": 28.192,
+          "text": "順手看下面兩行：沒在用「工作模式」自動上網，可以把**工作網路存取**關掉，必要時點**重置**。",
+          "en": "Also check **Work web access** below—turn it off if unused, or hit **Reset** anytime."
+        },
+        {
+          "startSec": 28.292,
+          "endSec": 35.835,
+          "text": "要注意，關訓練不會自動刪舊資料；如果以前聊過機密，記得往下滑點**刪除全部對話**或單筆刪除。",
+          "en": "Note: opting out isn't retroactive—delete past sensitive chats manually below."
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "tutorial-step",
+      "chapterId": "privacy",
+      "durationSec": 36.78,
+      "popStamp": "設定 #2 清記憶",
+      "title": "第 2 關：個人化 ➜ 檢查「ChatGPT 記憶」與參考相片",
+      "subtitle": "小心這行小字：記憶可能會跟著搜尋查詢一起傳給外部搜尋商！",
+      "data": {
+        "screenHeader": "ChatGPT 實機設定 · 個人化與記憶管理",
+        "menuPath": "設定 ➜ 個人化 ➜ ChatGPT 記憶 ➜ 記憶摘要（管理）",
+        "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/02-personalization-memory.png",
+        "calloutBanner": "⚠️ 實機驚人小字：ChatGPT 可能會用「記憶」個人化傳給 Bing 等搜尋商的查詢！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 19,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 8,
+            "label": "① 檢視「啟用記憶」開關（極度重視隱私可直接關閉）",
+            "accent": "warning",
+            "clickToggleOffSec": 7.0,
+            "toggleOffBadge": "敏感帳號建議關閉記憶"
+          },
+          {
+            "startSec": 12.5,
+            "topPct": 28,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 15,
+            "label": "② 點「管理」刪敏感記憶＋注意下方 Bing 搜尋小字！",
+            "accent": "danger"
+          },
+          {
+            "startSec": 23.0,
+            "topPct": 68,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 18,
+            "label": "③ 參考相片／全身參考相片：沒必要別上傳真人正臉照",
+            "accent": "primary"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "點進「記憶摘要 ➜ 管理」大掃除",
+            "detail": "逐條檢查 ChatGPT 幫你記下的職業、公司名、家人與財務偏好，把太私密的條目刪掉。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "注意跨搜尋引擎的小字風險",
+            "detail": "畫面明寫：記憶可能會被拿來個人化傳送給 Bing 等搜尋供應商的查詢，務必定期清理。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "參考相片保持空白最安全",
+            "detail": "下方「參考相片」與「全身參考相片」若無換裝生圖需求，絕不上傳本人或孩子正臉照片。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.089,
+          "text": "第 2 關切到左邊的**個人化**，這裡藏著很多人沒清過的**ChatGPT 記憶**。",
+          "en": "Step 2: open **Personalization** to inspect your **ChatGPT Memory**."
+        },
+        {
+          "startSec": 5.189,
+          "endSec": 11.335,
+          "text": "只要**啟用記憶**開著，它就會從你的對話跟檔案裡，慢慢拼出你的工作、家人跟財務習慣。",
+          "en": "When enabled, it quietly builds a profile from your chats, files, and connected apps."
+        },
+        {
+          "startSec": 11.435,
+          "endSec": 17.243,
+          "text": "就算你想保留方便性，也一定要點開**記憶摘要的管理**，把太私密的條目全部刪掉！",
+          "en": "Even if you keep it on, click **Manage** and delete any overly personal entries!"
+        },
+        {
+          "startSec": 17.343,
+          "endSec": 24.041,
+          "text": "而且你看下面這行官方小字：它可能會用你的**記憶**，去個人化傳給 Bing 等搜尋引擎的查詢。",
+          "en": "Look at that fine print: Memory can personalize queries sent to external search like Bing."
+        },
+        {
+          "startSec": 24.141,
+          "endSec": 31.607,
+          "text": "再往下看**參考相片**跟**全身參考相片**，如果沒有生圖需求，千萬別隨便上傳本人或小孩的正臉照。",
+          "en": "Below that, skip uploading personal or kids' photos to **Reference Photos** unless needed."
+        },
+        {
+          "startSec": 31.707,
+          "endSec": 36.456,
+          "text": "如果這支帳號常處理公司機密，最乾脆的做法就是直接把**啟用記憶**關掉！",
+          "en": "If you use this account for work secrets, simply toggle **Memory** completely off!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S04.mp3"
+    },
+    {
+      "id": "S05",
+      "type": "tutorial-step",
+      "chapterId": "privacy",
+      "durationSec": 27.98,
+      "popStamp": "設定 #3 撤連結",
+      "title": "第 3 關：一鍵清光「已共享的連結」，堵住公開網址漏洞",
+      "subtitle": "只要曾按過分享，任何人拿到網址就能看完整對話與圖片",
+      "data": {
+        "screenHeader": "ChatGPT 實機設定 · 已共享的連結管理（私人標題已自動模糊）",
+        "menuPath": "設定 ➜ 資料控制 ➜ 已共享的連結 ➜ 管理",
+        "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/03-shared-links.png",
+        "calloutBanner": "🔗 刪除已共享連結只會讓公開網址失效，不會刪掉你原本的對話紀錄！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 11,
+            "leftPct": 27,
+            "widthPct": 46,
+            "heightPct": 7,
+            "label": "① 任何拿到連結的人都能看，記得定期清查！",
+            "accent": "warning"
+          },
+          {
+            "startSec": 8.0,
+            "topPct": 19,
+            "leftPct": 27,
+            "widthPct": 46,
+            "heightPct": 28,
+            "label": "② 逐筆檢查過去分享過的對話與圖片，點垃圾桶收回",
+            "accent": "primary"
+          },
+          {
+            "startSec": 16.5,
+            "topPct": 86,
+            "leftPct": 56,
+            "widthPct": 18,
+            "heightPct": 8,
+            "label": "③ 懶得逐筆挑？直接按右下角「刪除所有已共享的連結」",
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "點進「已共享的連結 ➜ 管理」",
+            "detail": "這裡會列出你曾經產生過的所有公開分享網址，連同分享日期與類型（對話／圖像）。",
+            "accent": "warning"
+          },
+          {
+            "num": "02",
+            "title": "舊連結不收回就會一直公開",
+            "detail": "只要網址被轉傳到群組或貼在網路上，任何人點進去都能看光光。",
+            "accent": "danger"
+          },
+          {
+            "num": "03",
+            "title": "一鍵清空不影響原始紀錄",
+            "detail": "點右下角紅色「刪除所有已共享的連結」，公開網址立即失效，你自己的原本對話還在。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.02,
+          "text": "第 3 關超容易被忘記！回到「資料控制」最上面，點開**已共享的連結 ➜ 管理**。",
+          "en": "Step 3 is easy to forget! Back in Data Controls, click **Shared links → Manage**."
+        },
+        {
+          "startSec": 5.12,
+          "endSec": 10.927,
+          "text": "你看上面明明白白寫著：**任何擁有連結的人，都能查看你共享的對話跟圖片**。",
+          "en": "As the notice warns: **anyone with the link** can view the shared chat or image."
+        },
+        {
+          "startSec": 11.027,
+          "endSec": 17.09,
+          "text": "很多人幾個月前順手轉給同事或朋友看，結果網址一直開著沒關，早就忘了裡面有什麼。",
+          "en": "People share a chat once with a coworker, then forget that public URL stays live forever."
+        },
+        {
+          "startSec": 17.19,
+          "endSec": 23.072,
+          "text": "檢查完可以點右側垃圾桶單筆收回，或直接按右下角紅色的**刪除所有已共享的連結**。",
+          "en": "Revoke them one by one—or click the red **Delete all shared links** button at the bottom."
+        },
+        {
+          "startSec": 23.172,
+          "endSec": 27.656,
+          "text": "放心，這只會讓外面的公開網址失效，**不會刪掉你原本帳號裡的對話**！",
+          "en": "Don't worry: this only kills the public links and **keeps your original chats intact**!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "privacy",
+      "durationSec": 36.4,
+      "popStamp": "設定 #4 雙重鎖",
+      "title": "第 4 關：安全性與登入 ➜ 開 MFA、通行密鑰與踢陌生裝置",
+      "subtitle": "你的 AI 帳號裝滿所有隱私，絕對不能只靠一組密碼裸奔！",
+      "data": {
+        "screenHeader": "ChatGPT 實機設定 · 安全性與登入",
+        "menuPath": "設定 ➜ 安全性與登入 ➜ 通行密鑰 / 多重驗證 (MFA)",
+        "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/04-security-mfa.png",
+        "calloutBanner": "🔐 強烈建議立刻開啟「驗證器應用程式 (MFA)」或「通行密鑰」，防釣魚盜帳號！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 17,
+            "leftPct": 31,
+            "widthPct": 55,
+            "heightPct": 15,
+            "label": "① 優先檢查「查看你目前登入的裝置」，立刻登出陌生設備",
+            "accent": "warning"
+          },
+          {
+            "startSec": 10.0,
+            "topPct": 42,
+            "leftPct": 31,
+            "widthPct": 55,
+            "heightPct": 28,
+            "label": "② 新增「通行密鑰 (Passkey)」＋ 設定「帳戶 PIN 碼」鎖住敏感對話",
+            "accent": "primary"
+          },
+          {
+            "startSec": 20.5,
+            "topPct": 75,
+            "leftPct": 31,
+            "widthPct": 55,
+            "heightPct": 22,
+            "label": "③ 打開多重驗證 MFA（優先選驗證器 App，比簡訊更防劫持）",
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "清查「目前登入的裝置」",
+            "detail": "曾在公司公用電腦、平板或朋友手機登過？立刻點進去全部登出不認得的裝置。",
+            "accent": "warning"
+          },
+          {
+            "num": "02",
+            "title": "開啟「通行密鑰」與「驗證器 MFA」",
+            "detail": "優先選 Google／Microsoft Authenticator 驗證器 App 或通行密鑰，比簡訊更能防釣魚。",
+            "accent": "danger"
+          },
+          {
+            "num": "03",
+            "title": "加設「帳戶 PIN 碼」",
+            "detail": "手機常借家人或小孩看？設定帳戶 PIN 碼可以額外保護你鎖定的私密對話。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.57,
+          "text": "第 4 關點左上角的**安全性與登入**，這裡決定別人偷不偷得了你的帳號。",
+          "en": "Step 4: click **Security & Login**—this protects your account from takeovers."
+        },
+        {
+          "startSec": 5.67,
+          "endSec": 11.889,
+          "text": "第一步先點**查看你目前登入的裝置**，只要看到以前在公司或外面登過的電腦，馬上登出！",
+          "en": "First check **Active sessions** and immediately log out any unfamiliar or old devices!"
+        },
+        {
+          "startSec": 11.989,
+          "endSec": 17.93,
+          "text": "接著往下看**通行密鑰**跟**帳戶 PIN 碼**，手機如果會借家人用，設個 PIN 碼多一層鎖。",
+          "en": "Next, add a **Passkey** and set an **Account PIN** if family members ever share your device."
+        },
+        {
+          "startSec": 18.03,
+          "endSec": 24.49,
+          "text": "最下面這塊**多重驗證 MFA** 一定要開！看畫面原本兩個開關都是灰的，這代表裸奔中。",
+          "en": "Most important: turn on **Multi-Factor Authentication (MFA)**—leaving both grey is risky."
+        },
+        {
+          "startSec": 24.59,
+          "endSec": 30.911,
+          "text": "建議優先打開**驗證器應用程式**，綁定 Google 或微軟驗證器，比收簡訊更能防詐騙釣魚。",
+          "en": "Choose an **Authenticator App** over SMS—it's far stronger against phishing and SIM swaps."
+        },
+        {
+          "startSec": 31.011,
+          "endSec": 36.078,
+          "text": "就算密碼不小心外洩，沒有你手機上的六位數驗證碼，壞人照樣登不進來！",
+          "en": "Even if your password leaks, attackers still can't get in without your 6-digit code!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "tutorial-step",
+      "chapterId": "privacy",
+      "durationSec": 30.19,
+      "popStamp": "設定 #5 無痕問",
+      "title": "第 5 關：聊敏感事情改開「暫存對話」，但看懂 30 天真相",
+      "subtitle": "右上角點帽鏡開啟無痕，並記得把「個人化」關掉才完全不帶記憶",
+      "data": {
+        "screenHeader": "ChatGPT 實機畫面 · 暫存對話（無痕模式）",
+        "menuPath": "新對話 ➜ 右上角帽鏡圖示 ➜ 確認「暫存對話」＋ 個人化選項",
+        "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/06-temporary-chat.png",
+        "calloutBanner": "🕵️ 不進側邊欄紀錄、不寫入記憶、不用於訓練——但基於安全審查仍保留最長 30 天！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 1,
+            "leftPct": 88,
+            "widthPct": 12,
+            "heightPct": 7,
+            "label": "① 點右上角帽鏡開「暫存對話」，可切換要不要帶「個人化」",
+            "accent": "primary"
+          },
+          {
+            "startSec": 9.5,
+            "topPct": 32,
+            "leftPct": 45,
+            "widthPct": 27,
+            "heightPct": 15,
+            "label": "② 不進歷史紀錄、不更新記憶、不拿去訓練模型",
+            "accent": "success"
+          },
+          {
+            "startSec": 18.0,
+            "topPct": 93,
+            "leftPct": 44,
+            "widthPct": 30,
+            "heightPct": 6,
+            "label": "③ 底部真相小字：安全審查仍可能保留副本最長 30 天！",
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "敏感草稿一律開「暫存對話」",
+            "detail": "點右上角帽鏡圖示即可進入，適合詢問一次性敏感問題或不想留側邊欄痕跡的內容。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "留意右上角「個人化 ⌄」選單",
+            "detail": "想完全乾淨不引用舊記憶與外掛，記得在送出第一句前先把它切成關閉。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "別誤當成「完全不留痕」",
+            "detail": "畫面最底行寫明：基於安全考量仍可能保留最長 30 天，所以帳密卡號照樣不能貼！",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.507,
+          "text": "第 5 關是日常超好用的**暫存對話**：開新對話時點右上角這個黑色**帽鏡圖示**。",
+          "en": "Step 5 is a great daily habit: click the top-right **hat-and-glasses icon** for **Temporary Chat**."
+        },
+        {
+          "startSec": 5.607,
+          "endSec": 11.401,
+          "text": "在這個模式裡聊天，**不會出現在左側歷史紀錄、不會寫入記憶、也不會拿去訓練模型**。",
+          "en": "Chats here **stay out of history, won't update memory, and aren't used for training**."
+        },
+        {
+          "startSec": 11.501,
+          "endSec": 17.634,
+          "text": "旁邊還有一個**個人化**下拉選單，如果你想完全乾淨、連舊記憶都別引用，記得先關掉它。",
+          "en": "Use the **Personalization** dropdown next to it if you want a completely clean slate."
+        },
+        {
+          "startSec": 17.734,
+          "endSec": 23.629,
+          "text": "但一定要看最下面這行灰色小字：**基於安全考量，系統仍可能保留副本最長 30 天**。",
+          "en": "Still, read the bottom line: **for safety, OpenAI may keep a copy for up to 30 days**."
+        },
+        {
+          "startSec": 23.729,
+          "endSec": 29.868,
+          "text": "所以無痕模式是拿來「減少留痕」，絕對不是讓你放心貼銀行密碼跟信用卡號的地方！",
+          "en": "So Temporary Chat reduces your footprint—it's still NOT a vault for passwords or card numbers!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "tutorial-step",
+      "chapterId": "payment",
+      "durationSec": 31.79,
+      "popStamp": "設定 #6 鎖權限",
+      "title": "第 6 關：定期檢查「應用程式存取權限」與行銷隱私",
+      "subtitle": "防止 AI 外掛或連接器越權抓走你的聯絡資訊、雲端與信箱",
+      "data": {
+        "screenHeader": "ChatGPT 實機設定 · 應用程式權限與行銷隱私",
+        "menuPath": "設定 ➜ 資料控制 ➜ 應用程式對聯絡資訊的存取權限 / 行銷隱私權",
+        "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/01-data-controls.png",
+        "calloutBanner": "🔌 連接第三方 App／雲端硬碟嚴守「最小權限」：用完就撤權，信箱只給唯讀！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 44,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 9,
+            "label": "① 點進「應用程式對聯絡資訊的存取權限」定期撤權",
+            "accent": "danger"
+          },
+          {
+            "startSec": 10.0,
+            "topPct": 28,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 16,
+            "label": "② 不需要 AI 代理上網或讀工作檔案時，關閉「工作網路存取」",
+            "accent": "warning"
+          },
+          {
+            "startSec": 19.0,
+            "topPct": 85,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 14,
+            "label": "③ 順手檢查最下方「Cookie 偏好設定」與「行銷隱私權」",
+            "accent": "primary"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "清查「應用程式對聯絡資訊的存取權限」",
+            "detail": "檢查曾授權過哪些外部工具能拿你的聯絡資訊，沒在用的馬上撤銷。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "串接雲端／信箱只開「唯讀」",
+            "detail": "如果有用外掛串接 Google Drive 或信箱，只給查資料權限，絕不開自動寄信或刪除。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "關掉不必要的「行銷隱私權」",
+            "detail": "拉到資料控制最底端，順手確認 Cookie 偏好與行銷隱私開關，減少個人資料追蹤。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.238,
+          "text": "第 6 關專門防 AI **亂用個人資訊**：在資料控制中間找到**應用程式對聯絡資訊的存取權限**。",
+          "en": "Step 6 stops apps from misusing your info: check **App access to contact info** in Data Controls."
+        },
+        {
+          "startSec": 6.338,
+          "endSec": 12.803,
+          "text": "現在 ChatGPT 越接越多外掛跟工作空間，只要授權過一次，外部服務就可能拿到你的聯絡資料。",
+          "en": "With more plugins and work apps connected, one old approval can keep sharing your details."
+        },
+        {
+          "startSec": 12.903,
+          "endSec": 19.589,
+          "text": "養成每個月檢查一次的習慣：沒在用的 App 馬上撤銷，串接信箱或雲端也堅持**唯讀優先**。",
+          "en": "Audit it monthly: revoke unused apps, and keep email or Drive connectors **read-only**."
+        },
+        {
+          "startSec": 19.689,
+          "endSec": 25.215,
+          "text": "順手滑到最下面，把**Cookie 偏好設定**跟**行銷隱私權**也檢查一次，減少商業追蹤。",
+          "en": "Scroll to the bottom too—review **Cookie preferences** and **Marketing privacy** to cut tracking."
+        },
+        {
+          "startSec": 25.315,
+          "endSec": 31.471,
+          "text": "接下來是大家最擔心的重頭戲：怎麼避免用 AI 購物或訂閱時，不小心**誤刷卡或被盜刷**！",
+          "en": "Next up, everyone's biggest fear: how to stop accidental charges and **credit card fraud**!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "tutorial-step",
+      "chapterId": "payment",
+      "durationSec": 41.17,
+      "popStamp": "防盜刷 4 紅線",
+      "title": "防個資亂用與防盜刷：用 ChatGPT 絕對要守住的 4 條鐵律",
+      "subtitle": "AI 只負責找資料和比價，最後結帳永遠要回到官方頁自己親手點！",
+      "data": {
+        "screenHeader": "ChatGPT 資金與信用卡防盜刷 4 條紅線",
+        "menuPath": "付款與瀏覽器安全防護檢查清單",
+        "imagePath": "episodes/ep05-chatgpt-privacy/privacy-vault.png",
+        "calloutBanner": "💳 2026 實況：ChatGPT 購物已改採權杖化與商家加密結帳，但「人為貼卡號」仍是最大漏洞！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 12,
+            "leftPct": 12,
+            "widthPct": 76,
+            "heightPct": 76,
+            "label": "🛡️ 守住 4 條資金紅線：AI 幫比價，本人親手結帳！",
+            "accent": "danger",
+            "warningOverlaySec": 8.0,
+            "warningOverlayTitle": "防誤刷卡＆盜刷 4 條鐵律（缺一不可）",
+            "warningOverlayItems": [
+              "① 對話框絕不貼信用卡號、背面 3 碼 CVV、網銀密碼",
+              "② 購物只讓 AI 給商品連結，結帳一律回官方頁親手確認",
+              "③ 訂閱 Plus 改綁獨立低額度虛擬卡／副卡，不綁主力高額卡",
+              "④ 關閉瀏覽器「自動填入付款方式」，防 AI 瀏覽器外掛誤觸"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "絕不在對話框貼卡號與密碼",
+            "detail": "正規平台絕不會叫你在聊天框輸入卡號、安全碼或簡訊 OTP 驗證碼。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "AI 購物只比價，結帳自己來",
+            "detail": "請 ChatGPT 幫你列規格、找商品連結，最後付款金額與地址一律自己進官方結帳頁核對。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "訂閱用低額度副卡＋關自動填卡",
+            "detail": "把 AI 訂閱集中在有上限的副卡或虛擬卡，並關閉 Chrome 自動填入信用卡，徹底杜絕誤刷。",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.985,
+          "text": "現在越來越多 AI 推出購物比價跟瀏覽器外掛，大家最怕的就是：**會不會亂刷我的卡**？",
+          "en": "With AI shopping and browser extensions growing fast, everyone asks: **can AI charge my card**?"
+        },
+        {
+          "startSec": 6.085,
+          "endSec": 13.023,
+          "text": "事實上正規 AI 購物都採加密權杖，不會偷刷；真正出包幾乎都是**人類自己把卡號跟權限交出去**。",
+          "en": "Legit AI checkout uses scoped tokens—real breaches happen when **users hand over card info**."
+        },
+        {
+          "startSec": 13.123,
+          "endSec": 20.109,
+          "text": "記住這 **4 條防盜刷鐵律**：第一，聊天框永遠不貼**卡號、背面三碼、網銀密碼跟簡訊驗證碼**。",
+          "en": "Follow **4 anti-fraud rules**: #1, never paste **card numbers, CVV, bank logins, or OTP codes**."
+        },
+        {
+          "startSec": 20.209,
+          "endSec": 27.289,
+          "text": "第二，網購只請 AI 幫你**比價跟找連結**，最後結帳金額跟收件地址，一律回官方頁面親手確認。",
+          "en": "#2: Let AI **compare prices and find links**, then complete checkout yourself on the official site."
+        },
+        {
+          "startSec": 27.389,
+          "endSec": 34.48,
+          "text": "第三，訂閱付費 AI 別綁額度幾十萬的主力卡，改用**低額度副卡或虛擬卡**，並打開即時刷卡通知。",
+          "en": "#3: Never bind your main high-limit card—use a **low-limit virtual card** with instant alerts."
+        },
+        {
+          "startSec": 34.58,
+          "endSec": 40.845,
+          "text": "第四，順手關掉瀏覽器的**自動填入信用卡**，就能避免任何 AI 瀏覽器代理在背景誤點結帳！",
+          "en": "#4: Turn off browser **payment autofill** so no AI browser agent can ever trigger checkout!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S09.mp3"
+    },
+    {
+      "id": "S10",
+      "type": "myth-vs-fact",
+      "chapterId": "action",
+      "durationSec": 30.66,
+      "popStamp": "4 禁區＋3 迷思",
+      "title": "關完開關就能隨便貼嗎？這 4 類禁區資料永遠不能丟給 AI！",
+      "subtitle": "搞懂 3 個最常見的隱私誤解，才不會誤踩資安紅線",
+      "data": {
+        "pairs": [
+          {
+            "badge": "禁區 #1",
+            "myth": "「我已關掉模型訓練，就能貼身分證、帳單跟公司機密合約吧？」",
+            "fact": "不行！銀行帳密卡號、身分證護照、公司未公開合約與醫療報告，永遠先遮敏再問。",
+            "accent": "danger"
+          },
+          {
+            "badge": "迷思 #2",
+            "myth": "「按刪除對話，資料就立刻從雲端蒸發了？」",
+            "fact": "刪除對話後系統仍需最長約 30 天才完成後端清除，若涉安全審查還可能例外保留。",
+            "accent": "warning"
+          },
+          {
+            "badge": "迷思 #3",
+            "myth": "「付費 Plus 會員天生就跟企業版一樣完全不訓練？」",
+            "fact": "只有 Team／企業版與商業 API 預設不訓練；個人 Plus／Pro 仍要自己手動關開關！",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.793,
+          "text": "很多人問：「那我照剛剛把 6 個開關全關了，是不是什麼機密都能直接貼給 ChatGPT？」",
+          "en": "People ask: once all 6 switches are off, can I paste anything confidential into ChatGPT?"
+        },
+        {
+          "startSec": 5.893,
+          "endSec": 10.476,
+          "text": "答案是**絕對不行**！有 **4 類禁區資料**不管哪家 AI 都別原封不動上傳：",
+          "en": "The answer is **no**! Keep **4 sensitive categories** out of every consumer AI:"
+        },
+        {
+          "startSec": 10.576,
+          "endSec": 17.347,
+          "text": "信用卡與網銀帳密、身分證與護照掃描、公司未公開合約與客戶名冊，以及私人醫療報告。",
+          "en": "Bank & card logins, IDs/passports, confidential contracts & client lists, and medical records."
+        },
+        {
+          "startSec": 17.447,
+          "endSec": 24.102,
+          "text": "也別誤以為刪掉對話就會一秒蒸發，後端清除通常要 **30 天**，而且個人 Plus 跟企業版條款不同。",
+          "en": "Deleted chats can take up to **30 days** to purge, and personal Plus differs from Enterprise."
+        },
+        {
+          "startSec": 24.202,
+          "endSec": 30.342,
+          "text": "那如果工作真的需要 AI 幫忙改合約或看帳單怎麼辦？下一幕教你 10 秒**去識別化安全問法**！",
+          "en": "Need AI help on a real contract or bill? Next up: the 10-second **anonymization trick**!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S10.mp3"
+    },
+    {
+      "id": "S11",
+      "type": "phone-chat",
+      "chapterId": "action",
+      "durationSec": 31.01,
+      "popStamp": "安全提問示範",
+      "title": "10 秒學會「去識別化」提問：AI 照樣幫上忙，個資零外洩！",
+      "subtitle": "把真名、電話、卡號、金額換成代號再貼進去，效果完全一樣好",
+      "data": {
+        "appName": "ChatGPT 暫存對話",
+        "appStatus": "已關閉訓練 · 去識別化示範",
+        "messages": [
+          {
+            "sender": "status",
+            "text": "❌ 危險問法：直接貼真實姓名、電話、統編、帳號與完整合約"
+          },
+          {
+            "sender": "user",
+            "text": "請幫我檢查這份租約條款有沒有對房客不利的地方（已把姓名改為「房東 A／房客 B」，地址與帳號改成 XXXX）：[貼上遮敏條款]",
+            "timestamp": "12:01"
+          },
+          {
+            "sender": "ai",
+            "text": "幫你抓出 3 個需要注意的條款：1) 提前解約違約金超過法定上限；2) 修繕責任未明訂；3) 押金退還缺少天數期限…",
+            "timestamp": "12:01"
+          }
+        ],
+        "sideTitle": "去識別化 3 步驟",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "換掉真名與公司名",
+            "detail": "一律改成「甲方／乙方」「客戶 A／公司 B」。",
+            "accent": "primary"
+          },
+          {
+            "step": "02",
+            "label": "刪除所有數字編碼",
+            "detail": "電話、地址、帳號、身分證、統一編號全換成 XXXX。",
+            "accent": "warning"
+          },
+          {
+            "step": "03",
+            "label": "開「暫存對話」發問",
+            "detail": "改完再用帽鏡模式提問，AI 照樣給滿分分析，個資零風險！",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.397,
+          "text": "看這個真實對比：想要 AI 幫你看租約或帳單有沒有陷阱，**千萬別把真名跟帳號整張貼進去**。",
+          "en": "Want AI to spot traps in a lease or bill? **Never paste real names or account numbers**."
+        },
+        {
+          "startSec": 6.497,
+          "endSec": 12.965,
+          "text": "只要花 10 秒做**去識別化**：把名字改成「房東 A、房客 B」，把電話地址跟帳號全部換成 **XXXX**。",
+          "en": "Take 10 seconds to **anonymize**: swap names for Party A/B and replace phones or IDs with **XXXX**."
+        },
+        {
+          "startSec": 13.065,
+          "endSec": 19.425,
+          "text": "再打開右上角的**暫存對話**丟進去問，你看 ChatGPT 照樣能精準抓出 3 個不合理條款！",
+          "en": "Drop that into **Temporary Chat**—ChatGPT still catches every risky clause with zero leak!"
+        },
+        {
+          "startSec": 19.525,
+          "endSec": 25.939,
+          "text": "記住這套公式：**6 個開關先鎖死 ＋ 4 條防刷卡紅線 ＋ 貼前去識別化**，就是最穩的保護罩。",
+          "en": "Lock **6 switches + 4 payment red lines + anonymize first**—that's your bulletproof shield."
+        },
+        {
+          "startSec": 26.039,
+          "endSec": 30.688,
+          "text": "快把這支傳給身邊每天用 ChatGPT 的朋友跟家人，幫他們把隱私通通關好！",
+          "en": "Share this with friends and family using ChatGPT daily so they lock down their privacy too!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S11.mp3"
+    },
+    {
+      "id": "S12",
+      "type": "channel-outro",
+      "chapterId": "action",
+      "durationSec": 16.76,
+      "hideChrome": true,
+      "title": "按讚、訂閱、分享並開啟小鈴鐺",
+      "subtitle": "",
+      "data": {
+        "headline": "下一集鎖死 Google Gemini 隱私與防盜刷！記得開啟小鈴鐺",
+        "leftCardTitle": "EP04｜AI 幫孩子學習不變笨",
+        "leftCardSub": "免費 3 招變 24 小時引導式家教",
+        "rightCardTitle": "EP02｜Meta Muse 必鎖 5 安全開關",
+        "rightCardSub": "防資料外洩與防盜刷實機設定"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.964,
+          "text": "如果這支實機教學幫你守住了隱私，別忘了**按讚、訂閱、分享**，並打開**小鈴鐺**！",
+          "en": "If this walkthrough protected your privacy, hit **Like, Subscribe, Share**, and the **bell**!"
+        },
+        {
+          "startSec": 6.064,
+          "endSec": 12.1,
+          "text": "我們是**AI 條條通**，下一集 EP06 接著幫你鎖死綁滿 Gmail 跟付款的 **Google Gemini**，",
+          "en": "We're **AI 條條通**—next in EP06, we lock down **Google Gemini**, Gmail, and Google Pay,"
+        },
+        {
+          "startSec": 12.2,
+          "endSec": 16.443,
+          "text": "EP07 再拆解 **Claude** 的隱藏訓練開關，記得鎖定我們下集見！",
+          "en": "then **Claude** in EP07. Stay tuned and see you in the next episode!"
+        }
+      ],
+      "audioPath": "episodes/ep05-chatgpt-privacy/audio/S12.mp3"
+    }
+  ]
+}
