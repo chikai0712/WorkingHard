@@ -120,9 +120,103 @@ export interface VideoStoryData {
 
 // === Phase 5: Mass-Market AI Explainer Generic Components ===
 
+export type MascotMood = 'explain' | 'surprise' | 'think' | 'warn' | 'hidden';
+
+export interface BrollHookClip {
+  startSec: number;
+  endSec: number;
+  videoPath?: string | null;
+  imagePath?: string | null;
+  label?: string;
+  motion?: 'push-in' | 'pan-right' | 'pan-left' | 'handheld';
+}
+
+export interface BrollHeroOverlay {
+  bigStat: string;
+  resultLine: string;
+  endSec?: number;
+}
+
+export interface BrollHookData {
+  clips: BrollHookClip[];
+  topTag?: string;
+  heroOverlay?: BrollHeroOverlay;
+}
+
+export interface BenchmarkProofData {
+  sourceLabel: string;
+  speedHeading: string;
+  tiers: Array<{
+    label: string;
+    valueText: string;
+    scorePct: number; // 0-100 bar width
+    accent: AccentKey;
+  }>;
+  taskHeading: string;
+  benchmarkName: string;
+  humanTime: string;
+  humanAnalogy: string;
+  aiTime: string;
+  speedupBadge: string;
+  qualityNote: string;
+}
+
+export interface ColdWaterItem {
+  order: '01' | '02' | '03';
+  category: string; // e.g. '隱私／安全' | '平台／門檻' | '成本／額度'
+  headline: string;
+  officialClaim: string;
+  realityCheck: string;
+  accent: AccentKey;
+}
+
+export interface ColdWaterData {
+  bannerNote: string;
+  items: ColdWaterItem[];
+}
+
+export interface PreflightCard {
+  product: string;
+  oldPain: string;
+  maxNumber: string;
+  demos: {
+    extreme: string;
+    daily: string;
+    pro: string;
+  };
+  realCase: string;
+  threeLimits: {
+    privacy: string;
+    barrier: string;
+    cost: string;
+  };
+}
+
+export interface CutawayClip {
+  /** Scene-local start time in seconds */
+  startSec: number;
+  /** Scene-local end time in seconds */
+  endSec: number;
+  /** Real documentary/B-roll MP4 under public/ (preferred) */
+  videoPath?: string | null;
+  /** Fallback photorealistic still image under public/ */
+  imagePath?: string | null;
+  /** Optional contextual documentary pill label (e.g. "實景畫面｜深夜連續盯螢幕") */
+  label?: string;
+  /** Visual presentation mode: full-frame cutaway (default) or floating PiP card */
+  layout?: 'fullscreen' | 'pip';
+  /** Fallback camera motion when imagePath is used */
+  motion?: 'push-in' | 'pan-right' | 'pan-left' | 'handheld';
+  /** Optional playback start offset inside source MP4 (seconds) */
+  videoStartFromSec?: number;
+  /** Optional subtle whoosh SFX on entry (defaults to true) */
+  playSfx?: boolean;
+}
+
 export interface MicroBumperData {
   tagline: string;
   badge: string;
+  headline?: string;
   accent?: AccentKey;
 }
 
@@ -141,9 +235,23 @@ export interface BeforeAfterSplitData {
 
 export interface AnalogyStageData {
   badge: string;
+  badgeSuffix?: string;
   imagePath?: string | null;
   analogyTitle: string;
   analogyDesc: string;
+  floatingPills?: Array<{
+    icon: string;
+    text: string;
+    startRatio: number;
+    top: string;
+    left?: string;
+    right?: string;
+    accent: string;
+  }>;
+  hudBadge?: {
+    title: string;
+    subtitle: string;
+  } | null;
   mappingRows: Array<{
     aiConcept: string;
     everydayRole: string;
@@ -158,7 +266,20 @@ export interface PhoneChatMessage {
   timestamp?: string;
 }
 
+export interface LockscreenNotification {
+  app: string;
+  time: string;
+  title: string;
+  body: string;
+  icon?: string;
+  appearSec?: number;
+}
+
 export interface PhoneChatMockupData {
+  variant?: 'chat' | 'lockscreen';
+  lockTime?: string;
+  lockDate?: string;
+  notifications?: LockscreenNotification[];
   appName: string;
   appStatus: string;
   messages: PhoneChatMessage[];
@@ -223,6 +344,7 @@ export interface ChannelIntroData {
 
 export interface ChannelOutroData {
   headline: string;
+  discussionPrompt?: string;
   leftCardTitle: string;
   leftCardSub: string;
   rightCardTitle: string;
@@ -327,7 +449,10 @@ export type SceneType =
   | 'phone-chat'
   | 'impact-meter'
   | 'myth-vs-fact'
-  | 'evidence-layer';
+  | 'evidence-layer'
+  | 'broll-hook'
+  | 'benchmark-proof'
+  | 'cold-water';
 
 export interface SceneConfig {
   id: string;
@@ -337,11 +462,19 @@ export interface SceneConfig {
   audioPath?: string | null;
   sfxPath?: string | null;
   hideChrome?: boolean;
+  mascotMood?: MascotMood;
   popStamp?: string;
   title: string;
   subtitle: string;
   data: Record<string, unknown>;
+  /** Optional mid-scene documentary/B-roll cutaways to break slide fatigue */
+  cutaways?: CutawayClip[];
   captions: CaptionCue[];
+}
+
+export interface MascotConfig {
+  enabled: boolean;
+  assets: Partial<Record<Exclude<MascotMood, 'hidden'>, string>>;
 }
 
 export interface EpisodeConfig {
@@ -356,6 +489,9 @@ export interface EpisodeConfig {
   bgmPath?: string | null;
   transitionSfxPath?: string | null;
   captionsPath: string | null;
+  framework?: 'shock-then-calm' | 'classic';
+  preflight?: PreflightCard;
+  mascot?: MascotConfig;
   chapters: ChapterDef[];
   scenes: SceneConfig[];
 }

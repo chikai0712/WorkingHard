@@ -1,5 +1,5 @@
 import React from 'react';
-import { interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { accentMap, theme } from '../theme';
 import type { PhoneChatMockupData } from '../types';
 
@@ -12,22 +12,138 @@ export const PhoneChatMockup: React.FC<PhoneChatMockupProps> = ({ data }) => {
   const { fps } = useVideoConfig();
 
   const phonePop = spring({ frame, fps, config: { damping: 14, stiffness: 165 } });
+  const isLockscreen = data.variant === 'lockscreen';
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '0.95fr 1.15fr', gap: 28, height: '100%', alignItems: 'stretch' }}>
-      {/* Left: Smartphone Interactive Chat Frame */}
+      {/* Left: Smartphone Interactive Chat OR Lockscreen Notification Frame */}
       <div
         style={{
           transform: `translateY(${interpolate(phonePop, [0, 1], [24, 0])}px)`,
           backgroundColor: '#0F172A',
           border: `5px solid ${theme.colors.border}`,
-          borderRadius: 34,
+          borderRadius: 42,
           boxShadow: theme.shadows.floating,
           padding: 14,
           display: 'flex',
           flexDirection: 'column',
+          ...(isLockscreen
+            ? { maxWidth: 470, width: '100%', justifySelf: 'center' }
+            : {}),
         }}
       >
+        {isLockscreen ? (
+          <div
+            style={{
+              flex: 1,
+              background:
+                'linear-gradient(160deg, #0F172A 0%, #1E3A8A 48%, #0EA5E9 100%)',
+              borderRadius: 26,
+              overflow: 'hidden',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              padding: '22px 20px 24px',
+              position: 'relative',
+            }}
+          >
+            {/* Dynamic Island pill */}
+            <div
+              style={{
+                width: 118,
+                height: 26,
+                borderRadius: 999,
+                backgroundColor: '#020617',
+                marginBottom: 20,
+              }}
+            />
+
+            {/* Lockscreen Date & Clock */}
+            <div
+              style={{
+                fontSize: 19,
+                fontWeight: 700,
+                color: 'rgba(255,255,255,0.88)',
+                letterSpacing: 1,
+              }}
+            >
+              {data.lockDate ?? '12月15日 星期二'}
+            </div>
+            <div
+              style={{
+                fontSize: 82,
+                fontWeight: 900,
+                color: '#FFFFFF',
+                lineHeight: 1.05,
+                letterSpacing: -2,
+                textShadow: '0 6px 24px rgba(15, 23, 42, 0.35)',
+                marginBottom: 26,
+              }}
+            >
+              {data.lockTime ?? '07:30'}
+            </div>
+
+            {/* Animated Slide-In Lockscreen Notifications + Ding SFX */}
+            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 14 }}>
+              {(data.notifications ?? []).map((notif, idx) => {
+                const startFrame = Math.round((notif.appearSec ?? (0.5 + idx * 1.1)) * fps);
+                const pop = spring({
+                  frame: Math.max(0, frame - startFrame),
+                  fps,
+                  config: { damping: 13, stiffness: 210 },
+                });
+                const isVisible = frame >= startFrame;
+
+                return (
+                  <React.Fragment key={idx}>
+                    <Sequence from={startFrame} durationInFrames={Math.round(1.5 * fps)}>
+                      <Audio src={staticFile('sfx/ding.mp3')} volume={0.28} />
+                    </Sequence>
+                    <div
+                      style={{
+                        opacity: isVisible ? Math.min(1, pop * 1.5) : 0,
+                        transform: `translateY(${interpolate(pop, [0, 1], [-36, 0])}px) scale(${interpolate(pop, [0, 1], [0.92, 1])})`,
+                        backgroundColor: 'rgba(255, 255, 255, 0.94)',
+                        border: `3px solid ${theme.colors.ink}`,
+                        borderRadius: 22,
+                        padding: '14px 18px',
+                        boxShadow: '0 10px 26px rgba(15, 23, 42, 0.32)',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 6,
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ fontSize: 20 }}>{notif.icon ?? '⚡'}</span>
+                          <span style={{ fontSize: 16, fontWeight: 900, color: theme.colors.primary }}>
+                            {notif.app}
+                          </span>
+                        </div>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: '#64748B' }}>
+                          {notif.time}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: 20, fontWeight: 900, color: theme.colors.ink }}>
+                        {notif.title}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: 17,
+                          fontWeight: 600,
+                          color: '#334155',
+                          lineHeight: 1.4,
+                        }}
+                      >
+                        {notif.body}
+                      </div>
+                    </div>
+                  </React.Fragment>
+                );
+              })}
+            </div>
+          </div>
+        ) : (
         <div
           style={{
             flex: 1,
@@ -133,10 +249,19 @@ export const PhoneChatMockup: React.FC<PhoneChatMockupProps> = ({ data }) => {
             })}
           </div>
         </div>
+        )}
       </div>
 
       {/* Right: Step-by-Step Plain Action Guide */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 16, justifyContent: 'center' }}>
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 16,
+          justifyContent: isLockscreen ? 'flex-start' : 'center',
+          paddingTop: isLockscreen ? 16 : 0,
+        }}
+      >
         <div
           style={{
             fontSize: 28,

@@ -273,6 +273,25 @@ export const ChannelOutro: React.FC<ChannelOutroProps> = ({ channelName, data })
             👆
           </div>
         </div>
+
+        {/* Optional Concrete Audience Discussion Prompt CTA */}
+        {data.discussionPrompt && (
+          <div
+            style={{
+              marginTop: 6,
+              backgroundColor: theme.colors.popYellow,
+              color: theme.colors.ink,
+              border: '3.5px solid #FFFFFF',
+              borderRadius: theme.radius.pill,
+              padding: '10px 32px',
+              fontSize: 26,
+              fontWeight: 900,
+              boxShadow: '6px 6px 0px rgba(0,0,0,0.45)',
+            }}
+          >
+            💬 留言告訴我：{data.discussionPrompt}
+          </div>
+        )}
       </div>
 
       {/* Bottom: 2 YouTube End Screen Recommendation Slots */}

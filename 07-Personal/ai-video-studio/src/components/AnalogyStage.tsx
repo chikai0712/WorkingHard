@@ -41,6 +41,13 @@ export const AnalogyStage: React.FC<AnalogyStageProps> = ({ data, sceneFrames = 
   const rowCount = Math.max(1, data.mappingRows.length);
   const activeRowIdx = Math.min(rowCount - 1, Math.floor((frame / Math.max(1, sceneFrames)) * rowCount));
 
+  const floatingTasks = data.floatingPills ?? CLOUD_TASKS;
+  const badgeSuffix = data.badgeSuffix !== undefined ? data.badgeSuffix : ' · 雲端運作中';
+  const hudBadge =
+    data.hudBadge !== undefined
+      ? data.hudBadge
+      : { title: '🌙 手機放口袋休眠中', subtitle: '🔋 電量 100% · 📶 流量 0 MB' };
+
   // Phone battery zero-drain HUD appears in second half (~19s)
   const phoneHudStart = Math.round(sceneFrames * 0.54);
   const phoneHudPop =
@@ -50,14 +57,16 @@ export const AnalogyStage: React.FC<AnalogyStageProps> = ({ data, sceneFrames = 
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18, height: '100%' }}>
-      {CLOUD_TASKS.map((t, idx) => (
+      {floatingTasks.map((t, idx) => (
         <Sequence key={`cloud-sfx-${idx}`} from={Math.round(sceneFrames * t.startRatio)} durationInFrames={14}>
           <Audio src={staticFile('sfx/pop.mp3')} volume={0.22} />
         </Sequence>
       ))}
-      <Sequence from={phoneHudStart} durationInFrames={22}>
-        <Audio src={staticFile('sfx/ding.mp3')} volume={0.26} />
-      </Sequence>
+      {hudBadge && (
+        <Sequence from={phoneHudStart} durationInFrames={22}>
+          <Audio src={staticFile('sfx/ding.mp3')} volume={0.26} />
+        </Sequence>
+      )}
 
       <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: 24, flex: 1 }}>
         {/* Left: Animated 3D Analogy Mini-Clip Stage */}
@@ -128,11 +137,12 @@ export const AnalogyStage: React.FC<AnalogyStageProps> = ({ data, sceneFrames = 
                 opacity: 0.55 + Math.sin(frame * 0.25) * 0.45,
               }}
             />
-            {data.badge} · 雲端運作中
+            {data.badge}
+            {badgeSuffix}
           </div>
 
-          {/* Orbiting Floating Cloud-Task Pills */}
-          {CLOUD_TASKS.map((t, idx) => {
+          {/* Orbiting Floating Task Pills */}
+          {floatingTasks.map((t, idx) => {
             const startF = Math.round(sceneFrames * t.startRatio);
             if (frame < startF) return null;
             const pop = spring({ frame: frame - startF, fps, config: { damping: 11, stiffness: 220 } });
@@ -165,8 +175,8 @@ export const AnalogyStage: React.FC<AnalogyStageProps> = ({ data, sceneFrames = 
             );
           })}
 
-          {/* Animated Phone Sleep + Zero Battery Drain HUD */}
-          {frame >= phoneHudStart && (
+          {/* Animated Status HUD */}
+          {hudBadge && frame >= phoneHudStart && (
             <div
               style={{
                 position: 'absolute',
@@ -186,10 +196,10 @@ export const AnalogyStage: React.FC<AnalogyStageProps> = ({ data, sceneFrames = 
               }}
             >
               <div style={{ fontSize: 15, fontWeight: 900, color: '#6EE7B7' }}>
-                🌙 手機放口袋休眠中
+                {hudBadge.title}
               </div>
               <div style={{ fontSize: 18, fontWeight: 900 }}>
-                🔋 電量 100% · 📶 流量 0 MB
+                {hudBadge.subtitle}
               </div>
             </div>
           )}

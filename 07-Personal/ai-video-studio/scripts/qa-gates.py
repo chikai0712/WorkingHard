@@ -39,6 +39,10 @@ BANNED_AI_CLICHES = [
     "不得不說",
     "毫無疑問",
     "在這個日新月異的時代",
+    "潑冷水",
+    "三盆冷水",
+    "先震撼",
+    "後冷靜",
 ]
 
 # Unexplained developer jargon that alienates non-technical viewers
@@ -79,6 +83,9 @@ VALID_SCENE_TYPES = {
     "impact-meter",
     "myth-vs-fact",
     "evidence-layer",
+    "broll-hook",
+    "benchmark-proof",
+    "cold-water",
 }
 
 
@@ -100,7 +107,10 @@ def gate_script(ep: dict, min_units: int = 620, max_units: int = 3400) -> dict:
     warnings: list[str] = []
 
     spoken_scenes = [
-        s for s in ep.get("scenes", []) if s.get("type") not in ("micro-bumper", "channel-intro")
+        s
+        for s in ep.get("scenes", [])
+        if s.get("type") not in ("micro-bumper", "channel-intro", "cover-billboard")
+        and s.get("captions")
     ]
     all_lines: list[tuple[str, str]] = []
     for s in spoken_scenes:
@@ -234,6 +244,7 @@ def gate_schema(ep: dict, project_root: Path) -> dict:
     warnings: list[str] = []
     chapter_ids = {c["id"] for c in ep.get("chapters", [])}
     total_dur = 0.0
+    video_usage: dict[str, list[str]] = {}
 
     for s in ep.get("scenes", []):
         sid = s.get("id", "UNKNOWN")
@@ -266,10 +277,52 @@ def gate_schema(ep: dict, project_root: Path) -> dict:
             if rel and not (project_root / "public" / rel).exists():
                 errors.append(f"[{sid}] 缺少視覺資源：public/{rel}")
 
+        # Verify broll-hook clips assets
+        for clip_idx, clip in enumerate(data.get("clips") or []):
+            for key in ("videoPath", "imagePath"):
+                rel = clip.get(key)
+                if rel and not (project_root / "public" / rel).exists():
+                    errors.append(f"[{sid}] clips[{clip_idx}] 缺少素材：public/{rel}")
+                if rel and key == "videoPath":
+                    video_usage.setdefault(rel, []).append(f"{sid}.clips[{clip_idx}]")
+
+        if stype == "cold-water" and len(data.get("items") or []) != 3:
+            warnings.append(f"[{sid}] cold-water 建議包含完整 3 個注意事項（隱私 → 門檻 → 費用）")
+
+        # Verify mid-scene documentary cutaways (if present)
+        for cidx, cut in enumerate(s.get("cutaways") or []):
+            c_start = float(cut.get("startSec", -1))
+            c_end = float(cut.get("endSec", -1))
+            if c_start < 0 or c_end <= c_start:
+                errors.append(f"[{sid}] cutaways[{cidx}] 時間區間無效 ({c_start} -> {c_end})")
+            if c_end > dur + 0.25:
+                errors.append(f"[{sid}] cutaways[{cidx}] endSec ({c_end}) 超出場景長度 ({dur})")
+            has_media = False
+            for key in ("videoPath", "imagePath"):
+                rel = cut.get(key)
+                if rel:
+                    has_media = True
+                    if not (project_root / "public" / rel).exists():
+                        errors.append(f"[{sid}] cutaways[{cidx}] 缺少紀實素材：public/{rel}")
+                    if key == "videoPath":
+                        video_usage.setdefault(rel, []).append(f"{sid}.cutaways[{cidx}]")
+            if not has_media:
+                errors.append(f"[{sid}] cutaways[{cidx}] 必須指定 videoPath 或 imagePath")
+
+    for rel, locs in video_usage.items():
+        if len(locs) > 1:
+            errors.append(f"[重複素材] 同一段實拍影片 '{rel}' 重複出現於 {', '.join(locs)}（每段素材全集限用一次）")
+
     for key in ("bgmPath", "transitionSfxPath"):
         rel = ep.get(key)
         if rel and not (project_root / "public" / rel).exists():
             errors.append(f"[Episode] 缺少全域音訊資源：public/{rel}")
+
+    mascot_cfg = ep.get("mascot") or {}
+    if mascot_cfg.get("enabled"):
+        for mood, rel in (mascot_cfg.get("assets") or {}).items():
+            if rel and not (project_root / "public" / rel).exists():
+                errors.append(f"[Episode] 缺少吉祥物資源 ({mood})：public/{rel}")
 
     passed = len(errors) == 0
     return {
@@ -282,9 +335,87 @@ def gate_schema(ep: dict, project_root: Path) -> dict:
     }
 
 
+def gate_preflight(ep: dict) -> dict:
+    """Deterministic enforcement for the '先震撼、後冷靜' 6-box preflight + 8-item pre-publish checklist."""
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    pf = ep.get("preflight")
+    if not isinstance(pf, dict):
+        errors.append("缺少開拍前 6 格 preflight 物件（product / oldPain / maxNumber / demos / realCase / threeLimits）")
+    else:
+        for req_key, label in [
+            ("product", "主角產品"),
+            ("oldPain", "舊痛點"),
+            ("maxNumber", "最大數字（填不出就先不要拍！）"),
+            ("realCase", "真人／有感案例（填不出就先不要拍！）"),
+        ]:
+            if not str(pf.get(req_key, "")).strip():
+                errors.append(f"preflight.{req_key} 空白：{label}")
+
+        demos = pf.get("demos") or {}
+        for dk, dlabel in [("extreme", "極端示範"), ("daily", "日常示範"), ("pro", "專業示範")]:
+            if not str(demos.get(dk, "")).strip():
+                errors.append(f"preflight.demos.{dk} 空白：缺少「{dlabel}」")
+
+        limits = pf.get("threeLimits") or {}
+        for lk, llabel in [("privacy", "隱私／安全"), ("barrier", "門檻"), ("cost", "成本／額度")]:
+            if not str(limits.get(lk, "")).strip():
+                errors.append(f"preflight.threeLimits.{lk} 空白：缺少「{llabel}」")
+
+    spoken_scenes = [
+        s
+        for s in ep.get("scenes", [])
+        if s.get("type") not in ("micro-bumper", "channel-intro", "cover-billboard")
+        and s.get("captions")
+    ]
+    if spoken_scenes:
+        # Checklist #1: First 3s has result + concrete number, zero self-intro
+        first_cues = spoken_scenes[0].get("captions", [])
+        opening = strip_markup(first_cues[0].get("text", "")) if first_cues else ""
+        if any(g in opening[:14] for g in ["大家好", "哈囉", "歡迎回到", "我是"]):
+            errors.append("檢查項 #1 失敗：前 3 秒出現自我介紹或問候語")
+        if not re.search(r"(\d+|[一二兩三四五六七八九十百千萬億]+(?:倍|秒|分鐘|小時|%|成|萬|元))", opening):
+            warnings.append("檢查項 #1 提醒：第一句口播未偵測到明確數字，建議前 3 秒直接丟出最大數字")
+
+        # Checklist #5 & #6: Limits spoken in video (not hidden only in description)
+        full_script = " ".join(
+            strip_markup(c.get("text", ""))
+            for s in spoken_scenes
+            for c in s.get("captions", [])
+        )
+        has_cold_water = any(s.get("type") == "cold-water" for s in ep.get("scenes", []))
+        if not has_cold_water and not any(k in full_script for k in ["門檻", "限制", "注意", "做不到"]):
+            errors.append("檢查項 #5 失敗：影片正片缺少『使用限制／注意事項』段落")
+        if not any(k in full_script for k in ["元", "美元", "月費", "免費", "額度", "收費", "付費", "價格", "預算"]):
+            errors.append("檢查項 #6 失敗：影片正片未提及任何價格／額度／門檻")
+
+        # Checklist #7: Closing concrete question for comments
+        last_text = "".join(strip_markup(c.get("text", "")) for c in spoken_scenes[-1].get("captions", []))
+        if ("？" not in last_text and "?" not in last_text) or "留言" not in last_text:
+            warnings.append("檢查項 #7 提醒：結尾缺少具體提問或『留言』互動指令")
+
+        # Bilingual completeness
+        missing_en = [
+            f"{s['id']}:{i}"
+            for s in spoken_scenes
+            for i, c in enumerate(s.get("captions", []))
+            if not str(c.get("en", "")).strip()
+        ]
+        if missing_en:
+            errors.append(f"雙語字幕漏翻 ({len(missing_en)} 條)：{missing_en[:5]}")
+
+    return {
+        "gate": "Gate-0-Preflight",
+        "passed": len(errors) == 0,
+        "errors": errors,
+        "warnings": warnings,
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Deterministic Quality Gates for AI Video Studio")
-    parser.add_argument("--gate", required=True, choices=["script", "audio", "schema"])
+    parser.add_argument("--gate", required=True, choices=["preflight", "script", "audio", "schema"])
     parser.add_argument("episode_json", type=Path)
     args = parser.parse_args()
 
@@ -292,7 +423,9 @@ def main() -> None:
     project_root = Path(__file__).resolve().parent.parent
     ep = json.loads(ep_path.read_text(encoding="utf-8"))
 
-    if args.gate == "script":
+    if args.gate == "preflight":
+        result = gate_preflight(ep)
+    elif args.gate == "script":
         result = gate_script(ep)
     elif args.gate == "audio":
         result = gate_audio(ep, project_root)

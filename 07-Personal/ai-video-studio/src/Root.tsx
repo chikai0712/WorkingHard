@@ -9,6 +9,15 @@ import ep04Raw from '../episodes/ep04-ai-kids-study-plan-a/episode.json';
 import ep05Raw from '../episodes/ep05-chatgpt-privacy/episode.json';
 import ep06Raw from '../episodes/ep06-gemini-privacy/episode.json';
 import ep07Raw from '../episodes/ep07-claude-privacy/episode.json';
+import ep08Raw from '../episodes/ep08-gpt63-astra/episode.json';
+import ep09Raw from '../episodes/ep09-ai-eye-recovery/episode.json';
+import ep10Raw from '../episodes/ep10-openai-skydive/episode.json';
+import ep11Raw from '../episodes/ep11-google-free-ai/episode.json';
+import ep12Raw from '../episodes/ep12-meta-muse-video-2/episode.json';
+import ep13Raw from '../episodes/ep13-muse-video2-walkthrough/episode.json';
+import ep14Raw from '../episodes/ep14-lauren-tan-ai-trust/episode.json';
+import ep08StyleTestRaw from '../episodes/ep08-style-test/episode.json';
+import frameworkV2Raw from '../episodes/framework-v2-showcase/episode.json';
 import { EpisodeVideo } from './EpisodeVideo';
 import { ShortsVideo } from './ShortsVideo';
 import { ThumbnailCanvas } from './components/ThumbnailCanvas';
@@ -22,6 +31,15 @@ const ep04 = ep04Raw as EpisodeConfig;
 const ep05 = ep05Raw as EpisodeConfig;
 const ep06 = ep06Raw as EpisodeConfig;
 const ep07 = ep07Raw as EpisodeConfig;
+const ep08 = ep08Raw as EpisodeConfig;
+const ep09 = ep09Raw as EpisodeConfig;
+const ep10 = ep10Raw as EpisodeConfig;
+const ep11 = ep11Raw as EpisodeConfig;
+const ep12 = ep12Raw as EpisodeConfig;
+const ep13 = ep13Raw as EpisodeConfig;
+const ep14 = ep14Raw as EpisodeConfig;
+const ep08StyleTest = ep08StyleTestRaw as EpisodeConfig;
+const frameworkV2 = frameworkV2Raw as EpisodeConfig;
 const trailer = trailerRaw as EpisodeConfig;
 
 const sumFramesFor = (ep: EpisodeConfig, sceneIds?: string[]): number => {
@@ -38,10 +56,495 @@ const EP04_SHORT_SCENES = ['S01', 'S04'];
 const EP05_SHORT_SCENES = ['S01', 'S05'];
 const EP06_SHORT_SCENES = ['S01', 'S11'];
 const EP07_SHORT_SCENES = ['S01', 'S11'];
+const EP08_SHORT_SCENES = ['S01', 'S07'];
+const EP10_SHORT_SCENES = ['S01', 'S05', 'S08'];
+const EP11_SHORT_SCENES = ['S01', 'S02', 'S08'];
+const EP12_SHORT_SCENES = ['S01', 'S02', 'S08'];
+const EP13_SHORT_SCENES = ['S01', 'S02', 'S08'];
+const EP14_SHORT_SCENES = ['S01', 'S03'];
+const EP09_SHORT_SCENES = ['S01', 'S03'];
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Complete Episode 14: Lauren Tan (@poteto) — All Code Is Slop (Except Mine) & AI Trust Guardrails */}
+      <Composition
+        id="EP14-LaurenTan-Full"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(ep14)}
+        fps={ep14.fps}
+        width={ep14.width}
+        height={ep14.height}
+        defaultProps={{
+          episode: ep14,
+        }}
+      />
+
+      {/* Episode 14 Vertical 9:16 Bilingual YouTube Shorts (<60s) */}
+      <Composition
+        id="EP14-LaurenTan-Shorts"
+        component={ShortsVideo}
+        durationInFrames={sumFramesFor(ep14, EP14_SHORT_SCENES)}
+        fps={ep14.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episode: ep14,
+          shortSceneIds: EP14_SHORT_SCENES,
+          hookHeadline: '月交 3000 份程式、出錯不到 0.5%！\nSpaceX 大神怎麼信任 AI？',
+          ctaFooter: '倒金字塔心法＋4 大免費開源工具 ➜ 點「AI 條條通」看全集',
+        }}
+      />
+
+      {/* Episode 14 High-CTR Blockbuster Billboard Ad Thumbnail (1280x720) */}
+      <Still
+        id="EP14-LaurenTan-Thumbnail"
+        component={ThumbnailCanvas}
+        width={1280}
+        height={720}
+        defaultProps={{
+          variant: 'ad-poster',
+          bgImagePath: 'episodes/ep14-lauren-tan-ai-trust/thumbnail-hero.jpg',
+          bgObjectPosition: '68% 35%',
+          channelTag: 'AI 條條通',
+          subtitleTopic: 'SpaceX 大神揭秘',
+          topBadge: 'SpaceX 大神揭秘',
+          promoStamp: '289萬瘋看!',
+          line1: '月交3000份!',
+          line2: 'AI零垃圾碼心法!',
+          highlightRibbon: '🔥 出錯不到0.5%｜倒金字塔防呆＋4大免費開源工具',
+          bottomPill: '🔥 出錯不到0.5%｜倒金字塔防呆＋4大免費開源工具',
+        }}
+      />
+
+      {/* Complete Episode 13: Meta AI Website Hands-On Test + Muse Video 2 Rollout Prep */}
+      <Composition
+        id="EP13-MuseVideo2Walkthrough-Full"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(ep13)}
+        fps={ep13.fps}
+        width={ep13.width}
+        height={ep13.height}
+        defaultProps={{
+          episode: ep13,
+        }}
+      />
+
+      {/* Episode 13 Vertical 9:16 Bilingual YouTube Shorts (<60s) */}
+      <Composition
+        id="EP13-MuseVideo2Walkthrough-Shorts"
+        component={ShortsVideo}
+        durationInFrames={sumFramesFor(ep13, EP13_SHORT_SCENES)}
+        fps={ep13.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episode: ep13,
+          shortSceneIds: EP13_SHORT_SCENES,
+          hookHeadline: 'Meta AI 官網實測！\n免登入也要先過這一關？',
+          ctaFooter: 'Muse Video 2 上線準備＋隱私費用提醒 ➜ 點「AI 條條通」看全集',
+        }}
+      />
+
+      {/* Episode 13 High-CTR Blockbuster Billboard Ad Thumbnail (1280x720) */}
+      <Still
+        id="EP13-MuseVideo2Walkthrough-Thumbnail"
+        component={ThumbnailCanvas}
+        width={1280}
+        height={720}
+        defaultProps={{
+          variant: 'ad-poster',
+          bgImagePath: 'episodes/ep13-muse-video2-walkthrough/thumbnail-hero.jpg',
+          bgObjectPosition: '62% 40%',
+          channelTag: 'AI 條條通',
+          subtitleTopic: 'Meta AI 官網實測',
+          topBadge: 'Meta AI 官網實測',
+          promoStamp: '實測直擊!',
+          line1: '0元也卡關!',
+          line2: 'Muse Video 2!',
+          highlightRibbon: '官網實測・上線準備・隱私與費用提醒',
+          bottomPill: '官網實測・上線準備・隱私與費用提醒',
+        }}
+      />
+
+      {/* Individual EP13 Scene Compositions for rapid visual QA */}
+      {ep13.scenes.map((scene) => (
+        <Composition
+          key={`ep13-${scene.id}`}
+          id={`EP13-${scene.id}-${scene.type}`}
+          component={EpisodeVideo}
+          durationInFrames={Math.round(scene.durationSec * ep13.fps)}
+          fps={ep13.fps}
+          width={ep13.width}
+          height={ep13.height}
+          defaultProps={{
+            episode: ep13,
+            onlySceneIds: [scene.id],
+          }}
+        />
+      ))}
+
+      {/* Complete Episode 12: Meta Muse Video 2 (30s Audio Video #1 Benchmark + Cold Water) */}
+      <Composition
+        id="EP12-MetaMuseVideo2-Full"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(ep12)}
+        fps={ep12.fps}
+        width={ep12.width}
+        height={ep12.height}
+        defaultProps={{
+          episode: ep12,
+        }}
+      />
+
+      {/* Episode 12 Vertical 9:16 Bilingual YouTube Shorts (<60s) */}
+      <Composition
+        id="EP12-MetaMuseVideo2-Shorts"
+        component={ShortsVideo}
+        durationInFrames={sumFramesFor(ep12, EP12_SHORT_SCENES)}
+        fps={ep12.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episode: ep12,
+          shortSceneIds: EP12_SHORT_SCENES,
+          hookHeadline: 'Meta Muse Video 2 教學！\n30 秒有聲 AI 影片怎麼用？',
+          ctaFooter: '設定技巧＋隱私與費用提醒 ➜ 點「AI 條條通」看全集',
+        }}
+      />
+
+      {/* Episode 12 High-CTR Blockbuster Billboard Ad Thumbnail (1280x720) */}
+      <Still
+        id="EP12-MetaMuseVideo2-Thumbnail"
+        component={ThumbnailCanvas}
+        width={1280}
+        height={720}
+        defaultProps={{
+          variant: 'ad-poster',
+          bgImagePath: 'episodes/ep12-meta-muse-video-2/thumbnail-hero.jpg',
+          bgObjectPosition: '72% 45%',
+          channelTag: 'AI 條條通',
+          subtitleTopic: 'Meta Muse Video 2 教學',
+          topBadge: 'Meta Muse Video 2 教學',
+          promoStamp: '影片榜第1!',
+          line1: '30秒有聲片!',
+          line2: 'Muse Video 2!',
+          highlightRibbon: '30 秒有聲影片・設定技巧・隱私與費用提醒',
+          bottomPill: '30 秒有聲影片・設定技巧・隱私與費用提醒',
+        }}
+      />
+
+      {/* Individual EP12 Scene Compositions for rapid visual QA */}
+      {ep12.scenes.map((scene) => (
+        <Composition
+          key={`ep12-${scene.id}`}
+          id={`EP12-${scene.id}-${scene.type}`}
+          component={EpisodeVideo}
+          durationInFrames={Math.round(scene.durationSec * ep12.fps)}
+          fps={ep12.fps}
+          width={ep12.width}
+          height={ep12.height}
+          defaultProps={{
+            episode: ep12,
+            onlySceneIds: [scene.id],
+          }}
+        />
+      ))}
+
+      {/* Complete Episode 11: Google Free AI 1-Year Student Deal (12/31) + 3 Free Tools + Cold Water */}
+      <Composition
+        id="EP11-GoogleFreeAI-Full"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(ep11)}
+        fps={ep11.fps}
+        width={ep11.width}
+        height={ep11.height}
+        defaultProps={{
+          episode: ep11,
+        }}
+      />
+
+      {/* Episode 11 Vertical 9:16 Bilingual YouTube Shorts (<60s) */}
+      <Composition
+        id="EP11-GoogleFreeAI-Shorts"
+        component={ShortsVideo}
+        durationInFrames={sumFramesFor(ep11, EP11_SHORT_SCENES)}
+        fps={ep11.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episode: ep11,
+          shortSceneIds: EP11_SHORT_SCENES,
+          hookHeadline: '倒數 15 天！Google 免費送 1 年 AI\n非學生也能 0 元拿 3 大神器！',
+          ctaFooter: '12/31 領取攻略＋防自動扣款教學 ➜ 點「AI 條條通」看全集',
+        }}
+      />
+
+      {/* Episode 11 High-CTR Blockbuster Billboard Ad Thumbnail (1280x720) */}
+      <Still
+        id="EP11-GoogleFreeAI-Thumbnail"
+        component={ThumbnailCanvas}
+        width={1280}
+        height={720}
+        defaultProps={{
+          variant: 'ad-poster',
+          bgImagePath: 'episodes/ep11-google-free-ai/thumbnail-hero.jpg',
+          bgObjectPosition: '78% 46%',
+          channelTag: 'AI 條條通',
+          subtitleTopic: '2026/12/31 限時倒數',
+          topBadge: '2026/12/31 限時倒數',
+          promoStamp: '只剩15天!',
+          line1: '免費送1年!',
+          line2: 'Google送AI!',
+          highlightRibbon: '400GB免費領・非學生3大神器・必看防扣款',
+          bottomPill: '400GB免費領・非學生3大神器・必看防扣款',
+        }}
+      />
+
+      {/* Individual EP11 Scene Compositions for rapid visual QA */}
+      {ep11.scenes.map((scene) => (
+        <Composition
+          key={`ep11-${scene.id}`}
+          id={`EP11-${scene.id}-${scene.type}`}
+          component={EpisodeVideo}
+          durationInFrames={Math.round(scene.durationSec * ep11.fps)}
+          fps={ep11.fps}
+          width={ep11.width}
+          height={ep11.height}
+          defaultProps={{
+            episode: ep11,
+            onlySceneIds: [scene.id],
+          }}
+        />
+      ))}
+
+      {/* Complete Episode 09: Screen-Heavy Eye Recovery 3 Habits + 30-Second AI Eye Helper */}
+      <Composition
+        id="EP09-AIEyeRecovery-Full"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(ep09)}
+        fps={ep09.fps}
+        width={ep09.width}
+        height={ep09.height}
+        defaultProps={{
+          episode: ep09,
+        }}
+      />
+
+      {/* Episode 09 Vertical 9:16 Bilingual YouTube Shorts (<60s) */}
+      <Composition
+        id="EP09-AIEyeRecovery-Shorts"
+        component={ShortsVideo}
+        durationInFrames={sumFramesFor(ep09, EP09_SHORT_SCENES)}
+        fps={ep09.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episode: ep09,
+          shortSceneIds: EP09_SHORT_SCENES,
+          hookHeadline: '盯螢幕 12 小時眼睛快廢了？\n測一下你現在多久沒眨眼！',
+          ctaFooter: '實證 3 招回血＋AI 30 秒護眼神器 ➜ 點「AI 條條通」看全集',
+        }}
+      />
+
+      {/* Episode 09 High-CTR Blockbuster Billboard Ad Thumbnail (1280x720) */}
+      <Still
+        id="EP09-AIEyeRecovery-Thumbnail"
+        component={ThumbnailCanvas}
+        width={1280}
+        height={720}
+        defaultProps={{
+          variant: 'ad-poster',
+          bgImagePath: 'episodes/ep09-ai-eye-recovery/thumbnail-hero.jpg',
+          bgObjectPosition: '78% 45%',
+          channelTag: 'AI 條條通',
+          subtitleTopic: '螢幕族科學回血實戰',
+          topBadge: '螢幕族科學回血實戰',
+          promoStamp: '螢幕族必存!',
+          line1: '3招科學回血',
+          line2: 'AI護眼神器!',
+          highlightRibbon: '防藍光沒用？・30秒免費做20-20-20護眼小幫手',
+          bottomPill: '防藍光沒用？・30秒免費做20-20-20護眼小幫手',
+        }}
+      />
+
+      {/* Individual EP09 Scene Compositions for rapid visual QA */}
+      {ep09.scenes.map((scene) => (
+        <Composition
+          key={`ep09-${scene.id}`}
+          id={`EP09-${scene.id}-${scene.type}`}
+          component={EpisodeVideo}
+          durationInFrames={Math.round(scene.durationSec * ep09.fps)}
+          fps={ep09.fps}
+          width={ep09.width}
+          height={ep09.height}
+          defaultProps={{
+            episode: ep09,
+            onlySceneIds: [scene.id],
+          }}
+        />
+      ))}
+
+      {/* Complete Episode 08: GPT-6.3 Astra Viral Demos + Office 3 Workflows + Privacy Defense */}
+      <Composition
+        id="EP08-GPT63Astra-Full"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(ep08)}
+        fps={ep08.fps}
+        width={ep08.width}
+        height={ep08.height}
+        defaultProps={{
+          episode: ep08,
+        }}
+      />
+
+      {/* Episode 08 Vertical 9:16 Bilingual YouTube Shorts (<60s) */}
+      <Composition
+        id="EP08-GPT63Astra-Shorts"
+        component={ShortsVideo}
+        durationInFrames={sumFramesFor(ep08, EP08_SHORT_SCENES)}
+        fps={ep08.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episode: ep08,
+          shortSceneIds: EP08_SHORT_SCENES,
+          hookHeadline: 'GPT-6.3 連跑 24 小時？\n看片聽聲＋上班族 3 招！',
+          ctaFooter: '3 倍額度＋必鎖防外洩設定 ➜ 點「AI 條條通」看全集',
+        }}
+      />
+
+      {/* Episode 08 High-CTR Blockbuster Billboard Ad Thumbnail (1280x720) */}
+      <Still
+        id="EP08-GPT63Astra-Thumbnail"
+        component={ThumbnailCanvas}
+        width={1280}
+        height={720}
+        defaultProps={{
+          variant: 'ad-poster',
+          bgImagePath: 'episodes/ep08-gpt63-astra/thumbnail-hero.jpg',
+          bgObjectPosition: '78% 46%',
+          channelTag: 'AI 條條通',
+          subtitleTopic: 'GPT-6.3 Astra 震撼實戰',
+          topBadge: 'GPT-6.3 Astra 震撼實戰',
+          promoStamp: '2026新旗艦!',
+          line1: '連跑24小時',
+          line2: 'GPT-6.3太誇張!',
+          highlightRibbon: '看片聽聲・3倍額度・上班族3招＋必鎖隱私',
+          bottomPill: '看片聽聲・3倍額度・上班族3招＋必鎖隱私',
+        }}
+      />
+
+      {/* Individual EP08 Scene Compositions for rapid visual QA */}
+      {ep08.scenes.map((scene) => (
+        <Composition
+          key={`ep08-${scene.id}`}
+          id={`EP08-${scene.id}-${scene.type}`}
+          component={EpisodeVideo}
+          durationInFrames={Math.round(scene.durationSec * ep08.fps)}
+          fps={ep08.fps}
+          width={ep08.width}
+          height={ep08.height}
+          defaultProps={{
+            episode: ep08,
+            onlySceneIds: [scene.id],
+          }}
+        />
+      ))}
+
+      {/* Complete Episode 10: OpenAI Skydive (Framework v2.0 '先震撼、後冷靜') */}
+      <Composition
+        id="EP10-OpenAISkydive-Full"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(ep10)}
+        fps={ep10.fps}
+        width={ep10.width}
+        height={ep10.height}
+        defaultProps={{
+          episode: ep10,
+        }}
+      />
+
+      {/* Episode 10 Vertical 9:16 Bilingual YouTube Shorts (<60s, 5-beat condensed formula) */}
+      <Composition
+        id="EP10-OpenAISkydive-Shorts"
+        component={ShortsVideo}
+        durationInFrames={sumFramesFor(ep10, EP10_SHORT_SCENES)}
+        fps={ep10.fps}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          episode: ep10,
+          shortSceneIds: EP10_SHORT_SCENES,
+          hookHeadline: '不用滑鼠鍵盤！\nSkydive 講話操控電腦快 26 倍',
+          ctaFooter: '真人動容實測＋三盆冷水 ➜ 點「AI 條條通」看全集',
+        }}
+      />
+
+      {/* Episode 10 High-CTR Blockbuster Billboard Ad Thumbnail (1280x720) */}
+      <Still
+        id="EP10-OpenAISkydive-Thumbnail"
+        component={ThumbnailCanvas}
+        width={1280}
+        height={720}
+        defaultProps={{
+          variant: 'ad-poster',
+          bgImagePath: 'episodes/ep10-openai-skydive/thumbnail-hero.jpg',
+          bgObjectPosition: '78% 46%',
+          channelTag: 'AI 條條通',
+          subtitleTopic: 'OpenAI Skydive 直播實測',
+          topBadge: 'OpenAI Skydive 直播實測',
+          promoStamp: '快26倍!',
+          line1: '不用滑鼠!',
+          line2: '講話操控電腦!',
+          highlightRibbon: '12/14發表・真人動容實測・先潑三盆冷水',
+          bottomPill: '12/14發表・真人動容實測・先潑三盆冷水',
+        }}
+      />
+
+      {/* Individual EP10 Scene Compositions for rapid visual QA */}
+      {ep10.scenes.map((scene) => (
+        <Composition
+          key={`ep10-${scene.id}`}
+          id={`EP10-${scene.id}-${scene.type}`}
+          component={EpisodeVideo}
+          durationInFrames={Math.round(scene.durationSec * ep10.fps)}
+          fps={ep10.fps}
+          width={ep10.width}
+          height={ep10.height}
+          defaultProps={{
+            episode: ep10,
+            onlySceneIds: [scene.id],
+          }}
+        />
+      ))}
+
+      {/* Framework v2.0 ('先震撼、後冷靜') Visual Showcase Composition */}
+      <Composition
+        id="FrameworkV2-Showcase"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(frameworkV2)}
+        fps={frameworkV2.fps}
+        width={frameworkV2.width}
+        height={frameworkV2.height}
+        defaultProps={{
+          episode: frameworkV2,
+        }}
+      />
+
+      {/* EP08 Style Test Demo (~26s: A-class B-Roll + B-class Mascot + C-class Lockscreen & Bumper) */}
+      <Composition
+        id="EP08-StyleTest-Demo"
+        component={EpisodeVideo}
+        durationInFrames={sumFramesFor(ep08StyleTest)}
+        fps={ep08StyleTest.fps}
+        width={ep08StyleTest.width}
+        height={ep08StyleTest.height}
+        defaultProps={{
+          episode: ep08StyleTest,
+        }}
+      />
+
       {/* 30-second Channel Introduction Trailer */}
       <Composition
         id="Channel-Trailer-30s"

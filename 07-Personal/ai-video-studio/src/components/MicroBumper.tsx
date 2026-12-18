@@ -78,14 +78,17 @@ export const MicroBumper: React.FC<MicroBumperProps> = ({ channelName, data }) =
 
         <div
           style={{
-            fontSize: 78,
+            fontSize: (data.headline ?? channelName).length > 10 ? 64 : 78,
             fontWeight: 900,
             color: '#FFFFFF',
             letterSpacing: 2,
             textShadow: `6px 6px 0px ${accent.main}`,
+            textAlign: 'center',
+            maxWidth: 1520,
+            lineHeight: 1.2,
           }}
         >
-          {channelName}
+          {data.headline ?? channelName}
         </div>
 
         <div

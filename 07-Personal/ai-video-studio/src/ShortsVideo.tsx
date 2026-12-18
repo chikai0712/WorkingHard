@@ -4,6 +4,7 @@ import {
   Audio,
   Img,
   Loop,
+  OffthreadVideo,
   Sequence,
   interpolate,
   spring,
@@ -40,11 +41,21 @@ const renderShortCaption = (rawText: string): React.ReactNode[] => {
 const extractVisualPath = (scene: SceneConfig): string | null => {
   const d = scene.data as Record<string, unknown>;
   if (typeof d.imagePath === 'string' && d.imagePath) return d.imagePath;
+  if (Array.isArray(d.clips) && d.clips.length > 0) {
+    const first = d.clips[0] as { imagePath?: string };
+    if (typeof first.imagePath === 'string' && first.imagePath) return first.imagePath;
+  }
   return null;
 };
 
 const extractBulletLines = (scene: SceneConfig): string[] => {
   const d = scene.data as Record<string, unknown>;
+  if (Array.isArray(d.clips) && d.clips.length > 0) {
+    const labels = (d.clips as Array<{ label?: string }>)
+      .map((c) => c.label ?? '')
+      .filter(Boolean);
+    if (labels.length > 0) return labels.slice(0, 3);
+  }
   if (Array.isArray(d.afterBullets)) return (d.afterBullets as string[]).slice(0, 3);
   if (Array.isArray(d.highlights)) {
     return (d.highlights as Array<{ text: string }>).map((h) => h.text).slice(0, 3);
@@ -73,6 +84,26 @@ const extractBulletLines = (scene: SceneConfig): string[] => {
     return (d.meters as Array<{ label: string; scoreText: string }>)
       .map((m) => `${m.label}：${m.scoreText}`)
       .slice(0, 3);
+  }
+  if (Array.isArray(d.items) && d.items.length > 0) {
+    const first = d.items[0] as Record<string, unknown>;
+    if (typeof first.realityCheck === 'string') {
+      return (d.items as Array<{ category: string; realityCheck: string }>)
+        .map((c) => `🧊 ${c.category}：${c.realityCheck}`)
+        .slice(0, 3);
+    }
+    if (typeof first.title === 'string') {
+      return (d.items as Array<{ title: string; detail?: string }>)
+        .map((c) => (c.detail ? `${c.title}：${c.detail}` : c.title))
+        .slice(0, 3);
+    }
+  }
+  if (typeof d.speedupBadge === 'string' && Array.isArray(d.tiers)) {
+    const lines = (d.tiers as Array<{ label: string; valueText: string }>)
+      .map((t) => `${t.label}：${t.valueText}`)
+      .slice(0, 2);
+    lines.push(`⚡ ${d.speedupBadge}（${String(d.qualityNote ?? '')}）`);
+    return lines;
   }
   if (Array.isArray(d.bubbles)) {
     return (d.bubbles as Array<{ speaker: string; line: string }>)
@@ -284,6 +315,24 @@ const ShortSceneCard: React.FC<{
   );
   const stampScale = 1 + Math.sin(frame * 0.18) * 0.06;
 
+  // For broll-hook scenes in 9:16 Shorts, dynamically switch video/image along clips!
+  const clips = Array.isArray((scene.data as Record<string, unknown>).clips)
+    ? ((scene.data as Record<string, unknown>).clips as Array<{
+        startSec: number;
+        endSec: number;
+        videoPath?: string;
+        imagePath?: string;
+      }>)
+    : null;
+  const hasVideoClips = Boolean(clips?.some((c) => Boolean(c.videoPath)));
+  const localSec = frame / fps;
+  const activeClipImg =
+    clips?.find((c) => localSec >= c.startSec && localSec < c.endSec)?.imagePath ??
+    clips?.[clips.length - 1]?.imagePath ??
+    null;
+  const displayImgPath = activeClipImg ?? imgPath;
+  const showVisualBox = hasVideoClips || Boolean(displayImgPath);
+
   return (
     <div
       style={{
@@ -312,7 +361,7 @@ const ShortSceneCard: React.FC<{
         ) : null
       )}
 
-      {imgPath && (
+      {showVisualBox && (
         <div
           style={{
             height: 445,
@@ -324,15 +373,36 @@ const ShortSceneCard: React.FC<{
             position: 'relative',
           }}
         >
-          <Img
-            src={staticFile(imgPath)}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              transform: `scale(${scale}) translateX(${panX}px)`,
-            }}
-          />
+          {hasVideoClips && clips ? (
+            clips.map((c, cIdx) => {
+              if (!c.videoPath) return null;
+              const fromF = Math.max(0, Math.round(c.startSec * fps));
+              const durF = Math.max(1, Math.round((c.endSec - c.startSec) * fps));
+              return (
+                <Sequence key={`short-vid-${cIdx}`} from={fromF} durationInFrames={durF}>
+                  <OffthreadVideo
+                    src={staticFile(c.videoPath)}
+                    muted
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                    }}
+                  />
+                </Sequence>
+              );
+            })
+          ) : displayImgPath ? (
+            <Img
+              src={staticFile(displayImgPath)}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                transform: `scale(${scale}) translateX(${panX}px)`,
+              }}
+            />
+          ) : null}
           {scene.popStamp && (
             <div
               style={{

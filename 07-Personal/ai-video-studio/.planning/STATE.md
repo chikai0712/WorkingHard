@@ -6,6 +6,188 @@
 
 ## Log
 
+### [2026-12-18 11:42] — 完成 EP14（`ep14-lauren-tan-ai-trust`）大眾白話版完整長片＋9:16 雙語短影音＋大廣告封面＋送審完成
+- **Phase**: Phase 9（EP14 全規格產片與送審）
+- **Status**: Complete（待 CK 於 Telegram 核准公開）
+- **Done**:
+  - **一手資料＋YouTube＋GitHub 開源查證**：查證 Lauren Tan（`@poteto`）289 萬觀看演講《All Code Is Slop (Except Mine)》、前 Netflix／Meta React Compiler／Cursor／SpaceXSI Grok Bot 實績（個人單月 3,000 PR／團隊 11,000 PR／回滾率 ~0.5%）與 4 大開源作品（`hiring-without-whiteboards` ★54.3K、`how` ★1,191、`noodle` ★1,006、`pstack` 與 `verification-skill-example` ★319）
+  - **全套零重複視覺素材（`public/episodes/ep14-lauren-tan-ai-trust/`）**：
+    - 6 段不重複 1080p Pixabay 紀實 B-Roll（`coding-night-laptop.mp4`、`rocket-space-launch.mp4`、`garden-weeds-pruning.mp4`、`factory-quality-check.mp4`、`team-dashboard-screen.mp4`、`security-padlock-office.mp4`）
+    - 3D Pixar「花園除草效應」分屏圖（`garden-analogy.jpg`）＋高質感主視覺（`thumbnail-hero.jpg`、`trust-pyramid.jpg`）
+    - 3 張零個資 GitHub 公開實拍畫面（`real-ui/poteto-github-profile.png`、`poteto-noodle-repo.png`、`poteto-verify-repo.png`），紅框精準對齊每一個開源專案
+  - **Audio-First 配音與 4 道品管閘門全過**：
+    - 本機 MLX `Qwen3-TTS-12Hz-1.7B-Base-8bit` 鎖定 `anchor.wav` 合成 9 幕雙語旁白（`311.65s`）
+    - `Gate 0 (Preflight)` / `Gate 1A (Script)` / `Gate 2 (Audio: 跑了 9／共 9 幕通過，語速 4.86–5.52 字/秒)` / `Gate 3A (Schema)` / `tsc --noEmit` / 5 張關鍵幀視覺抽檢全數通過（並於抽檢時修正重複「來源：」與雙引號細節）
+  - **正式產出（`ffprobe` 驗證通過）**：
+    - 完整長片：`out/ep14-lauren-tan-ai-trust.mp4`（`1920x1080`，`05:12` / `311.62s`，`88.7 MB`）
+    - 9:16 雙語短影音：`out/ep14-lauren-tan-ai-trust-shorts.mp4`（`1080x1920`，`53.91s`，`5.3 MB`）
+    - 大廣告海報封面：`out/ep14-lauren-tan-ai-trust-thumbnail.png`（`1280x720`，`1.1 MB`）
+    - YouTube SEO 上架包：`episodes/ep14-lauren-tan-ai-trust/YOUTUBE_PUBLISH_PACK.md`
+  - **送審完成（未自動公開）**：
+    - Google Drive 審片匣：`https://drive.google.com/file/d/1qkw2nQX3fjp51niLckAfp7z3wWnugwiH/view?usp=drivesdk`
+    - Telegram 審核卡片已推播：`job_id=7c91282456`
+- **Next**: 等待 CK 於手機 Telegram 預覽核准公開（核准後自動四平台發布並清空間）。
+- **Blocker**: 無。
+
+### [2026-12-18 11:22] — `ep13` 送審完成並將產片引擎切回 `auto`（優先 Antigravity）
+- **Phase**: Phase 9（產片引擎切換完成）
+- **Status**: Complete
+- **Done**:
+  - 確認 Claude Code 背景任務 `run_id=9550e455`（`ep13-muse-video2-walkthrough`）已順利完成並送審（`exit_code=0`，`job_id=5033f46803`，Drive 預覽連結已推播至 Telegram）
+  - 依 CK 指示於跑完後立刻將 `.auth/agent-state.json` 切回 `auto`（優先使用 **Antigravity**，僅在無法啟動或額度用完時才自動備援 Claude Code）並經 `agent_engine.py --check` 驗證雙引擎皆正常就緒
+- **Next**: 下一集選題起會優先喚醒 Antigravity 製作；CK 可於手機 Telegram 預覽並核准 `ep13`。
+- **Blocker**: 無。
+
+### [2026-12-18 10:25] — 全面升級每日 AI 選題引擎（近 7 天真熱門＋真實媒體來源＋去重去「開關」套話）
+- **Phase**: Phase 9（選題引擎品質大幅升級）
+- **Status**: Complete
+- **Done**:
+  - **消除「Google News」標籤與補齊多媒體直連源（`scripts/publish/daily-ai-topics.py`）**：
+    - 解析 RSS `<source>` 與標題尾端媒體名，真實顯示媒體名稱＋發布日期（如 `電腦王阿達 · 12/18`、`TechCrunch · 12/17 · 🔥2家熱議`），絕不再寫 `Google News`
+    - 新增 `電腦王阿達`、`T客邦`、`INSIDE 硬塞`、`Hacker News AI 熱門`（按真實票數篩近 7 天），移除失效 404 feed
+  - **拔除重複「權限與安全開關」套話**：
+    - 修正 `extract_tool_name()` 改抓標題首位具體 AI 產品名（優先於母公司名），不再把 Gemini 新聞誤標成 Meta Muse
+    - 重寫 10 類情境式切角（對話做 App／正面評比／AI 影片／生圖修圖／免費領取／語音學習／硬體升級／真資安事件／代理實戰／新功能開箱）並加入批次內切角去重鎖，只有真正資安新聞才提資安自保
+  - **強制近 7 天時效＋多媒體熱議加權＋品牌多樣性＋`/want` 嚴格相關過濾**：
+    - 強制依 `<pubDate>` 過濾超過 7 天舊聞，近 48 小時給予新鮮度加分；同事件多媒體報導自動聚類加權 `🔥N家熱議` 並合併重複改寫
+    - 每日 Top 5 強制「同品牌最多 1 則」＋溫和降權已拍過舊主題；`topic_prefs.py` 偏好權重上限收斂至 `±6` 避免舊口味綁架本週熱點
+    - 修復 `--want` 相關性判斷，把 `meta / muse / ai代理` 等泛品牌字與「具體主題詞」拆開，避免搜「靠對話生成 App」卻塞進無關的舊 Muse 資安／免費文
+  - **驗證通過**：`py_compile` ＋ 單元測試跑了 5／共 5 通過 ＋ 今日實況 `--dry-run` 驗證 0 錯誤、0 筆 Google News、0 筆「開關」、5/5 皆為近 7 天不同品牌熱門 AI 題目
+- **Next**: CK 可直接在 Telegram 按「🔄 重新抓一批」體驗全新近 7 天熱門 Top 5 選題卡片。
+- **Blocker**: 無。
+
+### [2026-12-17 14:20] — 全頻道 17 支 YouTube 線上標題批次改名完成 ＋ 永久禁用「潑冷水／先震撼後冷靜」套路用語 ＋ EP12 平實自然版重出送審（`job_id=768ec539de`）
+- **Phase**: Phase 9（EP12 Meta Muse Video 2 全線產片送審＋標題健檢／CLI 批次改名／Telegram `/retitle` 與審核卡改名功能＋自然平實口吻規範化）
+- **Status**: Complete（17 支 YouTube 線上標題已更新，EP02 爆款與 EP04 Shorts 完整保留；EP12 清淨版已送審待 CK 於 Telegram 核准公開；下一集從 EP13 接續）
+- **Done**:
+  - **標題與內容語氣規範永久化**：
+    - 寫入大腦教訓（`youtube-title-seo`、`script-tone`）並更新 `.agents/skills/ai-video-production/SKILL.md`、`pipeline/templates/shock-then-calm-template.md`、`src/components/ColdWaterCard.tsx`（改為 `⚠️ 注意 01` 與 `重點提醒`）與 `scripts/qa-gates.py`（Gate-1A 自動攔截 `潑冷水`、`三盆冷水`、`先震撼`、`後冷靜`）
+    - 修復 `scripts/publish/daily-ai-topics.py`（新增 `extract_tool_name()` 與精簡搜尋導向 `suggest_angle()`，中英相鄰邊界正則修正）
+  - **新增「修改標題」功能（CLI ＋ Telegram 雙端）並完成全頻道改名**：
+    - 新增 `scripts/publish/update-youtube-title.py`、`scripts/publish/upload_gdrive_helper.py`（`youtube_manage` / `youtube.force-ssl`）、`scripts/publish/upload-youtube.py`（Shorts 標題清理）、`package.json`（`auth:youtube:edit`、`title:list`、`title:update`）
+    - 升級 `scripts/publish/telegram-approval-bot.py`（審核卡 `✏️ 修改標題`＋`/retitle` 線上改名）並以 PID 重啟背景 Bot（PID `76787`）
+    - 單元測試 `scripts/publish/test_title_tools.py`（跑了 7／共 7 通過）、`py_compile`（跑了 5／共 5 通過）
+    - 完成 `youtube.force-ssl` 一次性授權並**批次更新全部核准的 17 支 YouTube 線上標題＋本機 11 集檔案**（保留簡介、標籤與語系；EP02 長片／Shorts 與 EP04 Shorts 完整不動）
+  - **完成 EP12（`ep12-meta-muse-video-2`）平實自然＋0 重複素材＋多元版型版重出並送審**：
+    - 全集清除所有「潑冷水／三盆冷水／先震撼後冷靜」字樣，並升級 `scripts/qa-gates.py` Gate-3A 自動攔截跨幕重複實拍素材（同步寫入大腦 `broll-dedup` 與 `SKILL.md` 第 3B 節）
+    - 全片 9 段實拍素材（`film-camera`、`video-editing`、`phone-creator`、`cinema-director`、`product-shoot`、`storyboard-desk`、`studio-sound`、`cost-calc`、`motion-city`）每段只出現 1 次零重複；`S04` 改為 `phone-chat` 對話互動版型與 `S03` 錯開；`tsc --noEmit`（1／1）、Gate 0／1A／2（8／8 幕）／3A（13／13 幕）0 錯與視覺抽檢全過
+    - 正式產出（`-14.0 LUFS`、48kHz AAC、`+faststart`）：`out/ep12-meta-muse-video-2.mp4`（`03:24`）、`out/ep12-meta-muse-video-2-shorts.mp4`（`56.2s`，`6.8 MB`）、`out/ep12-meta-muse-video-2-thumbnail.png`（`1280×720`）
+    - 已刪舊版 Drive 審片檔並重新送審：Google Drive（`https://drive.google.com/file/d/1YBRspq4MPeJ9nRIqLVa5OiCADR4SPTYr/view?usp=drivesdk`）＋ Telegram 審片卡（`job_id=ffaeddae67`，舊卡已自動作廢）
+- **Next**: 等待 CK 於手機 Telegram 預覽核准公開 EP12；下一集從 **EP13** 接續。
+- **Blocker**: 無。
+
+### [2026-12-16 20:48] — 完成 EP11（`ep11-google-free-ai`）Google 免費送 1 年 AI（12/31 截止）＋非學生 3 大神器全套成片並送審（`job_id=deb42a94f6`）
+- **Phase**: Phase 9（EP11 端到端全自動產片與送審——全程 0 彈窗、Framework v2.0《先震撼、後冷靜》＋ 6 段 Pixabay 真人實拍紀實短片穿插＋Shorts 原生實拍影片支援）
+- **Status**: Complete（待 CK 於手機 Telegram 審核核准公開；下一集從 EP12 接續）
+- **Done**:
+  - **2026/12 一手事實查證與完整企劃（`episodes/ep11-google-free-ai/`）**：
+    - 查證 2026/12/31 截止之台灣大專生免費 1 年 **Google AI Plus**（原價 NT$165/月、一年省 NT$1,980、含 2 倍 Gemini 額度＋Gemini Omni＋400 GB Google One 空間；美版為 AI Pro 5 TB；須用個人 `@gmail.com`＋SheerID 驗證 `.edu.tw` 或學生證並綁卡，領完可防自動續訂扣款）
+    - 補齊一般非學生大眾 0 元免綁卡 3 大神器（**NotebookLM**、**Google AI Studio**、**Gemini Live**）與《先震撼、後冷靜》固定順序三盆冷水（AI Studio/Gemini 預設改善產品與人工審查風險 ➜ 限大專在學＋個人 Gmail＋地區差異 ➜ 綁卡到期自動月扣 NT$165 與 400GB 塞滿停約影響 Gmail 收信）
+  - **6 段 Pixabay 免費 1080p 真人實拍紀實短片＋Shorts 引擎升級**：
+    - 透過 `scripts/fetch-broll-clips.py --manifest` 一次抓齊並轉碼 6 段 1920×1080 30fps 靜音紀實短片（`student-laptop`、`campus-study`、`office-notes`、`coding-desk`、`working-coffee`、`credit-card`），覆蓋開場雙幕 `S01`/`S02` 與中段 `S03`/`S04`/`S06` 全幅實拍穿插，徹底消除簡報感
+    - 升級 `src/ShortsVideo.tsx` 原生支援播放 `broll-hook` 的 `clip.videoPath`（`<OffthreadVideo muted />`，100% 向下相容舊集 `imagePath`），讓 9:16 短影音同步展現真實動態實拍畫面
+    - 產出無字 3D Pixar 封面主視覺 `thumbnail-hero.jpg`，並沿用零個資繁中官方實拍（EP03/EP06）與四表情吉祥物
+  - **Audio-First 配音＋全品質閘門通過**：
+    - MLX `Qwen3-TTS` 鎖定 `anchor.wav` 一次零重試合成 8 幕旁白（`03:44`）；全閘門通過：`tsc --noEmit`（跑了 1／共 1 通過）、`Gate-0-Preflight`（跑了 1／共 1 通過，0 錯 0 警）、`Gate-1A-Script`（1,069 字 0 錯 0 警）、`Gate-2-Audio`（跑了 8／共 8 幕 0 錯 0 警 0 長靜音）、`Gate-3A-Schema`（跑了 13／共 13 幕 0 錯）、`missing_en == []`、發布包解析（主標題＋15 標籤＋FB 正文 0 外連）、封面＋6 張關鍵幀＋正片 2 幀與 Shorts 抽幀視覺驗收全數通過
+  - **正式產出（`-14.0 LUFS` 標準化、48kHz AAC、`+faststart`）**：
+    - 1080p 正片：`out/ep11-google-free-ai.mp4`（`57.7 MB`，`03:44.50`）
+    - 9:16 雙語 Shorts：`out/ep11-google-free-ai-shorts.mp4`（`6.89 MB`，`54.90s`，`S01 + S02 + S08` 真人實拍動態版）
+    - 大廣告海報封面：`out/ep11-google-free-ai-thumbnail.png`（`1280×720`）
+    - YouTube SEO 上架包＋獨立成標社群貼文：`episodes/ep11-google-free-ai/YOUTUBE_PUBLISH_PACK.md`
+  - **雲端送審完成**：Google Drive 審片匣（`https://drive.google.com/file/d/1xHCdi5TjGZmOp0iHGfG92teayUKK-fsm/view?usp=drivesdk`）＋ Telegram 審片卡（`job_id=deb42a94f6`）
+- **Next**: 等待 CK 於手機 Telegram 預覽核准公開 EP11（一鍵四平台連發）；下一集從 **EP12** 接續。
+- **Blocker**: 無。
+
+### [2026-12-16 09:31] — 完成 EP10（`ep10-openai-skydive`）OpenAI Skydive 首發實戰集數——《先震撼、後冷靜》Framework v2.0＋Pixabay 紀實穿插全線通關並送審！
+- **Phase**: Phase 9（EP10 OpenAI Skydive 端到端產片與送審，首支完整採用 Framework v2.0 引擎）
+- **Status**: Complete（待 CK 於手機 Telegram 審核核准公開）
+- **Done**:
+  - **100% 一手查證 2026/12/14 OpenAI Skydive 發表會資料**：涵蓋 `GPT-6.1 Terra` 即時影音串流（17x 預設／26x Pro 500 最快檔）、`OSWorld 2.1`（人類 1.6 小時／舊版 11 分鐘 ➜ Skydive 2 分鐘、準確度不掉）、Steve Way ＆ Danny Kurtzman 肌肉萎縮症創作者獨立剪片真人案例、`Overlay` 螢幕畫箭頭教學、動滑鼠／連按兩下 Esc 秒接管，以及三盆冷水（安全檢查觸發時仍可能留存逐字稿與摘要送人工審核、首發限 macOS 26+ 無 Windows／Free／Plus、Pro 100／200／500 美元高月費與最快檔每週僅 2.7 小時）
+  - **首支完整套用 Framework v2.0 ＋ 中段實拍紀實穿插**：
+    - `Gate-0-Preflight` 開拍前 6 格 0 錯 0 警通過；全集 8 段《先震撼、後冷靜》架構（`heroOverlay` 前 3 秒 `快 26 倍！` 大字鉤子 → 3 連蒙太奇 → 真人案例 → 即時串流原理＋Pixabay 實拍穿插 `voice-desk.mp4` → `BenchmarkProofCard` 兩組硬數字 → 控制感清單＋Pixabay 實拍穿插 `mac-work.mp4` → `ColdWaterCard` 三盆冷水＋`warn` 吉祥物 → `ChannelOutro` 具體互動留言問題）
+    - 生成 6 張原創無字視覺（3 張 POV B-Roll＋3 張 3D Pixar 封面／案例／原理圖）＋ 自動抓取 2 段 Pixabay 免費 1080p 實拍紀實短片；於視覺抽檢時抓出並清除 `S03`/`S04` 舊集預設浮動標籤，改掛 Skydive 專屬動態標籤
+  - **Audio-First 配音與全閘門過關**：MLX `Qwen3-TTS` 鎖定 `anchor.wav` 一次零重試合成 8 幕旁白（`03:15`）；`Gate-0-Preflight`、`Gate-1A-Script`（930 字 0 錯 0 警）、`Gate-2-Audio`（8／8 幕 0 錯 0 長靜音）、`Gate-3A-Schema`（13／13 幕 0 錯）、`tsc --noEmit`、發布包解析（含 `## 📣 貼文文案` 與 FB 零外連檢核）及 7 張關鍵幀／最終成片抽幀視覺驗收全數通過
+  - **正式產出（`-14.0 LUFS` 標準化＋`+faststart`）**：
+    - 1080p 正片：`out/ep10-openai-skydive.mp4`（`48 MB`，`03:15`）
+    - 9:16 雙語 Shorts：`out/ep10-openai-skydive-shorts.mp4`（`4.8 MB`，`56.7s`，`S01 + S05 + S08`）
+    - 大廣告海報封面：`out/ep10-openai-skydive-thumbnail.png`（`1280×720`，`1.0 MB`）
+    - YouTube SEO 上架包＋先震撼後冷靜社群貼文：`episodes/ep10-openai-skydive/YOUTUBE_PUBLISH_PACK.md`
+  - **雲端送審**：已上傳 Google Drive 審片匣（`https://drive.google.com/file/d/1-4TUKAAJ0UMDhS9ZBDz9gSwtov9kGBDq/view?usp=drivesdk`）並推播封面與審核按鈕至 Telegram `@ck_video_review_bot`（`job_id=cecfc33454`）
+- **Next**: 等待 CK 於手機 Telegram 預覽核准公開（核准後自動四平台連發，且 Threads 與 FB 將直接採用新版 `## 📣 貼文文案` 獨立成標格式）。
+- **Blocker**: 無。
+
+### [2026-12-16 09:12] — 升級影片生產框架 v2.0：《先震撼、後冷靜》8 段引擎＋開拍前 6 格 Gate-0＋發布包雙格式解析（EP10 起生效）
+- **Phase**: Phase 9（影音工廠框架 v2.0 結構化升級，100% 向下相容 EP01～EP09）
+- **Status**: Complete
+- **Done**:
+  - **新增／升級 Remotion 視覺元件**：
+    - `src/components/BrollHookScene.tsx`：新增 `heroOverlay`（第 1 段前 3 秒超大電光黃 `[最大數字] + [一句結果]` 鉤子字卡＋`pop.mp3`）
+    - 新增 `src/components/BenchmarkProofCard.tsx`（第 5 段數字驗證：左 3 階能力躍升＋來源標記、右真實任務時間對決＋生活比喻＋倍數印章）
+    - 新增 `src/components/ColdWaterCard.tsx`（第 7 段三盆冷水：固定順序 `隱私風險 → 平台門檻 → 荷包成本`，逐卡輪播亮框＋`pop.mp3`，吉祥物自動預設切 `warn` 表情）
+    - 升級 `src/components/ChannelOutro.tsx`（支援 `discussionPrompt` 具體留言問題黃底氣泡）、`src/EpisodeVideo.tsx`、`src/ShortsVideo.tsx`（60 秒精簡 Shorts 自動萃取 `benchmark-proof` 1 組數字與 `cold-water` 限制）
+  - **新增確定性品管閘門與修復發布包解析**：
+    - `scripts/qa-gates.py` 新增 `--gate preflight`（強制檢核開拍前 6 格 `preflight`，缺 `maxNumber` 或 `realCase` 直接攔截；自動檢查前 3 秒無自介＋有數字、正片講出限制與價格、結尾具體留言問題、100% 雙語字幕）並加入 `benchmark-proof`、`cold-water` 與 `clips`／`mascot` 資產檢核
+    - 修復並升級 `scripts/publish/common.py`：同時支援舊版與新版（`## 🎯 主標題`、`## 📝 影片簡介`、`## 🏷️ 標籤`）Markdown 格式，並新增 `## 📣 貼文文案` 解析（自動套用「先震撼、後冷靜」貼文模板，FB 正文自動清零外連防限流）
+  - **永久化標準模板、雙審查官 Rubric 與 Skill v2.0**：
+    - 新建 `pipeline/templates/shock-then-calm-template.md` 與標準範例 `episodes/framework-v2-showcase/episode.json`
+    - 升級 `pipeline/rubrics/mom-test-critic.md`、`pipeline/rubrics/visual-qa-critic.md` 與 `.agents/skills/ai-video-production/SKILL.md`
+  - **驗證全部通過**：`tsc --noEmit`（1／1）、`py_compile`（2／2）、`scripts/publish/test_framework_v2.py`（5／5）、`--gate preflight`（1／1）、`--gate schema`（showcase + EP09 回歸 2／2）、4 張關鍵幀視覺抽檢（4／4，已修正右下角吉祥物安全留白至 0 重疊）
+- **Next**: EP10 起自動套用「開拍前 6 格 Gate-0 → 8 段先震撼後冷靜腳本 → 紀實中段穿插 → 60 秒精簡 Shorts ＋ 獨立成標社群貼文」完整管線。
+- **Blocker**: 無。
+
+### [2026-12-15 22:36] — 升級「中段紀實短片穿插引擎（`CutawayOverlay`）」＋ Pexels／Pixabay 免費實拍自動抓取工具（EP10 起生效）
+- **Phase**: Phase 9（紀實風格升級：消除唸簡報感，100% 向下相容 EP01～EP09）
+- **Status**: Complete（待 CK 將免費 `PEXELS_API_KEY` 填入 `.env.local` 即可於 EP10 全自動抓片穿插）
+- **Done**:
+  - **新增 `CutawayOverlay.tsx` 與 `CutawayClip` 型別（`src/types.ts`、`src/EpisodeVideo.tsx`）**：任何場景可透過 `cutaways` 於中段自動切入全幅（`fullscreen`）或畫中畫（`pip`）寫實實拍 `.mp4`／寫實運鏡圖，自動疊於 `ExplainerLayout` 之上、`MascotOverlay` 與雙語 `SubtitleBar` 之下並附輕柔 `whoosh.mp3` 轉場與品牌徽章
+  - **新增全自動無版權實拍抓取工具 `scripts/fetch-broll-clips.py`**：支援 Pexels（首選）與 Pixabay（備援）免費商用無版權實拍影片 API、單條與 `--manifest` 批次模式、強制路徑安全鎖在 `public/` 內，並自動以 FFmpeg 標準化為 `1920x1080` 30fps 靜音 H.264 `+faststart`；同步更新 `package.json`（`broll:check` / `broll:fetch`）、`.env.local.example`、`scripts/qa-gates.py`（Gate 3A 新增 `cutaways` 檢核）與永久 Skill `.agents/skills/ai-video-production/SKILL.md`（新增第 3B 節紀實穿插鐵律）
+  - **驗證通過**：`tsc --noEmit`、`py_compile`、`scripts/test_fetch_broll_clips.py`、EP09 Gate 3A 回歸檢核全數通過
+- **Next**: CK 至 `https://www.pexels.com/api/` 免費申請 API Key 貼入 `.env.local` 的 `PEXELS_API_KEY=`，明天 **EP10** 就會自動抓真實紀實短片穿插中段！
+- **Blocker**: 無。
+
+### [2026-12-15 22:03] — 完成 EP09（`ep09-ai-eye-recovery`）螢幕族視覺回血 3 招＋AI 30 秒免費護眼神器全套成片並送審（`job_id=76dfd5d2d8`）
+- **Phase**: Phase 9（選項 B 爆款跨界試水溫：原創眼科實證護眼＋30 秒 AI 離線工具教學）
+- **Status**: Complete（待 CK 於手機 Telegram 審核核准公開；明日新集從 EP10 接續）
+- **Done**:
+  - **爆款解析與合規原創改寫（`episodes/blueprints/ep09-ai-eye-recovery.md` ＋ `episodes/ep09-ai-eye-recovery/`）**：
+    - 解析 B 站 383.5 萬播放爆款 `BV1HUyGzPEVU`，採選項 B 切角留在 `AI 條條通` 試水溫，並嚴守 YouTube 醫療健康（YMYL）安全紅線：不宣稱逆轉真性近視，引用 **Cochrane 2023（17 篇 RCT、619 人）** 濾藍光研究、**美國眼科學會（AAO）** 20-20-20 與眨眼數據、區分血管收縮劑反彈性充血 vs. 無防腐劑單支人工淚液、補齊 40–42°C 溫熱敷禁忌與 4 大紅旗症狀就醫紅線
+    - 實際寫出可離線本機執行的單檔工具 `episodes/ep09-ai-eye-recovery/ai-eye-care-helper.html`（20-20-20 遠眺倒數／5 輪完整眨眼節拍器／睡前 10 分鐘熱敷倒數＋安全提醒），並以 Chrome headless 實拍 3 張零個資運作畫面（`public/episodes/ep09-ai-eye-recovery/real-ui/eye-helper-{far,blink,warm}.png`）
+  - **零動舊集嚴格隔離＋向下相容元件升級**：
+    - 獨立產出 3 張寫實無字 POV B-Roll（`broll-{late-screen,desk-myths,window-distant}.jpg`）＋2 張無字 3D Pixar 視覺圖（`thumbnail-hero.jpg`、`analogy-eye-fist.jpg`），沿用 4 表情吉祥物與 EP05 零個資繁中 ChatGPT 隱私設定實機圖
+    - 升級 `src/types.ts` 與 `src/components/AnalogyStage.tsx` 新增選填 `floatingPills` / `hudBadge` / `badgeSuffix`（100% 向下相容 EP01～EP08，EP09 顯示護眼專屬氣泡與 HUD）
+  - **Audio-First 配音＋全品質閘門通過**：
+    - MLX `Qwen3-TTS` 鎖定 `anchor.wav` 一次零重試合成 9 幕旁白（`04:58`），全閘門通過：`tsc --noEmit`（跑了 1／共 1 通過）、Gate 1A（1,482 字 0 錯 0 警）、Gate 2（跑了 9／共 9 幕通過，0 錯 0 警 0 長靜音）、Gate 3A（跑了 14／共 14 幕 0 錯）、`missing_en == []`（雙語字幕 100% 覆蓋）、封面＋10 張關鍵幀（含 `s03-v2`/`s06-far-v2` 重檢）＋3 張正片與 2 張 Shorts 成片抽幀視覺驗收全數通過
+  - **正式產出（`-14.0 LUFS` 響度標準化、48kHz AAC、`+faststart`）**：
+    - 1080p 正片：`out/ep09-ai-eye-recovery.mp4`（`58.7 MB`，`04:58.10`）
+    - 9:16 雙語 Shorts：`out/ep09-ai-eye-recovery-shorts.mp4`（`9.3 MB`，`54.50s`，`S01 + S03`）
+    - 大廣告海報封面：`out/ep09-ai-eye-recovery-thumbnail.png`（`1280×720`）
+    - YouTube SEO 上架包：`episodes/ep09-ai-eye-recovery/YOUTUBE_PUBLISH_PACK.md`
+  - **雲端送審完成**：Google Drive 審片匣（`https://drive.google.com/file/d/13_PemXAIWBJRFyb174r9sCHB5r3p5XSR/view?usp=drivesdk`）＋ Telegram 審片卡（`job_id=76dfd5d2d8`）
+- **Next**: 等待 CK 於手機 Telegram 預覽核准上架 EP09；明日新集從 **EP10** 接續。
+- **Blocker**: 無。
+
+### [2026-12-15 20:57] — 完成 EP08（`ep08-gpt63-astra`）GPT-6.3 Astra 全新視覺升級版全套成片並送審（A 類寫實快切＋B 類四表情圓形吉祥物＋C 類招式大字卡與鎖屏通知）
+- **Phase**: Phase 9（EP08 新視覺引擎升級與 Telegram 選題端到端產片送審）
+- **Status**: Complete（待 CK 於手機 Telegram 審核核准公開）
+- **Done**:
+  - **新視覺引擎元件（100% 向下相容、零動舊集 EP01～EP07）**：
+    - 新增 `src/components/BrollHookScene.tsx`（A 類全幅寫實 POV 快切，支援 `.jpg` 運鏡與未來直接替換 Kling/Veo `.mp4`）
+    - 新增 `src/components/MascotOverlay.tsx`（B 類圓形漫畫畫中畫吉祥物，零綠幕髒邊、避開雙語字幕與 YouTube 浮水印、講話黃圈律動，補齊 `public/mascot/mascot-{explain,surprise,think,warn}.jpg` 全套 4 表情永久複用）
+    - 升級 `src/components/MicroBumper.tsx`（支援 C 類 1.6s 黑底白字自訂招式大標題）、`src/components/PhoneChatMockup.tsx`（新增 `variant: 'lockscreen'` 鎖屏通知彈出＋`ding.mp3`）、`src/ShortsVideo.tsx`（9:16 豎版自動支援 `broll-hook` 連續畫面切換）與 `scripts/qa-gates.py`（加入 `broll-hook`）
+    - 先產出 27.1 秒風格測試片 `out/ep08-style-test.mp4` 經 CK 確認「就是這種風格」後啟動正式 EP08
+  - **EP08 一手事實查證與原創產片（`episodes/ep08-gpt63-astra/`）**：
+    - 查證 2026/12/11 剛發表之 OpenAI **GPT-6.3 Astra**（原生影音理解、24 小時持續模式、ChatGPT Plus/Pro/Business 額度升 3 倍＋提速 25%、個人版預設開啟訓練須關閉）並依原創規範全新改寫台灣大眾口語腳本
+    - 獨立產出 3 張無字寫實 POV B-Roll＋2 張 3D Pixar 主視覺／比喻圖，並沿用 2026 繁中去個資 ChatGPT 實機設定截圖搭配動態移動紅框
+    - MLX `Qwen3-TTS` 鎖定 `anchor.wav` 一次合成 10 幕旁白（`04:27`），全閘門過關：`tsc --noEmit`（1／1）、Gate 1A（1,302 字 0 錯 0 警）、Gate 2（10／10 幕 0 錯 0 警 0 長靜音）、Gate 3A（16／16 幕 0 錯）、`missing_en == []`、7 張關鍵幀與成片抽幀視覺驗收全數通過
+  - **正式產出（`-14.0 LUFS` 響度標準化＋`+faststart`）**：
+    - 1080p 正片：`out/ep08-gpt63-astra.mp4`（`51.1 MB`，`04:27`）
+    - 9:16 雙語 Shorts：`out/ep08-gpt63-astra-shorts.mp4`（`4.2 MB`，`45.7s`，`S01 + S07`）
+    - 大廣告海報封面：`out/ep08-gpt63-astra-thumbnail.png`（`1280×720`）
+    - YouTube SEO 上架包：`episodes/ep08-gpt63-astra/YOUTUBE_PUBLISH_PACK.md`
+  - **雲端送審**：已上傳 Google Drive 審片匣（`https://drive.google.com/file/d/1_AQQFLccX8vxUd9KeJeaoysi526D7-B-/view?usp=drivesdk`）並推送封面預覽與審核按鈕至 Telegram `@ck_video_review_bot`（`job_id=7c4e79e0e9`）
+- **Next**: 等待 CK 於手機 Telegram 預覽核准上架（若日後將 B-Roll 底圖或吉祥物圖丟進 Kling 3.0 轉 5 秒 MP4，只需將檔名填入 `videoPath` / `mascot.assets` 即可無縫升級真實動態）。
+- **Blocker**: 無。
+
 ### [2026-12-14 21:49] — Meta API 恢復後一鍵補發完成：EP04 / EP05 / EP06 / EP07 四集「四平台全線公開上線」（8／8 成功）
 - **Phase**: Phase 9（Meta API 恢復補發與四平台全線同步）
 - **Status**: Complete

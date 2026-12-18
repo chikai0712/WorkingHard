@@ -87,7 +87,10 @@ def main() -> None:
         video_path = Path(shorts_str) if shorts_str else Path()
         if not shorts_str or not video_path.exists():
             raise SystemExit(f"❌ 找不到 9:16 Shorts 短片：{payload.get('episode_id')}")
+        import re
+
         base_title = payload["title"].split("｜")[0].strip()
+        base_title = re.sub(r"\s*(?:【[^】]*字幕[^】]*】|（AI\s*條條通）)\s*", "", base_title).strip()
         short_title = f"{base_title[:84]} #Shorts"
         main_line = (
             f"👇 完整高畫質實機教學看這裡：\n{args.main_video_url}\n\n"

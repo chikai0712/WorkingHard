@@ -141,38 +141,71 @@ def build_publish_payload(episode_json_path: Path) -> dict:
     description = f"{title}\n\n頻道：{ep.get('channelName', 'AI 條條通')}"
     tags = ["AI 條條通", "AI 教學", "AI 工具", "免費 AI", "AI 隱私安全"]
 
+    social_post_override = ""
+
     if pack_path.exists():
         md = pack_path.read_text(encoding="utf-8")
-        # Extract primary title option 1 if present
-        m_title = re.search(r"1\.\s*\*\*.*?\*\*\s*`([^`]+)`", md)
+        # Extract primary title: support BOTH legacy (`1. **...** \`...\``) and modern (`## 🎯 主標題\n\`...\``)
+        m_title = re.search(r"##\s*🎯\s*主標題[^\n]*\n+`([^`]+)`", md) or re.search(
+            r"1\.\s*\*\*.*?\*\*\s*`([^`]+)`", md
+        )
         if m_title:
             title = m_title.group(1).strip()
-        # Extract description + chapters section
-        m_desc = re.search(r"## 2\. 影片簡介.*?\n([\s\S]+?)(?:\n## 3\.|\Z)", md)
+
+        # Extract description + chapters section (legacy `## 2. 影片簡介` OR modern `## 📝 影片簡介`)
+        m_desc = re.search(
+            r"##\s*(?:2\.|📝)\s*影片簡介[^\n]*\n([\s\S]+?)(?:\n---\n+##\s*(?:📌|🏷️|📣|3\.|4\.)|\n##\s*(?:3\.|📌|🏷️|📣)|\Z)",
+            md,
+        )
         if m_desc:
             description = m_desc.group(1).strip()
-        m_tags = re.search(r"## 4\. 建議標籤.*?\n([\s\S]+?)(?:\n## |\Z)", md)
+
+        # Extract tags (legacy `## 4. 建議標籤` OR modern `## 🏷️ ... 標籤`)
+        m_tags = re.search(
+            r"##\s*(?:4\.\s*建議標籤|🏷️[^\n]*標籤)[^\n]*\n([\s\S]+?)(?:\n---|\n##\s|\Z)",
+            md,
+        )
         if m_tags:
-            tags = [t.strip(" `\n\r") for t in m_tags.group(1).split(",") if t.strip(" `\n\r")]
+            raw_tags = m_tags.group(1).strip().strip("`")
+            tags = [t.strip(" `\n\r") for t in raw_tags.split(",") if t.strip(" `\n\r")]
 
-    # Generate concise high-CTR Threads traffic-funnel copy dynamically per episode
-    intro_lines = [ln.strip() for ln in description.splitlines() if ln.strip() and not ln.strip().startswith(("⏱️", "00:", "#", "🛡️"))]
-    summary_snippet = "\n".join(intro_lines[:2])
-    if len(summary_snippet) > 220:
-        summary_snippet = summary_snippet[:217].rstrip() + "..."
-    threads_text = (
-        f"🔥 AI 條條通新片｜{title}\n\n"
-        f"{summary_snippet}\n\n"
-        f"👇 完整白話圖解＋雙語字幕教學看這支 YouTube："
-    )
+        # Optional dedicated social post copy (`## 📣 貼文文案`, following 「先震撼、後冷靜」 template)
+        m_social = re.search(
+            r"##\s*📣\s*貼文文案[^\n]*\n([\s\S]+?)(?:\n---|\n##\s|\Z)",
+            md,
+        )
+        if m_social:
+            social_post_override = m_social.group(1).strip()
 
-    # Facebook anti-throttling main caption (ZERO external link in main body; link goes into delayed 1st comment!)
-    fb_caption = (
-        f"🔥 {title}\n\n"
-        f"{summary_snippet}\n\n"
-        f"👇 完整白話圖解＋中英雙語字幕影片連結放在「第一則留言」，點進去直接看！\n"
-        f"#AI條條通 #AI工具 #AI教學 #白話科技"
-    )
+    # Generate concise high-CTR Threads & Facebook copy (prefer explicit 📣 貼文文案 when present)
+    if social_post_override:
+        threads_text = re.sub(r"完整整理在這裡：\[連結\]\s*", "", social_post_override).strip()
+        # Keep FB body 100% link-free (anti-throttling); actual YT URL goes into delayed 1st comment!
+        fb_clean = re.sub(r"https?://\S+", "", threads_text).strip()
+        fb_caption = (
+            f"{fb_clean}\n\n"
+            f"👇 完整雙語教學影片連結放在「第一則留言」，點進去直接看！"
+        )
+    else:
+        intro_lines = [
+            ln.strip()
+            for ln in description.splitlines()
+            if ln.strip() and not ln.strip().startswith(("⏱️", "00:", "#", "🛡️", "---"))
+        ]
+        summary_snippet = "\n".join(intro_lines[:2])
+        if len(summary_snippet) > 220:
+            summary_snippet = summary_snippet[:217].rstrip() + "..."
+        threads_text = (
+            f"🔥 AI 條條通新片｜{title}\n\n"
+            f"{summary_snippet}\n\n"
+            f"👇 完整白話圖解＋雙語字幕教學看這支 YouTube："
+        )
+        fb_caption = (
+            f"🔥 {title}\n\n"
+            f"{summary_snippet}\n\n"
+            f"👇 完整白話圖解＋中英雙語字幕影片連結放在「第一則留言」，點進去直接看！\n"
+            f"#AI條條通 #AI工具 #AI教學 #白話科技"
+        )
 
     return {
         "episode_id": ep_id,

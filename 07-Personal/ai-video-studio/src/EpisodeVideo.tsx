@@ -12,10 +12,14 @@ import {
 } from 'remotion';
 import { AnalogyStage } from './components/AnalogyStage';
 import { BeforeAfterSplit } from './components/BeforeAfterSplit';
+import { BenchmarkProofCard } from './components/BenchmarkProofCard';
+import { BrollHookScene } from './components/BrollHookScene';
 import { ChannelIntro } from './components/ChannelIntro';
 import { ChannelOutro } from './components/ChannelOutro';
 import { ChecklistCard } from './components/ChecklistCard';
+import { ColdWaterCard } from './components/ColdWaterCard';
 import { CoverBillboardScene, type CoverBillboardData } from './components/CoverBillboardScene';
+import { CutawayOverlay } from './components/CutawayOverlay';
 import { DemoVideoFrame } from './components/DemoVideoFrame';
 import { ExplainerLayout } from './components/ExplainerLayout';
 import { ExploitChainCard } from './components/ExploitChainCard';
@@ -23,6 +27,7 @@ import { ImpactMeterCard } from './components/ImpactMeterCard';
 import { KenBurnsEvidenceLayer } from './components/KenBurnsEvidenceLayer';
 import { KeyMetricsCard } from './components/KeyMetricsCard';
 import { MappingBoardCard } from './components/MappingBoardCard';
+import { MascotOverlay } from './components/MascotOverlay';
 import { MicroBumper } from './components/MicroBumper';
 import { MythVsFactCard } from './components/MythVsFactCard';
 import { NewsAlertCard } from './components/NewsAlertCard';
@@ -37,10 +42,13 @@ import { WorkerUafDiagram } from './components/WorkerUafDiagram';
 import type {
   AnalogyStageData,
   BeforeAfterSplitData,
+  BenchmarkProofData,
+  BrollHookData,
   CaptionCue,
   ChannelIntroData,
   ChannelOutroData,
   ChecklistData,
+  ColdWaterData,
   DemoTerminalData,
   DiagramMetaData,
   EpisodeConfig,
@@ -140,6 +148,22 @@ const renderSceneBody = (
       return <MythVsFactCard data={scene.data as unknown as MythVsFactData} />;
     case 'evidence-layer':
       return <KenBurnsEvidenceLayer data={scene.data as unknown as KenBurnsEvidenceData} />;
+    case 'broll-hook':
+      return (
+        <BrollHookScene
+          data={scene.data as unknown as BrollHookData}
+          channelName={channelName}
+        />
+      );
+    case 'benchmark-proof':
+      return <BenchmarkProofCard data={scene.data as unknown as BenchmarkProofData} />;
+    case 'cold-water':
+      return (
+        <ColdWaterCard
+          data={scene.data as unknown as ColdWaterData}
+          sceneFrames={sceneFrames}
+        />
+      );
     default:
       return null;
   }
@@ -224,6 +248,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
           scene.type === 'cover-billboard' ||
           scene.type === 'channel-intro' ||
           scene.type === 'channel-outro' ||
+          scene.type === 'broll-hook' ||
           Boolean(scene.hideChrome);
         const sfxToPlay =
           scene.sfxPath ??
@@ -252,9 +277,48 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
                 {renderSceneBody(scene, frames, episode.channelName)}
               </ExplainerLayout>
             )}
+            {scene.cutaways && scene.cutaways.length > 0 && (
+              <CutawayOverlay
+                cutaways={scene.cutaways}
+                channelName={episode.channelName}
+              />
+            )}
           </Sequence>
         );
       })}
+
+      {/* Optional Global Corner Mascot Overlay (Circular PiP, above SubtitleBar) */}
+      {(() => {
+        if (!episode.mascot?.enabled) return null;
+        const activeEntry = scheduled.find(
+          (entry) =>
+            globalFrame >= entry.startFrame &&
+            globalFrame < entry.startFrame + entry.frames
+        );
+        if (!activeEntry) return null;
+        const { scene, startFrame } = activeEntry;
+        const isBumperLike =
+          scene.type === 'micro-bumper' ||
+          scene.type === 'cover-billboard' ||
+          scene.type === 'channel-intro' ||
+          scene.type === 'channel-outro';
+        const defaultMood = isBumperLike
+          ? 'hidden'
+          : scene.type === 'cold-water'
+            ? 'warn'
+            : 'explain';
+        const mood = scene.mascotMood ?? defaultMood;
+        if (mood === 'hidden') return null;
+
+        return (
+          <MascotOverlay
+            config={episode.mascot}
+            mood={mood}
+            isSpeaking={isSpeaking}
+            sceneLocalFrame={Math.max(0, globalFrame - startFrame)}
+          />
+        );
+      })()}
 
       <SubtitleBar captions={captions} currentTimeSec={currentTimeSec} />
     </AbsoluteFill>

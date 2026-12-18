@@ -76,13 +76,14 @@ def preference_score(title: str, prefs: dict) -> int:
     t = (title or "").lower()
     weights = prefs.get("keyword_weights", {})
     score = sum(int(weights.get(k, 0)) for k in extract_keywords(title))
-    score = max(-12, min(12, score))
+    # Gentle nudge only: never let old brand weights drown out fresh trending topics of the week
+    score = max(-6, min(6, score))
     for f in prefs.get("focus", []):
         terms = [x for x in re.split(r"[\s,，、]+", f.lower()) if x]
         if terms and all(x in t for x in terms):
-            score += 8
+            score += 6
         elif any(x in t for x in terms):
-            score += 4
+            score += 3
     return score
 
 

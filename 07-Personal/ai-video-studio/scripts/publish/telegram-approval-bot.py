@@ -127,6 +127,7 @@ def approval_keyboard(job_id: str, linkedin_on: bool, linkedin_ready: bool) -> d
     return {
         "inline_keyboard": [
             [li_btn],
+            [{"text": "✏️ 修改標題（核准前直接改名）", "callback_data": f"edt:{job_id}"}],
             [{"text": "✅ 核准公開（YouTube + Threads + FB" + (" + LinkedIn" if linkedin_on and linkedin_ready else "") + "）",
               "callback_data": f"pub:{job_id}"}],
             [{"text": "🔒 先發 YouTube 不公開（Unlisted）", "callback_data": f"unl:{job_id}"}],
@@ -1046,8 +1047,158 @@ def handle_topic_feedback(token: str, chat_id: str, data: str) -> None:
             tg_send_text(token, chat_id, "♻️ 已重設 👍👎 學習紀錄（被標「不符合」的話題之後也會重新出現）。")
 
 
+# ------------------------------------------------------------------------------
+# Title editing (pending approval cards + live YouTube videos via /retitle)
+# ------------------------------------------------------------------------------
+def send_retitle_menu(token: str, chat_id: str) -> None:
+    """List pending review jobs and recent YouTube channel videos with one-tap title edit buttons."""
+    py_bin = get_py_bin()
+    lines = ["✏️ <b>修改影片標題（點按鈕直接輸入新標題）</b>\n"]
+    buttons: list[list[dict]] = []
+
+    jobs = read_json(JOBS_FILE, {})
+    pending = [(jid, j) for jid, j in jobs.items() if j.get("status") == "pending"]
+    if pending:
+        lines.append("🕒 <b>待審核影片（尚未上架）：</b>")
+        for jid, j in pending[:5]:
+            t = str(j.get("title", j.get("episode_id", "")))
+            lines.append(f"• <code>{html.escape(str(j.get('episode_id', '')))}</code>：{html.escape(t)}")
+            buttons.append([{"text": f"✏️ 待審：{t[:28]}", "callback_data": f"edt:{jid}"}])
+        lines.append("")
+
+    try:
+        info = run_json_step(
+            [py_bin, str(PUBLISH_DIR / "update-youtube-title.py"), "--list", "--json", "--limit", "12"],
+            timeout=45,
+        )
+        videos = info.get("youtube", {}).get("videos", [])
+        if videos:
+            lines.append("📺 <b>YouTube 已上架影片（最近 12 支）：</b>")
+            for idx, v in enumerate(videos, 1):
+                tag = "Shorts" if v.get("is_shorts") else "長片"
+                t = str(v.get("title", ""))
+                vid = str(v.get("video_id", ""))
+                lines.append(f"{idx}. [{tag}] {html.escape(t)} (<code>{html.escape(vid)}</code>)")
+                buttons.append([{"text": f"✏️ {idx}. [{tag}] {t[:24]}", "callback_data": f"ytl:{vid}"}])
+        elif info.get("youtube", {}).get("error"):
+            lines.append(f"⚠️ 無法讀取 YouTube 清單：{html.escape(str(info['youtube']['error'])[:200])}")
+    except Exception as exc:
+        lines.append(f"⚠️ 讀取 YouTube 影片清單失敗：{html.escape(str(exc)[:240])}")
+
+    lines.append("\n💡 也可以直接傳：<code>/retitle 影片ID 新標題</code>")
+    extra = {"reply_markup": {"inline_keyboard": buttons}} if buttons else {}
+    tg_send_text(token, chat_id, "\n".join(lines), parse_mode="HTML", **extra)
+
+
+def handle_title_callback(token: str, chat_id: str, data: str) -> None:
+    parts = data.split(":", 1)
+    if len(parts) != 2:
+        return
+    kind, target_id = parts
+    if kind == "edt":
+        job = read_json(JOBS_FILE, {}).get(target_id)
+        if not job or job.get("status") != "pending":
+            tg_send_text(token, chat_id, "⚠️ 這張審核卡片已處理或不存在，若已上架請改用 /retitle 修改線上標題。")
+            return
+        cur = str(job.get("title", ""))
+        ask_force_reply(
+            token,
+            chat_id,
+            f"✏️ <b>修改待審影片標題</b>\n"
+            f"🆔 集數：<code>{html.escape(str(job.get('episode_id', '')))}</code>\n"
+            f"📌 目前標題：{html.escape(cur)}\n\n"
+            f"請直接回覆這則訊息輸入新標題（建議：工具名放最前、22–38 字、不加情緒詞）：",
+            "輸入新的影片標題...",
+            {"kind": "edit_job_title", "job_id": target_id},
+        )
+    elif kind == "ytl":
+        ask_force_reply(
+            token,
+            chat_id,
+            f"✏️ <b>修改 YouTube 線上標題</b>\n"
+            f"📺 Video ID：<code>{html.escape(target_id)}</code>\n\n"
+            f"請直接回覆這則訊息輸入新標題（若是 Shorts 記得保留或加上 <code>#Shorts</code>）：",
+            "輸入新的 YouTube 標題...",
+            {"kind": "edit_yt_title", "video_id": target_id},
+        )
+
+
+def apply_job_title_edit(token: str, chat_id: str, job_id: str, new_title: str) -> None:
+    job = read_json(JOBS_FILE, {}).get(job_id)
+    if not job or job.get("status") != "pending":
+        tg_send_text(token, chat_id, "⚠️ 這張審核卡片已處理或不存在，無法再改本機標題。")
+        return
+    ep_json = job.get("episode_json", "")
+    if not ep_json:
+        tg_send_text(token, chat_id, "⚠️ 找不到該集數的 episode.json 路徑。")
+        return
+    try:
+        res = run_json_step(
+            [
+                get_py_bin(),
+                str(PUBLISH_DIR / "update-youtube-title.py"),
+                "--episode",
+                ep_json,
+                "--title",
+                new_title,
+                "--local-only",
+            ],
+            timeout=30,
+        )
+        loc = res.get("local", {})
+        warns = loc.get("warnings") or []
+        warn_line = ("\n⚠️ 提醒：" + "；".join(warns)) if warns else ""
+        tg_send_text(
+            token,
+            chat_id,
+            f"✅ <b>已更新待審標題（本機上架包＋審核卡同步完成）</b>\n\n"
+            f"🆔 集數：<code>{html.escape(str(loc.get('episode_id', '')))}</code>\n"
+            f"📌 新標題：{html.escape(str(loc.get('new_title', new_title)))}{html.escape(warn_line)}\n\n"
+            f"👉 回到上方審核卡片按「✅ 核准公開」就會直接用這個新標題上架！",
+            parse_mode="HTML",
+        )
+    except Exception as exc:
+        tg_send_text(token, chat_id, f"❌ 更新標題失敗：{str(exc)[:400]}")
+
+
+def apply_youtube_title_edit(token: str, chat_id: str, video_id: str, new_title: str) -> None:
+    try:
+        res = run_json_step(
+            [
+                get_py_bin(),
+                str(PUBLISH_DIR / "update-youtube-title.py"),
+                "--video-id",
+                video_id,
+                "--title",
+                new_title,
+                "--no-browser",
+            ],
+            timeout=45,
+        )
+        yt = res.get("youtube", {})
+        warns = yt.get("warnings") or []
+        warn_line = ("\n⚠️ 提醒：" + "；".join(warns)) if warns else ""
+        tg_send_text(
+            token,
+            chat_id,
+            f"✅ <b>YouTube 線上標題已更新！</b>\n\n"
+            f"📺 連結：{html.escape(str(yt.get('url', f'https://youtu.be/{video_id}')))}\n"
+            f"舊標題：{html.escape(str(yt.get('old_title', '')))}\n"
+            f"📌 新標題：{html.escape(str(yt.get('new_title', new_title)))}{html.escape(warn_line)}",
+            parse_mode="HTML",
+        )
+    except Exception as exc:
+        tg_send_text(token, chat_id, f"❌ 更新 YouTube 標題失敗：\n{str(exc)[:600]}")
+
+
 def handle_topic_reply(token: str, chat_id: str, info: dict, text: str) -> None:
     kind = info.get("kind")
+    if kind == "edit_job_title":
+        apply_job_title_edit(token, chat_id, str(info.get("job_id", "")), text)
+        return
+    if kind == "edit_yt_title":
+        apply_youtube_title_edit(token, chat_id, str(info.get("video_id", "")), text)
+        return
     if kind == "suggest":
         bid, idx = info.get("batch_id"), info.get("idx")
         title = ""
@@ -1267,6 +1418,13 @@ def handle_text_message(token: str, chat_id: str, text: str, reply_to_mid=None) 
     if low.startswith("/prefs"):
         send_prefs(token, chat_id)
         return
+    if low.startswith("/retitle") or low.startswith("/title"):
+        parts = cleaned.split(None, 2)
+        if len(parts) == 3:
+            apply_youtube_title_edit(token, chat_id, parts[1].strip(), parts[2].strip())
+        else:
+            send_retitle_menu(token, chat_id)
+        return
 
     prompt_info = pop_prompt(reply_to_mid)
     if prompt_info:
@@ -1346,6 +1504,7 @@ def handle_text_message(token: str, chat_id: str, text: str, reply_to_mid=None) 
         "/focus 方向1, 方向2　設定每日固定搜尋方向\n"
         "/note 建議　新增長期建議\n"
         "/prefs 查看選題偏好\n"
+        "/retitle 修改待審或 YouTube 已上架影片標題\n"
         "/status 選題、失敗工單與 Token 狀態",
     )
 
@@ -1384,6 +1543,9 @@ def handle_update(env: dict[str, str], update: dict) -> None:
         except Exception as exc:
             print(f"[warn] answerCallbackQuery: {exc}", flush=True)
         if data.startswith(("tfb:", "lnk:")):
+            return
+        if data.startswith(("edt:", "ytl:")):
+            threading.Thread(target=handle_title_callback, args=(token, allowed_chat, data), daemon=True).start()
             return
         if data.startswith("eng:"):
             threading.Thread(target=handle_engine_action, args=(token, allowed_chat, data, cb_msg.get("message_id")), daemon=True).start()
