@@ -6,6 +6,20 @@
 
 ## Log
 
+### [2026-12-18 15:34] — 完成新 Mac 一鍵搬家、環境安裝、模型預下載與開機常駐套件（`scripts/macos/`）並推送至 GitHub
+- **Phase**: Phase 9（macOS 跨機遷移與一鍵部署套件）
+- **Status**: Complete
+- **Done**:
+  - **建立完整 `scripts/macos/` 一鍵遷移套件**：
+    - `setup-mac.sh` ＋ 雙擊啟動器 `1-安裝環境與下載模型.command`：自動裝齊 Homebrew、Git、Node LTS、Python 3.11、FFmpeg、Cloudflared、Claude Code CLI、`.venv`、Apple Silicon `.venv-mlx`、預下載 `Qwen3-TTS-12Hz-1.7B-Base-8bit` 模型、Remotion Headless Chrome 與 `typecheck`
+    - `bootstrap-mac-pipeline.sh` ＋ 雙擊啟動器 `2-還原憑證並啟動開機流程.command`：自動還原加密憑證包（`chmod 600`）、全平台連線健檢（YouTube／Threads／Facebook／B-Roll／雙 AI 引擎）、設定原生 macOS LaunchAgent 開機常駐（或 TCC 保護目錄自動退回 `nohup`）、發送 Telegram 上線測試通知
+    - `pack-credentials.sh`／`unpack-credentials.sh`：AES-256 加密打包／還原 `.env.local` 與 `.auth/*.json`（絕不入 Git）
+    - `manage-mac-bot.sh`（`install|start|stop|restart|status|logs|uninstall`）與 `MAC_MIGRATION_GUIDE.md`
+  - **消除硬編碼路徑**：修正 `scripts/publish/install-bot-autostart.sh` 改為動態偵測 `PROJECT_ROOT`，並於 `package.json` 新增 `mac:setup`／`mac:deploy`／`mac:pack-creds`／`mac:bot:*` 捷徑指令
+  - **驗證通過**：8 支 shell 腳本 `bash -n` 跑了 8／共 8 通過、`npm run typecheck` 0 錯誤，並將全數開發與遷移套件推送至 `origin/feat/ai-video-studio-pinned-topics-ep04`
+- **Next**: CK 在舊 Mac 跑 `npm run mac:pack-creds` 打包憑證傳至新 Mac，再於新 Mac `git clone` 並依序執行兩支 `.command` 腳本即可直接上線！
+- **Blocker**: 無。
+
 ### [2026-12-18 11:42] — 完成 EP14（`ep14-lauren-tan-ai-trust`）大眾白話版完整長片＋9:16 雙語短影音＋大廣告封面＋送審完成
 - **Phase**: Phase 9（EP14 全規格產片與送審）
 - **Status**: Complete（待 CK 於 Telegram 核准公開）

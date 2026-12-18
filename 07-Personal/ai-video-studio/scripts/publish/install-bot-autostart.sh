@@ -6,7 +6,8 @@ set -euo pipefail
 # so we launch cleanly via nohup from Terminal (which holds Desktop permission
 # and stays running in the background even after you close the Terminal window).
 
-PROJECT_ROOT="/Users/ckchiu/Desktop/Project/07-Personal/ai-video-studio"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 PLIST_PATH="$HOME/Library/LaunchAgents/com.ckchiu.ai-video-studio.tgbot.plist"
 LOG_DIR="$PROJECT_ROOT/.auth/logs"
 PID_FILE="$LOG_DIR/tgbot.pid"
