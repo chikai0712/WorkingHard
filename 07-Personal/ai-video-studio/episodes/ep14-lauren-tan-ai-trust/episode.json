@@ -1,0 +1,985 @@
+{
+  "id": "ep14-lauren-tan-ai-trust",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP14 · SpaceX 大神 Lauren Tan 信任 AI 開發心法",
+  "title": "月交 3000 份程式、出錯不到 0.5%！SpaceX 工程師揭秘：為什麼別人用 AI 寫出垃圾，她的卻能半夜自動上線？（AI 條條通）",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep14-lauren-tan-ai-trust/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "framework": "shock-then-calm",
+  "outputs": {
+    "video": "out/ep14-lauren-tan-ai-trust.mp4",
+    "shorts": "out/ep14-lauren-tan-ai-trust-shorts.mp4",
+    "thumbnail": "out/ep14-lauren-tan-ai-trust-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "preflight": {
+    "product": "Lauren Tan（@poteto）信任 AI 開發心法與開源工具套件（pstack、noodle、how、verification-skill-example）",
+    "oldPain": "多數人用 AI 寫程式或跑任務，只會越改越亂、產出一堆難以維護的垃圾碼，最後還得靠人工逐行擦屁股",
+    "maxNumber": "個人單月合併 3000 份程式提案、團隊單月 11000 份，出錯回滾率壓在 0.5%，演講破 289 萬次觀看",
+    "demos": {
+      "extreme": "讓多台 AI 代理半夜自動修錯並合併上線，隔天起床只看測試證據驗收",
+      "daily": "用花園除草與倒金字塔防呆法，把每次 AI 犯錯變成自動攔截規則，不再重複口頭叮嚀",
+      "pro": "在 GitHub 免費下載 pstack、noodle 與 verification-skill-example，建立在地自動驗證流程"
+    },
+    "realCase": "前 Netflix 工程經理、前 Meta React 核心團隊與前 Cursor 工程師 Lauren Tan，在 SpaceXSI 參與 Grok Bot 團隊實戰並於 2026 年 11 月演講公開完整方法",
+    "threeLimits": {
+      "privacy": "不要把公司機密、銀行帳密或未經同意的客戶個資交給自動代理，自動合併與外部操作必設權限紅線",
+      "barrier": "這套方法仰賴既有自動測試與檢查護欄，若專案原本沒有測試就開全自動，只會加速製造混亂",
+      "cost": "同時跑多台雲端 AI 代理整晚會快速消耗付費額度與模型費，一般個人建議先從免費開源工具與單任務小步試跑並設預算上限"
+    }
+  },
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg",
+      "warn": "mascot/mascot-warn.jpg"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "label": "01 月交 3000 份程式的秘密",
+      "startSec": 0.0,
+      "endSec": 32.83
+    },
+    {
+      "id": "story",
+      "label": "02 傳奇履歷與半夜自動上線",
+      "startSec": 32.83,
+      "endSec": 87.91
+    },
+    {
+      "id": "method",
+      "label": "03 花園比喻與倒金字塔防呆法",
+      "startSec": 87.91,
+      "endSec": 166.53
+    },
+    {
+      "id": "tools",
+      "label": "04 四大免費開源與三招落地",
+      "startSec": 166.53,
+      "endSec": 252.04
+    },
+    {
+      "id": "limits",
+      "label": "05 三個現實限制與行動總結",
+      "startSec": 252.04,
+      "endSec": 311.65
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "hook",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep14-lauren-tan-ai-trust/thumbnail-hero.jpg",
+        "bgObjectPosition": "68% 35%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "SpaceX 大神揭秘",
+        "topBadge": "SpaceX 大神揭秘",
+        "promoStamp": "289萬瘋看!",
+        "line1": "月交3000份!",
+        "line2": "AI零垃圾碼心法!",
+        "highlightRibbon": "🔥 出錯不到0.5%｜倒金字塔防呆＋4大免費開源工具",
+        "bottomPill": "🔥 出錯不到0.5%｜倒金字塔防呆＋4大免費開源工具"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "broll-hook",
+      "chapterId": "hook",
+      "durationSec": 26.13,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "一個月交出 3,000 份程式、出錯率卻不到 0.5%！",
+      "subtitle": "289 萬人瘋看的《所有程式碼都是垃圾，除了我的》到底講了什麼？",
+      "data": {
+        "topTag": "AI 條條通 · 289 萬觀看爆紅演講",
+        "heroOverlay": {
+          "bigStat": "3,000 份 / 月",
+          "resultLine": "AI 自動交卷 · 出錯撤回率不到 0.5%",
+          "endSec": 8.0
+        },
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 26.13,
+            "videoPath": "episodes/ep14-lauren-tan-ai-trust/broll/coding-night-laptop.mp4",
+            "label": "實景畫面｜AI 代理半夜持續開發與自動驗收"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.271,
+          "text": "一個人一個月交出 **3000 份**程式修改，出錯率卻不到 **0.5%**！",
+          "en": "One engineer shipped **3,000 code changes** in a month with under **0.5%** rollbacks!"
+        },
+        {
+          "startSec": 4.371,
+          "endSec": 8.522,
+          "text": "這不是吹牛，而是 **SpaceX** 首席工程師 **Lauren Tan** 的真實紀錄。",
+          "en": "That's not hype—it's real data from **SpaceX** Principal Engineer **Lauren Tan**."
+        },
+        {
+          "startSec": 8.622,
+          "endSec": 14.327,
+          "text": "她一場叫《**所有程式都是垃圾，除了我的**》演講，在 YouTube 狂破 **289 萬**觀看！",
+          "en": "Her talk 'All Code Is Slop (Except Mine)' just crossed **2.89M views** on YouTube!"
+        },
+        {
+          "startSec": 14.427,
+          "endSec": 20.022,
+          "text": "英文 **Slop** 就是粗製濫造的垃圾內容，很多人用 AI 越改越亂就是這原因。",
+          "en": "**Slop** means low-quality filler—the exact mess most people hit when coding with AI."
+        },
+        {
+          "startSec": 20.122,
+          "endSec": 25.811,
+          "text": "今天不用艱深術語，帶你用白話看懂她怎麼信任 AI、又開源了哪些免費神器！",
+          "en": "Today, in plain language: how she trusts AI agents—and her free open-source tools!"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S01.mp3"
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "hook",
+      "durationSec": 4.2,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/bumper.mp3",
+      "title": "AI 條條通固定片頭",
+      "subtitle": "十分鐘讓你了解最新的 AI",
+      "data": {
+        "badge": "AI 條條通 · 頻道固定片頭",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "白話圖解",
+          "實戰工具",
+          "新手友善"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S02",
+      "type": "key-metrics",
+      "chapterId": "story",
+      "durationSec": 27.3,
+      "popStamp": "超狂矽谷履歷",
+      "mascotMood": "explain",
+      "title": "網名「馬鈴薯」的 Lauren Tan，為什麼整個矽谷都在聽她的？",
+      "subtitle": "從 Netflix、Meta、Cursor 到 SpaceX，她專治「大型系統怎麼不爆炸」",
+      "cutaways": [
+        {
+          "startSec": 11.0,
+          "endSec": 17.5,
+          "videoPath": "episodes/ep14-lauren-tan-ai-trust/broll/rocket-space-launch.mp4",
+          "label": "實景畫面｜高可靠度工程標準 × SpaceXSI 團隊",
+          "layout": "fullscreen"
+        }
+      ],
+      "data": {
+        "cards": [
+          {
+            "badge": "履歷 01 · 大廠實戰",
+            "accent": "primary",
+            "heading": "Netflix ➜ Meta React 核心",
+            "metric": "React Compiler",
+            "description": "曾任 Netflix 工程經理，在 Meta 打造自動加速網頁的 React 編譯器核心功能。"
+          },
+          {
+            "badge": "履歷 02 · AI 前線",
+            "accent": "warning",
+            "heading": "Cursor ➜ SpaceXSI",
+            "metric": "11,000 PR / 月",
+            "description": "待過爆紅寫碼工具 Cursor，現於 SpaceXSI 參與 Grok Bot，團隊單月合併 1.1 萬份修改。"
+          },
+          {
+            "badge": "履歷 03 · 開源傳奇",
+            "accent": "success",
+            "heading": "反八股面試清單破 5 萬星",
+            "metric": "★ 54,300+",
+            "description": "GitHub 網名 @poteto，早年就靠整理「不考白板題」公司清單轟動全球開發圈。"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.543,
+          "text": "先認識一下主角 **Lauren Tan**，網路上大家都叫她的代號 **poteto**。",
+          "en": "Meet **Lauren Tan**, known across the tech world by her handle **poteto**."
+        },
+        {
+          "startSec": 4.643,
+          "endSec": 10.311,
+          "text": "她的履歷超級硬派：待過 **Netflix** 當主管，後來進 **Meta** 做核心技術 **React Compiler**。",
+          "en": "Her resume is stacked: **Netflix** engineering manager, then **Meta's React Compiler** core team."
+        },
+        {
+          "startSec": 10.411,
+          "endSec": 14.953,
+          "text": "接著加入超紅 AI 寫碼神器 **Cursor**，現在是 **SpaceXSI** 的首席工程師！",
+          "en": "Next she joined AI editor **Cursor**, and now she's a Principal Engineer at **SpaceXSI**!"
+        },
+        {
+          "startSec": 15.053,
+          "endSec": 20.894,
+          "text": "在這裡她跟團隊打造 **Grok Bot** 自動開發流程，整個團隊一個月合併 **11000 份**提案。",
+          "en": "Working on **Grok Bot**, her team merged **11,000 pull requests** in a single month."
+        },
+        {
+          "startSec": 20.994,
+          "endSec": 26.981,
+          "text": "甚至連一般求職者都看過她的作品：5.4 萬顆星的「**不考白板題公司名單**」就是她發起的！",
+          "en": "Even job seekers know her: she created the **54,000-star** 'Hiring Without Whiteboards' list!"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S02.mp3"
+    },
+    {
+      "id": "S03",
+      "type": "phone-chat",
+      "chapterId": "story",
+      "durationSec": 27.78,
+      "popStamp": "真實工作反差",
+      "mascotMood": "think",
+      "sfxPath": "sfx/ding.mp3",
+      "title": "為什麼別人盯 AI 盯到崩潰，她卻能半夜放手讓 AI 自己上線？",
+      "subtitle": "瓶頸從來不是「AI 寫不夠快」，而是「人類用眼睛一行一行檢查太慢」",
+      "data": {
+        "variant": "lockscreen",
+        "lockTime": "07:30",
+        "lockDate": "星期五 · 12 月 18 日",
+        "appName": "AI 開發通知中心",
+        "appStatus": "夜間自動驗證完成",
+        "notifications": [
+          {
+            "app": "自動測試警鈴",
+            "time": "02:14",
+            "title": "✅ 18 項夜間修改全部通過測試",
+            "body": "型別檢查、語法規則與畫面驗證全數綠燈，已自動合併上線。",
+            "icon": "✅",
+            "appearSec": 1.0
+          },
+          {
+            "app": "防呆攔截器",
+            "time": "03:42",
+            "title": "🛡️ 已自動擋下 1 筆錯誤寫法",
+            "body": "AI 代理觸發安全規則，已自動退回修正並重新跑過測試。",
+            "icon": "🛡️",
+            "appearSec": 7.5
+          },
+          {
+            "app": "早安驗收摘要",
+            "time": "07:15",
+            "title": "📊 今日待看：只看 3 份實測證據",
+            "body": "免逐行看程式碼，點開測試報告與成果畫面就能快速確認！",
+            "icon": "📊",
+            "appearSec": 14.0
+          }
+        ],
+        "messages": [],
+        "sideTitle": "一般人 vs Lauren Tan 的差別",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "人工盯場的上限",
+            "detail": "靠肉眼逐行檢查，人類同時最多顧 1 到 3 個 AI 就精疲力竭",
+            "accent": "danger"
+          },
+          {
+            "step": "02",
+            "label": "把關卡交給系統",
+            "detail": "讓自動測試與檢查工具先篩掉錯誤，半夜出包系統自己攔截",
+            "accent": "primary"
+          },
+          {
+            "step": "03",
+            "label": "人類只審「證據」",
+            "detail": "早上起床看成品測試報告與截圖，反而比熬夜硬盯更安心",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.043,
+          "text": "你用 AI 做事是不是常覺得：它吐東西超快，但你要一行一行檢查到眼花？",
+          "en": "Ever feel AI types lightning fast, yet checking every line leaves you exhausted?"
+        },
+        {
+          "startSec": 5.143,
+          "endSec": 10.821,
+          "text": "Lauren 點破盲點：如果全靠人眼驗收，你同時最多盯 **1 到 3 個** AI 就極限了。",
+          "en": "Lauren's insight: if humans inspect every line, you max out at **1 to 3** AI agents."
+        },
+        {
+          "startSec": 10.921,
+          "endSec": 16.983,
+          "text": "她反而讓 AI 半夜在雲端跑任務、通過自動檢查就直接合併，早上醒來反而睡得更香！",
+          "en": "Instead, she lets AI run overnight behind automated checks—and actually sleeps better!"
+        },
+        {
+          "startSec": 17.083,
+          "endSec": 22.144,
+          "text": "關鍵在於她不是盲目相信 AI，而是把「**把關這件事**」做成自動化的安全門。",
+          "en": "She doesn't blindly trust AI—she turns **quality control** into automated safety gates."
+        },
+        {
+          "startSec": 22.244,
+          "endSec": 27.459,
+          "text": "到底為什麼別人一放手就變垃圾場，她的卻穩如泰山？看這張圖一秒懂！",
+          "en": "Why does letting go create a mess for most teams, yet stay rock-solid for hers?"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S03.mp3"
+    },
+    {
+      "id": "S04-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "method",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "原理轉場卡",
+      "subtitle": "",
+      "data": {
+        "badge": "PART 02 · 白話看懂核心原理",
+        "tagline": "AI 寫出垃圾，其實怪的不是 AI？",
+        "headline": "花園除草效應 × 信任倒金字塔",
+        "accent": "warning"
+      },
+      "captions": []
+    },
+    {
+      "id": "S04",
+      "type": "analogy-stage",
+      "chapterId": "method",
+      "durationSec": 34.48,
+      "popStamp": "花園除草效應",
+      "mascotMood": "explain",
+      "title": "核心真相：AI 寫出來的「垃圾碼」，其實是在放大你原本的壞習慣！",
+      "subtitle": "把專案想像成一座花園，AI 是超級勤勞、但只會照抄現況的澆水實習生",
+      "cutaways": [
+        {
+          "startSec": 15.5,
+          "endSec": 22.0,
+          "videoPath": "episodes/ep14-lauren-tan-ai-trust/broll/garden-weeds-pruning.mp4",
+          "label": "實景比喻｜先拔掉雜草、鋪好石板路，自動化才會越長越整齊",
+          "layout": "fullscreen"
+        }
+      ],
+      "data": {
+        "badge": "白話生活比喻",
+        "badgeSuffix": " · 一秒聽懂 AI Slop 根源",
+        "imagePath": "episodes/ep14-lauren-tan-ai-trust/garden-analogy.jpg",
+        "analogyTitle": "AI 是超拼命的實習生，你給它什麼環境它就抄什麼",
+        "analogyDesc": "動工前 AI 會先偷看你資料夾裡的舊檔案：原本雜草叢生，它就幫你把雜草放大一百倍！",
+        "floatingPills": [
+          {
+            "icon": "🌿",
+            "text": "舊壞習慣 → AI 放大 100 倍",
+            "startRatio": 0.12,
+            "top": "12%",
+            "left": "4%",
+            "accent": "#EF4444"
+          },
+          {
+            "icon": "✨",
+            "text": "乾淨範本 → AI 照著寫超整齊",
+            "startRatio": 0.45,
+            "top": "12%",
+            "right": "4%",
+            "accent": "#10B981"
+          }
+        ],
+        "hudBadge": {
+          "title": "核心鐵律",
+          "subtitle": "專案品質 ＝ AI 產出的天花板"
+        },
+        "mappingRows": [
+          {
+            "aiConcept": "專案裡原本的舊抄近路與混亂檔案",
+            "everydayRole": "長滿雜草的荒廢花園（AI 以為這就是你要的標準）",
+            "accent": "danger"
+          },
+          {
+            "aiConcept": "大家罵的 AI 垃圾碼（Slop）",
+            "everydayRole": "實習生拚命澆水，把雜草一夜間放大一百倍",
+            "accent": "warning"
+          },
+          {
+            "aiConcept": "先整理好範本、統一規則再交給 AI",
+            "everydayRole": "鋪好石板路與花圃邊界，實習生照著修剪就超美",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "金句筆記：不要邊罵 AI 寫得爛，邊把一堆沒整理的舊資料丟給它參考！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.787,
+          "text": "Lauren 在演講拋出一個超震撼的觀點：**AI 本身不會無緣無故寫垃圾**！",
+          "en": "Lauren's bold claim: **AI doesn't invent slop out of thin air**!"
+        },
+        {
+          "startSec": 4.887,
+          "endSec": 9.48,
+          "text": "因為 AI 動工前，一定會先掃描你原本的資料夾跟舊檔案當作「參考範本」。",
+          "en": "Before writing a single line, AI scans your existing files as its reference."
+        },
+        {
+          "startSec": 9.58,
+          "endSec": 16.25,
+          "text": "就像左邊這座長滿雜草的花園，你派一個超勤勞的實習生去狂澆水，雜草只會長得更兇！",
+          "en": "Like a weed-filled garden: send an eager intern to water it, and weeds explode!"
+        },
+        {
+          "startSec": 16.35,
+          "endSec": 22.555,
+          "text": "如果團隊平常就愛偷吃步、檔名亂取、格式不統一，AI 就會把它當標準答案狂複製。",
+          "en": "If your project is full of shortcuts and messy habits, AI copies them at 100x speed."
+        },
+        {
+          "startSec": 22.655,
+          "endSec": 28.953,
+          "text": "反過來說，只要你先把花圃圍起來、留下乾淨好範例，AI 產出的品質立刻脫胎換骨！",
+          "en": "Flip it around: weed the garden first, and AI suddenly produces clean, consistent work!"
+        },
+        {
+          "startSec": 29.053,
+          "endSec": 34.159,
+          "text": "那光是整理乾淨還不夠，要怎麼讓 AI「想犯錯都犯不了」？看她的**倒金字塔**！",
+          "en": "Cleaning up is step one—next, how do you stop AI from making mistakes? Her **Inverted Pyramid**!"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S04.mp3"
+    },
+    {
+      "id": "S05",
+      "type": "benchmark-proof",
+      "chapterId": "method",
+      "durationSec": 42.54,
+      "popStamp": "信任倒金字塔",
+      "mascotMood": "explain",
+      "title": "怎麼信任 AI？把資源押在「自動防呆護欄」，別押在十頁口頭叮嚀！",
+      "subtitle": "Lauren Tan 的信任資源排序：架構防呆 ＞ 自動檢查規則 ＞ 實測證據 ＞ 文字叮嚀",
+      "cutaways": [
+        {
+          "startSec": 16.5,
+          "endSec": 23.0,
+          "videoPath": "episodes/ep14-lauren-tan-ai-trust/broll/factory-quality-check.mp4",
+          "label": "實景比喻｜先建好產線自動檢測關卡，高速自動化才不會放大瑕疵",
+          "layout": "fullscreen"
+        }
+      ],
+      "data": {
+        "sourceLabel": "AI Engineer Code Summit 2026（Lauren Tan 實戰演講數據）",
+        "speedHeading": "信任 AI 的「倒金字塔」有效度排行",
+        "tiers": [
+          {
+            "label": "① 系統架構防呆（讓 AI 只能走對的路）",
+            "valueText": "最有效 · 核心地基",
+            "scorePct": 98,
+            "accent": "success"
+          },
+          {
+            "label": "② 自動檢查規則（Lint 語法警鈴＋自動測試）",
+            "valueText": "極有效 · 犯錯立擋",
+            "scorePct": 85,
+            "accent": "primary"
+          },
+          {
+            "label": "③ 要求交實測證據（跑完附截圖／測試報告）",
+            "valueText": "必備驗收 · 眼見為憑",
+            "scorePct": 70,
+            "accent": "warning"
+          },
+          {
+            "label": "④ 文字叮嚀（Prompt／規範檔寫十頁規定）",
+            "valueText": "最易失效 · 最後手段",
+            "scorePct": 22,
+            "accent": "danger"
+          }
+        ],
+        "taskHeading": "實戰成果對比（人工逐行審 vs 自動護欄工廠）",
+        "benchmarkName": "SpaceXSI Grok Bot 團隊月度實測",
+        "humanTime": "同時最多顧 1–3 台 AI",
+        "humanAnalogy": "靠人眼逐行挑錯，盯整天還是容易漏看",
+        "aiTime": "單月 11,000 PR",
+        "speedupBadge": "回滾率僅 ~0.5%",
+        "qualityNote": "核心原則：AI 犯錯一次，就寫成自動攔截規則，而不是再加一句文字叮嚀！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.724,
+          "text": "這張就是演講最精華的「**信任倒金字塔**」，直接顛覆多數人寫 **Prompt** 的習慣！",
+          "en": "Here's the talk's centerpiece—the **Inverted Pyramid of Trust**, flipping how we prompt AI!"
+        },
+        {
+          "startSec": 4.824,
+          "endSec": 10.754,
+          "text": "一般人發現 AI 做錯事，第一個反應是在說明書或 **Prompt** 裡多寫一行「下次千萬別這樣」。",
+          "en": "When AI messes up, most people just add another text reminder to their prompt."
+        },
+        {
+          "startSec": 10.854,
+          "endSec": 16.826,
+          "text": "但 Lauren 說：**文字叮嚀其實最沒用**！對話一長、任務一忙，AI 照樣忘記甚至繞過去。",
+          "en": "Lauren warns: **prose reminders are the weakest layer**—AI forgets or skips them under load."
+        },
+        {
+          "startSec": 16.926,
+          "endSec": 22.348,
+          "text": "真正能放心把關的，是排在最前面的兩層：**架構防呆**，跟 **Lint** 自動檢查警鈴！",
+          "en": "Real trust comes from the top two layers: **foolproof architecture** and **automated Lint checks**!"
+        },
+        {
+          "startSec": 22.448,
+          "endSec": 29.132,
+          "text": "白話講，**Lint** 就像工廠產線的紅外線感應器，寫法只要違規，系統立刻亮紅燈擋下來。",
+          "en": "Think of a **Linter** as a factory laser sensor: any bad pattern gets blocked automatically."
+        },
+        {
+          "startSec": 29.232,
+          "endSec": 36.218,
+          "text": "靠這套護欄，她個人單月交出 **3000 份**、團隊 **11000 份**修改，出錯回滾率壓在 **0.5%**！",
+          "en": "With these guardrails, her team shipped **11,000 PRs a month** at roughly **0.5% revert rate**!"
+        },
+        {
+          "startSec": 36.318,
+          "endSec": 42.22,
+          "text": "更讚的是，她把這些壓箱寶工具全都免費開源在 GitHub 上，我們直接看畫面！",
+          "en": "Even better: she open-sourced her toolkit for free on GitHub—let's look right at it!"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "tools",
+      "durationSec": 43.71,
+      "popStamp": "4 大免費開源神器",
+      "mascotMood": "explain",
+      "title": "開箱 Lauren Tan（@poteto）GitHub 必看 4 大免費開源作品",
+      "subtitle": "不只教觀念，從面試清單、架構解說、多 AI 調度到自動驗證外掛通通免費下載",
+      "data": {
+        "screenHeader": "GitHub 官方公開頁面：github.com/poteto（真實開源清單）",
+        "menuPath": "github.com/poteto  ➜  hiring-without-whiteboards / how / noodle / pstack",
+        "imagePath": "episodes/ep14-lauren-tan-ai-trust/real-ui/poteto-github-profile.png",
+        "calloutBanner": "全部都是公開免費開源專案！就算不會寫高深程式，也能參考裡面的檢查清單思路",
+        "focusSteps": [
+          {
+            "startSec": 0.2,
+            "topPct": 24,
+            "leftPct": 29,
+            "widthPct": 48,
+            "heightPct": 16,
+            "label": "① hiring-without-whiteboards（5.4萬星經典清單）",
+            "accent": "warning"
+          },
+          {
+            "startSec": 10.04,
+            "topPct": 44,
+            "leftPct": 29,
+            "widthPct": 42,
+            "heightPct": 13,
+            "label": "② how（1,191星：教 AI 白話講解大專案架構）",
+            "accent": "primary"
+          },
+          {
+            "startSec": 19.7,
+            "topPct": 60,
+            "leftPct": 29,
+            "widthPct": 42,
+            "heightPct": 13,
+            "label": "③ noodle（1,006星：多台 AI 代理自動排程調度中心）",
+            "accent": "success"
+          },
+          {
+            "startSec": 28.46,
+            "topPct": 75,
+            "leftPct": 29,
+            "widthPct": 44,
+            "heightPct": 14,
+            "label": "④ Cursor 外掛 pstack（整套防垃圾碼工程流程包）",
+            "accent": "danger"
+          },
+          {
+            "startSec": 34.17,
+            "topPct": 78,
+            "leftPct": 9,
+            "widthPct": 60,
+            "heightPct": 20,
+            "label": "⑤ verification-skill-example（逼 AI 交卷前先拿出證據）",
+            "imagePath": "episodes/ep14-lauren-tan-ai-trust/real-ui/poteto-verify-repo.png",
+            "accent": "success"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "pstack（核心工作流）",
+            "detail": "強制 AI 先懂架構、寫測試、犯錯轉規則，支援 Cursor 與 Claude Code",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "noodle（AI 排程總管）",
+            "detail": "用技能清單派發多台 AI 在隔離區平行開工，還附瀏覽器儀表板",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "how ＋ 驗證範例",
+            "detail": "一個幫你看懂陌生專案，一個示範怎麼要求 AI 附上實測證據",
+            "accent": "primary"
+          }
+        ],
+        "promptBox": "官方開源主頁：https://github.com/poteto（搜尋 pstack、noodle、how、verification-skill-example）"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.353,
+          "text": "打開她的 GitHub 公開頁面，第一個爆紅代表作就有 **54000 多顆星**！",
+          "en": "Open her public GitHub page—her top repo has over **54,000 stars**!"
+        },
+        {
+          "startSec": 4.453,
+          "endSec": 9.936,
+          "text": "叫 **hiring-without-whiteboards**，整理全球不考死背白板題、改考實戰的公司。",
+          "en": "**hiring-without-whiteboards** lists tech companies that skip trivia for real-world skills."
+        },
+        {
+          "startSec": 10.036,
+          "endSec": 15.607,
+          "text": "往下看第二個破千星的 **how**，專門讓 AI 用清楚圖解幫你讀懂陌生大專案。",
+          "en": "Second is **how** (1,191 stars)—a skill that helps AI clearly explain big codebases."
+        },
+        {
+          "startSec": 15.707,
+          "endSec": 19.599,
+          "text": "不用自己翻幾百個檔案，三分鐘就能掌握整個系統怎麼運作！",
+          "en": "Skip digging through hundreds of files—understand the architecture in minutes!"
+        },
+        {
+          "startSec": 19.699,
+          "endSec": 24.354,
+          "text": "第三個破千星神器是 **noodle**，白話講就是「**AI 代理的自動排程總管**」！",
+          "en": "Third is **noodle** (1,000+ stars)—think of it as an **AI agent task dispatcher**!"
+        },
+        {
+          "startSec": 24.454,
+          "endSec": 28.364,
+          "text": "它能派多台 AI 在各自獨立工作區開工，甚至互審抓錯。",
+          "en": "It assigns multiple AI agents to isolated workspaces and runs cross-model reviews."
+        },
+        {
+          "startSec": 28.465,
+          "endSec": 34.069,
+          "text": "最火紅的是她的 **pstack** 工作流套件，把整套「防垃圾碼步驟」做成 Cursor 跟 Claude 外掛！",
+          "en": "Most viral is **pstack**, packaging her anti-slop workflow for Cursor and Claude Code!"
+        },
+        {
+          "startSec": 34.169,
+          "endSec": 39.698,
+          "text": "還有右邊這頁 **verification-skill-example**，專門教團隊寫一份在地驗收清單，",
+          "en": "Plus **verification-skill-example**, showing how to build a local verification checklist,"
+        },
+        {
+          "startSec": 39.798,
+          "endSec": 43.394,
+          "text": "逼 AI 每次喊完工之前，必須真的跑過並拿出執行證據！",
+          "en": "forcing AI to actually run the app and show proof before claiming it's done!"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "tutorial-step",
+      "chapterId": "tools",
+      "durationSec": 41.8,
+      "popStamp": "今天就能用 3 招",
+      "mascotMood": "explain",
+      "title": "就算不是大廠工程師，今天也能直接套用的 3 招「安心用 AI 法」",
+      "subtitle": "不只寫程式，做簡報、理財表、日常自動化任務全都一體適用！",
+      "cutaways": [
+        {
+          "startSec": 28.0,
+          "endSec": 34.5,
+          "videoPath": "episodes/ep14-lauren-tan-ai-trust/broll/team-dashboard-screen.mp4",
+          "label": "實景畫面｜看真實測試儀表板與證據，比盲信 AI 文字回覆更可靠",
+          "layout": "fullscreen"
+        }
+      ],
+      "data": {
+        "screenHeader": "一般人也能馬上上手：信任 AI 開發 3 步實戰流程",
+        "menuPath": "第 1 招 給好範本  ➜  第 2 招 犯錯變檢查規則  ➜  第 3 招 拿證據才結案",
+        "imagePath": "episodes/ep14-lauren-tan-ai-trust/trust-pyramid.jpg",
+        "calloutBanner": "記住一句口訣：永遠不要只聽 AI 說「我改好了」，要它拿出跑過的證據！",
+        "animatedFolders": {
+          "clickButtonSec": 4.2,
+          "heading": "照這 3 步建立你的 AI 安全工作流，大幅減少重工與出包！",
+          "folders": [
+            {
+              "icon": "🌱",
+              "name": "01 先清範本・不餵雜草",
+              "desc": "開工前先給 1 份最乾淨的標準範例檔，讓 AI 照著好習慣複製",
+              "badge": "第一步",
+              "appearSec": 4.55,
+              "accent": "success"
+            },
+            {
+              "icon": "🚨",
+              "name": "02 犯錯就變「自動檢查」",
+              "desc": "AI 錯一次，別只口頭念它，改加一條自動測試或固定檢查清單",
+              "badge": "第二步",
+              "appearSec": 11.04,
+              "accent": "primary"
+            },
+            {
+              "icon": "📸",
+              "name": "03 交卷必附「實測證據」",
+              "desc": "要求附上「跑了幾項測試、截圖或實際輸出」，有憑有據才驗收",
+              "badge": "第三步",
+              "appearSec": 22.65,
+              "accent": "warning"
+            }
+          ],
+          "selectFolderIndex": 2,
+          "selectSec": 25.2,
+          "doneBanner": "三招落地：省掉 80% 人工重改時間，讓 AI 真正變靠得住的隊友！"
+        },
+        "steps": [
+          {
+            "num": "01",
+            "title": "先給一份乾淨樣板",
+            "detail": "不管是表格、文章或程式，好範本決定 AI 輸出上限",
+            "accent": "success"
+          },
+          {
+            "num": "02",
+            "title": "把教訓鎖成自動檢查",
+            "detail": "讓工具自動抓錯，免得下次換新對話 AI 又重蹈覆轍",
+            "accent": "primary"
+          },
+          {
+            "num": "03",
+            "title": "驗收看證據不聽口頭",
+            "detail": "隨時可中斷接管，高風險修改一定要先看過測試畫面才放行",
+            "accent": "warning"
+          }
+        ],
+        "promptBox": "改完請實際跑一次測試，把跑了幾項、結果截圖或輸出貼給我，有證據我再確認！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.454,
+          "text": "就算你不是火箭公司工程師，這 **3 招**今天就能套用在日常工作上！",
+          "en": "Even if you don't build rockets, you can apply these **3 habits** today!"
+        },
+        {
+          "startSec": 4.554,
+          "endSec": 10.943,
+          "text": "第一招：**開工先清範本**。不管做報表、寫文案還是小工具，先挑一份最滿意的範例給 AI 學。",
+          "en": "Habit #1: **start with one clean example**—give AI your best sample to mirror."
+        },
+        {
+          "startSec": 11.043,
+          "endSec": 18.727,
+          "text": "第二招：**犯錯就變成檢查關卡**。AI 漏算欄位或改壞格式，直接補進自動測試或檢核表，",
+          "en": "Habit #2: **turn mistakes into checks**—convert every error into an automated test or checklist,"
+        },
+        {
+          "startSec": 18.827,
+          "endSec": 22.55,
+          "text": "別只寫在聊天框裡碎碎念，換個新視窗它馬上就忘了！",
+          "en": "don't just scold it in chat—it'll forget in the very next session!"
+        },
+        {
+          "startSec": 22.65,
+          "endSec": 30.08,
+          "text": "第三招：**交卷一定要看實測證據**。照抄畫面下方這句話，叫它真的跑過再附結果給你看。",
+          "en": "Habit #3: **demand proof before sign-off**—make AI run the check and show real output."
+        },
+        {
+          "startSec": 30.18,
+          "endSec": 36.869,
+          "text": "遇到刪資料、寄信或改動核心功能時，一定要設「先停下來等我確認」，隨時保有接管權！",
+          "en": "For risky actions like deleting files or sending emails, always pause for human approval!"
+        },
+        {
+          "startSec": 36.969,
+          "endSec": 41.483,
+          "text": "不過在衝去開全自動 AI 工廠之前，還有 **3 個現實限制**你一定要先知道！",
+          "en": "Before turning on full AI autopilot, there are **3 real-world limits** you must know!"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "cold-water",
+      "chapterId": "limits",
+      "durationSec": 40.74,
+      "popStamp": "使用前必看 3 限制",
+      "mascotMood": "warn",
+      "title": "模仿這套 AI 自動化流程前，必須先看清楚的 3 個現實限制",
+      "subtitle": "平實拆解隱私權限、前置測試門檻與雲端算力費用，避免沒省到時間反先踩雷",
+      "cutaways": [
+        {
+          "startSec": 14.0,
+          "endSec": 20.5,
+          "videoPath": "episodes/ep14-lauren-tan-ai-trust/broll/security-padlock-office.mp4",
+          "label": "安全提醒｜高權限自動化務必隔離機密帳密、先從低風險任務練手",
+          "layout": "fullscreen"
+        }
+      ],
+      "data": {
+        "bannerNote": "⚠️ 客觀提醒：先打好安全與測試地基，再開高速自動化，才不會事倍功半！",
+        "items": [
+          {
+            "order": "01",
+            "category": "隱私／安全",
+            "headline": "自動合併與機密權限紅線",
+            "officialClaim": "多代理可全自動修改、測試並提交程式碼",
+            "realityCheck": "絕不把公司機密、銀行密碼、付款金鑰交給自動化代理；沒設好權限隔離容易誤刪資料或外洩。",
+            "accent": "danger"
+          },
+          {
+            "order": "02",
+            "category": "門檻／前提",
+            "headline": "沒有測試地基，開全自動更危險",
+            "officialClaim": "套用 pstack 或 noodle 就能大幅放大產出",
+            "realityCheck": "Lauren 團隊本就有扎實測試與工程基礎；若專案完全沒測試就盲開全自動，只會十倍速製造混亂！",
+            "accent": "warning"
+          },
+          {
+            "order": "03",
+            "category": "費用／額度",
+            "headline": "多代理跑整晚，帳單消耗超快",
+            "officialClaim": "GitHub 開源工具本身全部免費下載使用",
+            "realityCheck": "開源套件免費，但背後呼叫的雲端 AI 模型按量收費或有月費上限！新手務必從單一任務試跑並設預算警示。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.462,
+          "text": "聽完超熱血，但在你照抄之前，這 **3 個現實限制**一定要先放在心上。",
+          "en": "Exciting as this is, keep these **3 practical limits** in mind before copying it."
+        },
+        {
+          "startSec": 4.562,
+          "endSec": 10.599,
+          "text": "第一個是**隱私與安全紅線**：千萬別把公司機密合約、帳密或客戶個資丟給自動代理。",
+          "en": "First, **privacy & security**: never feed company secrets, passwords, or customer data to auto-agents."
+        },
+        {
+          "startSec": 10.699,
+          "endSec": 16.044,
+          "text": "對外發佈、扣款或刪檔這類高風險動作，務必保留人工點頭那一道關卡。",
+          "en": "High-risk actions like publishing, billing, or deleting must always wait for human approval."
+        },
+        {
+          "startSec": 16.144,
+          "endSec": 21.125,
+          "text": "第二個是**前置門檻**：Lauren 自己都警告，千萬不要對著爛流程開自動化工廠！",
+          "en": "Second, **the prerequisite**: Lauren herself warns—never automate a broken workflow!"
+        },
+        {
+          "startSec": 21.225,
+          "endSec": 26.819,
+          "text": "如果你的專案完全沒有自動檢查跟測試，開全自動只會讓你以十倍速度生出更多地雷。",
+          "en": "Without automated tests and checks, full autopilot just creates bugs ten times faster."
+        },
+        {
+          "startSec": 26.919,
+          "endSec": 32.964,
+          "text": "第三個是**費用與額度**：雖然 **pstack** 跟 **noodle** 開源免費，但背後跑的雲端 AI 模型要錢！",
+          "en": "Third, **cost & quotas**: **pstack** and **noodle** are free open source, but cloud AI tokens aren't!"
+        },
+        {
+          "startSec": 33.064,
+          "endSec": 40.423,
+          "text": "同時開好幾台跑整晚，月費額度或台幣幾千塊帳單一下就燒光，記得先單任務小試並設預算上限！",
+          "en": "Running parallel agents overnight burns quotas fast—start with one task and set a budget cap!"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "channel-outro",
+      "chapterId": "limits",
+      "durationSec": 18.87,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/ding.mp3",
+      "title": "頻道固定片尾與互動提問",
+      "subtitle": "AI 時代的勝負不在誰打字快，而在誰會設計「讓 AI 走不歪的護欄」",
+      "data": {
+        "headline": "AI 時代的新超能力：不是狂寫提示詞，而是建立自動防呆護欄！",
+        "discussionPrompt": "👇 留言告訴我：你用 AI 寫程式或工作時，最常遇到它「亂改哪裡」？",
+        "leftCardTitle": "Google Gemini 代理防外洩教學",
+        "leftCardSub": "必鎖 3 大隱私開關＋防誤寄誤刷 4 紅線",
+        "rightCardTitle": "Meta Muse 5 大必學安全小技巧",
+        "rightCardSub": "新手零踩雷設定＋防自動扣款指南"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.999,
+          "text": "2026 年以後的 AI 勝負，已經不在誰會背神級提示詞，而在誰能設計好**防呆護欄**！",
+          "en": "In 2026+, winning with AI isn't magic prompts—it's designing **foolproof guardrails**!"
+        },
+        {
+          "startSec": 6.099,
+          "endSec": 12.198,
+          "text": "你平常請 AI 寫程式或幫忙做事時，最常遇到它「偷改壞哪裡」？歡迎在下方**留言**分享！",
+          "en": "When AI helps you code or work, what does it break most often? Share in the **comments**!"
+        },
+        {
+          "startSec": 12.298,
+          "endSec": 18.544,
+          "text": "覺得這集白話又受用，記得按讚、訂閱 **AI 條條通**並開啟小鈴鐺，我們下集見！",
+          "en": "Found this clear and useful? Like, subscribe to **AI 條條通**, hit the bell—see you next time!"
+        }
+      ],
+      "audioPath": "episodes/ep14-lauren-tan-ai-trust/audio/S09.mp3"
+    }
+  ]
+}

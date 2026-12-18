@@ -1,0 +1,35 @@
+{
+  "episode_dir": "episodes/ep13-muse-video2-walkthrough/broll",
+  "clips": [
+    {
+      "filename": "laptop-browser-test.mp4",
+      "query": "person typing laptop browser website testing",
+      "duration": 8
+    },
+    {
+      "filename": "id-check-door.mp4",
+      "query": "doorman checking id card entrance nightclub",
+      "duration": 7
+    },
+    {
+      "filename": "phone-social-scroll.mp4",
+      "query": "hands scrolling smartphone social media app",
+      "duration": 7
+    },
+    {
+      "filename": "ad-agency-review.mp4",
+      "query": "marketing team reviewing video screen office",
+      "duration": 7
+    },
+    {
+      "filename": "timeline-calendar.mp4",
+      "query": "calendar schedule planning desk closeup",
+      "duration": 6
+    },
+    {
+      "filename": "privacy-lock-screen.mp4",
+      "query": "digital security lock padlock screen privacy",
+      "duration": 6
+    }
+  ]
+}

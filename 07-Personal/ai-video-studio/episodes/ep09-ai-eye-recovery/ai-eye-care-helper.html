@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20-20-20 螢幕族科學回血小幫手｜AI 條條通</title>
+  <style>
+    :root {
+      --bg: #0f1f1a;
+      --card: #162b24;
+      --card-light: #1e3a31;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.16);
+      --amber: #fbbf24;
+      --text: #ecfdf5;
+      --muted: #9ca3af;
+      --border: rgba(52, 211, 153, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at top right, #1b3b30 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+    }
+    .app {
+      width: 100%;
+      max-width: 920px;
+      background: rgba(22, 43, 36, 0.94);
+      border: 1.5px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 32px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: 0.4px; }
+    .sub { color: #a7f3d0; font-size: 13px; margin-top: 3px; opacity: 0.85; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .tab {
+      background: var(--card-light);
+      border: 1.5px solid transparent;
+      color: #d1fae5;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+    .tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(52, 211, 153, 0.2);
+    }
+    .panel { display: none; }
+    .panel.active { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; }
+    .timer-box {
+      background: rgba(15, 31, 26, 0.8);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--amber);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .clock {
+      font-size: 76px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      line-height: 1.05;
+      margin: 8px 0 18px;
+    }
+    .controls { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-ghost { background: var(--card-light); color: #ecfdf5; border: 1px solid var(--border); }
+    .guide-card {
+      background: var(--card-light);
+      border-radius: 22px;
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+    .guide-card h3 { font-size: 18px; color: var(--accent); margin-bottom: 12px; }
+    .guide-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .guide-list li {
+      background: rgba(15, 31, 26, 0.65);
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #d1fae5;
+    }
+    .guide-list strong { color: #ffffff; }
+    .blink-ring {
+      width: 156px;
+      height: 156px;
+      margin: 10px auto 18px;
+      border-radius: 50%;
+      border: 5px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--accent-soft);
+      font-weight: 800;
+    }
+    .blink-ring .phase { font-size: 24px; color: #ffffff; }
+    .blink-ring .round { font-size: 14px; color: #a7f3d0; margin-top: 6px; }
+    .safety-bar {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      font-size: 13px;
+      color: #fde68a;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">
+        <div>
+          <h1>👀 20-20-20 螢幕族科學回血小幫手</h1>
+          <div class="sub">單檔 HTML 離線執行・0 廣告・0 帳號・AI 條條通免費示範版</div>
+        </div>
+      </div>
+      <div class="badge">✅ 離線本機執行</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('far', this)">1️⃣ 20-20-20 遠眺計時</button>
+      <button class="tab" onclick="switchTab('blink', this)">2️⃣ 完整眨眼節拍器（5 次）</button>
+      <button class="tab" onclick="switchTab('warm', this)">3️⃣ 睡前 40°C 熱敷（10 分鐘）</button>
+    </div>
+
+    <section id="panel-far" class="panel active">
+      <div class="timer-box">
+        <div class="status-pill" id="far-status">🟢 專注工作中｜每 20 分鐘提醒遠眺 20 秒</div>
+        <div class="clock" id="far-clock">20:00</div>
+        <div class="controls">
+          <button class="btn btn-primary" onclick="startFar()">▶ 開始 20 分鐘循環</button>
+          <button class="btn btn-ghost" onclick="triggerLookAway()">👀 立刻體驗 20 秒遠眺</button>
+          <button class="btn btn-ghost" onclick="resetFar()">↺ 重設</button>
+        </div>
+      </div>
+      <div class="guide-card">
+        <h3>AAO 美國眼科學會 20-20-20 原則</h3>
+        <ul class="guide-list">
+          <li><strong>每 20 分鐘</strong>：打斷睫狀肌長時間近距離痙攣，別硬撐 3 小時。</li>
+          <li><strong>看 6 公尺（20 英尺）外</strong>：重點是「距離遠」，不是看桌上綠色小盆栽。</li>
+          <li><strong>盯滿 20 秒</strong>：順便放慢呼吸、讓雙眼自然失焦放鬆。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="panel-blink" class="panel">
+      <div class="timer-box">
+        <div class="status-pill">💧 刷新淚膜｜上下眼皮確實碰合</div>
+        <div class="blink-ring">
+          <div class="phase" id="blink-phase">輕閉 2 秒</div>
+          <div class="round" id="blink-round">第 1 / 5 輪</div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-primary" onclick="startBlink()">▶ 啟動 5 輪完整眨眼</button>
+        </div>
+      </div>
+      <div class="guide-card">
+        <h3>為什麼盯螢幕特別乾？</h3>
+        <ul class="guide-list">
+          <li><strong>眨眼頻率腰斬</strong>：正常每分鐘約 15 次，看螢幕常掉到 5～7 次。</li>
+          <li><strong>避免半眨眼</strong>：輕輕用力閉緊 2 秒再緩緩睜開，把瞼板腺油脂均勻刷開。</li>
+          <li><strong>每 30 分鐘一次</strong>：全程不到 15 秒，馬上改善乾澀異物感。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="panel-warm" class="panel">
+      <div class="timer-box">
+        <div class="status-pill">🔥 40–42°C 溫熱敷｜敷完直接關燈睡覺</div>
+        <div class="clock" id="warm-clock">10:00</div>
+        <div class="controls">
+          <button class="btn btn-primary" onclick="startWarm()">▶ 啟動 10 分鐘熱敷倒數</button>
+          <button class="btn btn-ghost" onclick="resetWarm()">↺ 重設</button>
+        </div>
+      </div>
+      <div class="guide-card">
+        <h3>睡前溫熱敷 3 重點</h3>
+        <ul class="guide-list">
+          <li><strong>溫和不燙</strong>：熱毛巾或蒸氣眼罩約 40–42°C，絕不重壓眼球。</li>
+          <li><strong>軟化瞼板腺油脂</strong>：幫助眼周循環、穩定淚膜減少水分蒸發。</li>
+          <li><strong>敷完直接睡</strong>：不要邊敷邊滑手機，避免肌肉立刻再度緊繃。</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="safety-bar">
+      ⚠️ <strong>安全提醒</strong>：本工具僅協助建立護眼休息節奏，非醫療診斷。急性結膜炎紅腫發炎、針眼化膿、剛動眼部手術、眼壓高／青光眼或視力驟降、飛蚊症暴增，請停止熱敷並立即就醫諮詢眼科醫師。
+    </div>
+  </div>
+
+  <script>
+    let farTimer = null, farSec = 1200, isRest = false;
+    let warmTimer = null, warmSec = 600;
+    const fmt = (s) => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    function switchTab(id, el) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('panel-' + id).classList.add('active');
+    }
+    function startFar() {
+      clearInterval(farTimer);
+      farTimer = setInterval(() => {
+        farSec--;
+        document.getElementById('far-clock').textContent = fmt(Math.max(0, farSec));
+        if (farSec <= 0) {
+          if (!isRest) { triggerLookAway(); } else { resetFar(); startFar(); }
+        }
+      }, 1000);
+    }
+    function triggerLookAway() {
+      clearInterval(farTimer);
+      isRest = true; farSec = 20;
+      document.getElementById('far-status').textContent = '👀 遠眺時間！抬頭看 6 公尺外滿 20 秒';
+      document.getElementById('far-clock').textContent = fmt(farSec);
+      startFar();
+    }
+    function resetFar() {
+      clearInterval(farTimer); isRest = false; farSec = 1200;
+      document.getElementById('far-status').textContent = '🟢 專注工作中｜每 20 分鐘提醒遠眺 20 秒';
+      document.getElementById('far-clock').textContent = '20:00';
+    }
+    function startBlink() {
+      let step = 0;
+      const run = () => {
+        const round = Math.floor(step / 2) + 1;
+        if (round > 5) {
+          document.getElementById('blink-phase').textContent = '完成！';
+          document.getElementById('blink-round').textContent = '雙眼已刷新 5 輪';
+          return;
+        }
+        const closing = step % 2 === 0;
+        document.getElementById('blink-phase').textContent = closing ? '輕閉 2 秒' : '緩緩睜開';
+        document.getElementById('blink-round').textContent = `第 ${round} / 5 輪`;
+        step++;
+        setTimeout(run, closing ? 2000 : 1200);
+      };
+      run();
+    }
+    function startWarm() {
+      clearInterval(warmTimer);
+      warmTimer = setInterval(() => {
+        warmSec--;
+        document.getElementById('warm-clock').textContent = fmt(Math.max(0, warmSec));
+        if (warmSec <= 0) clearInterval(warmTimer);
+      }, 1000);
+    }
+    function resetWarm() {
+      clearInterval(warmTimer); warmSec = 600;
+      document.getElementById('warm-clock').textContent = '10:00';
+    }
+    const initTab = new URLSearchParams(location.search).get('tab');
+    if (initTab === 'blink') {
+      switchTab('blink', document.querySelectorAll('.tab')[1]);
+      document.getElementById('blink-phase').textContent = '輕閉 2 秒';
+      document.getElementById('blink-round').textContent = '第 3 / 5 輪';
+    } else if (initTab === 'warm') {
+      switchTab('warm', document.querySelectorAll('.tab')[2]);
+      document.getElementById('warm-clock').textContent = '09:42';
+    } else if (initTab === 'lookaway') {
+      document.getElementById('far-status').textContent = '👀 遠眺時間！抬頭看 6 公尺外滿 20 秒';
+      document.getElementById('far-clock').textContent = '00:18';
+    }
+  </script>
+</body>
+</html>

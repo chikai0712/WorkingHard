@@ -1,0 +1,714 @@
+{
+  "id": "ep10-openai-skydive",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP10 · OpenAI Skydive 語音操控整台電腦（2026 實戰解析）",
+  "title": "OpenAI Skydive 教學：語音操控電腦設定、省時用法與安全注意事項",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep10-openai-skydive/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "framework": "shock-then-calm",
+  "outputs": {
+    "video": "out/ep10-openai-skydive.mp4",
+    "shorts": "out/ep10-openai-skydive-shorts.mp4",
+    "thumbnail": "out/ep10-openai-skydive-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "preflight": {
+    "product": "OpenAI Skydive（macOS ChatGPT 桌面版即時語音操控電腦功能）",
+    "oldPain": "以前 AI 操控電腦要一張一張拍截圖、等思考再點一下，做完一件事平均要 11 分鐘",
+    "maxNumber": "預設快 17 倍、最快模式快 26 倍；OSWorld 2.1 真實任務從 11 分鐘縮短到 2 分鐘",
+    "demos": {
+      "extreme": "純靠語音高速玩 2048 網頁遊戲，還能看鏡頭追蹤兩人剪刀石頭布即時記分",
+      "daily": "邊喝咖啡邊口述整理多個桌面視窗、草擬並寄出 Email",
+      "pro": "在 Adobe Illustrator 與剪輯軟體裡用口語即時修圖與剪接影片"
+    },
+    "realCase": "患有肌肉萎縮症的喜劇演員 Steve Way 與導演 Danny Kurtzman 靠純語音獨立完成影片剪輯與檔案整理",
+    "threeLimits": {
+      "privacy": "官方宣稱不留存即時畫面與錄音，但觸發安全檢查時文字逐字稿、螢幕摘要與操作紀錄仍可能留存並送人工審核",
+      "barrier": "首發僅支援 macOS 26 以上桌面版，Windows、Linux、歐洲區以及 Free 與 Plus 用戶全都用不到",
+      "cost": "綁定 Pro 100／200／500 美元月費方案；想開 26 倍最快檔要 Pro 500（約台幣 1.6 萬），且每週只夠跑 2.7 小時"
+    }
+  },
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg",
+      "warn": "mascot/mascot-warn.jpg"
+    }
+  },
+  "chapters": [
+    {
+      "id": "shock",
+      "label": "01 先震撼：快 26 倍實測",
+      "startSec": 0.0,
+      "endSec": 36.47
+    },
+    {
+      "id": "proof",
+      "label": "02 真人案例與硬數字",
+      "startSec": 36.47,
+      "endSec": 113.8
+    },
+    {
+      "id": "control",
+      "label": "03 螢幕教學與隨時接管",
+      "startSec": 113.8,
+      "endSec": 139.61
+    },
+    {
+      "id": "calm",
+      "label": "04 三盆冷水與趨勢總結",
+      "startSec": 139.61,
+      "endSec": 195.3
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "shock",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep10-openai-skydive/thumbnail-hero.jpg",
+        "bgObjectPosition": "78% 46%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "OpenAI Skydive 直播實測",
+        "topBadge": "OpenAI Skydive 直播實測",
+        "promoStamp": "快26倍!",
+        "line1": "不用滑鼠!",
+        "line2": "講話操控電腦!",
+        "highlightRibbon": "12/14發表・真人動容實測・先潑三盆冷水",
+        "bottomPill": "12/14發表・真人動容實測・先潑三盆冷水"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 12.89,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 1 段｜結果式鉤子",
+      "subtitle": "不用碰鍵盤滑鼠，光講話就能操作整台電腦",
+      "data": {
+        "topTag": "2026/12/14 OpenAI 直播新發表",
+        "heroOverlay": {
+          "bigStat": "快 26 倍！",
+          "resultLine": "不用碰鍵盤滑鼠，光講話就能操作整台電腦",
+          "endSec": 3.8
+        },
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 12.95,
+            "imagePath": "episodes/ep10-openai-skydive/broll-daily.jpg",
+            "label": "雙手離開鍵盤｜語音直接操作",
+            "motion": "push-in"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.182,
+          "text": "不用碰鍵盤，也不用摸滑鼠，現在只要開口講話就能操作整台電腦，而且**快了 26 倍**！",
+          "en": "No keyboard, no mouse—just speak to control your entire computer, up to **26x faster**!"
+        },
+        {
+          "startSec": 7.282,
+          "endSec": 12.565,
+          "text": "OpenAI 剛在 12 月 14 號直播端出 **Skydive**，先帶你看它現場示範到底多誇張。",
+          "en": "OpenAI just unveiled **Skydive** on Dec 14—let's see how wild the live demos really were."
+        }
+      ],
+      "audioPath": "episodes/ep10-openai-skydive/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 16.58,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 2 段｜示範蒙太奇：日常 → 極端 → 專業",
+      "subtitle": "從寫信整理視窗、高速玩遊戲到專業修圖剪片",
+      "data": {
+        "topTag": "示範蒙太奇 · 日常 ➜ 極端 ➜ 專業",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.55,
+            "imagePath": "episodes/ep10-openai-skydive/broll-daily.jpg",
+            "label": "整理視窗寄信",
+            "motion": "pan-right"
+          },
+          {
+            "startSec": 4.55,
+            "endSec": 10.45,
+            "imagePath": "episodes/ep10-openai-skydive/broll-extreme.jpg",
+            "label": "語音高速破關",
+            "motion": "handheld"
+          },
+          {
+            "startSec": 10.45,
+            "endSec": 16.65,
+            "imagePath": "episodes/ep10-openai-skydive/broll-pro.jpg",
+            "label": "口述修圖剪片",
+            "motion": "push-in"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.498,
+          "text": "你可以一邊喝咖啡，一邊叫它跨軟體**整理視窗、寫好並寄出信件**；",
+          "en": "Sip your coffee while telling it to **organize windows and draft emails** across apps;"
+        },
+        {
+          "startSec": 4.598,
+          "endSec": 10.384,
+          "text": "現場它甚至純靠語音高速玩 **2048 遊戲**，還能看鏡頭追蹤兩人猜拳即時記分！",
+          "en": "live on stage, it played **2048 by voice** and even scored rock-paper-scissors on camera!"
+        },
+        {
+          "startSec": 10.484,
+          "endSec": 16.258,
+          "text": "回到專業工作，它還能直接進 **Illustrator 跟剪輯軟體**，邊聽你口述邊修圖剪片。",
+          "en": "For pro work, it jumps straight into **Illustrator and video editors** as you direct by voice."
+        }
+      ],
+      "audioPath": "episodes/ep10-openai-skydive/audio/S02.mp3"
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "shock",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "先震撼、後冷靜 · 帶你看懂最新 AI 真相與門檻",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "真人實測案例",
+          "硬數字驗證",
+          "先潑三盆冷水"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "proof",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "真人案例轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "💛 最動容的真實案例",
+        "headline": "當滑鼠變成高牆，聲音就是雙手",
+        "tagline": "Steve Way 與 Danny Kurtzman 現場重拾獨立剪片",
+        "accent": "warning"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03",
+      "type": "analogy-stage",
+      "chapterId": "proof",
+      "durationSec": 23.1,
+      "mascotMood": "explain",
+      "popStamp": "真人動容案例",
+      "title": "不只是省時間：兩位肌肉萎縮症創作者，用聲音獨立剪完影片",
+      "subtitle": "對一般人是偷懶神器，對行動不便的朋友卻是重拾創作主導權的禮物",
+      "data": {
+        "badge": "12/14 發表會真人實測 · Steve Way ＆ Danny Kurtzman",
+        "badgeSuffix": "",
+        "imagePath": "episodes/ep10-openai-skydive/story-accessibility.jpg",
+        "floatingPills": [
+          {
+            "icon": "🎙️",
+            "text": "自然語音指揮剪輯中...",
+            "startRatio": 0.14,
+            "top": "18%",
+            "left": "5%",
+            "accent": "#2563EB"
+          },
+          {
+            "icon": "✂️",
+            "text": "自動裁切片段・管理檔案",
+            "startRatio": 0.42,
+            "top": "36%",
+            "right": "5%",
+            "accent": "#EA580C"
+          }
+        ],
+        "hudBadge": {
+          "title": "💛 重拾獨立創作主導權",
+          "subtitle": "免碰滑鼠鍵盤・全語音完成剪輯"
+        },
+        "analogyTitle": "過去每點一下滑鼠都極度耗力，現在開口就能剪輯創作",
+        "analogyDesc": "喜劇演員 Steve Way 與導演 Danny Kurtzman 都患有肌肉萎縮症，過去操作剪輯軟體的細微拖拉幾乎是不可能的任務。",
+        "mappingRows": [
+          {
+            "aiConcept": "過去的困境",
+            "everydayRole": "傳統滑鼠鍵盤極度費力，舊版 AI 又慢到像卡頓，完全跟不上創作靈感。",
+            "accent": "danger"
+          },
+          {
+            "aiConcept": "Skydive 現場實作",
+            "everydayRole": "兩人全程只靠自然說話，直接指揮剪輯軟體裁切片段、整理檔案。",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "真實回饋",
+            "everydayRole": "Steve Way 當場紅了眼眶，Danny 更形容這是一份重拾獨立的禮物。",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "這一段讓全場安靜：當人不用再遷就硬體，科技才真正改變生活！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.777,
+          "text": "但整場直播最讓人有感的，是患有肌肉萎縮症的喜劇演員 **Steve Way** 跟導演 **Danny**。",
+          "en": "Yet the most moving moment featured **Steve Way** and filmmaker **Danny**, who live with muscular dystrophy."
+        },
+        {
+          "startSec": 5.877,
+          "endSec": 11.907,
+          "text": "過去要精準點滑鼠、按快捷鍵對他們非常吃力，舊版 AI 又慢到完全跟不上剪輯節奏。",
+          "en": "Precise clicking and shortcuts were exhausting, and older AI tools were far too slow for editing."
+        },
+        {
+          "startSec": 12.007,
+          "endSec": 17.919,
+          "text": "但透過 **Skydive**，兩人只靠自然說話就能即時裁切影片、管理檔案，不用再被滑鼠綁死。",
+          "en": "With **Skydive**, they directed cuts and organized files naturally by voice, completely hands-free."
+        },
+        {
+          "startSec": 18.019,
+          "endSec": 22.779,
+          "text": "Steve 當場感動落淚，Danny 形容這是一份讓他們**專心創作的禮物**。",
+          "en": "Steve got visibly emotional, and Danny called this independence an absolute **gift for creators**."
+        }
+      ],
+      "audioPath": "episodes/ep10-openai-skydive/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "analogy-stage",
+      "chapterId": "proof",
+      "durationSec": 26.13,
+      "mascotMood": "think",
+      "popStamp": "白話看懂原理",
+      "title": "為什麼這次快這麼多？從「寄傳真機遙控」進化成「坐在旁邊看」",
+      "subtitle": "底層換上 GPT-6.1 Terra 即時影音串流，你話還沒說完它就已經動手",
+      "data": {
+        "badge": "技術白話翻譯 · Live Video & Audio Streaming（即時影音串流）",
+        "badgeSuffix": "",
+        "imagePath": "episodes/ep10-openai-skydive/analogy-stream.jpg",
+        "floatingPills": [
+          {
+            "icon": "📹",
+            "text": "桌面即時畫面串流中...",
+            "startRatio": 0.12,
+            "top": "18%",
+            "left": "5%",
+            "accent": "#2563EB"
+          },
+          {
+            "icon": "🎙️",
+            "text": "話還沒說完就已動手！",
+            "startRatio": 0.56,
+            "top": "36%",
+            "right": "5%",
+            "accent": "#059669"
+          }
+        ],
+        "hudBadge": {
+          "title": "⚡ GPT-6.1 Terra 即時串流",
+          "subtitle": "告別慢速截圖・邊看邊做"
+        },
+        "analogyTitle": "以前拍一張截圖等一次，現在像副駕駛邊看螢幕邊聽你講",
+        "analogyDesc": "核心差異在 Live Video & Audio Streaming（即時影音串流）：不再截圖暫停，而是把畫面跟聲音連續送進大腦。",
+        "mappingRows": [
+          {
+            "aiConcept": "舊方法｜截圖循環",
+            "everydayRole": "拍一張螢幕截圖 ➜ 傳上去思考 ➜ 點一下 ➜ 再重拍，慢到像用傳真機遙控。",
+            "accent": "danger"
+          },
+          {
+            "aiConcept": "新技術｜即時影音串流",
+            "everydayRole": "把整片桌面動態影片跟你的語音連續灌進去，完全不用停下來等。",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "體感差異｜邊講邊動手",
+            "everydayRole": "就像坐在旁邊的專業同事，你指令才講到一半，滑鼠已經滑到正確位置。",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "不是點得比較快，而是終於不用「每點一下就閉眼重拍一次照片」！"
+      },
+      "cutaways": [
+        {
+          "startSec": 9.4,
+          "endSec": 13.9,
+          "videoPath": "episodes/ep10-openai-skydive/cutaways/voice-desk.mp4",
+          "label": "實拍示意｜邊說話、畫面同步連續輸入",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.035,
+          "text": "為什麼這次體感差這麼多？以前 AI 操控電腦，要**拍一張截圖、等它想完、點一下、再重拍**，",
+          "en": "Why the massive leap? Old AI took a **screenshot, waited, clicked once, then snapped again**—"
+        },
+        {
+          "startSec": 7.135,
+          "endSec": 9.216,
+          "text": "慢到像隔空用傳真機遙控。",
+          "en": "slow as controlling a PC by fax."
+        },
+        {
+          "startSec": 9.316,
+          "endSec": 13.869,
+          "text": "現在 Skydive 換上 **Live Video Streaming**，也就是即時影像串流，",
+          "en": "Skydive uses **Live Video Streaming**—continuous live desktop video—"
+        },
+        {
+          "startSec": 13.969,
+          "endSec": 19.822,
+          "text": "直接把你的螢幕動態畫面跟語音連續送進去，就像有個同事**坐在旁邊邊看邊做**，",
+          "en": "paired directly with your voice stream, like a coworker **sitting beside you watching and acting live**."
+        },
+        {
+          "startSec": 19.922,
+          "endSec": 25.805,
+          "text": "所以你話都還沒講完，滑鼠已經開始動了，中間想改口氣或轉彎也能直接插話！",
+          "en": "It often starts moving before you finish a sentence, and you can redirect it mid-thought!"
+        }
+      ],
+      "audioPath": "episodes/ep10-openai-skydive/audio/S04.mp3"
+    },
+    {
+      "id": "S05-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "proof",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "硬數字驗證轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "📊 兩組硬數字驗證",
+        "headline": "從感覺很強，變成證據很硬",
+        "tagline": "一組看反應速度倍數，一組看真實多步驟電腦任務",
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S05",
+      "type": "benchmark-proof",
+      "chapterId": "proof",
+      "durationSec": 24.9,
+      "mascotMood": "explain",
+      "popStamp": "兩組硬數字!",
+      "title": "實測數據：反應最高快 26 倍，真實任務從 11 分鐘砍到 2 分鐘",
+      "subtitle": "在 OSWorld 2.1（跨軟體真實電腦任務評測）裡，速度暴增但準確度沒有掉",
+      "data": {
+        "sourceLabel": "OpenAI 12/14 官方數據",
+        "speedHeading": "單步反應速度倍數",
+        "tiers": [
+          {
+            "label": "舊版截圖模式",
+            "valueText": "基準 1 倍",
+            "scorePct": 12,
+            "accent": "primary"
+          },
+          {
+            "label": "Skydive 預設模式",
+            "valueText": "快 17 倍",
+            "scorePct": 66,
+            "accent": "warning"
+          },
+          {
+            "label": "Pro 500 最快模式",
+            "valueText": "快 26 倍！",
+            "scorePct": 98,
+            "accent": "success"
+          }
+        ],
+        "taskHeading": "真實電腦任務耗時",
+        "benchmarkName": "OSWorld 2.1 評測",
+        "humanTime": "約 1.6 小時",
+        "humanAnalogy": "看完整部電影的時間（舊版 AI 11 分鐘）",
+        "aiTime": "約 2 分鐘",
+        "speedupBadge": "⚡ 比舊版快 5.5 倍！",
+        "qualityNote": "而且整體準確度沒有掉"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.202,
+          "text": "直接看 OpenAI 官方實測這兩組硬數字：先看單步反應速度，舊版當 1 倍，",
+          "en": "Let's look at two hard official numbers: first, action latency—taking the old model as 1x,"
+        },
+        {
+          "startSec": 5.302,
+          "endSec": 10.503,
+          "text": "**Skydive 預設模式就快了 17 倍**，開到 Pro 500 最快模式直接飆到 **26 倍**！",
+          "en": "**Skydive Default is 17x faster**, and Pro 500 Fastest mode hits **26x faster**!"
+        },
+        {
+          "startSec": 10.603,
+          "endSec": 18.017,
+          "text": "換成 **OSWorld 2.1** 這個真實電腦任務評測，人類平均要花 1.6 小時，大概是看完整部電影的時間，",
+          "en": "On **OSWorld 2.1**—a real multi-app desktop benchmark—humans average 1.6 hours, a full movie,"
+        },
+        {
+          "startSec": 18.117,
+          "endSec": 24.584,
+          "text": "舊版 AI 也要 11 分鐘，現在 Skydive 只要 **2 分鐘**，比舊版快了 5 倍多，重點是準確度沒有掉！",
+          "en": "old AI took 11 minutes, and Skydive finishes in **2 minutes**—over 5x faster with zero accuracy drop!"
+        }
+      ],
+      "audioPath": "episodes/ep10-openai-skydive/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "checklist",
+      "chapterId": "control",
+      "durationSec": 25.81,
+      "mascotMood": "explain",
+      "popStamp": "隨時奪回主權!",
+      "title": "除了代點，還能當「螢幕家教」！想停下來怎麼立刻接管？",
+      "subtitle": "Overlay 螢幕標註教學 ＋ 雙重實體急煞機制，絕不讓你眼睜睜看它亂點",
+      "data": {
+        "items": [
+          {
+            "tag": "延伸功能｜Overlay 螢幕標註",
+            "title": "不一定要交給它代做，開口問就會直接在螢幕畫箭頭教你點",
+            "detail": "不會用修圖軟體的圖層遮色片？問它就會直接在按鈕旁圈起來、畫出步驟提示，像私人家教。"
+          },
+          {
+            "tag": "瞬間接管｜雙重實體急煞",
+            "title": "想停下來只要「移動實體滑鼠」或「連按兩下 Escape 鍵」",
+            "detail": "方向不對隨時開口叫它改；萬一想立刻中止，動一下滑鼠或連按兩次 Esc 就秒奪回控制權。"
+          },
+          {
+            "tag": "高風險暫停｜關鍵動作等確認",
+            "title": "遇到刪除檔案、寄出重要信件等高風險動作，內建先暫停等你點頭",
+            "detail": "記得仍要守住頻道鐵律：涉及網銀轉帳或刷卡結帳，永遠由自己接手完成。"
+          }
+        ]
+      },
+      "cutaways": [
+        {
+          "startSec": 11.6,
+          "endSec": 16.5,
+          "videoPath": "episodes/ep10-openai-skydive/cutaways/mac-work.mp4",
+          "label": "控制權在你手｜動一下滑鼠立刻接管",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.12,
+          "text": "很多人心裡會怕：「滑鼠自己在動，我怎麼控制它？」其實除了代你操作，",
+          "en": "You might wonder: 'How do I stay in control when the cursor moves on its own?' First,"
+        },
+        {
+          "startSec": 5.22,
+          "endSec": 11.486,
+          "text": "它還有 **Overlay** 螢幕覆蓋標註功能，不會用修圖工具直接問，它會在畫面上畫箭頭教你點！",
+          "en": "its **Overlay** mode draws arrows right on your screen to coach you step by step."
+        },
+        {
+          "startSec": 11.586,
+          "endSec": 18.404,
+          "text": "想改方向隨時開口插話；想立刻接管，只要**動一下實體滑鼠**或**連按兩下 Escape 鍵**就能秒停。",
+          "en": "Redirect anytime by voice—or just **nudge your mouse** or **double-tap Escape** to stop it instantly."
+        },
+        {
+          "startSec": 18.504,
+          "endSec": 25.492,
+          "text": "遇到刪除檔案或寄信等高風險動作，它也會先暫停等你確認，但網銀刷卡千萬還是自己來！",
+          "en": "It pauses before risky actions like deleting files or sending mail—still, always handle banking yourself!"
+        }
+      ],
+      "audioPath": "episodes/ep10-openai-skydive/audio/S06.mp3"
+    },
+    {
+      "id": "S07-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "calm",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "三盆冷水轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "🧊 先冷靜，潑三盆冷水",
+        "headline": "別急著掏錢！三個現實門檻先看清",
+        "tagline": "順序：隱私安全風險 ➜ 系統與方案門檻 ➜ 最現實的錢",
+        "accent": "danger"
+      },
+      "captions": []
+    },
+    {
+      "id": "S07",
+      "type": "cold-water",
+      "chapterId": "calm",
+      "durationSec": 35.27,
+      "mascotMood": "warn",
+      "popStamp": "必看三盆冷水!",
+      "title": "冷靜潑三盆冷水：隱私細節、系統門檻，還有最現實的「錢」",
+      "subtitle": "把官方沒大聲講的例外條款、Windows 缺席與月費額度一次攤開看",
+      "data": {
+        "bannerNote": "最諷刺的討論：它幫了行動不便創作者大忙，卻設下月費百美元起跳的高門檻！",
+        "items": [
+          {
+            "order": "01",
+            "category": "隱私／安全",
+            "headline": "觸發安全檢查仍可能留存文字紀錄",
+            "officialClaim": "正常運作下，絕不儲存你的即時螢幕影像、截圖與麥克風錄音。",
+            "realityCheck": "一旦觸發安全審查，系統仍可能留存語音逐字稿、螢幕文字摘要與操作紀錄送人工審核！",
+            "accent": "danger"
+          },
+          {
+            "order": "02",
+            "category": "平台／門檻",
+            "headline": "目前只支援 Mac，免費與 Plus 都沒份",
+            "officialClaim": "已上架 ChatGPT 桌面版，Windows 與歐洲地區很快推出。",
+            "realityCheck": "首發限 macOS 26 以上；Windows、Linux、歐洲區、Free 與 20 美元 Plus 用戶全都不能用！",
+            "accent": "warning"
+          },
+          {
+            "order": "03",
+            "category": "成本／額度",
+            "headline": "月費 100～500 美元，最快檔每週僅 2.7 小時",
+            "officialClaim": "不另外加收訂閱費，直接包含在 Pro 與 Business Premium 方案內。",
+            "realityCheck": "Pro 100 每週 5 小時；想開 26 倍最快檔得買 Pro 500（約台幣 1.6 萬），且每週只夠用 2.7 小時！",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.067,
+          "text": "震撼完先冷靜，實際看下來有**三盆冷水**一定要潑，別急著衝動花錢！",
+          "en": "Time to cool down—here are **three cold-water realities** before you reach for your wallet."
+        },
+        {
+          "startSec": 5.167,
+          "endSec": 10.047,
+          "text": "第一是**隱私**：官方說不留存即時螢幕跟錄音，但觸發安全檢查時，",
+          "en": "First, **privacy**: OpenAI says raw video and audio aren't saved—but if safety checks trigger,"
+        },
+        {
+          "startSec": 10.147,
+          "endSec": 16.389,
+          "text": "語音逐字稿、螢幕摘要跟操作紀錄仍可能留存並送人工審核，公司機密畫面別開著跑！",
+          "en": "transcripts, screen summaries, and action logs may be retained for human review—hide confidential work!"
+        },
+        {
+          "startSec": 16.489,
+          "endSec": 20.164,
+          "text": "第二是**門檻**：目前首發只有 macOS 26 以上桌面版，",
+          "en": "Second, **barriers**: macOS 26+ desktop only at launch—"
+        },
+        {
+          "startSec": 20.264,
+          "endSec": 23.164,
+          "text": "Windows 用戶跟 20 美元的 Plus 全都還用不到。",
+          "en": "Windows users and $20 Plus subscribers are still left out."
+        },
+        {
+          "startSec": 23.264,
+          "endSec": 28.023,
+          "text": "第三是最現實的**錢**：最低要月費 100 美元的 Pro 100，每週給 5 小時；",
+          "en": "Third, **money**: entry starts at $100/month Pro 100 for 5 hours a week;"
+        },
+        {
+          "startSec": 28.123,
+          "endSec": 34.946,
+          "text": "想開 26 倍最快模式要月費 **500 美元**、每週只夠跑 **2.7 小時**，連最需要它的身心障礙朋友都很難負擔！",
+          "en": "the 26x Fastest mode demands **$500/month** and lasts just **2.7 hours a week**—pricing out those who need it most!"
+        }
+      ],
+      "audioPath": "episodes/ep10-openai-skydive/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "channel-outro",
+      "chapterId": "calm",
+      "durationSec": 18.82,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "第 8 段｜趨勢收尾＋互動",
+      "subtitle": "",
+      "data": {
+        "headline": "電腦操作正式從「人去學軟體」跨進「軟體聽人說話」！",
+        "discussionPrompt": "如果是你，最想把電腦上哪件最討厭的雜事交給 Skydive？",
+        "leftCardTitle": "EP08｜GPT-6.3 Astra 震撼實測",
+        "leftCardSub": "看片聽聲、連跑 24 小時＋上班族 3 招",
+        "rightCardTitle": "EP05｜ChatGPT 必鎖 6 大隱私設定",
+        "rightCardSub": "實機教學：關訓練、清記憶與防盜刷"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.339,
+          "text": "整體看下來，電腦操作已經從「**人去背快捷鍵、學軟體**」，正式跨進「**軟體聽人說話自己動手**」的新階段。",
+          "en": "Overall, computing has shifted from **humans learning software** to **software listening and acting for us**."
+        },
+        {
+          "startSec": 7.439,
+          "endSec": 13.256,
+          "text": "如果是你，最想把電腦上哪件**最討厭的雜事**交給 Skydive？還是覺得月費太貴先觀望？",
+          "en": "Which **annoying computer chore** would you hand off to Skydive—or is the price too steep for now?"
+        },
+        {
+          "startSec": 13.356,
+          "endSec": 18.498,
+          "text": "留言告訴我，別忘了**按讚、訂閱、分享**開小鈴鐺！我是 **AI 條條通**，我們下集見！",
+          "en": "Comment below, hit **Like, Subscribe, Share**, and the bell! I'm **AI 條條通**—see you next episode!"
+        }
+      ],
+      "audioPath": "episodes/ep10-openai-skydive/audio/S08.mp3"
+    }
+  ]
+}

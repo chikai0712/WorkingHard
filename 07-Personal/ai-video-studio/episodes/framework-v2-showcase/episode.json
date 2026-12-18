@@ -1,0 +1,187 @@
+{
+  "id": "framework-v2-showcase",
+  "channelName": "AI 條條通",
+  "episodeTag": "Framework v2.0 · 先震撼、後冷靜元件檢核",
+  "title": "先震撼後冷靜框架 v2.0 視覺元件標準範例",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": null,
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "framework": "shock-then-calm",
+  "preflight": {
+    "product": "GPT-6.3 Astra",
+    "oldPain": "以前手動比對報價與整理會議錄影要花 2 小時",
+    "maxNumber": "快 26 倍・3 倍額度",
+    "demos": {
+      "extreme": "24 小時自主產出 3D 賽車原型",
+      "daily": "1 分鐘抽出會議錄影語氣爭議與待辦",
+      "pro": "3 份廠商報價單交叉驗算並標紅差異"
+    },
+    "realCase": "獨立開發者靠 24 小時持續模式一晚完成原本兩週的互動原型",
+    "threeLimits": {
+      "privacy": "個人 Plus/Pro 預設開啟訓練須手動關閉",
+      "barrier": "目前僅付費 Plus/Pro/Business 開放，免費版用不到",
+      "cost": "月費 20 美元起；API 輸出每百萬字約 40 美元，長任務必鎖預算"
+    }
+  },
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg",
+      "warn": "mascot/mascot-warn.jpg"
+    }
+  },
+  "chapters": [
+    { "id": "shock", "label": "01 先震撼", "startSec": 0.0, "endSec": 10.0 },
+    { "id": "proof", "label": "02 數字驗證", "startSec": 10.0, "endSec": 20.0 },
+    { "id": "calm", "label": "03 後冷靜", "startSec": 20.0, "endSec": 36.0 }
+  ],
+  "scenes": [
+    {
+      "id": "V01",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 6.0,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 1 段｜結果式鉤子",
+      "subtitle": "前 3 秒大字結果＋數字",
+      "data": {
+        "topTag": "第 1 段 · 3 秒結果鉤子",
+        "heroOverlay": {
+          "bigStat": "快 26 倍！",
+          "resultLine": "不用碰鍵盤滑鼠，光講話就能操作整台電腦",
+          "endSec": 3.5
+        },
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.0,
+            "imagePath": "episodes/ep08-gpt63-astra/broll-editing.jpg",
+            "label": "4–8字｜自動踩點剪片",
+            "motion": "push-in"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 6.0,
+          "text": "不用碰鍵盤滑鼠，光用講話就能操作整台電腦，而且**快 26 倍**！",
+          "en": "No keyboard or mouse—just speak to control your entire PC, **26x faster**!"
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "type": "benchmark-proof",
+      "chapterId": "proof",
+      "durationSec": 8.0,
+      "mascotMood": "explain",
+      "popStamp": "硬數字驗證!",
+      "title": "第 5 段｜數字驗證：從感覺很強變成證據很硬",
+      "subtitle": "最多兩組數字：左邊看檔位躍升，右邊看真實任務時間對決",
+      "data": {
+        "sourceLabel": "OpenAI 官方實測",
+        "speedHeading": "三階模式能力躍升",
+        "tiers": [
+          { "label": "舊版基準模型", "valueText": "基準 1x", "scorePct": 32, "accent": "primary" },
+          { "label": "新版預設模式", "valueText": "提速 25%・3x 額度", "scorePct": 68, "accent": "warning" },
+          { "label": "最強持續模式", "valueText": "連跑 24 小時交件", "scorePct": 98, "accent": "success" }
+        ],
+        "taskHeading": "真實任務時間對決",
+        "benchmarkName": "跨文件整理實測",
+        "humanTime": "2 小時",
+        "humanAnalogy": "看完整部電影的時間",
+        "aiTime": "4 分鐘",
+        "speedupBadge": "⚡ 快了 26 倍！",
+        "qualityNote": "重點是準確度沒有掉"
+      },
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 8.0,
+          "text": "真實任務裡人類要花 2 小時，大概是看一部電影的時間，它只要 4 分鐘，**快了 26 倍**而且準確度沒掉！",
+          "en": "A 2-hour human task—an entire movie—takes just 4 minutes, **26x faster** with zero accuracy drop!"
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "type": "cold-water",
+      "chapterId": "calm",
+      "durationSec": 10.0,
+      "popStamp": "先冷靜潑冷水!",
+      "title": "第 7 段｜三盆冷水：風險 → 門檻 → 錢（錢放壓軸引留言）",
+      "subtitle": "限制必須講在影片正片裡，才能建立長期信任、零業配感",
+      "data": {
+        "bannerNote": "順序固定「隱私風險 ➜ 平台門檻 ➜ 荷包成本」，最現實的錢放壓軸，留言討論最熱烈！",
+        "items": [
+          {
+            "order": "01",
+            "category": "隱私／安全",
+            "headline": "個人版預設拿影片與對話訓練",
+            "officialClaim": "企業版預設不訓練，保護商業機密",
+            "realityCheck": "個人 Plus／Pro 預設仍開啟！進資料控制手動關 OFF 才安全",
+            "accent": "danger"
+          },
+          {
+            "order": "02",
+            "category": "平台／門檻",
+            "headline": "免費帳號目前吃不到旗艦額度",
+            "officialClaim": "全球網頁與桌面版陸續推送中",
+            "realityCheck": "主要開放付費 Plus／Pro／商業版，輕度免費用戶先觀望",
+            "accent": "warning"
+          },
+          {
+            "order": "03",
+            "category": "成本／額度",
+            "headline": "開最強模式與長任務極易燒預算",
+            "officialClaim": "訂閱維持原價且可用額度升級 3 倍",
+            "realityCheck": "按量計費輸出每百萬字約 40 美元，開長任務必設月上限",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 10.0,
+          "text": "實際看下來有三個門檻：第一個人版隱私預設訓練要關，第二免費版用不到，第三按量計費開最強檔很燒錢，月費與預算一定要先看清！",
+          "en": "Three cold-water checks: turn off personal training, free tiers are excluded, and pay-as-you-go max mode burns budget fast!"
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "type": "channel-outro",
+      "chapterId": "calm",
+      "durationSec": 6.0,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "第 8 段｜趨勢收尾＋具體互動問題",
+      "subtitle": "",
+      "data": {
+        "headline": "AI 已從「只會聊天」跨進「自己做完交件」的時代！",
+        "discussionPrompt": "如果是你，最想把哪件最討厭的雜事交給它？",
+        "leftCardTitle": "EP08｜GPT-6.3 Astra 震撼實測",
+        "leftCardSub": "看片聽聲＋上班族 3 招與必鎖隱私",
+        "rightCardTitle": "EP05｜ChatGPT 必鎖 6 大隱私設定",
+        "rightCardSub": "關訓練、清記憶、開雙重驗證"
+      },
+      "captions": [
+        {
+          "startSec": 0.0,
+          "endSec": 6.0,
+          "text": "如果是你，最想把哪件**最討厭的雜事**交給它？留言告訴我，我是 **AI 條條通**，下集見！",
+          "en": "Which **annoying chore** would you hand off first? Comment below—this is **AI 條條通**, see you next time!"
+        }
+      ]
+    }
+  ]
+}

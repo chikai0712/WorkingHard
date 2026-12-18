@@ -1,0 +1,786 @@
+{
+  "id": "ep11-google-free-ai",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP11 · Google 免費送 AI 一年（12/31 截止）＋非學生 3 大神器",
+  "title": "Google AI 免費領取教學：1 年免費方案、NotebookLM 用法與防自動扣款",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep11-google-free-ai/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "framework": "shock-then-calm",
+  "outputs": {
+    "video": "out/ep11-google-free-ai.mp4",
+    "shorts": "out/ep11-google-free-ai-shorts.mp4",
+    "thumbnail": "out/ep11-google-free-ai-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "preflight": {
+    "product": "Google 免費 AI 方案（台灣大專生 2026/12/31 截止免費送 1 年 Google AI Plus ＋ 非學生 0 元 3 大神器 NotebookLM、Google AI Studio、Gemini Live）",
+    "oldPain": "其他高階 AI 月費動輒 20 美元（約台幣 650 元）起跳，一年訂閱費就要近 7,800 元，想存雲端跟讀長報告荷包大失血",
+    "maxNumber": "免費送 12 個月 Google AI Plus（台灣原價每月 165 元，一年現省 1,980 元）＋ 400 GB 雲端空間 ＋ 2 倍 Gemini 額度，倒數 15 天至 2026/12/31 截止",
+    "demos": {
+      "extreme": "台灣大專生透過 SheerID 驗證學校信箱或學生證，0 元直接領走一整年 Google AI Plus 與 400 GB 雲端空間",
+      "daily": "上班族免學生證直接開 NotebookLM，丟進 50 頁 PDF 或 1 小時 YouTube 秒變心智圖與雙人語音摘要",
+      "pro": "個人帳號 0 元進 Google AI Studio 免費體驗高階 Gemini 模型與超長文件分析"
+    },
+    "realCase": "2026 年底台灣各大專校院學生社群掀起搶領潮，只要用個人 Gmail 搭學校信箱通過 SheerID 驗證，原本每月 165 元方案直接 0 元拿滿一年，領完立刻取消自動續訂也不影響免費天數",
+    "threeLimits": {
+      "privacy": "Google AI Studio 免費層與 Gemini 預設可能拿對話與檔案改善產品或人工審查，公司機密合約、證件與病歷絕不要上傳，必先關閉訓練",
+      "barrier": "1 年免費 AI Plus 限定大專校院在學學生且必須綁個人 Gmail 領取，不可用學校帳號訂閱；台灣送的是 AI Plus（400 GB），美版才送 AI Pro（5 TB）",
+      "cost": "領取當下必須綁定信用卡，12 個月免費期滿若忘記取消就會自動續訂扣款每月 165 元，務必領完立刻取消自動續訂或設提醒"
+    }
+  },
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg",
+      "warn": "mascot/mascot-warn.jpg"
+    }
+  },
+  "chapters": [
+    {
+      "id": "shock",
+      "label": "01 最後 15 天免費領",
+      "startSec": 0.0,
+      "endSec": 40.4
+    },
+    {
+      "id": "howto",
+      "label": "02 學生領法＆非學生 3 招",
+      "startSec": 40.4,
+      "endSec": 103.39
+    },
+    {
+      "id": "proof",
+      "label": "03 硬數字＋防自動扣款",
+      "startSec": 103.39,
+      "endSec": 164.18
+    },
+    {
+      "id": "calm",
+      "label": "04 三盆冷水與互動",
+      "startSec": 164.18,
+      "endSec": 224.37
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "shock",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep11-google-free-ai/thumbnail-hero.jpg",
+        "bgObjectPosition": "78% 46%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "2026/12/31 限時倒數",
+        "topBadge": "2026/12/31 限時倒數",
+        "promoStamp": "只剩15天!",
+        "line1": "免費送1年!",
+        "line2": "Google送AI!",
+        "highlightRibbon": "400GB免費領・非學生3大神器・必看防扣款",
+        "bottomPill": "400GB免費領・非學生3大神器・必看防扣款"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 13.54,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 1 段｜倒數 15 天限時大禮",
+      "subtitle": "Google 免費送一整年 AI＋400GB，不是學生也能 0 元拿 3 招",
+      "data": {
+        "topTag": "2026/12/31 截止 · Google 免費 AI 攻略",
+        "heroOverlay": {
+          "bigStat": "倒數 15 天！",
+          "resultLine": "Google 免費送 1 年 AI＋400GB 空間，非學生也有 3 招 0 元拿",
+          "endSec": 3.8
+        },
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.8,
+            "videoPath": "episodes/ep11-google-free-ai/broll/student-laptop.mp4",
+            "label": "實拍現場｜12/31 前免費領走 1 年 AI Plus"
+          },
+          {
+            "startSec": 6.8,
+            "endSec": 13.6,
+            "videoPath": "episodes/ep11-google-free-ai/broll/office-notes.mp4",
+            "label": "不是學生也能 0 元拿｜3 大神器＋防自動扣款"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.773,
+          "text": "倒數最後 **15 天**！Google 直接免費送台灣大專生一整年 **AI Plus**，還加碼送 **400GB 雲端空間**！",
+          "en": "Only **15 days left**! Google is giving Taiwan college students a full year of **AI Plus** plus **400GB storage** for free!"
+        },
+        {
+          "startSec": 6.873,
+          "endSec": 13.215,
+          "text": "別急著關掉，就算你已經畢業不是學生，今天也教你 **3 個 0 元隱藏神器**跟領免費必看的**防扣款**設定！",
+          "en": "Not a student? Stick around—I'll show you **3 free Google AI gems** anyone can claim, plus how to **block auto-charges**!"
+        }
+      ],
+      "audioPath": "episodes/ep11-google-free-ai/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 19.86,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 2 段｜紀實快切：免費到底多好用？",
+      "subtitle": "從大專生 0 元領 1 年、上班族秒讀 PDF 到免費體驗高階模型",
+      "data": {
+        "topTag": "實拍紀實快切 · 學生滿血版 ➜ 上班族 ➜ 進階 0 元",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.7,
+            "videoPath": "episodes/ep11-google-free-ai/broll/campus-study.mp4",
+            "label": "學生 0 元領｜1 年 AI Plus ＋ 400GB"
+          },
+          {
+            "startSec": 6.7,
+            "endSec": 13.6,
+            "videoPath": "episodes/ep11-google-free-ai/broll/office-notes.mp4",
+            "label": "上班族免付費｜NotebookLM 秒讀長 PDF"
+          },
+          {
+            "startSec": 13.6,
+            "endSec": 19.9,
+            "videoPath": "episodes/ep11-google-free-ai/broll/coding-desk.mp4",
+            "label": "進階免花錢｜AI Studio 試用高階模型"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.634,
+          "text": "別家 AI 動不動收你月費六百五起跳，Google 這波大專生直接 **0 元爽用一整年**、省快兩千元；",
+          "en": "While rivals charge $20+/month, eligible students get a **full year of Google AI Plus free**, saving nearly NT$2,000;"
+        },
+        {
+          "startSec": 6.734,
+          "endSec": 13.822,
+          "text": "上班族免學生證，打開 **NotebookLM** 丟進五十頁報告或影片，幾十秒變心智圖跟雙人語音摘要！",
+          "en": "working pros need no student ID—drop a 50-page PDF into **NotebookLM** for instant mind maps and audio summaries!"
+        },
+        {
+          "startSec": 13.922,
+          "endSec": 19.537,
+          "text": "想試最新高階模型，直接進 **Google AI Studio**，個人帳號不用花一毛錢也能免費體驗！",
+          "en": "Want flagship models? Open **Google AI Studio** with your personal account and test them free!"
+        }
+      ],
+      "audioPath": "episodes/ep11-google-free-ai/audio/S02.mp3"
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "shock",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "先震撼、後冷靜 · 帶你免費省錢又不踩隱私雷",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "12/31 領取攻略",
+          "非學生 3 神器",
+          "防扣款＋三盆冷水"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "howto",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "台灣學生領取轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "🎓 2026/12/31 限時截止",
+        "headline": "台灣大專生 3 步 0 元領滿 1 年",
+        "tagline": "成大、台大等學生社群年底搶領實戰，避開登入錯帳號陷阱",
+        "accent": "warning"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03",
+      "type": "analogy-stage",
+      "chapterId": "howto",
+      "durationSec": 30.16,
+      "mascotMood": "explain",
+      "popStamp": "12/31 截止!",
+      "title": "台灣大專生搶領實戰：千萬別用「學校帳號」直接訂閱！",
+      "subtitle": "2026 年底大學社群實測最常卡關處：個人 Gmail 領方案，學校信箱只拿來驗證身分",
+      "data": {
+        "badge": "🎓 台灣大專生官方活動 · one.google.com/ai-student",
+        "badgeSuffix": "",
+        "imagePath": "episodes/ep11-google-free-ai/story-student-deal.jpg",
+        "floatingPills": [
+          {
+            "icon": "📧",
+            "text": "主帳號：個人 @gmail.com",
+            "startRatio": 0.14,
+            "top": "18%",
+            "left": "4%",
+            "accent": "#2563EB"
+          },
+          {
+            "icon": "🪪",
+            "text": "SheerID 驗證 .edu.tw 或學生證",
+            "startRatio": 0.45,
+            "top": "36%",
+            "right": "4%",
+            "accent": "#059669"
+          }
+        ],
+        "hudBadge": {
+          "title": "🎁 Google AI Plus 免費 12 個月",
+          "subtitle": "2 倍額度 · 400GB 雲端 · 12/31 截止"
+        },
+        "analogyTitle": "個人帳號當「存錢筒」，學校信箱只當「入場通行證」",
+        "analogyDesc": "進 one.google.com/ai-student 或 gemini.google.com/students，12 月 31 號前兌換即享一年免費。",
+        "mappingRows": [
+          {
+            "aiConcept": "第 1 步｜認明個人 Gmail",
+            "everydayRole": "一定要先登入自己的 @gmail.com，學校 Workspace 帳號不能直接當訂閱主帳號！",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "第 2 步｜SheerID 驗證",
+            "everydayRole": "填台灣學校名稱並用 .edu.tw 信箱收驗證碼；收不到也能直接上傳學生證或註冊單審查。",
+            "accent": "success"
+          },
+          {
+            "aiConcept": "第 3 步｜綁卡領完立刻防扣",
+            "everydayRole": "學生社群實測：開通生效後馬上取消自動續訂，仍可完整用到 12 個月期滿！",
+            "accent": "warning"
+          }
+        ],
+        "bottomTakeaway": "⏰ 去年免費到期的同學今年也能重新驗證！務必趕在 2026/12/31 前完成兌換。"
+      },
+      "cutaways": [
+        {
+          "startSec": 14.0,
+          "endSec": 19.5,
+          "videoPath": "episodes/ep11-google-free-ai/broll/campus-study.mp4",
+          "label": "實拍現場｜用學校信箱通過 SheerID 驗證",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.325,
+          "text": "最近台灣各大學社群都在瘋搶這波福利！如果你或家裡孩子是大專校院學生，記住三步不踩雷。",
+          "en": "Taiwan college forums are buzzing about this deal! If you or your kid are in college, follow these 3 steps."
+        },
+        {
+          "startSec": 7.425,
+          "endSec": 13.946,
+          "text": "第一，先用**個人 Gmail** 打開官方學生專區，千萬別拿學校配發帳號去訂，不然會直接被擋下來。",
+          "en": "Step 1: sign in with your **personal Gmail**—school Workspace accounts can't hold the subscription."
+        },
+        {
+          "startSec": 14.046,
+          "endSec": 21.464,
+          "text": "第二，進 **SheerID** 填學校信箱收驗證碼；如果信箱過不了，直接拍學生證或在學證明也能人工過審。",
+          "en": "Step 2: verify via **SheerID** using your school email, or upload your student ID for quick review."
+        },
+        {
+          "startSec": 21.564,
+          "endSec": 25.317,
+          "text": "第三，綁卡領完確認 **400GB 跟 2 倍額度**生效後，",
+          "en": "Step 3: once your **400GB and 2x quota** activate,"
+        },
+        {
+          "startSec": 25.417,
+          "endSec": 29.845,
+          "text": "記得立刻照等一下教的步驟設防扣款，趕在 **12 月 31 號**前領完！",
+          "en": "set up the auto-renew block right away—and claim it before **Dec 31**!"
+        }
+      ],
+      "audioPath": "episodes/ep11-google-free-ai/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "tutorial-step",
+      "chapterId": "howto",
+      "durationSec": 31.23,
+      "mascotMood": "explain",
+      "popStamp": "非學生 0 元拿!",
+      "title": "不是學生怎麼辦？一般人 0 元也能白拿的 3 大 Google AI 神器",
+      "subtitle": "完全不用學生證、不用綁信用卡！只要有個人 Google 帳號今天就能開用",
+      "data": {
+        "screenHeader": "Google 2026 免費 AI 全家桶（實機繁中畫面）",
+        "menuPath": "NotebookLM ＆ Google AI Studio ＆ Gemini Live",
+        "imagePath": "episodes/ep03-gemini-agent/real-ui/gemini-home-zh.png",
+        "calloutBanner": "💡 上班族與家長必存：這 3 個工具全部 0 元起跳，不用買月費就能直接解決 80% 工作與讀書難題！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 34,
+            "leftPct": 18,
+            "widthPct": 64,
+            "heightPct": 28,
+            "label": "① Gemini 免費版＋Live 語音：免綁卡直接對話、開啟引導式學習",
+            "accent": "primary"
+          },
+          {
+            "startSec": 17.8,
+            "imagePath": "episodes/ep03-gemini-agent/real-ui/workspace-ai-zh.png",
+            "topPct": 22,
+            "leftPct": 12,
+            "widthPct": 76,
+            "heightPct": 44,
+            "label": "② NotebookLM ＋ Google AI Studio：長文 PDF 摘要＆高階模型免費試",
+            "accent": "success"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "NotebookLM｜把長報告秒變心智圖＋Podcast",
+            "detail": "丟入 PDF、簡報、YouTube 連結，每句回答都附原文出處防瞎掰，上班通勤用聽的最省時。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "Google AI Studio｜免費體驗最新高階模型",
+            "detail": "進 aistudio.google.com 直接用高階 Gemini 模型與超長文件脈絡（記得先看後面隱私紅線）。",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "Gemini 免費版＋Live 語音助理",
+            "detail": "日常翻譯、寫信、口說練習跟引導式學習完全免費，不用一開始就掏錢買訂閱。",
+            "accent": "warning"
+          }
+        ]
+      },
+      "cutaways": [
+        {
+          "startSec": 6.6,
+          "endSec": 12.0,
+          "videoPath": "episodes/ep11-google-free-ai/broll/working-coffee.mp4",
+          "label": "上班族實景｜免綁卡、0 元就能開 3 大神器",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.543,
+          "text": "如果你已經畢業不是學生，千萬別覺得沒份！Google 還有三個 **0 元免綁卡**就能白拿的神器。",
+          "en": "Already graduated? Don't worry—Google has **3 zero-cost, no-card-needed** AI tools anyone can use today."
+        },
+        {
+          "startSec": 6.643,
+          "endSec": 13.893,
+          "text": "第一個必開 **NotebookLM**：把幾十頁簡報、合約大綱或長影片丟進去，秒產心智圖跟雙人語音摘要，",
+          "en": "Tool 1, **NotebookLM**: drop long PDFs or YouTube links to get instant mind maps and audio podcasts,"
+        },
+        {
+          "startSec": 13.992,
+          "endSec": 17.788,
+          "text": "重點是每句話都幫你標註原文出處，不怕 AI 亂瞎掰！",
+          "en": "with clickable source citations on every answer to prevent hallucinations!"
+        },
+        {
+          "startSec": 17.888,
+          "endSec": 20.458,
+          "text": "第二個是內行人才知道的 **Google AI Studio**：",
+          "en": "Tool 2 is an insider favorite, **Google AI Studio**:"
+        },
+        {
+          "startSec": 20.558,
+          "endSec": 25.018,
+          "text": "登入個人帳號就能免費試用最新高階 Gemini 模型跟超長文章分析。",
+          "en": "sign in free to test flagship Gemini models and long-context analysis."
+        },
+        {
+          "startSec": 25.118,
+          "endSec": 30.904,
+          "text": "第三個就是免費版 **Gemini Live** 語音助理跟引導學習，平常寫信練英文已經超夠用！",
+          "en": "Tool 3, free **Gemini Live** voice chat and Guided Learning—more than enough for daily writing and study!"
+        }
+      ],
+      "audioPath": "episodes/ep11-google-free-ai/audio/S04.mp3"
+    },
+    {
+      "id": "S05-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "proof",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "硬數字對決轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "📊 兩組硬數字看懂福利",
+        "headline": "免費到底給多少？一年現省多少錢？",
+        "tagline": "一般免費 vs 台灣學生 AI Plus vs 美國學生 AI Pro 一次比清楚",
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S05",
+      "type": "benchmark-proof",
+      "chapterId": "proof",
+      "durationSec": 26.17,
+      "mascotMood": "explain",
+      "popStamp": "現省 NT$1,980!",
+      "title": "硬數字比一比：台灣學生送 AI Plus 省近兩千，美版直接給 5TB",
+      "subtitle": "看清楚地區差異與額度倍數，別把美國版 5TB 跟台灣版 400GB 搞混了",
+      "data": {
+        "sourceLabel": "Google 2026/12 官方學生方案",
+        "speedHeading": "三階免費方案額度對照",
+        "tiers": [
+          {
+            "label": "一般大眾免費版（0 元）",
+            "valueText": "3 大神器免綁卡",
+            "scorePct": 35,
+            "accent": "primary"
+          },
+          {
+            "label": "台灣大專生 AI Plus（免費 1 年）",
+            "valueText": "2 倍額度＋400GB",
+            "scorePct": 72,
+            "accent": "success"
+          },
+          {
+            "label": "美國大專生 AI Pro（免費 1 年）",
+            "valueText": "4 倍額度＋5TB",
+            "scorePct": 98,
+            "accent": "warning"
+          }
+        ],
+        "taskHeading": "一整年荷包支出對決",
+        "benchmarkName": "12 個月訂閱成本",
+        "humanTime": "約 NT$7,800/年",
+        "humanAnalogy": "一般競品月費 20 美元（約台幣 650 元/月）",
+        "aiTime": "NT$0（領滿 12 個月）",
+        "speedupBadge": "💰 台灣學生現省 NT$1,980！",
+        "qualityNote": "原價每月 NT$165 × 12 個月免費"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.902,
+          "text": "直接用兩組硬數字幫你算清楚！先看方案差異：一般人免費版免綁卡就能用三大工具；",
+          "en": "Let's look at the hard numbers! Regular free users already get 3 great tools with no card required;"
+        },
+        {
+          "startSec": 7.002,
+          "endSec": 12.296,
+          "text": "台灣大專生領到的是 **Google AI Plus**：給 **2 倍 Gemini 額度**加上 **400GB 雲端**；",
+          "en": "Taiwan students get **Google AI Plus**: **2x Gemini usage** plus **400GB of Google One storage**;"
+        },
+        {
+          "startSec": 12.396,
+          "endSec": 17.596,
+          "text": "網路上看到的 **5TB 空間**是美國學生版 AI Pro，台灣領的是 400GB 別搞混。",
+          "en": "note that the viral **5TB offer** is the US AI Pro tier—Taiwan gets 400GB, so don't mix them up."
+        },
+        {
+          "startSec": 17.696,
+          "endSec": 25.85,
+          "text": "算荷包更爽：別人訂閱一年花掉七千八，台灣學生這波原價每月 **165 元**直接免單一年，現省 **1,980 元**！",
+          "en": "On cost: rival plans run ~$240/year, while Taiwan students save **NT$1,980** across 12 free months!"
+        }
+      ],
+      "audioPath": "episodes/ep11-google-free-ai/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "proof",
+      "durationSec": 33.02,
+      "mascotMood": "warn",
+      "popStamp": "必做防扣款!",
+      "title": "領免費最怕忘記退訂＋個資被訓練！實機先鎖這 2 關",
+      "subtitle": "2026 繁中實機畫面：關閉 Gemini 應用程式活動訓練 ＋ 檢查 Google 訂閱與帳單安全",
+      "data": {
+        "screenHeader": "Google 2026 實機設定（已去個資）",
+        "menuPath": "Gemini 活動（關閉訓練）＆ Google One 訂閱管理",
+        "imagePath": "episodes/ep06-gemini-privacy/real-ui/01-gemini-activity.png",
+        "calloutBanner": "⚠️ 領完 1 年免費馬上做這 2 件事：防明年自動扣每月 165 元＋防對話拿去人工審查！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 22,
+            "leftPct": 20,
+            "widthPct": 62,
+            "heightPct": 16,
+            "label": "① 進 Gemini 應用程式活動：把對話與音訊訓練開關關成 OFF！",
+            "accent": "danger",
+            "clickToggleOffSec": 11.2,
+            "toggleOffBadge": "已關閉對話與人工審查 OFF"
+          },
+          {
+            "startSec": 14.5,
+            "imagePath": "episodes/ep06-gemini-privacy/real-ui/04-google-security.png",
+            "topPct": 28,
+            "leftPct": 18,
+            "widthPct": 64,
+            "heightPct": 34,
+            "label": "② 確認 Google 帳戶兩步驟驗證 ＋ 到訂閱管理設定取消自動續訂",
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "防自動扣款：領完立刻進 Google One 取消續訂",
+            "detail": "到 one.google.com 或 Google Play「付款與訂閱」取消自動續訂，仍可完整用到期滿（以頁面顯示為準）。",
+            "accent": "warning"
+          },
+          {
+            "num": "02",
+            "title": "防訓練外洩：關閉「Gemini 應用程式活動」",
+            "detail": "到 myactivity.google.com/product/gemini 關閉儲存與模型訓練，避免敏感內容送人工審查。",
+            "accent": "danger"
+          },
+          {
+            "num": "03",
+            "title": "防釣魚連結：只從 google.com 官方網域驗證",
+            "detail": "絕不點來路不明的「代辦免費 AI 連結」或交出 Gmail 密碼，並確認開啟兩步驟驗證！",
+            "accent": "primary"
+          }
+        ]
+      },
+      "cutaways": [
+        {
+          "startSec": 18.0,
+          "endSec": 23.5,
+          "videoPath": "episodes/ep11-google-free-ai/broll/credit-card.mp4",
+          "label": "荷包警報｜綁卡領完立刻設防自動扣款！",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.835,
+          "text": "領免費最怕兩件事：資料被拿去訓練，跟一年後忘記被偷偷扣款！實機帶你鎖這兩關。",
+          "en": "Two traps with free AI: data training and surprise renewals next year! Let's lock both down."
+        },
+        {
+          "startSec": 6.935,
+          "endSec": 14.397,
+          "text": "第一，進 **Gemini 應用程式活動**，照畫面把對話與音訊訓練開關撥成**關閉**，避免對話送去人工審查。",
+          "en": "First, open **Gemini Apps Activity** and toggle chat & audio training **OFF** to prevent human review."
+        },
+        {
+          "startSec": 14.497,
+          "endSec": 17.381,
+          "text": "第二，學生領完 1 年免費確認生效後，",
+          "en": "Second, right after your free year activates,"
+        },
+        {
+          "startSec": 17.482,
+          "endSec": 21.059,
+          "text": "馬上進 **Google One 或 Google Play 訂閱管理**取消自動續訂，",
+          "en": "cancel auto-renewal in **Google One or Google Play**—"
+        },
+        {
+          "startSec": 21.159,
+          "endSec": 27.047,
+          "text": "不用怕提早取消就失效，正常都能繼續用到期滿，而且保證明年不會被自動扣 **165 元**！",
+          "en": "you'll keep your full free year per Google's terms, with zero risk of a surprise **NT$165** renewal charge!"
+        },
+        {
+          "startSec": 27.147,
+          "endSec": 32.696,
+          "text": "最後記住：只點 **google.com** 官方網址，網路上任何收費代辦驗證全都是坑！",
+          "en": "Finally, only use official **google.com** links—never trust paid third-party verification brokers!"
+        }
+      ],
+      "audioPath": "episodes/ep11-google-free-ai/audio/S06.mp3"
+    },
+    {
+      "id": "S07-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "calm",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "三盆冷水轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "🧊 先冷靜，潑三盆冷水",
+        "headline": "免費的最貴？上車前這 3 個真相先看清",
+        "tagline": "順序：隱私安全風險 ➜ 資格與地區門檻 ➜ 綁卡續訂成本",
+        "accent": "danger"
+      },
+      "captions": []
+    },
+    {
+      "id": "S07",
+      "type": "cold-water",
+      "chapterId": "calm",
+      "durationSec": 37.15,
+      "mascotMood": "warn",
+      "popStamp": "必看三盆冷水!",
+      "title": "冷靜潑三盆冷水：隱私代價、學生門檻，還有自動扣款陷阱",
+      "subtitle": "不吹不黑，把 Google 免費送 AI 背後沒大聲講的 3 條規則一次攤開看",
+      "data": {
+        "bannerNote": "白話總結：符合資格免費領超香，但免費層一定有隱私與續訂條款要自己把關！",
+        "items": [
+          {
+            "order": "01",
+            "category": "隱私／安全",
+            "headline": "AI Studio 免費層與預設 Gemini 可能用於改善產品",
+            "officialClaim": "提供開發者與大眾免付費體驗最新模型與長文分析。",
+            "realityCheck": "免費層輸入內容預設可能用於產品改進與人工審查！公司合約、客戶名單、病歷與證件絕不要丟進去！",
+            "accent": "danger"
+          },
+          {
+            "order": "02",
+            "category": "平台／門檻",
+            "headline": "限大專在學＋個人 Gmail，台灣是 400GB 非 5TB",
+            "officialClaim": "全球 140 多國大專生皆可透過 SheerID 申請免費一年。",
+            "realityCheck": "高中以下與畢業上班族沒資格；必須綁個人 @gmail.com，而且台灣給 AI Plus（400GB），美國才有 AI Pro（5TB）！",
+            "accent": "warning"
+          },
+          {
+            "order": "03",
+            "category": "成本／額度",
+            "headline": "領免費得先綁信用卡，一年後沒退訂自動扣 165 元",
+            "officialClaim": "試用期間完全免費，到期前可隨時自行取消訂閱。",
+            "realityCheck": "註冊必綁付款方式，12 個月一到忘記取消立刻轉付費月扣 165 元；另外 400GB 存滿後不續約會影響 Gmail 收信！",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.919,
+          "text": "講完好康照慣例先潑**三盆冷水**，這三個坑看清楚再去領最安心！",
+          "en": "Before you jump in, here are **three cold-water realities** to keep you safe."
+        },
+        {
+          "startSec": 6.019,
+          "endSec": 12.315,
+          "text": "第一是**隱私**：像 Google AI Studio 免費版，輸入資料預設可能被拿去改善產品跟人工審查，",
+          "en": "First, **privacy**: on free tiers like AI Studio, inputs may be used to improve products and reviewed by humans—"
+        },
+        {
+          "startSec": 12.415,
+          "endSec": 16.157,
+          "text": "所以公司機密合約、證件跟帳密千萬別往免費版丟！",
+          "en": "so never paste company contracts, IDs, or passwords into free AI!"
+        },
+        {
+          "startSec": 16.257,
+          "endSec": 20.95,
+          "text": "第二是**門檻**：免費一年只給大專在學生、而且要用個人 Gmail 領；",
+          "en": "Second, **eligibility**: college students on personal Gmail only—"
+        },
+        {
+          "startSec": 21.05,
+          "endSec": 24.409,
+          "text": "台灣送的是 **400GB AI Plus**，不是美國版 5TB。",
+          "en": "and Taiwan gets **400GB AI Plus**, not the US 5TB tier."
+        },
+        {
+          "startSec": 24.509,
+          "endSec": 30.836,
+          "text": "第三是最現實的**荷包**：領取必須綁卡，一年期滿忘記退訂會自動月扣 **165 元**；",
+          "en": "Third, **money**: a card is required, and forgetting to cancel triggers **NT$165/month** auto-billing;"
+        },
+        {
+          "startSec": 30.936,
+          "endSec": 36.831,
+          "text": "還有別把 **400GB 空間塞爆**，不然明年退訂後容量超標，連你的 Gmail 都可能收不到信喔！",
+          "en": "also don't max out all **400GB**—if you cancel next year, going over quota can block incoming Gmail!"
+        }
+      ],
+      "audioPath": "episodes/ep11-google-free-ai/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "channel-outro",
+      "chapterId": "calm",
+      "durationSec": 21.44,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "第 8 段｜趨勢收尾＋互動",
+      "subtitle": "",
+      "data": {
+        "headline": "AI 大戰開打，Google 直接用免費額度搶佔每個人的桌面！",
+        "discussionPrompt": "你符合 12/31 學生免費資格嗎？不是學生的話最想先試 NotebookLM 還是 AI Studio？",
+        "leftCardTitle": "EP06｜Gemini 必鎖 6 大隱私設定",
+        "leftCardSub": "完整實機教學：單獨關訓練、鎖 Gmail 與防盜刷",
+        "rightCardTitle": "EP10｜OpenAI Skydive 語音操控電腦",
+        "rightCardSub": "不用滑鼠快 26 倍＋先潑三盆冷水"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.941,
+          "text": "這波看下來，AI 巨頭搶人的戰場已經打到「**直接送一年免費加雲端空間**」，一般人剛好趁機省大錢！",
+          "en": "The AI race has officially reached **free full-year giveaways plus cloud storage**—a great time for users to save!"
+        },
+        {
+          "startSec": 7.041,
+          "endSec": 10.261,
+          "text": "留言告訴我：你符合 **12 月 31 號**學生免費資格嗎？",
+          "en": "Comment below: are you eligible for the **Dec 31** student offer?"
+        },
+        {
+          "startSec": 10.361,
+          "endSec": 13.918,
+          "text": "不是學生的朋友，你最想先試 **NotebookLM** 還是 **AI Studio**？",
+          "en": "Not a student? Will you try **NotebookLM** or **AI Studio** first?"
+        },
+        {
+          "startSec": 14.018,
+          "endSec": 21.124,
+          "text": "官方安全連結都幫你整理在置頂留言，別忘了**按讚、訂閱、分享**開小鈴鐺！我是 **AI 條條通**，我們下集見！",
+          "en": "Official links are pinned below—hit **Like, Subscribe, Share**, and the bell! I'm **AI 條條通**, see you next time!"
+        }
+      ],
+      "audioPath": "episodes/ep11-google-free-ai/audio/S08.mp3"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "startSec": 2.64,
+    "endSec": 9.682,
+    "text": "不用碰鍵盤，也不用摸滑鼠，現在只要開口講話就能操作整台電腦，而且**快了 26 倍**！",
+    "en": "No keyboard, no mouse—just speak to control your entire computer, up to **26x faster**!"
+  },
+  {
+    "startSec": 9.782,
+    "endSec": 15.065,
+    "text": "OpenAI 剛在 12 月 14 號直播端出 **Skydive**，先帶你看它現場示範到底多誇張。",
+    "en": "OpenAI just unveiled **Skydive** on Dec 14—let's see how wild the live demos really were."
+  },
+  {
+    "startSec": 15.53,
+    "endSec": 19.888,
+    "text": "你可以一邊喝咖啡，一邊叫它跨軟體**整理視窗、寫好並寄出信件**；",
+    "en": "Sip your coffee while telling it to **organize windows and draft emails** across apps;"
+  },
+  {
+    "startSec": 19.988,
+    "endSec": 25.774,
+    "text": "現場它甚至純靠語音高速玩 **2048 遊戲**，還能看鏡頭追蹤兩人猜拳即時記分！",
+    "en": "live on stage, it played **2048 by voice** and even scored rock-paper-scissors on camera!"
+  },
+  {
+    "startSec": 25.874,
+    "endSec": 31.648,
+    "text": "回到專業工作，它還能直接進 **Illustrator 跟剪輯軟體**，邊聽你口述邊修圖剪片。",
+    "en": "For pro work, it jumps straight into **Illustrator and video editors** as you direct by voice."
+  },
+  {
+    "startSec": 38.21,
+    "endSec": 43.847,
+    "text": "但整場直播最讓人有感的，是患有肌肉萎縮症的喜劇演員 **Steve Way** 跟導演 **Danny**。",
+    "en": "Yet the most moving moment featured **Steve Way** and filmmaker **Danny**, who live with muscular dystrophy."
+  },
+  {
+    "startSec": 43.947,
+    "endSec": 49.977,
+    "text": "過去要精準點滑鼠、按快捷鍵對他們非常吃力，舊版 AI 又慢到完全跟不上剪輯節奏。",
+    "en": "Precise clicking and shortcuts were exhausting, and older AI tools were far too slow for editing."
+  },
+  {
+    "startSec": 50.077,
+    "endSec": 55.989,
+    "text": "但透過 **Skydive**，兩人只靠自然說話就能即時裁切影片、管理檔案，不用再被滑鼠綁死。",
+    "en": "With **Skydive**, they directed cuts and organized files naturally by voice, completely hands-free."
+  },
+  {
+    "startSec": 56.089,
+    "endSec": 60.849,
+    "text": "Steve 當場感動落淚，Danny 形容這是一份讓他們**專心創作的禮物**。",
+    "en": "Steve got visibly emotional, and Danny called this independence an absolute **gift for creators**."
+  },
+  {
+    "startSec": 61.31,
+    "endSec": 68.205,
+    "text": "為什麼這次體感差這麼多？以前 AI 操控電腦，要**拍一張截圖、等它想完、點一下、再重拍**，",
+    "en": "Why the massive leap? Old AI took a **screenshot, waited, clicked once, then snapped again**—"
+  },
+  {
+    "startSec": 68.305,
+    "endSec": 70.386,
+    "text": "慢到像隔空用傳真機遙控。",
+    "en": "slow as controlling a PC by fax."
+  },
+  {
+    "startSec": 70.486,
+    "endSec": 75.039,
+    "text": "現在 Skydive 換上 **Live Video Streaming**，也就是即時影像串流，",
+    "en": "Skydive uses **Live Video Streaming**—continuous live desktop video—"
+  },
+  {
+    "startSec": 75.139,
+    "endSec": 80.992,
+    "text": "直接把你的螢幕動態畫面跟語音連續送進去，就像有個同事**坐在旁邊邊看邊做**，",
+    "en": "paired directly with your voice stream, like a coworker **sitting beside you watching and acting live**."
+  },
+  {
+    "startSec": 81.092,
+    "endSec": 86.975,
+    "text": "所以你話都還沒講完，滑鼠已經開始動了，中間想改口氣或轉彎也能直接插話！",
+    "en": "It often starts moving before you finish a sentence, and you can redirect it mid-thought!"
+  },
+  {
+    "startSec": 89.04,
+    "endSec": 94.102,
+    "text": "直接看 OpenAI 官方實測這兩組硬數字：先看單步反應速度，舊版當 1 倍，",
+    "en": "Let's look at two hard official numbers: first, action latency—taking the old model as 1x,"
+  },
+  {
+    "startSec": 94.202,
+    "endSec": 99.403,
+    "text": "**Skydive 預設模式就快了 17 倍**，開到 Pro 500 最快模式直接飆到 **26 倍**！",
+    "en": "**Skydive Default is 17x faster**, and Pro 500 Fastest mode hits **26x faster**!"
+  },
+  {
+    "startSec": 99.503,
+    "endSec": 106.917,
+    "text": "換成 **OSWorld 2.1** 這個真實電腦任務評測，人類平均要花 1.6 小時，大概是看完整部電影的時間，",
+    "en": "On **OSWorld 2.1**—a real multi-app desktop benchmark—humans average 1.6 hours, a full movie,"
+  },
+  {
+    "startSec": 107.017,
+    "endSec": 113.484,
+    "text": "舊版 AI 也要 11 分鐘，現在 Skydive 只要 **2 分鐘**，比舊版快了 5 倍多，重點是準確度沒有掉！",
+    "en": "old AI took 11 minutes, and Skydive finishes in **2 minutes**—over 5x faster with zero accuracy drop!"
+  },
+  {
+    "startSec": 113.94,
+    "endSec": 118.92,
+    "text": "很多人心裡會怕：「滑鼠自己在動，我怎麼控制它？」其實除了代你操作，",
+    "en": "You might wonder: 'How do I stay in control when the cursor moves on its own?' First,"
+  },
+  {
+    "startSec": 119.02,
+    "endSec": 125.286,
+    "text": "它還有 **Overlay** 螢幕覆蓋標註功能，不會用修圖工具直接問，它會在畫面上畫箭頭教你點！",
+    "en": "its **Overlay** mode draws arrows right on your screen to coach you step by step."
+  },
+  {
+    "startSec": 125.386,
+    "endSec": 132.204,
+    "text": "想改方向隨時開口插話；想立刻接管，只要**動一下實體滑鼠**或**連按兩下 Escape 鍵**就能秒停。",
+    "en": "Redirect anytime by voice—or just **nudge your mouse** or **double-tap Escape** to stop it instantly."
+  },
+  {
+    "startSec": 132.304,
+    "endSec": 139.292,
+    "text": "遇到刪除檔案或寄信等高風險動作，它也會先暫停等你確認，但網銀刷卡千萬還是自己來！",
+    "en": "It pauses before risky actions like deleting files or sending mail—still, always handle banking yourself!"
+  },
+  {
+    "startSec": 141.35,
+    "endSec": 146.277,
+    "text": "震撼完先冷靜，實際看下來有**三盆冷水**一定要潑，別急著衝動花錢！",
+    "en": "Time to cool down—here are **three cold-water realities** before you reach for your wallet."
+  },
+  {
+    "startSec": 146.377,
+    "endSec": 151.257,
+    "text": "第一是**隱私**：官方說不留存即時螢幕跟錄音，但觸發安全檢查時，",
+    "en": "First, **privacy**: OpenAI says raw video and audio aren't saved—but if safety checks trigger,"
+  },
+  {
+    "startSec": 151.357,
+    "endSec": 157.599,
+    "text": "語音逐字稿、螢幕摘要跟操作紀錄仍可能留存並送人工審核，公司機密畫面別開著跑！",
+    "en": "transcripts, screen summaries, and action logs may be retained for human review—hide confidential work!"
+  },
+  {
+    "startSec": 157.699,
+    "endSec": 161.374,
+    "text": "第二是**門檻**：目前首發只有 macOS 26 以上桌面版，",
+    "en": "Second, **barriers**: macOS 26+ desktop only at launch—"
+  },
+  {
+    "startSec": 161.474,
+    "endSec": 164.374,
+    "text": "Windows 用戶跟 20 美元的 Plus 全都還用不到。",
+    "en": "Windows users and $20 Plus subscribers are still left out."
+  },
+  {
+    "startSec": 164.474,
+    "endSec": 169.233,
+    "text": "第三是最現實的**錢**：最低要月費 100 美元的 Pro 100，每週給 5 小時；",
+    "en": "Third, **money**: entry starts at $100/month Pro 100 for 5 hours a week;"
+  },
+  {
+    "startSec": 169.333,
+    "endSec": 176.156,
+    "text": "想開 26 倍最快模式要月費 **500 美元**、每週只夠跑 **2.7 小時**，連最需要它的身心障礙朋友都很難負擔！",
+    "en": "the 26x Fastest mode demands **$500/month** and lasts just **2.7 hours a week**—pricing out those who need it most!"
+  },
+  {
+    "startSec": 176.62,
+    "endSec": 183.819,
+    "text": "整體看下來，電腦操作已經從「**人去背快捷鍵、學軟體**」，正式跨進「**軟體聽人說話自己動手**」的新階段。",
+    "en": "Overall, computing has shifted from **humans learning software** to **software listening and acting for us**."
+  },
+  {
+    "startSec": 183.919,
+    "endSec": 189.736,
+    "text": "如果是你，最想把電腦上哪件**最討厭的雜事**交給 Skydive？還是覺得月費太貴先觀望？",
+    "en": "Which **annoying computer chore** would you hand off to Skydive—or is the price too steep for now?"
+  },
+  {
+    "startSec": 189.836,
+    "endSec": 194.978,
+    "text": "留言告訴我，別忘了**按讚、訂閱、分享**開小鈴鐺！我是 **AI 條條通**，我們下集見！",
+    "en": "Comment below, hit **Like, Subscribe, Share**, and the bell! I'm **AI 條條通**—see you next episode!"
+  }
+]

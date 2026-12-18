@@ -1,0 +1,759 @@
+{
+  "id": "ep12-meta-muse-video-2",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP12 · Meta Muse Video 2 教學（30 秒有聲 AI 影片設定與隱私）",
+  "title": "Meta Muse Video 2 教學：30 秒有聲 AI 影片設定、創作技巧與隱私提醒",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep12-meta-muse-video-2/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "framework": "shock-then-calm",
+  "outputs": {
+    "video": "out/ep12-meta-muse-video-2.mp4",
+    "shorts": "out/ep12-meta-muse-video-2-shorts.mp4",
+    "thumbnail": "out/ep12-meta-muse-video-2-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "preflight": {
+    "product": "Meta Muse Video 2 ＆ Muse Image 2（2026/12/16 Meta Superintelligence Labs 發表之 30 秒有聲影片生成與編輯模型）",
+    "oldPain": "過去 AI 生成影片大多卡在 5 到 10 秒、無聲又容易角色換臉崩壞，想拍有劇情跟配音的短片得另外剪輯配音",
+    "maxNumber": "單段最長生成 30 秒原生聲畫同步影片（長度翻 3 倍），首日衝上 DesignArena 影片榜第 1 名、多圖參考狂勝 +106 Elo",
+    "demos": {
+      "extreme": "一句指令自動生成 30 秒多鏡頭有聲短片，對白、環境音與配樂同步對準畫面動作",
+      "daily": "在 Muse App、Meta AI、Instagram 與 WhatsApp 用白話多輪對話修改影片特定畫面與延伸劇情",
+      "pro": "在 Ads Creative Studio 與 Meta Model API 用商品參考圖鎖定外觀，快速生成連貫產品廣告"
+    },
+    "realCase": "獨立電影創作者於早期實測直接以 Muse Video 2 製作科幻短片《CENSUS》，展示手持晃動鏡頭、長對話戲與跨分鏡光影連貫",
+    "threeLimits": {
+      "privacy": "所有輸出皆內嵌 Meta 隱形浮水印 Content Seal 標示 AI 生成；消費端上傳真人正臉或家人照片當參考圖前，務必先關閉 Muse 資料訓練開關",
+      "barrier": "早期實測部分消費端預設畫質卡在 720p，高速動作仍偶爾有物理變形；且 Meta 旗下同時有 Muse App、Video 2、Image 2、Code 與 Spark Open 極易搞混",
+      "cost": "消費端尖峰時段有排隊與額度限制；商業與開發者 API 計價每秒約 0.08 美元，生一支 30 秒片就要 2.4 美元（約台幣 78 元），抽卡改 10 版荷包立刻燒近 800 元"
+    }
+  },
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg",
+      "warn": "mascot/mascot-warn.jpg"
+    }
+  },
+  "chapters": [
+    {
+      "id": "shock",
+      "label": "01 核心亮點：30 秒有聲片",
+      "startSec": 0.0,
+      "endSec": 42.18
+    },
+    {
+      "id": "proof",
+      "label": "02 實拍案例＆硬數字榜首",
+      "startSec": 42.18,
+      "endSec": 117.33
+    },
+    {
+      "id": "safety",
+      "label": "03 實機入口與隱私防線",
+      "startSec": 117.33,
+      "endSec": 145.17
+    },
+    {
+      "id": "calm",
+      "label": "04 使用限制與費用提醒",
+      "startSec": 145.17,
+      "endSec": 203.92
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "shock",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep12-meta-muse-video-2/thumbnail-hero.jpg",
+        "bgObjectPosition": "72% 45%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "Meta Muse Video 2 教學",
+        "topBadge": "Meta Muse Video 2 教學",
+        "promoStamp": "影片榜第1!",
+        "line1": "30秒有聲片!",
+        "line2": "Muse Video 2!",
+        "highlightRibbon": "30 秒有聲影片・設定技巧・隱私與費用提醒",
+        "bottomPill": "30 秒有聲影片・設定技巧・隱私與費用提醒"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 14.23,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 1 段｜Meta 正面硬剛 Google 影片模型",
+      "subtitle": "單次一口氣生出 30 秒有聲影片，首日直接衝上影片榜第 1 名",
+      "data": {
+        "topTag": "2026/12/16 Meta 剛發表 · Muse Video 2",
+        "heroOverlay": {
+          "bigStat": "30 秒有聲片！",
+          "resultLine": "Meta Muse Video 2 登場奪榜首，連對白音效一次生成",
+          "endSec": 3.8
+        },
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 8.0,
+            "videoPath": "episodes/ep12-meta-muse-video-2/broll/film-camera.mp4",
+            "label": "實拍對比｜AI 影片直接拉長到 30 秒！"
+          },
+          {
+            "startSec": 8.0,
+            "endSec": 14.23,
+            "videoPath": "episodes/ep12-meta-muse-video-2/broll/video-editing.mp4",
+            "label": "聲畫原生同步｜對白、配樂、音效一次出"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.457,
+          "text": "以前 AI 做影片卡在五到十秒就斷掉，現在 Meta 剛發布 **Muse Video 2**，一口氣拉長到 **30 秒有聲影片**！",
+          "en": "AI video used to stall at 5–10 seconds—Meta's new **Muse Video 2** now generates **30-second videos with audio**!"
+        },
+        {
+          "startSec": 7.557,
+          "endSec": 13.906,
+          "text": "發布首日直接衝上 **DesignArena 榜首**，到底強在哪裡？這集一次帶你看懂功能、設定跟**3 個使用限制**！",
+          "en": "It debuted at **#1 on DesignArena**—let's walk through its features, privacy settings, and **3 key limitations**!"
+        }
+      ],
+      "audioPath": "episodes/ep12-meta-muse-video-2/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 20.95,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 2 段｜3 大實戰場景快切",
+      "subtitle": "從日常聊天改影片、30 秒多鏡小故事到電商商品廣告一次打通",
+      "data": {
+        "topTag": "實拍紀實快切 · 日常修片 ➜ 30 秒故事 ➜ 商業廣告",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.8,
+            "videoPath": "episodes/ep12-meta-muse-video-2/broll/phone-creator.mp4",
+            "label": "日常玩法｜IG、WhatsApp 與 Muse 直接改片"
+          },
+          {
+            "startSec": 6.8,
+            "endSec": 13.5,
+            "videoPath": "episodes/ep12-meta-muse-video-2/broll/cinema-director.mp4",
+            "label": "進階突破｜多鏡串接＋尾幀無縫延伸劇情"
+          },
+          {
+            "startSec": 13.5,
+            "endSec": 20.95,
+            "videoPath": "episodes/ep12-meta-muse-video-2/broll/product-shoot.mp4",
+            "label": "商業應用｜商品參考圖鎖定外觀＋原生同步配音"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.807,
+          "text": "日常你在 **Muse App、IG 跟 WhatsApp** 裡，用白話就能像聊天一樣，指定畫面哪一秒要改背景；",
+          "en": "Inside **Muse, Instagram, and WhatsApp**, you can edit specific frames conversationally in plain language;"
+        },
+        {
+          "startSec": 6.907,
+          "endSec": 12.998,
+          "text": "想拍完整故事，它能一次自動串接**多組鏡頭**，還能從最後一幀**無縫延伸**光影跟動作！",
+          "en": "for storytelling, it stitches **multi-shot scenes** and seamlessly **extends clips** from the final frame!"
+        },
+        {
+          "startSec": 13.098,
+          "endSec": 20.628,
+          "text": "對電商跟廣告主更猛：丟進商品參考圖就能鎖住外觀，連現場音效跟人聲對白都**原生同步生成**！",
+          "en": "For brands, reference images lock product appearance while **native sound effects and dialogue** sync automatically!"
+        }
+      ],
+      "audioPath": "episodes/ep12-meta-muse-video-2/audio/S02.mp3"
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "shock",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "實用教學 · 帶你看懂最新 AI 設定與注意事項",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "獨立導演實測",
+          "影片榜硬數字",
+          "隱私與費用提醒"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "proof",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "獨立電影案例轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "🎬 創作者真實實測案例",
+        "headline": "不再只是 5 秒炫技！直接拍出科幻短片",
+        "tagline": "早期實測作品《CENSUS》：手持紀實鏡頭＋長對話連貫",
+        "accent": "warning"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03",
+      "type": "analogy-stage",
+      "chapterId": "proof",
+      "durationSec": 26.2,
+      "mascotMood": "explain",
+      "popStamp": "創作者實測!",
+      "title": "真人創作者實測：直接拿它拍出跨鏡頭科幻短片《CENSUS》",
+      "subtitle": "過去 AI 片像拼貼動圖，這次首度打通「手持晃動感＋長對話＋角色不變臉」",
+      "data": {
+        "badge": "🎬 早期獨立導演實測 · 科幻短片《CENSUS》",
+        "badgeSuffix": "",
+        "imagePath": "episodes/ep12-meta-muse-video-2/story-census.jpg",
+        "floatingPills": [
+          {
+            "icon": "🎥",
+            "text": "手持晃動紀實鏡頭",
+            "startRatio": 0.15,
+            "top": "18%",
+            "left": "4%",
+            "accent": "#2563EB"
+          },
+          {
+            "icon": "🎭",
+            "text": "跨鏡頭角色與光影連貫",
+            "startRatio": 0.48,
+            "top": "36%",
+            "right": "4%",
+            "accent": "#EA580C"
+          }
+        ],
+        "hudBadge": {
+          "title": "🎬 多分鏡故事連貫",
+          "subtitle": "最長 30 秒單段 · 原生對白同步"
+        },
+        "analogyTitle": "從「抽 5 秒盲盒特效」跨進「真的能說完整故事」",
+        "analogyDesc": "獨立創作者用 Muse Video 2 測試多分鐘敘事工作流，能靠參考圖保住主角與空間光線不亂跳。",
+        "mappingRows": [
+          {
+            "aiConcept": "過去最大痛點",
+            "everydayRole": "每 5 秒就得重抽一次，換個鏡頭主角直接變臉，還得另外配音對嘴。",
+            "accent": "danger"
+          },
+          {
+            "aiConcept": "Muse Video 2 做法",
+            "everydayRole": "單段拉長到 30 秒，並從前一段尾幀接續延伸，連手持晃動與燈光都延續。",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "同場加映 Image 2",
+            "everydayRole": "同天發布的 Muse Image 2 先推理排版再畫圖，做角色設定圖跟海報更準。",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "💡 影像＋聲音＋多鏡連貫三合一，才是 Meta 敢正面叫板 Google 的真正底氣！"
+      },
+      "cutaways": [
+        {
+          "startSec": 19.2,
+          "endSec": 25.0,
+          "videoPath": "episodes/ep12-meta-muse-video-2/broll/storyboard-desk.mp4",
+          "label": "Muse Image 2｜先規劃構圖排版，再產出角色設定圖",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.31,
+          "text": "過去大家吐槽 AI 影片只像五秒炫技動圖，一換鏡頭主角就變臉、還要自己另外找音效。",
+          "en": "People used to dismiss AI video as 5-second gimmicks where characters morph every cut with zero audio."
+        },
+        {
+          "startSec": 6.41,
+          "endSec": 12.082,
+          "text": "這次獨立導演在早期測試裡，直接用 **Muse Video 2** 拍出科幻短片 **CENSUS**：",
+          "en": "In early filmmaker access, indie creators used **Muse Video 2** to produce the sci-fi short **CENSUS**:"
+        },
+        {
+          "startSec": 12.182,
+          "endSec": 19.173,
+          "text": "不只撐起**手持晃動鏡頭**跟長對話戲，從上一幕尾幀延伸過去，光影跟主角外型都能穩穩接住！",
+          "en": "holding **handheld camera motion**, dialogue scenes, and consistent lighting across extended cuts!"
+        },
+        {
+          "startSec": 19.273,
+          "endSec": 25.883,
+          "text": "同場 Meta 還端出 **Muse Image 2**，先想好排版再畫圖，先畫定裝照再丟給 Video 2 生片超搭！",
+          "en": "Meta also launched **Muse Image 2** with layout reasoning—great for generating consistent character sheets first!"
+        }
+      ],
+      "audioPath": "episodes/ep12-meta-muse-video-2/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "phone-chat",
+      "chapterId": "proof",
+      "durationSec": 22.04,
+      "mascotMood": "think",
+      "popStamp": "對話就能局部改片!",
+      "title": "為什麼它能「聲畫同步」又不忘角色？看對話操作就秒懂",
+      "subtitle": "把定裝照與商品圖交給它，畫面、音效一次同步生成，還能用打字只改特定秒數",
+      "data": {
+        "variant": "chat",
+        "appName": "Meta Muse Video 2",
+        "appStatus": "原生聲畫同步 · 多圖參考鎖定",
+        "messages": [
+          {
+            "sender": "user",
+            "text": "附上主角定裝照＋商品圖，生成 30 秒開門對話短片，要帶腳步聲與環境音",
+            "timestamp": "14:20"
+          },
+          {
+            "sender": "status",
+            "text": "🔊 同輪運算：畫面動作＋嘴型對白＋現場音效同步生成中…"
+          },
+          {
+            "sender": "ai",
+            "text": "✅ 30 秒有聲短片完成！全程鎖定主角外觀與商品細節，無需另外對拍配音。",
+            "timestamp": "14:21"
+          },
+          {
+            "sender": "user",
+            "text": "把第 12 秒背景換成明亮咖啡廳，人物跟對白維持不變",
+            "timestamp": "14:22"
+          },
+          {
+            "sender": "ai",
+            "text": "✨ 已局部替換第 12 秒背景，保留原本角色與聲音，不用整支重抽！",
+            "timestamp": "14:22"
+          }
+        ],
+        "sideTitle": "2 大核心升級，省掉最花時間的重抽與後製",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "原生聲畫同步（像現場同步收音）",
+            "detail": "腳步聲、開門聲與說話嘴型在同一輪一起生成，不再像默片得事後慢慢對拍。",
+            "accent": "primary"
+          },
+          {
+            "step": "02",
+            "label": "多圖參考鎖定（拿定裝照盯場）",
+            "detail": "同時丟進角色照與商品圖，切換鏡頭與延伸劇情也不容易變臉走樣。",
+            "accent": "success"
+          },
+          {
+            "step": "03",
+            "label": "多輪對話局部修片",
+            "detail": "哪一秒背景不滿意直接打字微調，不用從頭重抽整支 30 秒影片。",
+            "accent": "warning"
+          }
+        ]
+      },
+      "cutaways": [
+        {
+          "startSec": 4.5,
+          "endSec": 10.0,
+          "videoPath": "episodes/ep12-meta-muse-video-2/broll/studio-sound.mp4",
+          "label": "現場同步收音｜畫面與音訊同一輪生成",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.869,
+          "text": "那它跟以前最大的技術差別在哪？用兩個比喻一聽就懂！",
+          "en": "So what actually changed under the hood? Two simple analogies explain it fast!"
+        },
+        {
+          "startSec": 3.969,
+          "endSec": 9.535,
+          "text": "第一，以前生片像拍完默片再請人配音，現在 **Muse Video 2** 像劇組現場同步收音，",
+          "en": "First, instead of silent clips dubbed later, **Muse Video 2** generates synced audio right alongside the visuals—"
+        },
+        {
+          "startSec": 9.635,
+          "endSec": 15.02,
+          "text": "動作、環境音跟人聲對白同一輪生出來，大幅省掉後製對拍時間。",
+          "en": "matching footsteps, ambience, and dialogue in one pass to slash editing work."
+        },
+        {
+          "startSec": 15.12,
+          "endSec": 21.718,
+          "text": "第二是**多圖參考鎖定**：把角色跟商品照交給它，連第幾秒想換背景都能直接用對話局部修改！",
+          "en": "Second, **multi-image references** lock your characters and products—and let you tweak single shots by chat!"
+        }
+      ],
+      "audioPath": "episodes/ep12-meta-muse-video-2/audio/S04.mp3"
+    },
+    {
+      "id": "S05-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "proof",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "硬數字驗證轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "📊 兩組硬數字驗證",
+        "headline": "首日衝上影片榜第 1！長度跟分數贏多少？",
+        "tagline": "單段秒數翻 3 倍 ＋ DesignArena 多圖參考領先 +106 Elo",
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S05",
+      "type": "benchmark-proof",
+      "chapterId": "proof",
+      "durationSec": 23.71,
+      "mascotMood": "explain",
+      "popStamp": "影片榜第 1 名!",
+      "title": "硬數字驗證：單段 30 秒翻 3 倍，多圖參考狂勝 +106 分",
+      "subtitle": "發布當天登上 DesignArena 影片榜首，特別在「參考圖維持角色一致」拉開最大差距",
+      "data": {
+        "sourceLabel": "2026/12/16 DesignArena ＆ 官方定價",
+        "speedHeading": "單次連續生成影片長度對比",
+        "tiers": [
+          {
+            "label": "早期 AI 影片模型",
+            "valueText": "約 5 秒無聲",
+            "scorePct": 18,
+            "accent": "primary"
+          },
+          {
+            "label": "前一代主流上限",
+            "valueText": "約 10 秒片段",
+            "scorePct": 38,
+            "accent": "warning"
+          },
+          {
+            "label": "Meta Muse Video 2",
+            "valueText": "最長 30 秒＋原生音訊！",
+            "scorePct": 98,
+            "accent": "success"
+          }
+        ],
+        "taskHeading": "排行榜與商業 API 實算",
+        "benchmarkName": "DesignArena 影片榜首日",
+        "humanTime": "純文字領先 +10 Elo",
+        "humanAnalogy": "多圖參考保持角色一致，領先優勢擴大到 +106 Elo！",
+        "aiTime": "API 約 US$0.08 / 秒",
+        "speedupBadge": "🏆 首日直衝影片榜第 1 名！",
+        "qualityNote": "生 1 支 30 秒片 ≈ 2.4 美元（約台幣 78 元）"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.62,
+          "text": "直接看兩組硬數字！先看長度：早期 AI 影片只有 5 秒、前一代大多卡在 10 秒，",
+          "en": "Here are two hard numbers! First, length: early clips lasted 5 seconds and most rivals topped out near 10,"
+        },
+        {
+          "startSec": 5.72,
+          "endSec": 10.738,
+          "text": "現在 **Muse Video 2** 單段直接拉到 **30 秒**還帶原生音效，整整翻了三倍！",
+          "en": "while **Muse Video 2** stretches to **30 seconds** with native audio—triple the continuous runtime!"
+        },
+        {
+          "startSec": 10.838,
+          "endSec": 17.806,
+          "text": "第二看盲測榜：**DesignArena** 首日直接奪下第 1 名，純文字贏 10 分、多圖參考直接狂勝 **106 分**；",
+          "en": "Second, **DesignArena**: #1 on launch day, leading by 10 Elo on text and a huge **+106 Elo** on multi-image prompts;"
+        },
+        {
+          "startSec": 17.907,
+          "endSec": 23.394,
+          "text": "至於開發者計價約每秒 **0.08 美元**，也就是算一支 30 秒片大約花台幣 **78 元**。",
+          "en": "developer API pricing runs **$0.08/second**—about **$2.40** for a full 30-second video."
+        }
+      ],
+      "audioPath": "episodes/ep12-meta-muse-video-2/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "safety",
+      "durationSec": 27.84,
+      "mascotMood": "warn",
+      "popStamp": "先鎖隱私開關!",
+      "title": "怎麼用、去哪試？上傳自己照片生片前，先關這 1 個隱私開關",
+      "subtitle": "2026 Meta Muse 實機去個資畫面：先關「協助改善 AI 模型」＋確認不綁主力信用卡",
+      "data": {
+        "screenHeader": "Meta Muse 2026 實機設定（已去個資）",
+        "menuPath": "設定 ➜ 資料與隱私權（關閉訓練）＆ 數位錢包",
+        "imagePath": "episodes/ep02-meta-muse/real-ui/real-05-settings-data-privacy.png",
+        "calloutBanner": "⚠️ 想丟自己或家人照片給 Muse Video 2 生成影片？先關訓練開關，並認明內建 Content Seal 浮水印！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 34,
+            "leftPct": 37,
+            "widthPct": 41,
+            "heightPct": 11,
+            "label": "① 進資料與隱私權：把「協助改善 AI 模型」訓練開關撥成 OFF！",
+            "accent": "danger",
+            "clickToggleOffSec": 10.5,
+            "toggleOffBadge": "已關閉照片與影片訓練 OFF"
+          },
+          {
+            "startSec": 14.0,
+            "imagePath": "episodes/ep02-meta-muse/real-ui/real-10-settings-wallet.png",
+            "topPct": 24,
+            "leftPct": 20,
+            "widthPct": 60,
+            "heightPct": 34,
+            "label": "② 檢視數位錢包與付款方式：一般試玩不綁主力高額信用卡",
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "體驗入口：Muse App／Meta AI／IG 與 WhatsApp",
+            "detail": "一般人從消費端 App 陸續免費體驗；商業與廣告製作則走 Ads Creative Studio 或開發者計費。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "必關開關：上傳真人照片前先關模型訓練",
+            "detail": "避免私人正臉、小孩照片或未公開商品圖被收進訓練集，也絕不上傳證件與敏感背景。",
+            "accent": "danger"
+          },
+          {
+            "num": "03",
+            "title": "防荷包失血：商業計費務必先設每月上限",
+            "detail": "消費端免費試玩不綁主力卡；若開開發者按秒計費，務必鎖死每月消費上限防抽卡燒錢！",
+            "accent": "warning"
+          }
+        ]
+      },
+      "cutaways": [
+        {
+          "startSec": 20.0,
+          "endSec": 25.5,
+          "videoPath": "episodes/ep12-meta-muse-video-2/broll/cost-calc.mp4",
+          "label": "荷包防線｜商用按秒計費抽卡 10 次就快 800 元！",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.854,
+          "text": "那一般人現在去哪裡試？它已經陸續導入 **Muse App、Meta AI、IG 跟 WhatsApp**。",
+          "en": "Where can you try it? It's rolling out across the **Muse app, Meta AI, Instagram, and WhatsApp**."
+        },
+        {
+          "startSec": 5.954,
+          "endSec": 13.386,
+          "text": "但要傳自己或家人照片生影片前，照實機畫面先進**資料與隱私權**，把**協助改善模型**撥成關閉！",
+          "en": "Before uploading personal photos, open **Data & Privacy** and toggle **model training OFF** first!"
+        },
+        {
+          "startSec": 13.486,
+          "endSec": 19.648,
+          "text": "同時絕不傳小孩正臉或未公開公司機密商品圖，消費端試玩也記得別亂綁主力信用卡；",
+          "en": "Never upload kids' faces or confidential product prototypes, and skip linking your primary credit card;"
+        },
+        {
+          "startSec": 19.748,
+          "endSec": 27.522,
+          "text": "如果你是創作者開商業按秒計費，**務必設死每月預算上限**，不然 30 秒片抽卡改十版，荷包立刻燒掉快八百塊！",
+          "en": "if you use pay-per-second commercial billing, **cap your monthly budget**—10 retries on a 30s clip burn ~$24 fast!"
+        }
+      ],
+      "audioPath": "episodes/ep12-meta-muse-video-2/audio/S06.mp3"
+    },
+    {
+      "id": "S07-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "calm",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "使用限制轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "⚠️ 上手前必看注意事項",
+        "headline": "使用前要注意的 3 個現實限制",
+        "tagline": "順序：隱私浮水印與審查 ➜ 720p 畫質與版本差異 ➜ 生成費用",
+        "accent": "danger"
+      },
+      "captions": []
+    },
+    {
+      "id": "S07",
+      "type": "cold-water",
+      "chapterId": "calm",
+      "durationSec": 36.21,
+      "mascotMood": "warn",
+      "popStamp": "3 個注意事項!",
+      "title": "使用前要注意的 3 個限制：浮水印審查、720p 畫質與生成成本",
+      "subtitle": "早期創作者實測已經整理出這 3 個實際限制，上手前先了解比較不踩雷",
+      "data": {
+        "bannerNote": "老實結論：拿來做社群短片、分鏡預覽超強，但想直接取代電影級 4K 實拍還言之過早！",
+        "items": [
+          {
+            "order": "01",
+            "category": "隱私／安全",
+            "headline": "全面內嵌隱形浮水印，安全審查容易誤殺動作戲",
+            "officialClaim": "透過 Content Seal 隱形浮水印與安全護欄防範深偽濫用。",
+            "realityCheck": "全部成片都帶 AI 標記無法移除；實測動作戲或複雜人物互動常觸發安全審查被擋，且傳真人照須先關訓練！",
+            "accent": "danger"
+          },
+          {
+            "order": "02",
+            "category": "平台／門檻",
+            "headline": "消費端常卡 720p、高速移動仍會融化，產品命名太亂",
+            "officialClaim": "號稱支援高畫質多鏡故事與跨 App 整合體驗。",
+            "realityCheck": "早期實測部分消費端預設輸出僅 720p，要上大螢幕得另跑畫質放大；高速動作仍有變形，且 5 個 Muse 產品超容易搞混！",
+            "accent": "warning"
+          },
+          {
+            "order": "03",
+            "category": "成本／額度",
+            "headline": "免費版尖峰排隊限額，按秒計費抽卡燒錢極快",
+            "officialClaim": "消費端開放體驗，商業 API 每秒 0.08 美元、生圖每張 0.01 美元。",
+            "realityCheck": "30 秒有聲片算力極吃重，免費端尖峰必排隊限流；商業算一支 30 秒要台幣 78 元，反覆重抽 10 版就是快 800 元！",
+            "accent": "primary"
+          }
+        ]
+      },
+      "cutaways": [
+        {
+          "startSec": 16.0,
+          "endSec": 22.0,
+          "videoPath": "episodes/ep12-meta-muse-video-2/broll/motion-city.mp4",
+          "label": "高速動態實測｜消費端 720p 與快速運鏡仍可能有變形",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.29,
+          "text": "不過在開始使用之前，早期創作者也整理出三個實際會遇到的**使用限制**，先讓大家有個底！",
+          "en": "Before you jump in, early testers also flagged **three practical limitations** worth knowing upfront!"
+        },
+        {
+          "startSec": 6.39,
+          "endSec": 11.322,
+          "text": "第一是**隱私與審查**：所有影片都內嵌 **Content Seal** 隱形 AI 浮水印，",
+          "en": "First, **privacy & guardrails**: every video carries Meta's invisible **Content Seal** AI watermark,"
+        },
+        {
+          "startSec": 11.422,
+          "endSec": 15.711,
+          "text": "而且安全審查很嚴，拍動作戲或複雜互動很容易被誤判擋掉。",
+          "en": "and strict filters frequently false-block dynamic action or complex human interactions."
+        },
+        {
+          "startSec": 15.811,
+          "endSec": 22.663,
+          "text": "第二是**畫質與門檻**：實測消費端預設常卡在 **720p**，高速移動偶爾還是會物理融化變形，",
+          "en": "Second, **quality limits**: consumer outputs often cap at **720p**, fast motion can still melt or warp,"
+        },
+        {
+          "startSec": 22.763,
+          "endSec": 26.303,
+          "text": "加上 Meta 旗下五個都叫 Muse，一般人很容易找錯入口！",
+          "en": "and five different Meta products named Muse make finding the right tool confusing!"
+        },
+        {
+          "startSec": 26.403,
+          "endSec": 35.885,
+          "text": "第三是**成本與排隊**：30 秒片超吃算力，免費版尖峰必排隊限流；商用生一支約台幣 **78 元**，抽卡改幾版荷包馬上很有感！",
+          "en": "Third, **cost & queues**: 30s clips are compute-heavy, causing free-tier queues—and commercial retries at **$2.40/clip** add up fast!"
+        }
+      ],
+      "audioPath": "episodes/ep12-meta-muse-video-2/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "channel-outro",
+      "chapterId": "calm",
+      "durationSec": 20.94,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "第 8 段｜趨勢收尾＋互動",
+      "subtitle": "",
+      "data": {
+        "headline": "AI 影片正式告別「5 秒無聲動圖」，進入 30 秒有聲短劇戰場！",
+        "discussionPrompt": "如果能用 30 秒免費生成有聲影片，你最想拿來拍短劇、電商廣告，還是把舊照片變會動的回憶？",
+        "leftCardTitle": "EP11｜Google 免費送 AI 一年（12/31）",
+        "leftCardSub": "400GB 學生領法＋非學生 0 元 3 神器",
+        "rightCardTitle": "EP02｜Meta Muse 完整隱私防雷教學",
+        "rightCardSub": "實機示範：必關 2 開關＋防誤刷信用卡"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.923,
+          "text": "這波 Meta 緊咬 Google 出手，代表 AI 影片已經從「**5 秒無聲抽盲盒**」，正式跨進「**30 秒有聲說故事**」的新戰場！",
+          "en": "Meta's move proves AI video has left **5-second silent clips** behind and entered **30-second audio storytelling**!"
+        },
+        {
+          "startSec": 7.023,
+          "endSec": 13.943,
+          "text": "留言告訴我：如果能一口氣生出 30 秒有聲片，你最想拍**短劇、產品廣告**，還是把**老照片變會動的回憶**？",
+          "en": "Comment below: with 30-second audio clips, would you make **short stories, ads**, or **bring old photos to life**?"
+        },
+        {
+          "startSec": 14.043,
+          "endSec": 20.618,
+          "text": "覺得這集有幫你避坑看懂真相，別忘了**按讚、訂閱、分享**開小鈴鐺！我是 **AI 條條通**，我們下集見！",
+          "en": "Found this breakdown helpful? Hit **Like, Subscribe, Share**, and the bell! I'm **AI 條條通**—see you next episode!"
+        }
+      ],
+      "audioPath": "episodes/ep12-meta-muse-video-2/audio/S08.mp3"
+    }
+  ]
+}

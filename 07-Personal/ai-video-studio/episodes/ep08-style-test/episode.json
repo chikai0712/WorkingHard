@@ -1,0 +1,215 @@
+{
+  "id": "ep08-style-test",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP08 風格測試 · A/B/C 三分法整合 Demo",
+  "title": "EP08 視覺風格測試：A類寫實B-Roll＋B類角落吉祥物＋C類鎖屏與招式大字卡",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep08-style-test/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "label": "01 A類寫實快切",
+      "startSec": 0.0,
+      "endSec": 11.2
+    },
+    {
+      "id": "demo",
+      "label": "02 C類鎖屏通知",
+      "startSec": 11.2,
+      "endSec": 27.03
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "type": "broll-hook",
+      "chapterId": "hook",
+      "durationSec": 11.2,
+      "hideChrome": true,
+      "mascotMood": "think",
+      "title": "生活三大卡關瞬間",
+      "subtitle": "A 類寫實 POV 3 連快切",
+      "data": {
+        "topTag": "A 類寫實 B-Roll 測試",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.35,
+            "imagePath": "episodes/ep08-style-test/broll-fridge.jpg",
+            "label": "情境 01｜晚上開冰箱發呆",
+            "motion": "push-in"
+          },
+          {
+            "startSec": 2.35,
+            "endSec": 5.2,
+            "imagePath": "episodes/ep08-style-test/broll-menu.jpg",
+            "label": "情境 02｜出國看不懂外文菜單",
+            "motion": "handheld"
+          },
+          {
+            "startSec": 5.2,
+            "endSec": 11.25,
+            "imagePath": "episodes/ep08-style-test/broll-store.jpg",
+            "label": "情境 03｜賣場選不出家電",
+            "motion": "pan-right"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 2.112,
+          "text": "晚上打開冰箱盯著**剩菜發呆**、",
+          "en": "Staring blankly at **leftovers** in the fridge at night,"
+        },
+        {
+          "startSec": 2.212,
+          "endSec": 7.179,
+          "text": "出國拿到整頁**外文菜單**完全看不懂，連站在賣場挑家電都猶豫半天？",
+          "en": "stuck on a **foreign menu** abroad, or torn between two appliances in a store?"
+        },
+        {
+          "startSec": 7.279,
+          "endSec": 10.885,
+          "text": "這集教你用三個生活實招，把手機變成你的**貼身 AI 助理**！",
+          "en": "Today, 3 real-life tricks turn your phone into a **personal AI assistant**!"
+        }
+      ],
+      "audioPath": "episodes/ep08-style-test/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "micro-bumper",
+      "chapterId": "demo",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "第 3 招轉場",
+      "subtitle": "黑底白字大標題",
+      "data": {
+        "badge": "⚡ 第 3 招",
+        "headline": "早上睜眼自動收 AI 晨報",
+        "tagline": "不用手動問，起床前已經幫你整理好",
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03",
+      "type": "broll-hook",
+      "chapterId": "demo",
+      "durationSec": 4.69,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "晨光床頭手機亮起",
+      "subtitle": "平放靜止零追蹤痛點",
+      "data": {
+        "topTag": "A 類前導 ➜ 切進 C 類鎖屏",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 4.75,
+            "imagePath": "episodes/ep08-style-test/broll-bedside.jpg",
+            "label": "07:30｜床頭螢幕自動亮起",
+            "motion": "push-in"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.366,
+          "text": "每天早上七點半，你還沒滑手機，**床頭螢幕就會自動亮起來**，",
+          "en": "At 7:30 AM, before you even touch it, **your bedside screen lights up**,"
+        }
+      ],
+      "audioPath": "episodes/ep08-style-test/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "phone-chat",
+      "chapterId": "demo",
+      "durationSec": 9.54,
+      "mascotMood": "explain",
+      "popStamp": "C 類程式動畫!",
+      "title": "鎖屏通知自動彈出，繁中文字一字不差",
+      "subtitle": "直接承接寫實 B-Roll，零文字亂碼、右下角吉祥物零綠邊",
+      "data": {
+        "variant": "lockscreen",
+        "lockDate": "12月15日 星期二",
+        "lockTime": "07:30",
+        "notifications": [
+          {
+            "app": "AI 晨報助理",
+            "icon": "☀️",
+            "time": "剛剛",
+            "title": "今日台北轉涼 18°C・3 則重點已摘要",
+            "body": "出門記得帶薄外套；09:30 專案會議重點與 3 則 AI 新聞已整理完成。",
+            "appearSec": 0.35
+          },
+          {
+            "app": "比價小幫手",
+            "icon": "🛒",
+            "time": "2 分鐘前",
+            "title": "追蹤商品降價 $1,200！",
+            "body": "你關注的空氣清淨機昨晚特價，點開查看安全官網購買連結。",
+            "appearSec": 2.6
+          }
+        ],
+        "appName": "AI 晨報",
+        "appStatus": "每日 07:30",
+        "messages": [],
+        "sideTitle": "EP08 新架構 3 大升級重點",
+        "sideSteps": [
+          {
+            "step": "A",
+            "label": "寫實 B-Roll 不硬疊字",
+            "detail": "前導保留純淨發亮螢幕，切進 Remotion 鎖屏零追蹤抖動",
+            "accent": "primary"
+          },
+          {
+            "step": "B",
+            "label": "圓形吉祥物零綠幕髒邊",
+            "detail": "自動浮在雙語字幕上方，說話時外圈發光，跨集永久複用",
+            "accent": "warning"
+          },
+          {
+            "step": "C",
+            "label": "100% 原生雙語＋鎖定男聲",
+            "detail": "不用進剪映、不換配音，維持既有全自動產片與上架流程",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.428,
+          "text": "叮咚一聲，天氣穿搭、會議重點跟**降價提醒直接跳上鎖屏**！",
+          "en": "Ding! Weather, meeting briefs, and **price alerts pop right onto your lockscreen**!"
+        },
+        {
+          "startSec": 4.528,
+          "endSec": 9.221,
+          "text": "文字一字不差，右下角還有**AI 條條通小幫手**陪你看完全集。",
+          "en": "Crystal-clear text, with our **corner mascot** guiding you through every episode."
+        }
+      ],
+      "audioPath": "episodes/ep08-style-test/audio/S04.mp3"
+    }
+  ]
+}

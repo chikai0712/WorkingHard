@@ -1,0 +1,744 @@
+{
+  "id": "ep13-muse-video2-walkthrough",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP13 · Meta AI 官網實測與 Muse Video 2 上線準備",
+  "title": "Meta AI 官網實測：Muse Video 2 上線前，先設定好這 3 件事",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep13-muse-video2-walkthrough/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "framework": "shock-then-calm",
+  "outputs": {
+    "video": "out/ep13-muse-video2-walkthrough.mp4",
+    "shorts": "out/ep13-muse-video2-walkthrough-shorts.mp4",
+    "thumbnail": "out/ep13-muse-video2-walkthrough-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": false
+  },
+  "preflight": {
+    "product": "Meta AI 官方網站（meta.ai）與即將推送的 Muse Video 2 影片功能",
+    "oldPain": "AI 工具一宣布新功能，大家都想搶第一波玩玩看，卻常常搞不清楚現在到底能不能用、要先過哪些關卡",
+    "maxNumber": "我們實測連 0 元免登入都要先選生日同意條款，真正上線後單段影片可長達 30 秒",
+    "demos": {
+      "extreme": "免登入直接打開官網想生成內容，看它第一步擋下什麼",
+      "daily": "一般人日後會在 Muse App、IG、WhatsApp 用打字方式編輯畫面",
+      "pro": "品牌端用商品參考圖維持外觀一致，批次生成廣告素材"
+    },
+    "realCase": "我們實際連進 meta.ai 官網測試，發現在打字之前，系統先跳出同意使用條款與輸入出生年份的畫面",
+    "threeLimits": {
+      "privacy": "看得到同意的使用條款與隱私政策連結，但帳號層級的完整訓練開關要在行動 App 才看得到",
+      "barrier": "Muse Video 2 目前以 Muse App、IG、WhatsApp 行動端優先開通，網頁版還是先以文字和圖片為主，依地區分階段上線",
+      "cost": "官網文字與圖片功能目前免費；真正用到商用按秒計費的影片生成後台，生一支 30 秒片約台幣 78 元"
+    }
+  },
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg",
+      "warn": "mascot/mascot-warn.jpg"
+    }
+  },
+  "chapters": [
+    {
+      "id": "shock",
+      "label": "01 核心亮點：官網實測卡關",
+      "startSec": 0.0,
+      "endSec": 40.98
+    },
+    {
+      "id": "proof",
+      "label": "02 情境預覽與管道比較",
+      "startSec": 40.98,
+      "endSec": 106.84
+    },
+    {
+      "id": "safety",
+      "label": "03 實機入口與準備清單",
+      "startSec": 106.84,
+      "endSec": 128.92
+    },
+    {
+      "id": "calm",
+      "label": "04 使用限制與費用提醒",
+      "startSec": 128.92,
+      "endSec": 178.58
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "shock",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep13-muse-video2-walkthrough/thumbnail-hero.jpg",
+        "bgObjectPosition": "62% 40%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "Meta AI 官網實測",
+        "topBadge": "Meta AI 官網實測",
+        "promoStamp": "實測直擊!",
+        "line1": "0元也卡關!",
+        "line2": "Muse Video 2!",
+        "highlightRibbon": "官網實測・上線準備・隱私與費用提醒",
+        "bottomPill": "官網實測・上線準備・隱私與費用提醒"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 17.73,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 1 段｜我們直接衝第一波實測 Meta AI",
+      "subtitle": "免登入點進官網，想不到第一步不是打字，而是要先過這一關",
+      "data": {
+        "topTag": "2026/12/18 我們實測 · meta.ai 官網",
+        "heroOverlay": {
+          "bigStat": "連0元都卡關!",
+          "resultLine": "免登入直接點進 Meta AI 官網，第一步不是打字而是要先同意條款",
+          "endSec": 3.8
+        },
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 8.0,
+            "videoPath": "episodes/ep13-muse-video2-walkthrough/broll/laptop-browser-test.mp4",
+            "label": "實測直擊｜免登入打開 Meta AI 官網"
+          },
+          {
+            "startSec": 8.0,
+            "endSec": 14.0,
+            "videoPath": "episodes/ep13-muse-video2-walkthrough/broll/id-check-door.mp4",
+            "label": "第一步卡關｜要先同意條款、選出生年份"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.783,
+          "text": "連 **0 元、免登入**都卡關！我們直接點進 **meta.ai** 官網實測。",
+          "en": "Even **free, no-login access** hit a wall! We went straight to **meta.ai** to test it."
+        },
+        {
+          "startSec": 4.883,
+          "endSec": 9.47,
+          "text": "實測的是 **Muse Video 2**——打字就能生出 30 秒有聲影片的新功能！",
+          "en": "We're testing **Muse Video 2**—Meta's new feature that turns text into a 30-second audio video!"
+        },
+        {
+          "startSec": 9.57,
+          "endSec": 17.409,
+          "text": "結果還沒打字，系統先跳出同意條款跟選生日的畫面，到底卡在哪一步、要注意什麼？這集直接拆給你看！",
+          "en": "But before we could type anything, a consent-and-birthdate gate popped up. Where exactly does it stall? Let's break it down!"
+        }
+      ],
+      "audioPath": "episodes/ep13-muse-video2-walkthrough/audio/S01.mp3"
+    },
+    {
+      "id": "S02",
+      "type": "broll-hook",
+      "chapterId": "shock",
+      "durationSec": 16.25,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "第 2 段｜3 種未來玩法快速預覽",
+      "subtitle": "日常聊天改片、規劃廣告素材、分階段開通，三種情境先讓你有底",
+      "data": {
+        "topTag": "情境快切 · 日常修片 ➜ 商業廣告 ➜ 分階段開通",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 6.8,
+            "videoPath": "episodes/ep13-muse-video2-walkthrough/broll/phone-social-scroll.mp4",
+            "label": "日常玩法｜之後在 IG、WhatsApp 用打字改片"
+          },
+          {
+            "startSec": 6.8,
+            "endSec": 13.0,
+            "videoPath": "episodes/ep13-muse-video2-walkthrough/broll/ad-agency-review.mp4",
+            "label": "商業應用｜參考圖鎖定商品做廣告"
+          },
+          {
+            "startSec": 13.0,
+            "endSec": 19.6,
+            "videoPath": "episodes/ep13-muse-video2-walkthrough/broll/timeline-calendar.mp4",
+            "label": "分階段開通｜依地區與帳號陸續推送"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.014,
+          "text": "日後一般人會在 **Muse App、IG 跟 WhatsApp** 裡，直接打字就能修改影片特定畫面；",
+          "en": "Soon, everyday users will edit specific video frames just by typing inside **Muse, Instagram, and WhatsApp**;"
+        },
+        {
+          "startSec": 6.114,
+          "endSec": 10.088,
+          "text": "品牌端則是丟商品參考圖，鎖住外觀直接做廣告素材；",
+          "en": "brands can drop in product reference images to lock appearance for ad creatives;"
+        },
+        {
+          "startSec": 10.188,
+          "endSec": 15.926,
+          "text": "但這些功能都是**依地區分階段開通**，今天就帶你看，現在官網到底能不能先上手！",
+          "en": "but it's all rolling out **region by region**, so let's see what you can actually try on the website today!"
+        }
+      ],
+      "audioPath": "episodes/ep13-muse-video2-walkthrough/audio/S02.mp3"
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "shock",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "實用教學 · 帶你看懂最新 AI 設定與注意事項",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "官網實測直擊",
+          "上線前安全準備",
+          "隱私與費用提醒"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "proof",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "實測過程轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "🔍 真實測試過程",
+        "headline": "免登入也要先過這一關？",
+        "tagline": "官網同意條款 + 選生日，才能看到聊天框",
+        "accent": "warning"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03",
+      "type": "analogy-stage",
+      "chapterId": "proof",
+      "durationSec": 19.86,
+      "mascotMood": "explain",
+      "popStamp": "實測直擊!",
+      "title": "為什麼要先選生日？用一個比喻秒懂",
+      "subtitle": "官網的同意關卡，其實就像一間新開幕的店，先登記才能入場",
+      "data": {
+        "badge": "🔍 我們的實測畫面",
+        "badgeSuffix": "",
+        "imagePath": "episodes/ep13-muse-video2-walkthrough/real-ui/real-02-metaai-agegate.png",
+        "floatingPills": [
+          {
+            "icon": "🎂",
+            "text": "先選出生年份",
+            "startRatio": 0.15,
+            "top": "18%",
+            "left": "4%",
+            "accent": "#2563EB"
+          },
+          {
+            "icon": "📜",
+            "text": "同意使用條款",
+            "startRatio": 0.48,
+            "top": "36%",
+            "right": "4%",
+            "accent": "#EA580C"
+          }
+        ],
+        "hudBadge": {
+          "title": "🔒 同意關卡 ON",
+          "subtitle": "未同意前看不到聊天框"
+        },
+        "analogyTitle": "從「以為點開就能玩」到「新店開幕先登記」",
+        "analogyDesc": "我們實測發現，meta.ai 官網在你打字之前，會先要求同意使用條款並選擇出生年份，確保體驗跟年齡相符。",
+        "mappingRows": [
+          {
+            "aiConcept": "你以為的流程",
+            "everydayRole": "點開網站馬上打字生成圖片或影片",
+            "accent": "danger"
+          },
+          {
+            "aiConcept": "實際測試結果",
+            "everydayRole": "先跳出同意《使用條款》《AI 服務條款》《隱私政策》＋選生日才能繼續",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "背後原因",
+            "everydayRole": "Meta 要先確保使用者年齡與同意範圍相符，才開放對話與生成功能",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "💡 新功能上線前，官方通常會先補齊同意與年齡把關，這跟之後 Video 2 的權限設計會是同一套邏輯！"
+      },
+      "cutaways": [
+        {
+          "startSec": 13.5,
+          "endSec": 18.5,
+          "imagePath": "episodes/ep13-muse-video2-walkthrough/real-ui/real-01-metaai-home.png",
+          "label": "實機畫面｜meta.ai 官網首頁（免登入）",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.057,
+          "text": "本來以為點開網站就能馬上生成圖片或影片，",
+          "en": "We assumed we could start generating images or videos the moment the page loaded,"
+        },
+        {
+          "startSec": 3.157,
+          "endSec": 9.142,
+          "text": "結果它先跳出**《使用條款》《AI 服務條款》《隱私政策》**，還要選出生年份才能繼續。",
+          "en": "but it first required agreeing to the **Terms, AI Service Terms, and Privacy Policy**, plus a birth year."
+        },
+        {
+          "startSec": 9.242,
+          "endSec": 14.582,
+          "text": "說白了就像去一間新開幕的店，店員會先請你登記資料，確認你符合入場資格；",
+          "en": "It's like walking into a new store where staff first check you're eligible before letting you in;"
+        },
+        {
+          "startSec": 14.682,
+          "endSec": 19.544,
+          "text": "Meta 要先確保使用者年齡跟同意範圍都對了，才放行對話跟生成功能。",
+          "en": "Meta confirms your age and consent first before unlocking chat and generation features."
+        }
+      ],
+      "audioPath": "episodes/ep13-muse-video2-walkthrough/audio/S03.mp3"
+    },
+    {
+      "id": "S04",
+      "type": "phone-chat",
+      "chapterId": "proof",
+      "durationSec": 21.02,
+      "mascotMood": "think",
+      "popStamp": "先做2件事!",
+      "title": "現在能先做的準備：對話示範一看就懂",
+      "subtitle": "網頁版現在能做什麼、Video 2 到底要等哪裡推播，用對話示範一次說明",
+      "data": {
+        "variant": "chat",
+        "appName": "Meta AI",
+        "appStatus": "官網測試中 · 免登入模式",
+        "messages": [
+          {
+            "sender": "user",
+            "text": "幫我畫一隻戴黃色閃電徽章的卡通吉祥物",
+            "timestamp": "14:20"
+          },
+          {
+            "sender": "status",
+            "text": "⚠️ 請先同意使用條款並選擇出生年份"
+          },
+          {
+            "sender": "ai",
+            "text": "同意條款後，我就能開始幫你生成圖片囉！",
+            "timestamp": "14:21"
+          },
+          {
+            "sender": "user",
+            "text": "那 30 秒有聲影片呢？可以直接生成嗎？",
+            "timestamp": "14:22"
+          },
+          {
+            "sender": "ai",
+            "text": "影片功能正陸續開放到 Muse App、IG 跟 WhatsApp，網頁版請先鎖定文字與圖片功能！",
+            "timestamp": "14:22"
+          }
+        ],
+        "sideTitle": "3 個現在就能先做的準備",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "先確認官網能不能用",
+            "detail": "免登入打開 meta.ai，看看你所在地區目前是否已經開放文字與圖片功能",
+            "accent": "primary"
+          },
+          {
+            "step": "02",
+            "label": "等 App 推播再複查隱私開關",
+            "detail": "Video 2 真正上線多半先進手機 App，屆時記得比照先前教學複查一次隱私設定",
+            "accent": "warning"
+          },
+          {
+            "step": "03",
+            "label": "商用先抓好預算上限",
+            "detail": "按秒計費生 30 秒片約台幣 78 元，商用前先設好每月額度，避免抽卡燒錢",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.76,
+          "text": "我們實測打字請它畫一隻吉祥物，果然又被請去先同意條款；",
+          "en": "We typed a request to draw a mascot, and again got redirected to the consent gate;"
+        },
+        {
+          "startSec": 4.86,
+          "endSec": 8.902,
+          "text": "同意之後確實能正常生成圖片，但問到 **30 秒有聲影片**，",
+          "en": "after agreeing, image generation worked fine, but when we asked about the **30-second audio video**,"
+        },
+        {
+          "startSec": 9.002,
+          "endSec": 14.807,
+          "text": "它直接回答：影片功能正陸續開放到 **Muse App、IG 跟 WhatsApp**，網頁版目前還沒有。",
+          "en": "it replied that video is rolling out to **Muse, Instagram, and WhatsApp** first, not the website yet."
+        },
+        {
+          "startSec": 14.907,
+          "endSec": 20.701,
+          "text": "所以現在能做的，就是先確認官網可用狀態，等 App 推播再複查隱私設定！",
+          "en": "So for now, check your web access and recheck privacy settings once the app notification arrives!"
+        }
+      ],
+      "audioPath": "episodes/ep13-muse-video2-walkthrough/audio/S04.mp3"
+    },
+    {
+      "id": "S05-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "proof",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "管道比較轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "📊 現在 vs 以後",
+        "headline": "網頁版、App、跟商用後台，差在哪？",
+        "tagline": "可用功能、開通進度與費用一次對齊",
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S05",
+      "type": "benchmark-proof",
+      "chapterId": "proof",
+      "durationSec": 21.78,
+      "mascotMood": "explain",
+      "popStamp": "3種管道比一比!",
+      "title": "硬數字對齊：3 種管道，可用功能跟費用差多少",
+      "subtitle": "我們實測官網狀態，對照官方公告的 App 開通與商用計價",
+      "data": {
+        "sourceLabel": "2026/12/18 我們官網實測 ＆ 官方公告",
+        "speedHeading": "3 種管道，目前能用到的功能",
+        "tiers": [
+          {
+            "label": "meta.ai 網頁版（免登入）",
+            "valueText": "文字聊天＋基礎圖片",
+            "scorePct": 35,
+            "accent": "primary"
+          },
+          {
+            "label": "Muse App／IG／WhatsApp",
+            "valueText": "陸續開通 30 秒有聲影片",
+            "scorePct": 70,
+            "accent": "warning"
+          },
+          {
+            "label": "商業開發者後台",
+            "valueText": "完整功能＋按秒計費",
+            "scorePct": 98,
+            "accent": "success"
+          }
+        ],
+        "taskHeading": "費用與開通速度一次看",
+        "benchmarkName": "我們實測＋官方定價",
+        "humanTime": "網頁版文字與圖片：完全免費",
+        "humanAnalogy": "App 端 30 秒有聲影片：依地區陸續開通，目前免費試用",
+        "aiTime": "開發者計價：約 US$0.08／秒",
+        "speedupBadge": "🔍 3 種管道各自卡在不同階段！",
+        "qualityNote": "生 1 支 30 秒商用影片 ≈ 2.4 美元（約台幣 78 元）"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.976,
+          "text": "講白一點，現在分 3 種情況：免登入上**網頁版**，就只能打字聊天、生陽春圖片；",
+          "en": "To put it simply, there are 3 situations: the **free website**, no login, only gets you text chat and basic images;"
+        },
+        {
+          "startSec": 6.076,
+          "endSec": 10.519,
+          "text": "用 **Muse App、IG、WhatsApp**，才陸續看得到完整的 **30 秒有聲影片**；",
+          "en": "on **Muse, Instagram, and WhatsApp**, you'll gradually get the full **30-second audio video** feature;"
+        },
+        {
+          "startSec": 10.619,
+          "endSec": 15.906,
+          "text": "如果是幫公司或客戶大量產片，那就要走**商業開發者後台**，一秒收你 0.08 美元。",
+          "en": "but for bulk production at work, you'd use the **commercial developer backend**, billed at $0.08 per second."
+        },
+        {
+          "startSec": 16.006,
+          "endSec": 21.463,
+          "text": "換算下來，生 1 支 30 秒商用影片大約台幣 **78 元**，這個數字你可以先記起來。",
+          "en": "That works out to about **NT$78** for one 30-second commercial video—worth keeping in mind."
+        }
+      ],
+      "audioPath": "episodes/ep13-muse-video2-walkthrough/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "safety",
+      "durationSec": 22.08,
+      "mascotMood": "warn",
+      "popStamp": "實機畫面直擊!",
+      "title": "怎麼用、去哪試？我們的官網實測畫面直接給你看",
+      "subtitle": "2026/12/18 meta.ai 實機畫面：首頁輸入框 ➜ 跳出同意關卡",
+      "data": {
+        "screenHeader": "meta.ai 官網實機畫面（2026/12/18 實測）",
+        "menuPath": "meta.ai 首頁 ➜ 同意使用條款與選擇出生年份",
+        "imagePath": "episodes/ep13-muse-video2-walkthrough/real-ui/real-01-metaai-home.png",
+        "calloutBanner": "⚠️ 想搶先用 Muse Video 2？先確認官網這關過了沒，行動 App 才看得到完整隱私設定！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "imagePath": "episodes/ep13-muse-video2-walkthrough/real-ui/real-01-metaai-home.png",
+            "topPct": 55,
+            "leftPct": 18,
+            "widthPct": 64,
+            "heightPct": 18,
+            "label": "① 首頁輸入框：免登入就能打字詢問 Meta AI",
+            "accent": "primary"
+          },
+          {
+            "startSec": 10.0,
+            "imagePath": "episodes/ep13-muse-video2-walkthrough/real-ui/real-02-metaai-agegate.png",
+            "topPct": 28,
+            "leftPct": 30,
+            "widthPct": 42,
+            "heightPct": 42,
+            "label": "② 跳出同意關卡：先選出生年份＋同意《隱私政策》",
+            "accent": "danger"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "入口：meta.ai 官網／Muse App／IG／WhatsApp",
+            "detail": "電腦先上官網試文字跟圖片，手機 App 以後才看得到完整 Video 2 功能",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "必讀：使用條款與隱私政策連結",
+            "detail": "同意關卡下方就有《使用條款》《AI 服務條款》《隱私政策》，花 1 分鐘先點開看一次",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "預先準備：App 上線後複查訓練開關",
+            "detail": "之前教學示範過的關閉模型訓練、數位錢包不綁主力卡，Video 2 上線後一樣要做一次",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.497,
+          "text": "實機畫面直接給你看：這是 **meta.ai** 首頁，免登入就能在輸入框打字詢問。",
+          "en": "Here's the real screen: this is the **meta.ai** homepage, where you can type without logging in."
+        },
+        {
+          "startSec": 5.597,
+          "endSec": 11.117,
+          "text": "但一打字，馬上跳出這個同意關卡，要你先選**出生年份**並同意**使用條款**。",
+          "en": "But the moment you type, this consent gate appears, asking for your **birth year** and **terms agreement**."
+        },
+        {
+          "startSec": 11.217,
+          "endSec": 16.549,
+          "text": "記得花 1 分鐘點開下面的**《使用條款》《AI 服務條款》《隱私政策》**連結看一次。",
+          "en": "Take a minute to actually open the **Terms, AI Service Terms, and Privacy Policy** links below."
+        },
+        {
+          "startSec": 16.649,
+          "endSec": 21.763,
+          "text": "等手機 App 真的推播 **Muse Video 2**，記得比照之前教學複查一次隱私開關！",
+          "en": "Once **Muse Video 2** actually hits your phone app, recheck your privacy settings as we showed before!"
+        }
+      ],
+      "audioPath": "episodes/ep13-muse-video2-walkthrough/audio/S06.mp3"
+    },
+    {
+      "id": "S07-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "calm",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "使用限制轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "⚠️ 上手前必看注意事項",
+        "headline": "使用前要注意的 3 個現實限制",
+        "tagline": "順序：條款與隱私 ➜ 開通進度不一 ➜ 費用與額度",
+        "accent": "danger"
+      },
+      "captions": []
+    },
+    {
+      "id": "S07",
+      "type": "cold-water",
+      "chapterId": "calm",
+      "durationSec": 29.45,
+      "mascotMood": "warn",
+      "popStamp": "3 個注意事項!",
+      "title": "使用前要注意的 3 個限制：隱私設定、開通進度與費用",
+      "subtitle": "我們親自實測整理出這 3 個實際狀況，上手前先了解比較不踩雷",
+      "data": {
+        "bannerNote": "老實講：現在官網能玩的只有文字跟圖片，想搶先體驗完整 30 秒有聲影片，還是得盯著手機 App 推播通知！",
+        "items": [
+          {
+            "order": "01",
+            "category": "隱私／安全",
+            "headline": "同意關卡看得到條款連結，官網卻沒有完整帳號設定頁",
+            "officialClaim": "同意使用條款與隱私政策後，即可使用 meta.ai 聊天與圖片功能。",
+            "realityCheck": "實測官網只看得到條款連結，沒有像 App 一樣完整的「資料與隱私權」設定頁，真要關訓練開關還是得裝 App！",
+            "accent": "danger"
+          },
+          {
+            "order": "02",
+            "category": "平台／門檻",
+            "headline": "Video 2 現在還輪不到網頁版，各地開通時間不一",
+            "officialClaim": "號稱陸續開通 Muse App、Instagram、WhatsApp 多端體驗。",
+            "realityCheck": "我們實測當下官網只能文字對話與基礎圖片，30 秒有聲影片完全沒出現在網頁版，且各地區開通時間不同步！",
+            "accent": "warning"
+          },
+          {
+            "order": "03",
+            "category": "成本／額度",
+            "headline": "網頁免費，但商用按秒計費一點都不便宜",
+            "officialClaim": "消費端開放免費體驗，商業後台每秒計價 0.08 美元。",
+            "realityCheck": "我們網頁實測全程 0 元，但商用後台一支 30 秒片約 78 元，多跑幾版廣告素材，費用就會跟著往上疊加！",
+            "accent": "primary"
+          }
+        ]
+      },
+      "cutaways": [
+        {
+          "startSec": 18.0,
+          "endSec": 24.0,
+          "videoPath": "episodes/ep13-muse-video2-walkthrough/broll/privacy-lock-screen.mp4",
+          "label": "隱私安全｜官網目前沒有完整帳號設定頁",
+          "layout": "fullscreen",
+          "playSfx": true
+        }
+      ],
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.905,
+          "text": "親自實測之後，整理出 3 個現在要注意的**使用限制**，先讓大家有個底！",
+          "en": "After testing it ourselves, here are **3 practical limitations** worth knowing right now!"
+        },
+        {
+          "startSec": 5.005,
+          "endSec": 11.388,
+          "text": "第一是**隱私與帳號設定**：官網只看得到條款連結，沒有完整的「資料與隱私權」頁面，",
+          "en": "First, **privacy settings**: the website only shows terms links, not a full data-and-privacy settings page,"
+        },
+        {
+          "startSec": 11.488,
+          "endSec": 14.778,
+          "text": "真要關閉模型訓練開關，還是得裝手機 App 才看得到。",
+          "en": "so turning off model training still requires the mobile app."
+        },
+        {
+          "startSec": 14.878,
+          "endSec": 20.967,
+          "text": "第二是**開通進度**：我們實測當下網頁版完全沒有影片功能，各地區開通時間也不同步；",
+          "en": "Second, **rollout pace**: the website had zero video features during our test, and regions unlock at different times;"
+        },
+        {
+          "startSec": 21.067,
+          "endSec": 29.133,
+          "text": "第三是**成本**：網頁免費沒問題，但商用按秒計費一支 30 秒片約 78 元，多跑幾版廣告，費用就會往上疊加！",
+          "en": "Third, **cost**: the website is free, but commercial billing runs about $2.40 per 30-second clip, adding up fast across extra versions!"
+        }
+      ],
+      "audioPath": "episodes/ep13-muse-video2-walkthrough/audio/S07.mp3"
+    },
+    {
+      "id": "S08",
+      "type": "channel-outro",
+      "chapterId": "calm",
+      "durationSec": 18.61,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "第 8 段｜趨勢收尾＋互動",
+      "subtitle": "",
+      "data": {
+        "headline": "meta.ai 官網只是起跑點，Muse Video 2 真正的戰場在手機 App！",
+        "discussionPrompt": "如果你的帳號下週就收到 Muse Video 2 通知，你第一支影片最想拍什麼？",
+        "leftCardTitle": "EP12｜Meta Muse Video 2 完整總覽",
+        "leftCardSub": "30 秒有聲片數據、案例與 3 大限制",
+        "rightCardTitle": "EP02｜Meta Muse 完整隱私防雷教學",
+        "rightCardSub": "實機示範：必關 2 開關＋防誤刷信用卡"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 3.665,
+          "text": "這次實測發現，**meta.ai 官網**目前只是起跑點，",
+          "en": "Our test shows **meta.ai's website** is just the starting line,"
+        },
+        {
+          "startSec": 3.765,
+          "endSec": 6.275,
+          "text": "**Muse Video 2** 真正的戰場還是在手機 App！",
+          "en": "and **Muse Video 2**'s real battleground is the mobile app!"
+        },
+        {
+          "startSec": 6.375,
+          "endSec": 11.357,
+          "text": "留言告訴我：如果你的帳號**下週就收到通知**，你的第一支影片最想拍什麼？",
+          "en": "Comment below: if your account got the **notification next week**, what would your first video be?"
+        },
+        {
+          "startSec": 11.457,
+          "endSec": 18.288,
+          "text": "覺得這集幫你先做好準備，別忘了**按讚、訂閱、分享**開小鈴鐺！我是 **AI 條條通**，我們下集見！",
+          "en": "If this helped you get ready, hit **Like, Subscribe, Share**, and the bell! I'm **AI 條條通**, see you next episode!"
+        }
+      ],
+      "audioPath": "episodes/ep13-muse-video2-walkthrough/audio/S08.mp3"
+    }
+  ]
+}

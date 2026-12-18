@@ -1,0 +1,182 @@
+[
+  {
+    "startSec": 2.64,
+    "endSec": 9.957,
+    "text": "以前 AI 做影片卡在五到十秒就斷掉，現在 Meta 剛發布 **Muse Video 2**，一口氣拉長到 **30 秒有聲影片**！",
+    "en": "AI video used to stall at 5–10 seconds—Meta's new **Muse Video 2** now generates **30-second videos with audio**!"
+  },
+  {
+    "startSec": 10.057,
+    "endSec": 16.406,
+    "text": "發布首日直接衝上 **DesignArena 榜首**，到底強在哪裡？這集一次帶你看懂功能、設定跟**3 個使用限制**！",
+    "en": "It debuted at **#1 on DesignArena**—let's walk through its features, privacy settings, and **3 key limitations**!"
+  },
+  {
+    "startSec": 16.87,
+    "endSec": 23.537,
+    "text": "日常你在 **Muse App、IG 跟 WhatsApp** 裡，用白話就能像聊天一樣，指定畫面哪一秒要改背景；",
+    "en": "Inside **Muse, Instagram, and WhatsApp**, you can edit specific frames conversationally in plain language;"
+  },
+  {
+    "startSec": 23.637,
+    "endSec": 29.728,
+    "text": "想拍完整故事，它能一次自動串接**多組鏡頭**，還能從最後一幀**無縫延伸**光影跟動作！",
+    "en": "for storytelling, it stitches **multi-shot scenes** and seamlessly **extends clips** from the final frame!"
+  },
+  {
+    "startSec": 29.828,
+    "endSec": 37.358,
+    "text": "對電商跟廣告主更猛：丟進商品參考圖就能鎖住外觀，連現場音效跟人聲對白都**原生同步生成**！",
+    "en": "For brands, reference images lock product appearance while **native sound effects and dialogue** sync automatically!"
+  },
+  {
+    "startSec": 43.92,
+    "endSec": 50.09,
+    "text": "過去大家吐槽 AI 影片只像五秒炫技動圖，一換鏡頭主角就變臉、還要自己另外找音效。",
+    "en": "People used to dismiss AI video as 5-second gimmicks where characters morph every cut with zero audio."
+  },
+  {
+    "startSec": 50.19,
+    "endSec": 55.862,
+    "text": "這次獨立導演在早期測試裡，直接用 **Muse Video 2** 拍出科幻短片 **CENSUS**：",
+    "en": "In early filmmaker access, indie creators used **Muse Video 2** to produce the sci-fi short **CENSUS**:"
+  },
+  {
+    "startSec": 55.962,
+    "endSec": 62.953,
+    "text": "不只撐起**手持晃動鏡頭**跟長對話戲，從上一幕尾幀延伸過去，光影跟主角外型都能穩穩接住！",
+    "en": "holding **handheld camera motion**, dialogue scenes, and consistent lighting across extended cuts!"
+  },
+  {
+    "startSec": 63.053,
+    "endSec": 69.663,
+    "text": "同場 Meta 還端出 **Muse Image 2**，先想好排版再畫圖，先畫定裝照再丟給 Video 2 生片超搭！",
+    "en": "Meta also launched **Muse Image 2** with layout reasoning—great for generating consistent character sheets first!"
+  },
+  {
+    "startSec": 70.12,
+    "endSec": 73.849,
+    "text": "那它跟以前最大的技術差別在哪？用兩個比喻一聽就懂！",
+    "en": "So what actually changed under the hood? Two simple analogies explain it fast!"
+  },
+  {
+    "startSec": 73.949,
+    "endSec": 79.515,
+    "text": "第一，以前生片像拍完默片再請人配音，現在 **Muse Video 2** 像劇組現場同步收音，",
+    "en": "First, instead of silent clips dubbed later, **Muse Video 2** generates synced audio right alongside the visuals—"
+  },
+  {
+    "startSec": 79.615,
+    "endSec": 85.0,
+    "text": "動作、環境音跟人聲對白同一輪生出來，大幅省掉後製對拍時間。",
+    "en": "matching footsteps, ambience, and dialogue in one pass to slash editing work."
+  },
+  {
+    "startSec": 85.1,
+    "endSec": 91.698,
+    "text": "第二是**多圖參考鎖定**：把角色跟商品照交給它，連第幾秒想換背景都能直接用對話局部修改！",
+    "en": "Second, **multi-image references** lock your characters and products—and let you tweak single shots by chat!"
+  },
+  {
+    "startSec": 93.76,
+    "endSec": 99.24,
+    "text": "直接看兩組硬數字！先看長度：早期 AI 影片只有 5 秒、前一代大多卡在 10 秒，",
+    "en": "Here are two hard numbers! First, length: early clips lasted 5 seconds and most rivals topped out near 10,"
+  },
+  {
+    "startSec": 99.34,
+    "endSec": 104.358,
+    "text": "現在 **Muse Video 2** 單段直接拉到 **30 秒**還帶原生音效，整整翻了三倍！",
+    "en": "while **Muse Video 2** stretches to **30 seconds** with native audio—triple the continuous runtime!"
+  },
+  {
+    "startSec": 104.458,
+    "endSec": 111.426,
+    "text": "第二看盲測榜：**DesignArena** 首日直接奪下第 1 名，純文字贏 10 分、多圖參考直接狂勝 **106 分**；",
+    "en": "Second, **DesignArena**: #1 on launch day, leading by 10 Elo on text and a huge **+106 Elo** on multi-image prompts;"
+  },
+  {
+    "startSec": 111.527,
+    "endSec": 117.014,
+    "text": "至於開發者計價約每秒 **0.08 美元**，也就是算一支 30 秒片大約花台幣 **78 元**。",
+    "en": "developer API pricing runs **$0.08/second**—about **$2.40** for a full 30-second video."
+  },
+  {
+    "startSec": 117.47,
+    "endSec": 123.184,
+    "text": "那一般人現在去哪裡試？它已經陸續導入 **Muse App、Meta AI、IG 跟 WhatsApp**。",
+    "en": "Where can you try it? It's rolling out across the **Muse app, Meta AI, Instagram, and WhatsApp**."
+  },
+  {
+    "startSec": 123.284,
+    "endSec": 130.716,
+    "text": "但要傳自己或家人照片生影片前，照實機畫面先進**資料與隱私權**，把**協助改善模型**撥成關閉！",
+    "en": "Before uploading personal photos, open **Data & Privacy** and toggle **model training OFF** first!"
+  },
+  {
+    "startSec": 130.816,
+    "endSec": 136.978,
+    "text": "同時絕不傳小孩正臉或未公開公司機密商品圖，消費端試玩也記得別亂綁主力信用卡；",
+    "en": "Never upload kids' faces or confidential product prototypes, and skip linking your primary credit card;"
+  },
+  {
+    "startSec": 137.078,
+    "endSec": 144.852,
+    "text": "如果你是創作者開商業按秒計費，**務必設死每月預算上限**，不然 30 秒片抽卡改十版，荷包立刻燒掉快八百塊！",
+    "en": "if you use pay-per-second commercial billing, **cap your monthly budget**—10 retries on a 30s clip burn ~$24 fast!"
+  },
+  {
+    "startSec": 146.91,
+    "endSec": 153.06,
+    "text": "不過在開始使用之前，早期創作者也整理出三個實際會遇到的**使用限制**，先讓大家有個底！",
+    "en": "Before you jump in, early testers also flagged **three practical limitations** worth knowing upfront!"
+  },
+  {
+    "startSec": 153.16,
+    "endSec": 158.092,
+    "text": "第一是**隱私與審查**：所有影片都內嵌 **Content Seal** 隱形 AI 浮水印，",
+    "en": "First, **privacy & guardrails**: every video carries Meta's invisible **Content Seal** AI watermark,"
+  },
+  {
+    "startSec": 158.192,
+    "endSec": 162.481,
+    "text": "而且安全審查很嚴，拍動作戲或複雜互動很容易被誤判擋掉。",
+    "en": "and strict filters frequently false-block dynamic action or complex human interactions."
+  },
+  {
+    "startSec": 162.581,
+    "endSec": 169.433,
+    "text": "第二是**畫質與門檻**：實測消費端預設常卡在 **720p**，高速移動偶爾還是會物理融化變形，",
+    "en": "Second, **quality limits**: consumer outputs often cap at **720p**, fast motion can still melt or warp,"
+  },
+  {
+    "startSec": 169.533,
+    "endSec": 173.073,
+    "text": "加上 Meta 旗下五個都叫 Muse，一般人很容易找錯入口！",
+    "en": "and five different Meta products named Muse make finding the right tool confusing!"
+  },
+  {
+    "startSec": 173.173,
+    "endSec": 182.655,
+    "text": "第三是**成本與排隊**：30 秒片超吃算力，免費版尖峰必排隊限流；商用生一支約台幣 **78 元**，抽卡改幾版荷包馬上很有感！",
+    "en": "Third, **cost & queues**: 30s clips are compute-heavy, causing free-tier queues—and commercial retries at **$2.40/clip** add up fast!"
+  },
+  {
+    "startSec": 183.12,
+    "endSec": 189.903,
+    "text": "這波 Meta 緊咬 Google 出手，代表 AI 影片已經從「**5 秒無聲抽盲盒**」，正式跨進「**30 秒有聲說故事**」的新戰場！",
+    "en": "Meta's move proves AI video has left **5-second silent clips** behind and entered **30-second audio storytelling**!"
+  },
+  {
+    "startSec": 190.003,
+    "endSec": 196.923,
+    "text": "留言告訴我：如果能一口氣生出 30 秒有聲片，你最想拍**短劇、產品廣告**，還是把**老照片變會動的回憶**？",
+    "en": "Comment below: with 30-second audio clips, would you make **short stories, ads**, or **bring old photos to life**?"
+  },
+  {
+    "startSec": 197.023,
+    "endSec": 203.598,
+    "text": "覺得這集有幫你避坑看懂真相，別忘了**按讚、訂閱、分享**開小鈴鐺！我是 **AI 條條通**，我們下集見！",
+    "en": "Found this breakdown helpful? Hit **Like, Subscribe, Share**, and the bell! I'm **AI 條條通**—see you next episode!"
+  }
+]

@@ -1,0 +1,827 @@
+{
+  "id": "ep08-gpt63-astra",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP08 · GPT-6.3 Astra 震撼實測與上班族 3 招（2026 最新）",
+  "title": "GPT-6.3 Astra 教學：上班族省時 3 招用法＋必關隱私安全設定",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep08-gpt63-astra/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "outputs": {
+    "video": "out/ep08-gpt63-astra.mp4",
+    "shorts": "out/ep08-gpt63-astra-shorts.mp4",
+    "thumbnail": "out/ep08-gpt63-astra-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg",
+      "warn": "mascot/mascot-warn.jpg"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "label": "01 全網震撼實測",
+      "startSec": 0.0,
+      "endSec": 47.24
+    },
+    {
+      "id": "cases",
+      "label": "02 影音理解＆24h連跑",
+      "startSec": 47.24,
+      "endSec": 112.96
+    },
+    {
+      "id": "workflow",
+      "label": "03 上班族 3 招實戰",
+      "startSec": 112.96,
+      "endSec": 184.75
+    },
+    {
+      "id": "safety",
+      "label": "04 防外洩與避坑指南",
+      "startSec": 184.75,
+      "endSec": 266.94
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "hook",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep08-gpt63-astra/thumbnail-hero.jpg",
+        "bgObjectPosition": "78% 46%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "GPT-6.3 Astra 震撼實戰",
+        "topBadge": "GPT-6.3 Astra 震撼實戰",
+        "promoStamp": "2026新旗艦!",
+        "line1": "連跑24小時",
+        "line2": "GPT-6.3太誇張!",
+        "highlightRibbon": "看片聽聲・3倍額度・上班族3招＋必鎖隱私",
+        "bottomPill": "看片聽聲・3倍額度・上班族3招＋必鎖隱私"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "broll-hook",
+      "chapterId": "hook",
+      "durationSec": 14.2,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "上班族三大崩潰瞬間",
+      "subtitle": "GPT-6.3 Astra 剛推出就洗版全網",
+      "data": {
+        "topTag": "2026/12 剛發表 · GPT-6.3 Astra",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 2.4,
+            "imagePath": "episodes/ep08-gpt63-astra/broll-editing.jpg",
+            "label": "卡關 01｜半夜剪片對節拍對到眼花",
+            "motion": "push-in"
+          },
+          {
+            "startSec": 2.4,
+            "endSec": 4.8,
+            "imagePath": "episodes/ep08-gpt63-astra/broll-meeting.jpg",
+            "label": "卡關 02｜兩小時會議錄影根本看不完",
+            "motion": "handheld"
+          },
+          {
+            "startSec": 4.8,
+            "endSec": 14.3,
+            "imagePath": "episodes/ep08-gpt63-astra/broll-coding.jpg",
+            "label": "卡關 03｜改個網頁報錯卡關一整晚",
+            "motion": "pan-right"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.704,
+          "text": "半夜剪影片對節拍對到眼花、兩小時的**會議錄影**根本看不完，",
+          "en": "Editing late at night, drowning in **two-hour meeting recordings**,"
+        },
+        {
+          "startSec": 4.804,
+          "endSec": 8.114,
+          "text": "或是想做個網頁小工具，光修錯誤就卡關一整晚？",
+          "en": "or stuck debugging a simple web tool all night long?"
+        },
+        {
+          "startSec": 8.214,
+          "endSec": 13.876,
+          "text": "OpenAI 剛推出的 **GPT-6.3 Astra** 直接洗版全網，甚至能自己連跑 24 小時修到好！",
+          "en": "OpenAI's brand-new **GPT-6.3 Astra** just broke the internet—it can even run 24 hours straight to finish tasks!"
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S01.mp3"
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "hook",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "最新 AI 實戰教學 · 台灣口語帶你避坑省時間",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "看懂震撼案例",
+          "上班族 3 招",
+          "隱私荷包防雷"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S02",
+      "type": "key-metrics",
+      "chapterId": "hook",
+      "durationSec": 26.04,
+      "mascotMood": "explain",
+      "popStamp": "2026/12/11 新登場",
+      "title": "30 秒看懂 GPT-6.3 Astra 到底強在哪？三個數字一次抓重點",
+      "subtitle": "OpenAI 官方正式推送至 ChatGPT 付費方案，台灣帳號已可陸續選用",
+      "data": {
+        "cards": [
+          {
+            "badge": "核心升級 1",
+            "accent": "primary",
+            "heading": "原生看影片＋聽聲音",
+            "metric": "直讀影音",
+            "description": "不用先抽成截圖或轉逐字稿！直接聽懂語氣、樂器聲、背景雜音，還能精準對齊每一秒畫面動作。"
+          },
+          {
+            "badge": "核心升級 2",
+            "accent": "warning",
+            "heading": "背景持續運作模式",
+            "metric": "24 小時",
+            "description": "丟給它大專案後，會自己拆步驟、跑測試、抓出錯誤再回頭修改，最高支援百萬字等級記憶空間。"
+          },
+          {
+            "badge": "荷包最關心",
+            "accent": "success",
+            "heading": "Plus / Pro 額度大放送",
+            "metric": "3 倍額度",
+            "description": "訂閱原價不漲價，Plus、Pro 與商業版可用額度直接拉高到前代 3 倍，運算速度也快了 25%。"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.867,
+          "text": "先花 30 秒搞懂 2026 年 12 月 11 號剛發表的 **GPT-6.3 Astra**，三個數字讓你馬上抓到重點。",
+          "en": "Let's break down **GPT-6.3 Astra**—launched Dec 11, 2026—in 30 seconds with three key upgrades."
+        },
+        {
+          "startSec": 6.967,
+          "endSec": 13.293,
+          "text": "第一，它首度能**直接看影片、聽聲音**，不再只靠逐字稿瞎猜，連語氣跟背景節拍都聽得懂。",
+          "en": "First, **native audio and video understanding**—no more blind transcripts; it hears tone, beats, and motion."
+        },
+        {
+          "startSec": 13.393,
+          "endSec": 19.95,
+          "text": "第二，多了**持續模式**，複雜任務能在背景自己測試、自己修錯，最長可以連跑一整天。",
+          "en": "Second, **Persistent Mode** lets it test, debug, and iterate autonomously for up to 24 hours."
+        },
+        {
+          "startSec": 20.05,
+          "endSec": 25.723,
+          "text": "第三，ChatGPT Plus 跟 Pro 不只沒漲價，**可用額度直接升級 3 倍**，速度還快了 25%！",
+          "en": "Third, ChatGPT Plus and Pro stay the same price with **3x higher quota** and 25% faster speed!"
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S02.mp3"
+    },
+    {
+      "id": "S03-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "cases",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "震撼亮點 1 轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "🔥 全網震撼亮點 01",
+        "headline": "不只看文字，真的長出眼睛跟耳朵",
+        "tagline": "聽聲音反推打字、聽吉他自動寫譜、看畫面對拍剪輯",
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S03",
+      "type": "analogy-stage",
+      "chapterId": "cases",
+      "durationSec": 31.65,
+      "mascotMood": "surprise",
+      "popStamp": "原生影音理解!",
+      "title": "過去 AI 看影片像「翻連環圖」，GPT-6.3 直接變身全能剪輯師",
+      "subtitle": "全網最誇張的 3 個影音實測案例，全部靠時間軸精準對齊做到",
+      "data": {
+        "badge": "白話秒懂比喻 · 原生影音感知",
+        "imagePath": "episodes/ep08-gpt63-astra/analogy-multimodal.jpg",
+        "analogyTitle": "以前靠外掛看截圖，現在自己聽、自己看、自己動手寫工具分析",
+        "analogyDesc": "過去 AI 處理影片得先轉成文字再看幾張靜態圖，細節全漏掉；GPT-6.3 直接把聲音波紋跟每秒動態畫面合在一起讀。",
+        "mappingRows": [
+          {
+            "aiConcept": "實測 1｜聽敲擊聲還原文字",
+            "everydayRole": "影片沒拍到手也沒拍紙，它竟自己寫小工具分析鍵盤敲擊聲跟晃動，把字推回來！",
+            "accent": "danger"
+          },
+          {
+            "aiConcept": "實測 2｜聽演奏自動寫六線譜",
+            "everydayRole": "看著吉他大師的現場影片，同時對齊指板動作跟音色，直接生出同步樂譜。",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "實測 3｜聽音樂自動多機位剪輯",
+            "everydayRole": "只憑現場古典樂旋律與鼓點，就自動幫多角度素材踩點切換鏡頭。",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "重點不是炫技：代表你丟整段「客戶會議錄影」或「操作教學片」給它，它連對方猶豫的語氣都抓得出來！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.478,
+          "text": "為什麼全網都在喊這次太離譜？以前 AI 看影片，其實像請人先寫好**文字摘要**，再給它看幾張截圖。",
+          "en": "Why is everyone shocked? Old AI watched video like reading a **summary** with a few snapshots."
+        },
+        {
+          "startSec": 7.578,
+          "endSec": 14.266,
+          "text": "但 **GPT-6.3 Astra** 直接長出眼睛跟耳朵！有網友實測只給它一段模糊、沒拍到手的打字影片，",
+          "en": "Now **GPT-6.3 Astra** truly sees and hears! One viral test gave it a blurry clip hiding the hands—"
+        },
+        {
+          "startSec": 14.366,
+          "endSec": 20.044,
+          "text": "它竟然自己寫工具去分析**鍵盤敲擊聲跟時間軸**，花十幾分鐘把打的字還原出來；",
+          "en": "it wrote its own script to analyze **keystroke sounds** and recover the typed text!"
+        },
+        {
+          "startSec": 20.144,
+          "endSec": 24.603,
+          "text": "還有人拿去聽吉他自動寫樂譜，甚至靠背景音樂自動踩點剪輯。",
+          "en": "Others used it to transcribe guitar tabs and auto-cut multi-cam footage to the beat."
+        },
+        {
+          "startSec": 24.703,
+          "endSec": 31.334,
+          "text": "對我們一般人來說，這代表你直接丟一段**開會錄影**進去，它連哪一秒老闆語氣變嚴肅都聽得出來！",
+          "en": "For everyday work, you can drop in a **meeting recording** and it catches even subtle tone shifts!"
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S03.mp3"
+    },
+    {
+      "id": "S04-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "cases",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "震撼亮點 2 轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "⚡ 全網震撼亮點 02",
+        "headline": "24 小時持續模式，自己修錯到交件",
+        "tagline": "一句話產出 3D 賽車原型、古都大場景與 1 比 1 互動網頁",
+        "accent": "warning"
+      },
+      "captions": []
+    },
+    {
+      "id": "S04",
+      "type": "before-after",
+      "chapterId": "cases",
+      "durationSec": 30.87,
+      "mascotMood": "think",
+      "popStamp": "不再一問卡一步",
+      "title": "從「答完就停的聊天框」進化成「自己開工驗收的數位同事」",
+      "subtitle": "全網最瘋的 24 小時實測：3D 賽車原型、歷史古城場景與設計稿 1:1 還原",
+      "data": {
+        "beforeLabel": "過去的聊天型 AI",
+        "beforeHeadline": "給完一段半成品就停工，出錯要你一句一句貼回去救",
+        "beforeMetric": "問一句動一步",
+        "beforeBullets": [
+          "碰到複雜網頁或 3D 場景，跑一半報錯就開始胡說八道",
+          "無法自己打開畫面檢查長得歪不歪、按鈕點不點得動",
+          "工作量一大，講到後面就忘記前面訂好的規則",
+          "你得全程盯在螢幕前面當監工，反而更累"
+        ],
+        "afterLabel": "GPT-6.3 持續模式",
+        "afterHeadline": "自己寫、自己跑測試、自己看畫面，錯了就重修到過關！",
+        "afterMetric": "最長連跑 24h",
+        "afterBullets": [
+          "實測一句指令放著跑一整天，產出含多輛車與賽道的 3D 賽車原型",
+          "創作者串接 3D 繪圖軟體，還原熱鬧人群的古風大場景與互動詩詞網頁",
+          "工程師把設計稿交給它，連手機與電腦響應式排版都能高還原重現",
+          "具備 5 檔思考深度，簡單事秒回、大專案才開高檔省時間"
+        ],
+        "bottomVerdict": "關鍵突破不在「寫更快」，而是它願意自己反覆檢查錯誤、不會遇到第一個紅字就放棄！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.215,
+          "text": "第二個讓遊戲製作人跟工程師都嚇到的亮點，就是 **24 小時持續模式**。",
+          "en": "The second breakthrough shocking developers and creators alike is **24-hour Persistent Mode**."
+        },
+        {
+          "startSec": 5.315,
+          "endSec": 12.141,
+          "text": "以前用 AI 做網頁或小工具，它寫完就停手，只要跳出一個紅字錯誤，你就得一直貼回去叫它改。",
+          "en": "Before, AI stopped after one try—every error forced you to copy-paste back and babysit it."
+        },
+        {
+          "startSec": 12.241,
+          "endSec": 18.138,
+          "text": "現在 **GPT-6.3 Astra** 會自己開測試、自己看結果，發現跑版或報錯就回頭重寫；",
+          "en": "Now **GPT-6.3 Astra** tests, inspects, and rewrites its own bugs automatically—"
+        },
+        {
+          "startSec": 18.238,
+          "endSec": 23.28,
+          "text": "有人一句話放著跑一天，真的生出可玩的 **3D 賽車原型**跟互動古風網頁！",
+          "en": "people left it running a full day to build playable **3D racing prototypes** and interactive scenes!"
+        },
+        {
+          "startSec": 23.38,
+          "endSec": 30.554,
+          "text": "就算你完全不會寫程式，也能把**設計截圖或複雜表格**丟給它，讓它耐心幫你反覆核對到沒問題再交件。",
+          "en": "Even if you never code, you can hand it **layouts or dense spreadsheets** and let it double-check every detail."
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S04.mp3"
+    },
+    {
+      "id": "S05-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "workflow",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "上班族 3 招轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "💼 上班族必學 3 招",
+        "headline": "今天就能照抄的省時工作流",
+        "tagline": "不用懂工程術語，選對思考檔位＋照抄三句口語指令",
+        "accent": "success"
+      },
+      "captions": []
+    },
+    {
+      "id": "S05",
+      "type": "checklist",
+      "chapterId": "workflow",
+      "durationSec": 33.16,
+      "mascotMood": "explain",
+      "popStamp": "先選對檔位!",
+      "title": "開工前 1 分鐘設定：切換 GPT-6.3 並選對「思考深度」不浪費額度",
+      "subtitle": "5 種推論力道（低／中／高／超高／極限）這樣配最省時間又最準",
+      "data": {
+        "items": [
+          {
+            "tag": "第 1 步｜確認帳號與選單",
+            "title": "ChatGPT 網頁／桌面版左上角手動切換 GPT-6.3 Astra",
+            "detail": "目前推送給 Plus、Pro、Business 與企業用戶（額度升為 3 倍）；若沒看到，進「進階設定」開啟最新模型顯示。"
+          },
+          {
+            "tag": "第 2 步｜日常雜事選「低～中檔」",
+            "title": "回信、潤稿、快速問答別開最高檔，速度快 25% 又省額度",
+            "detail": "把低／中檔當日常主力，10 秒內拿答案；別拿大砲打小鳥，白白等它想兩分鐘。"
+          },
+          {
+            "tag": "第 3 步｜影音拆解與長報告開「高～極限檔」",
+            "title": "遇到跨檔案核對、財報分析、會議錄影整理才開深度推理",
+            "detail": "一次把背景目標、輸出格式與禁止猜測寫清楚，讓它自己檢查完再回報。"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.911,
+          "text": "看完厲害案例，重點是**我們一般上班族今天怎麼用最划算**？開工前只要花 1 分鐘做好這三個設定。",
+          "en": "Cool demos aside, **how should everyday office workers use this today**? Start with 3 quick setups."
+        },
+        {
+          "startSec": 7.011,
+          "endSec": 12.034,
+          "text": "第一，打開 ChatGPT 左上角模型選單，手動切換到 **GPT-6.3 Astra**；",
+          "en": "First, open ChatGPT's model picker and switch to **GPT-6.3 Astra**—"
+        },
+        {
+          "startSec": 12.134,
+          "endSec": 17.165,
+          "text": "注意目前主要開放給 Plus、Pro 跟商業版用戶，而且額度已經升為三倍。",
+          "en": "currently rolling out to Plus, Pro, and Business users with 3x higher quota."
+        },
+        {
+          "startSec": 17.265,
+          "endSec": 25.001,
+          "text": "第二，善用它的**五檔思考深度**！平常回信、改簡報用低檔或中檔就好，回應快了 25% 又不浪費額度。",
+          "en": "Second, pick the right **reasoning effort**—use low or medium for daily emails to stay 25% faster and save quota."
+        },
+        {
+          "startSec": 25.101,
+          "endSec": 32.844,
+          "text": "第三，只有要對長影片、核對複雜財報或跨文件比對時，才切到高檔或持續模式，讓它幫你深度查核。",
+          "en": "Third, save high or persistent mode for long videos, financial checks, and multi-file audits."
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S05.mp3"
+    },
+    {
+      "id": "S06",
+      "type": "broll-hook",
+      "chapterId": "workflow",
+      "durationSec": 5.56,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "早上醒來手機自動亮起收報告",
+      "subtitle": "把繁雜整理丟給背景，起床直接收工",
+      "data": {
+        "topTag": "實戰情境 · 睡前丟任務、起床收清單",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 5.65,
+            "imagePath": "episodes/ep08-style-test/broll-bedside.jpg",
+            "label": "07:30｜背景整理完成・通知自動送達",
+            "motion": "push-in"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.239,
+          "text": "設好之後，睡前把繁雜資料丟給它整理，隔天早上七點半螢幕一亮——",
+          "en": "Once set up, hand off messy work before bed, and at 7:30 AM your screen lights up—"
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "phone-chat",
+      "chapterId": "workflow",
+      "durationSec": 31.47,
+      "mascotMood": "explain",
+      "popStamp": "直接照抄 3 招!",
+      "title": "上班族立刻省 2 小時：直接照抄這 3 招日常實戰指令",
+      "subtitle": "開會錄影、教學除錯、跨表比對一次打通（完整指令附在置頂留言）",
+      "data": {
+        "variant": "lockscreen",
+        "lockDate": "12月15日 星期二",
+        "lockTime": "07:30",
+        "notifications": [
+          {
+            "app": "GPT-6.3 Astra 任務完成",
+            "icon": "🎬",
+            "time": "剛剛",
+            "title": "會議錄影整理完成｜已標記 4 個卡關語氣點",
+            "body": "已依時間軸抽出 5 項待辦、負責人與截止日，並標出 14:20 預算爭議段落。",
+            "appearSec": 0.4
+          },
+          {
+            "app": "背景核對報告",
+            "icon": "📊",
+            "time": "3 分鐘前",
+            "title": "3 份廠商報價單交叉比對完成",
+            "body": "抓出 2 處規格單位落差與隱藏維護費，已輸出對照表待你確認。",
+            "appearSec": 3.5
+          }
+        ],
+        "appName": "GPT-6.3 Astra",
+        "appStatus": "背景已完成",
+        "messages": [],
+        "sideTitle": "照抄這 3 招（已去個資再上傳）",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "招式一｜開會錄影 1 分鐘抓爭議點",
+            "detail": "口語指令：「幫我看這段錄影，按時間軸列 5 項待辦，並標出大家語氣猶豫或反對的秒數。」",
+            "accent": "primary"
+          },
+          {
+            "step": "02",
+            "label": "招式二｜錄一段螢幕教 AI 幫你找卡點",
+            "detail": "不會寫問題沒關係！直接錄 30 秒操作畫面傳給它：「告訴我哪一步點錯、怎麼修。」",
+            "accent": "warning"
+          },
+          {
+            "step": "03",
+            "label": "招式三｜報價單／長報告反覆核對交件",
+            "detail": "開高檔推理說：「比對這三份文件差異，算完後請自己再驗算一次數字，不確定直接標註。」",
+            "accent": "success"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.229,
+          "text": "叮咚一聲，通知直接跳上鎖屏！分享三招上班族今天就能直接照抄的實戰用法。",
+          "en": "Ding! Your results pop right onto the lockscreen! Here are 3 office workflows you can copy today."
+        },
+        {
+          "startSec": 6.329,
+          "endSec": 10.382,
+          "text": "第一招，把去個資的開會錄影丟進去，叫它「**按時間軸列待辦**，",
+          "en": "Trick 1: upload an anonymized meeting clip and ask for **timestamped action items**,"
+        },
+        {
+          "startSec": 10.482,
+          "endSec": 14.876,
+          "text": "順便標出語氣猶豫或反對的秒數」，一分鐘就能抓出真正重點。",
+          "en": "plus timestamps where speakers sound hesitant or push back—key takeaways in 1 minute."
+        },
+        {
+          "startSec": 14.976,
+          "endSec": 21.866,
+          "text": "第二招，軟體或表格卡住不會形容？直接**錄 30 秒螢幕畫面**丟給它，讓它看著滑鼠教你修！",
+          "en": "Trick 2: stuck on an app? Record a **30-second screen clip** and let it pinpoint the exact wrong click!"
+        },
+        {
+          "startSec": 21.966,
+          "endSec": 26.875,
+          "text": "第三招，比對多份報價單或長報告時，叫它「**比對完自己再驗算一次**，",
+          "en": "Trick 3: comparing vendor quotes? Tell it to **double-check its own math**,"
+        },
+        {
+          "startSec": 26.975,
+          "endSec": 31.145,
+          "text": "不確定的數字直接標紅」，把漏看跟算錯的風險降到最低。",
+          "en": "and flag any uncertain numbers in red to cut down errors."
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S07.mp3"
+    },
+    {
+      "id": "S08-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "safety",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "安全防線轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "🛡️ AI 條條通必鎖防線",
+        "headline": "傳影片、開長任務前，先鎖這 3 件事",
+        "tagline": "防影音對話拿去訓練・防長任務帳單爆表・守住個資與卡片",
+        "accent": "danger"
+      },
+      "captions": []
+    },
+    {
+      "id": "S08",
+      "type": "tutorial-step",
+      "chapterId": "safety",
+      "durationSec": 37.27,
+      "mascotMood": "warn",
+      "popStamp": "必鎖 3 防線!",
+      "title": "越會看影片、跑越久，隱私跟荷包風險越高！實機先鎖這 3 關",
+      "subtitle": "2026 繁中實機畫面：關閉模型訓練＋敏感錄影用暫存對話＋開發版必設預算上限",
+      "data": {
+        "screenHeader": "ChatGPT 2026 實機設定（已去個資）",
+        "menuPath": "設定 ➜ 資料控制 ＆ 暫存對話",
+        "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/01-data-controls.png",
+        "calloutBanner": "⚠️ 個人 Plus／Pro 預設開啟訓練！上傳影片、語音跟截圖前務必先關掉這個開關",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 20,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 9,
+            "label": "① 進資料控制：立刻把「協助改善所有人的模型體驗」關成 OFF！",
+            "accent": "danger",
+            "clickToggleOffSec": 11.2,
+            "toggleOffBadge": "已關閉影音與對話訓練 OFF"
+          },
+          {
+            "startSec": 17.4,
+            "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/06-temporary-chat.png",
+            "topPct": 6,
+            "leftPct": 78,
+            "widthPct": 20,
+            "heightPct": 11,
+            "label": "② 敏感資料必點「暫存對話」：不進歷史、不寫記憶、不訓練",
+            "accent": "warning"
+          },
+          {
+            "startSec": 25.0,
+            "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/01-data-controls.png",
+            "topPct": 68,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 16,
+            "label": "③ 防帳單爆表＋4 類絕不上傳紅線（見紅盾清單）",
+            "accent": "danger",
+            "warningOverlaySec": 29.8,
+            "warningOverlayTitle": "🚫 上傳影片與開長任務前，這 4 類資料絕不放進去",
+            "warningOverlayItems": [
+              "含真人正臉、小孩聲音、住家門牌的私人錄影",
+              "公司機密合約、客戶名單、未公開財報原檔",
+              "網銀帳密、身分證件、信用卡號與驗證碼畫面",
+              "未設每月消費上限的開發者計費額度（長任務極易燒錢）"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "先關「協助改善所有人的模型體驗」",
+            "detail": "個人付費 Plus／Pro 預設仍會拿對話與上傳影音當訓練素材，關掉後不影響歷史紀錄。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "機密內容改開「暫存對話」＋遮掉敏感欄位",
+            "detail": "公司會議錄影或報價單先拿掉真名、統編與價格底線，並點右上角「暫存對話」處理。",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "防荷包失血：優先用月費方案，開發計費必鎖上限",
+            "detail": "GPT-6.3 計量介面輸出每百萬字約 40 美元，開 24 小時持續模式前務必設死月預算上限，絕不綁主力高額信用卡！",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.59,
+          "text": "等等！功能越強、風險也越高。要傳影片或開長任務前，一定要先把這三道防線鎖死！",
+          "en": "Hold on! More power means bigger risks. Before uploading videos or running long jobs, lock down these 3 defenses!"
+        },
+        {
+          "startSec": 7.69,
+          "endSec": 13.603,
+          "text": "第一，照實機畫面進設定的**資料控制**，把「協助改善所有人的模型體驗」撥成**灰色關閉**，",
+          "en": "First, open **Data Controls** and toggle **Improve the model for everyone** OFF,"
+        },
+        {
+          "startSec": 13.703,
+          "endSec": 17.317,
+          "text": "避免你上傳的影片、語音跟對話被拿去訓練模型。",
+          "en": "so your uploaded clips, voice, and chats aren't used for training."
+        },
+        {
+          "startSec": 17.417,
+          "endSec": 24.806,
+          "text": "第二，處理公司簡報或敏感資料時，點右上角開啟**暫存對話**，先把真名跟統編拿掉再上傳。",
+          "en": "Second, switch on **Temporary Chat** for sensitive work and strip out real names and IDs first."
+        },
+        {
+          "startSec": 24.906,
+          "endSec": 30.223,
+          "text": "第三最容易踩雷！想試 24 小時持續模式，優先用固定月費的 Plus 額度；",
+          "en": "Third—huge trap! Stick to flat-rate Plus quota for long tasks;"
+        },
+        {
+          "startSec": 30.323,
+          "endSec": 36.953,
+          "text": "如果開按量計費，**務必設死每月預算上限**，絕不綁主力卡，也不傳小孩正臉跟證件畫面！",
+          "en": "if using pay-as-you-go billing, **hard-cap your monthly budget** and never upload IDs or family faces!"
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "myth-vs-fact",
+      "chapterId": "safety",
+      "durationSec": 23.96,
+      "mascotMood": "think",
+      "popStamp": "老實說避坑!",
+      "title": "別被全網吹捧洗腦！老實告訴你 3 件 GPT-6.3 目前還做不到的事",
+      "subtitle": "看完這張表再決定：你現在需要升級付費，還是先觀望就好？",
+      "data": {
+        "pairs": [
+          {
+            "badge": "迷思 1｜免費版也能開 24 小時連跑？",
+            "myth": "以為只要註冊免費帳號就能直接用最新旗艦持續模式",
+            "fact": "目前主要推給 Plus／Pro／商業付費版；偶爾問問聊天的人先用免費版就好，不用盲目花錢升級。",
+            "accent": "warning"
+          },
+          {
+            "badge": "迷思 2｜放著跑一天就 100% 不會出錯？",
+            "myth": "以為有自我除錯機制，產出的報告或程式就能直接對外送出",
+            "fact": "它只是大幅降低低級錯誤，但對金額、合約條款與公司流程仍可能誤解，重要成果一定要真人最後覆核！",
+            "accent": "danger"
+          },
+          {
+            "badge": "迷思 3｜可以放心交給它自動下單刷卡？",
+            "myth": "想讓背景持續模式順便幫你自動結帳、自動寄出客戶信件",
+            "fact": "永遠守住「只產草稿與購買連結、最後一步自己按送出」鐵律，絕不把自動刷卡與刪除權限交給 AI。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.595,
+          "text": "最後老實幫大家潑點冷水，別被網路上炫酷的 3D 展示沖昏頭，有三件事它還是做不到。",
+          "en": "Let's stay grounded—don't get swept away by flashy 3D demos. Here are 3 things it still can't replace."
+        },
+        {
+          "startSec": 6.695,
+          "endSec": 12.35,
+          "text": "第一，**免費版用不到旗艦額度**，平常只查查資料根本不必為了追新去付月費；",
+          "en": "First, **free accounts don't get flagship quotas**—casual users don't need to upgrade;"
+        },
+        {
+          "startSec": 12.45,
+          "endSec": 17.237,
+          "text": "第二，連跑再久仍可能誤會細節，**金額跟合約一定要真人覆核**。",
+          "en": "second, even 24-hour runs can misread details—**always human-review money and contracts**."
+        },
+        {
+          "startSec": 17.337,
+          "endSec": 23.643,
+          "text": "第三，記住頻道鐵律：讓 AI 寫草稿就好，**最後按下寄出跟刷卡的人，永遠只能是你自己**！",
+          "en": "Third, remember our channel rule: let AI draft and compare, but **you always press Send and Pay yourself**!"
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S09.mp3"
+    },
+    {
+      "id": "S10",
+      "type": "channel-outro",
+      "chapterId": "safety",
+      "durationSec": 19.36,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "按讚、訂閱、分享並開啟小鈴鐺",
+      "subtitle": "",
+      "data": {
+        "headline": "這次新風格喜歡嗎？留言告訴我你最想拿 GPT-6.3 來做什麼！",
+        "leftCardTitle": "EP05｜ChatGPT 必鎖 6 大隱私設定",
+        "leftCardSub": "完整實機教學：關訓練、清記憶、開雙重驗證",
+        "rightCardTitle": "EP07｜Claude 必鎖 5 大隱私設定",
+        "rightCardSub": "防資料留存 5 年、鬼魂無痕與防盜刷"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.6,
+          "text": "覺得這集 **GPT-6.3 Astra** 的實戰解析有幫你省時間，別忘了**按讚、訂閱、分享**並開啟**小鈴鐺**！",
+          "en": "Found this **GPT-6.3 Astra** guide useful? Hit **Like, Subscribe, Share**, and the **bell**!"
+        },
+        {
+          "startSec": 6.7,
+          "endSec": 14.286,
+          "text": "我們是 **AI 條條通**，想把 ChatGPT 隱私鎖得更徹底點左邊，想看 Claude 防雷教學點右邊，",
+          "en": "We're **AI 條條通**—click left for full ChatGPT privacy steps, or right for Claude security,"
+        },
+        {
+          "startSec": 14.386,
+          "endSec": 19.036,
+          "text": "也歡迎留言告訴我你喜不喜歡這個新風格跟右下角小幫手，我們下集見！",
+          "en": "and comment if you like our new style and corner mascot. See you in the next episode!"
+        }
+      ],
+      "audioPath": "episodes/ep08-gpt63-astra/audio/S10.mp3"
+    }
+  ]
+}

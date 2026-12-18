@@ -1,0 +1,254 @@
+[
+  {
+    "startSec": 2.64,
+    "endSec": 7.204,
+    "text": "半夜剪影片對節拍對到眼花、兩小時的**會議錄影**根本看不完，",
+    "en": "Editing late at night, drowning in **two-hour meeting recordings**,"
+  },
+  {
+    "startSec": 7.304,
+    "endSec": 10.614,
+    "text": "或是想做個網頁小工具，光修錯誤就卡關一整晚？",
+    "en": "or stuck debugging a simple web tool all night long?"
+  },
+  {
+    "startSec": 10.714,
+    "endSec": 16.376,
+    "text": "OpenAI 剛推出的 **GPT-6.3 Astra** 直接洗版全網，甚至能自己連跑 24 小時修到好！",
+    "en": "OpenAI's brand-new **GPT-6.3 Astra** just broke the internet—it can even run 24 hours straight to finish tasks!"
+  },
+  {
+    "startSec": 21.34,
+    "endSec": 28.067,
+    "text": "先花 30 秒搞懂 2026 年 12 月 11 號剛發表的 **GPT-6.3 Astra**，三個數字讓你馬上抓到重點。",
+    "en": "Let's break down **GPT-6.3 Astra**—launched Dec 11, 2026—in 30 seconds with three key upgrades."
+  },
+  {
+    "startSec": 28.167,
+    "endSec": 34.493,
+    "text": "第一，它首度能**直接看影片、聽聲音**，不再只靠逐字稿瞎猜，連語氣跟背景節拍都聽得懂。",
+    "en": "First, **native audio and video understanding**—no more blind transcripts; it hears tone, beats, and motion."
+  },
+  {
+    "startSec": 34.593,
+    "endSec": 41.15,
+    "text": "第二，多了**持續模式**，複雜任務能在背景自己測試、自己修錯，最長可以連跑一整天。",
+    "en": "Second, **Persistent Mode** lets it test, debug, and iterate autonomously for up to 24 hours."
+  },
+  {
+    "startSec": 41.25,
+    "endSec": 46.923,
+    "text": "第三，ChatGPT Plus 跟 Pro 不只沒漲價，**可用額度直接升級 3 倍**，速度還快了 25%！",
+    "en": "Third, ChatGPT Plus and Pro stay the same price with **3x higher quota** and 25% faster speed!"
+  },
+  {
+    "startSec": 48.98,
+    "endSec": 56.318,
+    "text": "為什麼全網都在喊這次太離譜？以前 AI 看影片，其實像請人先寫好**文字摘要**，再給它看幾張截圖。",
+    "en": "Why is everyone shocked? Old AI watched video like reading a **summary** with a few snapshots."
+  },
+  {
+    "startSec": 56.418,
+    "endSec": 63.106,
+    "text": "但 **GPT-6.3 Astra** 直接長出眼睛跟耳朵！有網友實測只給它一段模糊、沒拍到手的打字影片，",
+    "en": "Now **GPT-6.3 Astra** truly sees and hears! One viral test gave it a blurry clip hiding the hands—"
+  },
+  {
+    "startSec": 63.206,
+    "endSec": 68.884,
+    "text": "它竟然自己寫工具去分析**鍵盤敲擊聲跟時間軸**，花十幾分鐘把打的字還原出來；",
+    "en": "it wrote its own script to analyze **keystroke sounds** and recover the typed text!"
+  },
+  {
+    "startSec": 68.984,
+    "endSec": 73.443,
+    "text": "還有人拿去聽吉他自動寫樂譜，甚至靠背景音樂自動踩點剪輯。",
+    "en": "Others used it to transcribe guitar tabs and auto-cut multi-cam footage to the beat."
+  },
+  {
+    "startSec": 73.543,
+    "endSec": 80.174,
+    "text": "對我們一般人來說，這代表你直接丟一段**開會錄影**進去，它連哪一秒老闆語氣變嚴肅都聽得出來！",
+    "en": "For everyday work, you can drop in a **meeting recording** and it catches even subtle tone shifts!"
+  },
+  {
+    "startSec": 82.23,
+    "endSec": 87.305,
+    "text": "第二個讓遊戲製作人跟工程師都嚇到的亮點，就是 **24 小時持續模式**。",
+    "en": "The second breakthrough shocking developers and creators alike is **24-hour Persistent Mode**."
+  },
+  {
+    "startSec": 87.405,
+    "endSec": 94.231,
+    "text": "以前用 AI 做網頁或小工具，它寫完就停手，只要跳出一個紅字錯誤，你就得一直貼回去叫它改。",
+    "en": "Before, AI stopped after one try—every error forced you to copy-paste back and babysit it."
+  },
+  {
+    "startSec": 94.331,
+    "endSec": 100.228,
+    "text": "現在 **GPT-6.3 Astra** 會自己開測試、自己看結果，發現跑版或報錯就回頭重寫；",
+    "en": "Now **GPT-6.3 Astra** tests, inspects, and rewrites its own bugs automatically—"
+  },
+  {
+    "startSec": 100.328,
+    "endSec": 105.37,
+    "text": "有人一句話放著跑一天，真的生出可玩的 **3D 賽車原型**跟互動古風網頁！",
+    "en": "people left it running a full day to build playable **3D racing prototypes** and interactive scenes!"
+  },
+  {
+    "startSec": 105.47,
+    "endSec": 112.644,
+    "text": "就算你完全不會寫程式，也能把**設計截圖或複雜表格**丟給它，讓它耐心幫你反覆核對到沒問題再交件。",
+    "en": "Even if you never code, you can hand it **layouts or dense spreadsheets** and let it double-check every detail."
+  },
+  {
+    "startSec": 114.7,
+    "endSec": 121.471,
+    "text": "看完厲害案例，重點是**我們一般上班族今天怎麼用最划算**？開工前只要花 1 分鐘做好這三個設定。",
+    "en": "Cool demos aside, **how should everyday office workers use this today**? Start with 3 quick setups."
+  },
+  {
+    "startSec": 121.571,
+    "endSec": 126.594,
+    "text": "第一，打開 ChatGPT 左上角模型選單，手動切換到 **GPT-6.3 Astra**；",
+    "en": "First, open ChatGPT's model picker and switch to **GPT-6.3 Astra**—"
+  },
+  {
+    "startSec": 126.694,
+    "endSec": 131.725,
+    "text": "注意目前主要開放給 Plus、Pro 跟商業版用戶，而且額度已經升為三倍。",
+    "en": "currently rolling out to Plus, Pro, and Business users with 3x higher quota."
+  },
+  {
+    "startSec": 131.825,
+    "endSec": 139.561,
+    "text": "第二，善用它的**五檔思考深度**！平常回信、改簡報用低檔或中檔就好，回應快了 25% 又不浪費額度。",
+    "en": "Second, pick the right **reasoning effort**—use low or medium for daily emails to stay 25% faster and save quota."
+  },
+  {
+    "startSec": 139.661,
+    "endSec": 147.404,
+    "text": "第三，只有要對長影片、核對複雜財報或跨文件比對時，才切到高檔或持續模式，讓它幫你深度查核。",
+    "en": "Third, save high or persistent mode for long videos, financial checks, and multi-file audits."
+  },
+  {
+    "startSec": 147.86,
+    "endSec": 152.959,
+    "text": "設好之後，睡前把繁雜資料丟給它整理，隔天早上七點半螢幕一亮——",
+    "en": "Once set up, hand off messy work before bed, and at 7:30 AM your screen lights up—"
+  },
+  {
+    "startSec": 153.42,
+    "endSec": 159.509,
+    "text": "叮咚一聲，通知直接跳上鎖屏！分享三招上班族今天就能直接照抄的實戰用法。",
+    "en": "Ding! Your results pop right onto the lockscreen! Here are 3 office workflows you can copy today."
+  },
+  {
+    "startSec": 159.609,
+    "endSec": 163.662,
+    "text": "第一招，把去個資的開會錄影丟進去，叫它「**按時間軸列待辦**，",
+    "en": "Trick 1: upload an anonymized meeting clip and ask for **timestamped action items**,"
+  },
+  {
+    "startSec": 163.762,
+    "endSec": 168.156,
+    "text": "順便標出語氣猶豫或反對的秒數」，一分鐘就能抓出真正重點。",
+    "en": "plus timestamps where speakers sound hesitant or push back—key takeaways in 1 minute."
+  },
+  {
+    "startSec": 168.256,
+    "endSec": 175.146,
+    "text": "第二招，軟體或表格卡住不會形容？直接**錄 30 秒螢幕畫面**丟給它，讓它看著滑鼠教你修！",
+    "en": "Trick 2: stuck on an app? Record a **30-second screen clip** and let it pinpoint the exact wrong click!"
+  },
+  {
+    "startSec": 175.246,
+    "endSec": 180.155,
+    "text": "第三招，比對多份報價單或長報告時，叫它「**比對完自己再驗算一次**，",
+    "en": "Trick 3: comparing vendor quotes? Tell it to **double-check its own math**,"
+  },
+  {
+    "startSec": 180.255,
+    "endSec": 184.425,
+    "text": "不確定的數字直接標紅」，把漏看跟算錯的風險降到最低。",
+    "en": "and flag any uncertain numbers in red to cut down errors."
+  },
+  {
+    "startSec": 186.49,
+    "endSec": 193.94,
+    "text": "等等！功能越強、風險也越高。要傳影片或開長任務前，一定要先把這三道防線鎖死！",
+    "en": "Hold on! More power means bigger risks. Before uploading videos or running long jobs, lock down these 3 defenses!"
+  },
+  {
+    "startSec": 194.04,
+    "endSec": 199.953,
+    "text": "第一，照實機畫面進設定的**資料控制**，把「協助改善所有人的模型體驗」撥成**灰色關閉**，",
+    "en": "First, open **Data Controls** and toggle **Improve the model for everyone** OFF,"
+  },
+  {
+    "startSec": 200.053,
+    "endSec": 203.667,
+    "text": "避免你上傳的影片、語音跟對話被拿去訓練模型。",
+    "en": "so your uploaded clips, voice, and chats aren't used for training."
+  },
+  {
+    "startSec": 203.767,
+    "endSec": 211.156,
+    "text": "第二，處理公司簡報或敏感資料時，點右上角開啟**暫存對話**，先把真名跟統編拿掉再上傳。",
+    "en": "Second, switch on **Temporary Chat** for sensitive work and strip out real names and IDs first."
+  },
+  {
+    "startSec": 211.256,
+    "endSec": 216.573,
+    "text": "第三最容易踩雷！想試 24 小時持續模式，優先用固定月費的 Plus 額度；",
+    "en": "Third—huge trap! Stick to flat-rate Plus quota for long tasks;"
+  },
+  {
+    "startSec": 216.673,
+    "endSec": 223.303,
+    "text": "如果開按量計費，**務必設死每月預算上限**，絕不綁主力卡，也不傳小孩正臉跟證件畫面！",
+    "en": "if using pay-as-you-go billing, **hard-cap your monthly budget** and never upload IDs or family faces!"
+  },
+  {
+    "startSec": 223.76,
+    "endSec": 230.215,
+    "text": "最後老實幫大家潑點冷水，別被網路上炫酷的 3D 展示沖昏頭，有三件事它還是做不到。",
+    "en": "Let's stay grounded—don't get swept away by flashy 3D demos. Here are 3 things it still can't replace."
+  },
+  {
+    "startSec": 230.315,
+    "endSec": 235.97,
+    "text": "第一，**免費版用不到旗艦額度**，平常只查查資料根本不必為了追新去付月費；",
+    "en": "First, **free accounts don't get flagship quotas**—casual users don't need to upgrade;"
+  },
+  {
+    "startSec": 236.07,
+    "endSec": 240.857,
+    "text": "第二，連跑再久仍可能誤會細節，**金額跟合約一定要真人覆核**。",
+    "en": "second, even 24-hour runs can misread details—**always human-review money and contracts**."
+  },
+  {
+    "startSec": 240.957,
+    "endSec": 247.263,
+    "text": "第三，記住頻道鐵律：讓 AI 寫草稿就好，**最後按下寄出跟刷卡的人，永遠只能是你自己**！",
+    "en": "Third, remember our channel rule: let AI draft and compare, but **you always press Send and Pay yourself**!"
+  },
+  {
+    "startSec": 247.72,
+    "endSec": 254.18,
+    "text": "覺得這集 **GPT-6.3 Astra** 的實戰解析有幫你省時間，別忘了**按讚、訂閱、分享**並開啟**小鈴鐺**！",
+    "en": "Found this **GPT-6.3 Astra** guide useful? Hit **Like, Subscribe, Share**, and the **bell**!"
+  },
+  {
+    "startSec": 254.28,
+    "endSec": 261.866,
+    "text": "我們是 **AI 條條通**，想把 ChatGPT 隱私鎖得更徹底點左邊，想看 Claude 防雷教學點右邊，",
+    "en": "We're **AI 條條通**—click left for full ChatGPT privacy steps, or right for Claude security,"
+  },
+  {
+    "startSec": 261.966,
+    "endSec": 266.616,
+    "text": "也歡迎留言告訴我你喜不喜歡這個新風格跟右下角小幫手，我們下集見！",
+    "en": "and comment if you like our new style and corner mascot. See you in the next episode!"
+  }
+]

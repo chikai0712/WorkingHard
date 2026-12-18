@@ -1,0 +1,885 @@
+{
+  "id": "ep09-ai-eye-recovery",
+  "channelName": "AI 條條通",
+  "episodeTag": "EP09 · 螢幕族視覺回血 3 招＋AI 30 秒做免費護眼神器",
+  "title": "AI 護眼工具自製教學：上班族眼睛疲勞 3 招改善＋免費護眼小工具",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "audioPath": "episodes/ep09-ai-eye-recovery/voiceover.mp3",
+  "bgmPath": "episodes/ep01-php2shell/bgm.mp3",
+  "transitionSfxPath": "sfx/whoosh.mp3",
+  "captionsPath": null,
+  "outputs": {
+    "video": "out/ep09-ai-eye-recovery.mp4",
+    "shorts": "out/ep09-ai-eye-recovery-shorts.mp4",
+    "thumbnail": "out/ep09-ai-eye-recovery-thumbnail.png"
+  },
+  "publish": {
+    "containsSyntheticMedia": true
+  },
+  "mascot": {
+    "enabled": true,
+    "assets": {
+      "explain": "mascot/mascot-explain.jpg",
+      "surprise": "mascot/mascot-surprise.jpg",
+      "think": "mascot/mascot-think.jpg",
+      "warn": "mascot/mascot-warn.jpg"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "label": "01 重度螢幕族真相",
+      "startSec": 0.0,
+      "endSec": 28.16
+    },
+    {
+      "id": "myths",
+      "label": "02 打臉 3 大護眼迷思",
+      "startSec": 28.16,
+      "endSec": 100.48
+    },
+    {
+      "id": "recovery",
+      "label": "03 眼科實證 3 招回血",
+      "startSec": 100.48,
+      "endSec": 173.2
+    },
+    {
+      "id": "ai-tool",
+      "label": "04 AI 30 秒做護眼神器",
+      "startSec": 173.2,
+      "endSec": 298.05
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S00-COVER",
+      "type": "cover-billboard",
+      "chapterId": "hook",
+      "durationSec": 2.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "大封面標題廣告頁",
+      "subtitle": "",
+      "data": {
+        "variant": "ad-poster",
+        "bgImagePath": "episodes/ep09-ai-eye-recovery/thumbnail-hero.jpg",
+        "bgObjectPosition": "78% 45%",
+        "channelTag": "AI 條條通",
+        "subtitleTopic": "螢幕族科學回血實戰",
+        "topBadge": "螢幕族科學回血實戰",
+        "promoStamp": "螢幕族必存!",
+        "line1": "3招科學回血",
+        "line2": "AI護眼神器!",
+        "highlightRibbon": "防藍光沒用？・30秒免費做20-20-20護眼小幫手",
+        "bottomPill": "防藍光沒用？・30秒免費做20-20-20護眼小幫手"
+      },
+      "captions": []
+    },
+    {
+      "id": "S01",
+      "type": "broll-hook",
+      "chapterId": "hook",
+      "durationSec": 21.16,
+      "hideChrome": true,
+      "mascotMood": "surprise",
+      "title": "每天盯螢幕 12 小時？先別急著買護眼神器",
+      "subtitle": "戒不掉手機電腦沒關係，但你一定要懂科學回血＋讓 AI 盯緊你",
+      "data": {
+        "topTag": "上班族 ＆ AI 重度使用者必存 · 非醫療診斷參考",
+        "clips": [
+          {
+            "startSec": 0.0,
+            "endSec": 7.7,
+            "imagePath": "episodes/ep09-ai-eye-recovery/broll-late-screen.jpg",
+            "label": "深夜 11 點｜寫報告、用 AI 盯螢幕到眼酸發紅",
+            "motion": "push-in"
+          },
+          {
+            "startSec": 7.7,
+            "endSec": 13.5,
+            "imagePath": "episodes/ep09-ai-eye-recovery/broll-desk-myths.jpg",
+            "label": "桌上擺綠盆栽、戴防藍光、猛滴涼眼藥水…真的有用嗎？",
+            "motion": "handheld"
+          },
+          {
+            "startSec": 13.5,
+            "endSec": 21.2,
+            "imagePath": "episodes/ep09-ai-eye-recovery/broll-window-distant.jpg",
+            "label": "實證 3 招回血 ＋ 30 秒用 AI 做免費離線護眼小幫手",
+            "motion": "pan-right"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 7.667,
+          "text": "先說好，這支片不會叫你戒掉手機和電腦——現在上班寫報告、用 AI，誰不是天天盯螢幕 **12 小時**？",
+          "en": "Let's be real—I won't tell you to quit screens. Working with AI, we all stare at monitors **12 hours a day**!"
+        },
+        {
+          "startSec": 7.767,
+          "endSec": 13.493,
+          "text": "桌上擺綠盆栽、買**防藍光眼鏡**、猛滴清涼眼藥水，其實大多只是花錢買安心！",
+          "en": "Desk plants, **blue-light glasses**, and cooling eye drops—most only buy peace of mind!"
+        },
+        {
+          "startSec": 13.593,
+          "endSec": 20.837,
+          "text": "今天一次拆解眼科實證的 **3 招科學回血**，後半段再教你用 **AI 30 秒**做出免費護眼工具，再也不會隔天就忘！",
+          "en": "Today: **3 evidence-based eye resets**, plus a **30-second AI trick** to build a free reminder tool so you never forget!"
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S01.mp3"
+    },
+    {
+      "id": "S00",
+      "type": "channel-intro",
+      "chapterId": "hook",
+      "durationSec": 4.5,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "AI 條條通",
+      "subtitle": "",
+      "data": {
+        "badge": "實用 AI 與生活實戰 · 台灣口語帶你避坑省時間",
+        "tagline": "十分鐘讓你了解最新的 AI",
+        "pillars": [
+          "破除 3 大迷思",
+          "實證 3 招回血",
+          "AI 30秒做工具"
+        ],
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S02",
+      "type": "myth-vs-fact",
+      "chapterId": "myths",
+      "durationSec": 39.04,
+      "mascotMood": "think",
+      "popStamp": "先避這 3 雷!",
+      "title": "你買過幾個？先打臉 3 個最常白花錢的「護眼迷思」",
+      "subtitle": "依據 Cochrane 2023 系統回顧（17 篇研究 619 人）與美國眼科學會 AAO 指南整理",
+      "data": {
+        "pairs": [
+          {
+            "badge": "迷思 1｜電腦旁擺綠色盆栽就能護眼？",
+            "myth": "以為「綠色」本身就能讓眼睛放鬆，盯著 50 公分的小盆栽看半天",
+            "fact": "眼睛放鬆的關鍵是「距離遠」，不是「顏色綠」！看 50 公分近距離，睫狀肌一樣緊繃。",
+            "accent": "warning"
+          },
+          {
+            "badge": "迷思 2｜戴一般透明防藍光眼鏡就不傷眼？",
+            "myth": "花大錢配濾藍光鏡片，以為戴著就能安心連看電腦 5 小時不休息",
+            "fact": "Cochrane 2023 分析 17 篇實驗證實：對短期視疲勞幾乎沒顯著差別！螢幕藍光只有戶外陽光的千分之一。",
+            "accent": "primary"
+          },
+          {
+            "badge": "迷思 3｜眼睛紅就猛滴網紅清涼眼藥水？",
+            "myth": "看眼睛有血絲就狂滴「一滴變白」的涼感款，覺得馬上有神又舒服",
+            "fact": "含血管收縮劑只靠強制縮血管假裝不紅，停用恐「反彈性充血」越滴越紅！真乾澀改選無防腐劑人工淚液。",
+            "accent": "danger"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 4.918,
+          "text": "開始前先打臉三個幾乎人人都踩過的護眼迷思，看看你中了幾個？",
+          "en": "Before the fixes, let's bust 3 eye-care myths almost everyone falls for—how many did you try?"
+        },
+        {
+          "startSec": 5.018,
+          "endSec": 11.634,
+          "text": "第一個，在螢幕旁擺綠色小盆栽！其實讓眼睛放鬆的關鍵是「**看遠**」，不是「看綠」，",
+          "en": "Myth 1: putting a tiny green plant by your monitor! Relief comes from **distance**, not the color green—"
+        },
+        {
+          "startSec": 11.734,
+          "endSec": 15.855,
+          "text": "你盯著五十公分內的綠葉，眼睛裡的肌肉照樣緊繃到不行。",
+          "en": "staring at a plant two feet away keeps your eye muscles locked tight."
+        },
+        {
+          "startSec": 15.955,
+          "endSec": 22.125,
+          "text": "第二個最容易引戰：**透明防藍光眼鏡**！權威機構 Cochrane 2023 年分析 17 篇研究發現，",
+          "en": "Myth 2—the controversial one: **clear blue-light glasses**! A 2023 Cochrane review of 17 trials found"
+        },
+        {
+          "startSec": 22.225,
+          "endSec": 28.131,
+          "text": "它對緩解電腦視覺疲勞幾乎**沒有顯著差別**，而且螢幕藍光其實只有戶外陽光的千分之一！",
+          "en": "they make **little to no difference** for screen fatigue—screens emit a tiny fraction of outdoor sunlight!"
+        },
+        {
+          "startSec": 28.231,
+          "endSec": 34.487,
+          "text": "第三個是含**血管收縮劑**的網紅去紅眼藥水，停用反而會反彈性充血越滴越紅；",
+          "en": "Myth 3: **vasoconstrictor** redness drops cause rebound redness when they wear off;"
+        },
+        {
+          "startSec": 34.587,
+          "endSec": 38.72,
+          "text": "如果真的乾澀，眼科通常建議選**無防腐劑單支人工淚液**。",
+          "en": "for real dryness, doctors recommend **preservative-free single-use artificial tears**."
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S02.mp3"
+    },
+    {
+      "id": "S03",
+      "type": "analogy-stage",
+      "chapterId": "myths",
+      "durationSec": 33.28,
+      "mascotMood": "explain",
+      "popStamp": "切換手動眨眼!",
+      "title": "既然不是藍光，眼睛到底為什麼會酸、脹、乾？",
+      "subtitle": "2 個日常比喻秒懂數位視覺疲勞——看到這幕，你現在就跟我一起試一下！",
+      "data": {
+        "badge": "👁️ 2 個比喻秒懂護眼原理",
+        "badgeSuffix": "",
+        "imagePath": "episodes/ep09-ai-eye-recovery/analogy-eye-fist.jpg",
+        "analogyTitle": "睫狀肌＝握拳 3 小時 ｜ 眨眼＝雨刷刷淚膜",
+        "analogyDesc": "美國眼科學會 AAO 指出：盯螢幕疲勞元兇是「長時間鎖死近焦」與「眨眼頻率直接腰斬」！",
+        "floatingPills": [
+          {
+            "icon": "✊",
+            "text": "睫狀肌握拳 3 小時不放",
+            "startRatio": 0.16,
+            "top": "18%",
+            "left": "4%",
+            "accent": "#EA580C"
+          },
+          {
+            "icon": "💧",
+            "text": "眨眼暴跌到 5–7 次/分",
+            "startRatio": 0.45,
+            "top": "34%",
+            "right": "4%",
+            "accent": "#2563EB"
+          },
+          {
+            "icon": "👀",
+            "text": "切換手動：輕閉 2 秒再睜開！",
+            "startRatio": 0.72,
+            "top": "54%",
+            "left": "5%",
+            "accent": "#059669"
+          }
+        ],
+        "hudBadge": {
+          "title": "👁️ 護眼實測模式",
+          "subtitle": "💪 鬆開睫狀肌 · 💧 刷新淚膜"
+        },
+        "mappingRows": [
+          {
+            "aiConcept": "睫狀肌持續緊繃",
+            "everydayRole": "就像舉著啞鈴握拳 3 小時不放，看遠才是真正把拳頭鬆開",
+            "accent": "warning"
+          },
+          {
+            "aiConcept": "盯螢幕忘記眨眼",
+            "everydayRole": "正常每分鐘眨 15 次，看螢幕暴跌到 5～7 次，甚至只眨一半",
+            "accent": "primary"
+          },
+          {
+            "aiConcept": "現場體感互動",
+            "everydayRole": "恭喜切換成手動眨眼！現在用力閉緊 2 秒再慢慢睜開",
+            "accent": "success"
+          }
+        ],
+        "bottomTakeaway": "👀 你剛剛是不是一直沒眨眼？馬上在留言打「手動眨眼＋1」測測自己！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.1,
+          "text": "那眼睛到底為什麼會酸脹又乾澀？美國眼科學會點破兩個真正元兇，超好懂！",
+          "en": "So why do eyes actually ache and dry out? The American Academy of Ophthalmology points to 2 real culprits!"
+        },
+        {
+          "startSec": 6.2,
+          "endSec": 11.581,
+          "text": "第一，眼球裡負責對焦的**睫狀肌**，看近的時候就像你把拳頭死死握緊；",
+          "en": "First, your focusing **ciliary muscles** act like a tightly clenched fist whenever you look close;"
+        },
+        {
+          "startSec": 11.681,
+          "endSec": 16.656,
+          "text": "連盯螢幕三小時，等於握拳三小時不放開，肌肉當然抽筋酸痛！",
+          "en": "staring at a screen for 3 hours means clenching that fist nonstop—no wonder it cramps!"
+        },
+        {
+          "startSec": 16.756,
+          "endSec": 24.745,
+          "text": "第二，正常人每分鐘眨眼 **15 次**，像雨刷把淚水刷勻；但一盯螢幕就暴跌到 **5 到 7 次**，還常常只眨一半！",
+          "en": "Second, blinking drops from **15 times/min** down to **5–7** on screens—often incomplete half-blinks!"
+        },
+        {
+          "startSec": 24.845,
+          "endSec": 28.09,
+          "text": "聽到這裡，恭喜你正式切換成**手動眨眼模式**！",
+          "en": "Congrats—you just switched to **manual blinking mode**!"
+        },
+        {
+          "startSec": 28.19,
+          "endSec": 32.958,
+          "text": "現在跟我一起**輕輕閉緊兩秒，再慢慢睜開**，是不是馬上濕潤舒服多了？",
+          "en": "**Close gently for 2 seconds, then open slowly**. Feels fresher already?"
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S03.mp3"
+    },
+    {
+      "id": "S04-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "recovery",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "科學回血招式轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "✨ 眼科實證日常 SOP",
+        "headline": "重度用眼必存：3 招科學回血法",
+        "tagline": "免花大錢・每招 15 秒到 10 分鐘・今天就能直接照做",
+        "accent": "success"
+      },
+      "captions": []
+    },
+    {
+      "id": "S04",
+      "type": "key-metrics",
+      "chapterId": "recovery",
+      "durationSec": 38.66,
+      "mascotMood": "explain",
+      "popStamp": "先收藏這 3 招!",
+      "title": "眼科實證 3 招「科學回血」：把緊繃跟乾澀一次清掉",
+      "subtitle": "重點不在於多用力，而在於「精準鬆開睫狀肌＋刷新淚膜油脂＋睡前溫和熱敷」",
+      "data": {
+        "cards": [
+          {
+            "badge": "第 1 招 · 鬆開睫狀肌拳頭",
+            "accent": "primary",
+            "heading": "20-20-20 遠眺法",
+            "metric": "20分 ➜ 6公尺 ➜ 20秒",
+            "description": "每盯螢幕 20 分鐘，抬頭看 6 公尺（20 英尺）外目標滿 20 秒！重點是「夠遠」，看窗外或走廊盡頭都行。"
+          },
+          {
+            "badge": "第 2 招 · 刷新乾眼淚膜",
+            "accent": "success",
+            "heading": "刻意完整眨眼 5 次",
+            "metric": "閉緊 2 秒 × 5 輪",
+            "description": "每 30 分鐘做一次：輕輕閉緊雙眼 2 秒再睜開，上下眼皮確實碰合，把瞼板腺油脂均勻刷到眼球表面。"
+          },
+          {
+            "badge": "第 3 招 · 睡前油脂疏通",
+            "accent": "warning",
+            "heading": "40°C 溫熱敷直接睡",
+            "metric": "40–42°C × 10 分鐘",
+            "description": "溫熱毛巾或蒸氣眼罩融化凝固油脂、促進循環；最關鍵一步：敷完直接關燈睡覺，絕不邊敷邊滑手機！"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 5.177,
+          "text": "記好這三招眼科實證的科學回血法，免花大錢，今天就能馬上見效！",
+          "en": "Save these 3 clinically backed eye-reset habits—zero gimmicks, and you can feel relief today!"
+        },
+        {
+          "startSec": 5.277,
+          "endSec": 12.842,
+          "text": "第一招，美國眼科學會首推的 **20-20-20 法則**：每看近二十分鐘，抬頭找**六公尺外**的目標盯滿二十秒，",
+          "en": "Habit 1, the AAO **20-20-20 rule**: every 20 minutes, look **20 feet (6 meters) away** for 20 seconds"
+        },
+        {
+          "startSec": 12.942,
+          "endSec": 17.121,
+          "text": "讓緊握的睫狀肌拳頭真正鬆開，比單純閉眼睛放空更有用。",
+          "en": "to truly unclench your focusing muscles—far better than just closing your eyes briefly."
+        },
+        {
+          "startSec": 17.221,
+          "endSec": 21.791,
+          "text": "第二招，每半小時做五次**完整眨眼**：輕輕閉緊兩秒再睜開，",
+          "en": "Habit 2: do **5 complete blinks** every 30 minutes—close gently for 2 seconds,"
+        },
+        {
+          "startSec": 21.891,
+          "endSec": 25.869,
+          "text": "確定上下眼皮確實碰在一起，把保護眼睛的油脂均勻刷開。",
+          "en": "making sure both eyelids fully meet to spread protective oils evenly."
+        },
+        {
+          "startSec": 25.969,
+          "endSec": 33.485,
+          "text": "第三招，睡前用 **40 到 42 度**的溫熱毛巾或蒸氣眼罩熱敷十分鐘，幫阻塞的瞼板腺疏通油脂；",
+          "en": "Habit 3: apply a **40–42°C warm compress** for 10 minutes before bed to melt clogged eyelid oils;"
+        },
+        {
+          "startSec": 33.585,
+          "endSec": 38.341,
+          "text": "但最關鍵是**敷完直接關燈睡覺**，千萬別敷完又拿起手機繼續滑！",
+          "en": "most importantly, **turn off the lights and sleep right after**—never grab your phone again!"
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S04.mp3"
+    },
+    {
+      "id": "S05",
+      "type": "before-after",
+      "chapterId": "recovery",
+      "durationSec": 32.46,
+      "mascotMood": "warn",
+      "popStamp": "千萬別亂做!",
+      "title": "安全底線！網路 2 種「真暴力」偏方千萬別學",
+      "subtitle": "真性近視眼軸拉長不可逆，任何宣稱 10 天狂降 300 度都是誇大話術！",
+      "data": {
+        "imagePath": null,
+        "beforeLabel": "❌ 危險暴力踩雷（快停手）",
+        "beforeHeadline": "傷視網膜、燙傷眼皮",
+        "beforeBullets": [
+          "用筋膜槍震眼周、或高度近視還瘋狂用力轉眼球（恐拉扯視網膜）",
+          "熱敷超過 45°C、重壓眼球，或在急性發炎／針眼／術後硬敷",
+          "輕信「10 天逆轉真性近視」偏方，延誤正確眼科檢查"
+        ],
+        "beforeMetric": "視網膜感光細胞不可再生",
+        "afterLabel": "✅ 安全科學邊界（正確做）",
+        "afterHeadline": "溫和緩解・保住視覺壽命",
+        "afterBullets": [
+          "承認真性近視不可逆，目標是消除視疲勞、防止度數繼續加深",
+          "溫熱敷只貼眼皮不壓眼球，紅腫發炎或青光眼先問眼科醫師",
+          "把感光細胞當成「一億像素相機感光元件」：壞一片就少一片"
+        ],
+        "afterMetric": "非醫療診斷・有異狀立刻就醫",
+        "bottomVerdict": "🛡️ 科學回血從來不是暴力刺激眼球，而是溫和、規律、零傷害的日常保護！"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.63,
+          "text": "等等，這裡一定要補上最重要的安全底線！網路上很多誇張的「暴力護眼」千萬別亂模仿。",
+          "en": "Hold on—here's a critical safety line! Never copy extreme viral 'eye hacks' online."
+        },
+        {
+          "startSec": 6.73,
+          "endSec": 13.548,
+          "text": "絕對不要拿**筋膜槍**震眼周，高度近視也別瘋狂用力轉眼球，過度拉扯有傷到**視網膜**的風險！",
+          "en": "Never use a **massage gun** near your eyes or aggressively roll eyeballs if highly nearsighted—it risks **retinal** strain!"
+        },
+        {
+          "startSec": 13.648,
+          "endSec": 18.636,
+          "text": "如果正在急性紅腫發炎、長針眼、剛動眼部手術或有青光眼，",
+          "en": "Skip warm compresses during active infection, styes, post-surgery, or glaucoma"
+        },
+        {
+          "startSec": 18.736,
+          "endSec": 22.634,
+          "text": "熱敷前一定要先問眼科醫師，而且絕對不要重壓眼球。",
+          "en": "without asking an eye doctor first—and never press on your eyeballs."
+        },
+        {
+          "startSec": 22.734,
+          "endSec": 27.778,
+          "text": "記住：**真性近視不可逆**，視網膜感光細胞就像一億像素相機元件，",
+          "en": "Remember: **true myopia is irreversible**, and retinal cells work like camera pixels—"
+        },
+        {
+          "startSec": 27.878,
+          "endSec": 32.14,
+          "text": "壞一片就少一片無法再生，日常保護比事後補救重要百倍！",
+          "en": "once damaged they don't grow back, so prevention beats everything!"
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S05.mp3"
+    },
+    {
+      "id": "S06-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "ai-tool",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "AI 工具實戰轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "⚡ AI 條條通獨家解法",
+        "headline": "看完隔天就忘？用 AI 30 秒做護眼神器",
+        "tagline": "免寫程式・免裝 App・免費單檔網頁直接在本機跑",
+        "accent": "primary"
+      },
+      "captions": []
+    },
+    {
+      "id": "S06",
+      "type": "tutorial-step",
+      "chapterId": "ai-tool",
+      "durationSec": 43.47,
+      "mascotMood": "explain",
+      "popStamp": "30 秒免寫程式!",
+      "title": "實機示範：貼 1 段指令，叫 AI 30 秒幫你做出免費護眼小幫手",
+      "subtitle": "支援 ChatGPT Canvas、Gemini Canvas、Claude Artifacts｜存成單一網頁檔，永久免費離線用",
+      "data": {
+        "screenHeader": "AI 30 秒實作：離線護眼小幫手",
+        "menuPath": "貼指令 ➜ 存 HTML ➜ 點兩下開跑",
+        "imagePath": "episodes/ep09-ai-eye-recovery/real-ui/eye-helper-far.png",
+        "calloutBanner": "💡 免註冊、0 廣告、完全離線本機執行——用置頂指令 30 秒做出來的真實網頁！",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 33,
+            "leftPct": 16,
+            "widthPct": 36,
+            "heightPct": 43,
+            "label": "① 20-20-20 遠眺循環：時間到自動跳 20 秒遠眺倒數",
+            "accent": "primary"
+          },
+          {
+            "startSec": 23.8,
+            "imagePath": "episodes/ep09-ai-eye-recovery/real-ui/eye-helper-blink.png",
+            "topPct": 33,
+            "leftPct": 16,
+            "widthPct": 36,
+            "heightPct": 43,
+            "label": "② 完整眨眼節拍器：引導輕閉 2 秒 × 5 輪，不再半眨眼",
+            "accent": "success"
+          },
+          {
+            "startSec": 28.4,
+            "imagePath": "episodes/ep09-ai-eye-recovery/real-ui/eye-helper-warm.png",
+            "topPct": 33,
+            "leftPct": 16,
+            "widthPct": 36,
+            "heightPct": 43,
+            "label": "③ 睡前 40°C 熱敷倒數：10 分鐘結束直接提醒關燈睡覺",
+            "accent": "warning"
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "複製置頂指令貼給 ChatGPT／Gemini／Claude",
+            "detail": "要求「全部寫在單一 HTML 檔案、免安裝、離線就能開、護眼深柔綠介面」。",
+            "accent": "primary"
+          },
+          {
+            "num": "02",
+            "title": "一鍵下載成單檔網頁，點兩下直接開工",
+            "detail": "不用裝來路不明的桌面程式，也不用被月費訂閱綁架，Mac 跟 Windows 通通能開。",
+            "accent": "success"
+          },
+          {
+            "num": "03",
+            "title": "3 大科學回血功能一次打包（還能隨口改）",
+            "detail": "想把 20 分鐘改成 30 分鐘，或加溫和提示音？直接用中文跟 AI 講一句它就幫你改好！",
+            "accent": "warning"
+          }
+        ],
+        "promptBox": "請幫我寫一個單一 HTML 檔案（免安裝、離線可開），做成深柔綠護眼介面的「20-20-20 螢幕族回血小幫手」，繁體中文，含 3 分頁：1) 每 20 分鐘提醒遠眺 20 秒倒數；2) 完整眨眼 5 輪節拍器（閉眼 2 秒再睜開）；3) 睡前 40°C 溫熱敷 10 分鐘倒數與禁忌安全提醒。"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.528,
+          "text": "方法聽完都很對，但最大痛點就是——**隔天一忙就忘光了**！這時候就要輪到 AI 出場救命！",
+          "en": "Great habits, right? The biggest catch: **you'll forget by tomorrow**! That's where AI steps in!"
+        },
+        {
+          "startSec": 6.628,
+          "endSec": 9.39,
+          "text": "不用花錢訂閱護眼 App，也不用會寫程式。",
+          "en": "Skip paid eye-care apps—you don't need to code either."
+        },
+        {
+          "startSec": 9.49,
+          "endSec": 14.218,
+          "text": "直接複製我放在**置頂留言的指令**，貼進 ChatGPT、Gemini 或 Claude，",
+          "en": "Just paste the **pinned prompt** into ChatGPT, Gemini, or Claude,"
+        },
+        {
+          "startSec": 14.318,
+          "endSec": 20.666,
+          "text": "只要 **30 秒**，它就會幫你生出畫面裡這個**單檔離線護眼網頁**，存到桌面點兩下就能跑！",
+          "en": "and in **30 seconds** it builds this **offline single-file eye helper**—double-click and run!"
+        },
+        {
+          "startSec": 20.766,
+          "endSec": 28.297,
+          "text": "第一頁盯緊 **20-20-20 遠眺倒數**；第二頁切進**完整眨眼節拍器**，跟著圓圈閉眼兩秒刷滿五輪；",
+          "en": "Tab 1 runs your **20-20-20 timer**; Tab 2 guides **5 complete blinks** so you never half-blink;"
+        },
+        {
+          "startSec": 28.397,
+          "endSec": 35.4,
+          "text": "第三頁連**睡前十分鐘溫熱敷倒數**跟禁忌提醒都幫你做好，零廣告、免登入，完全在自己電腦離線跑。",
+          "en": "Tab 3 handles your **10-minute bedtime compress** with safety tips—zero ads, zero logins, 100% local."
+        },
+        {
+          "startSec": 35.5,
+          "endSec": 39.51,
+          "text": "最爽的是想改成每三十分鐘提醒、或換成喜歡的配色，",
+          "en": "Best part: want 30-minute intervals or your favorite color theme?"
+        },
+        {
+          "startSec": 39.61,
+          "endSec": 43.148,
+          "text": "只要再用中文跟 AI 講一句，十秒就幫你客製化改好！",
+          "en": "Just tell AI in plain words and it customizes everything in seconds!"
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S06.mp3"
+    },
+    {
+      "id": "S07",
+      "type": "phone-chat",
+      "chapterId": "ai-tool",
+      "durationSec": 21.51,
+      "mascotMood": "explain",
+      "popStamp": "治好健忘症!",
+      "title": "把護眼變成自動反射：第 20 分鐘準時跳出溫和提醒",
+      "subtitle": "不用靠意志力硬記！讓 AI 做好的小工具每天溫柔把你從螢幕前拉回來",
+      "data": {
+        "variant": "lockscreen",
+        "lockTime": "15:20",
+        "lockDate": "星期二・工作專注中",
+        "notifications": [
+          {
+            "app": "20-20-20 護眼小幫手",
+            "icon": "👀",
+            "time": "現在",
+            "title": "20 分鐘到了！抬頭看 6 公尺外 20 秒",
+            "body": "鬆開睫狀肌拳頭，順便做 5 下上下眼皮碰合的完整眨眼。",
+            "appearSec": 0.6
+          },
+          {
+            "app": "睡前熱敷小幫手",
+            "icon": "🔥",
+            "time": "22:45",
+            "title": "睡前 40°C 溫熱敷 10 分鐘時間",
+            "body": "敷完直接關燈睡覺，把手機放遠一點，明天眼睛滿血復活！",
+            "appearSec": 3.2
+          }
+        ],
+        "appName": "AI 護眼小幫手",
+        "appStatus": "離線運行中",
+        "messages": [],
+        "sideTitle": "每天 3 步無痛養成習慣",
+        "sideSteps": [
+          {
+            "step": "01",
+            "label": "早上開機順手點開單檔網頁",
+            "detail": "釘選在瀏覽器最左邊分頁，不佔記憶體、也不上傳任何螢幕紀錄。",
+            "accent": "primary"
+          },
+          {
+            "step": "02",
+            "label": "跳通知就遠眺 20 秒＋眨眼 5 下",
+            "detail": "剛好趁這 20 秒喝口水、想一下剛才的報告方向，效率不降反升。",
+            "accent": "success"
+          },
+          {
+            "step": "03",
+            "label": "睡前啟動 10 分鐘熱敷當關機儀式",
+            "detail": "熱敷完直接躺平睡覺，從此告別半夜摸黑滑手機滑到兩點！",
+            "accent": "warning"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 8.101,
+          "text": "叮咚！工作正專注時，第 **20 分鐘**準時跳出溫和提醒：抬頭看六公尺外二十秒，順便完整眨眼五下！",
+          "en": "Ding! Right at minute **20**, a gentle alert reminds you to look 6 meters away for 20 seconds and blink 5 times!"
+        },
+        {
+          "startSec": 8.201,
+          "endSec": 14.386,
+          "text": "你只要把這頁釘在瀏覽器最左邊，完全不用靠意志力硬背，就能無痛養成護眼反射動作；",
+          "en": "Pin this tab to your browser—no willpower needed, turning eye recovery into an effortless habit;"
+        },
+        {
+          "startSec": 14.486,
+          "endSec": 21.189,
+          "text": "晚上再把十分鐘熱敷當成**睡前關機儀式**，敷完直接睡覺，再也不會摸黑滑手機滑到半夜兩點！",
+          "en": "then use the 10-minute warm compress as your **bedtime shutdown ritual**—no more 2 AM doomscrolling!"
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S07.mp3"
+    },
+    {
+      "id": "S08-BUMP",
+      "type": "micro-bumper",
+      "chapterId": "ai-tool",
+      "durationSec": 1.6,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "sfxPath": "sfx/whoosh.mp3",
+      "title": "AI 健康安全紅線轉場",
+      "subtitle": "",
+      "data": {
+        "badge": "🛡️ AI 條條通安全防線",
+        "headline": "用 AI 聊健康前，這 2 條紅線絕不能踩",
+        "tagline": "守住醫療病歷隱私・絕不讓 AI 隔空診斷開眼藥水",
+        "accent": "danger"
+      },
+      "captions": []
+    },
+    {
+      "id": "S08",
+      "type": "tutorial-step",
+      "chapterId": "ai-tool",
+      "durationSec": 35.03,
+      "mascotMood": "warn",
+      "popStamp": "必鎖 2 紅線!",
+      "title": "AI × 健康必守 2 條紅線：保護病歷隱私、絕不隔空看診",
+      "subtitle": "2026 實機複習：關閉模型訓練開關＋敏感檢查單開暫存對話＋紅旗症狀立刻看眼科",
+      "data": {
+        "screenHeader": "ChatGPT 2026 隱私防線實機設定（已去個資）",
+        "menuPath": "設定 ➜ 資料控制（關閉訓練）＆ 暫存對話",
+        "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/01-data-controls.png",
+        "calloutBanner": "⚠️ 病歷、驗光單、眼底照片屬於高度敏感個人醫療資料！問 AI 前先關訓練、遮個資",
+        "focusSteps": [
+          {
+            "startSec": 0.0,
+            "topPct": 20,
+            "leftPct": 30,
+            "widthPct": 58,
+            "heightPct": 9,
+            "label": "① 進資料控制：先把「協助改善所有人的模型體驗」關成 OFF！",
+            "accent": "danger",
+            "clickToggleOffSec": 12.2,
+            "toggleOffBadge": "已關閉對話與檔案訓練 OFF"
+          },
+          {
+            "startSec": 14.6,
+            "imagePath": "episodes/ep05-chatgpt-privacy/real-ui/06-temporary-chat.png",
+            "topPct": 6,
+            "leftPct": 78,
+            "widthPct": 20,
+            "heightPct": 11,
+            "label": "② 問健康科普改點「暫存對話」＋絕不拍身分證與病歷號",
+            "accent": "warning",
+            "warningOverlaySec": 27.4,
+            "warningOverlayTitle": "🚨 出現以下 4 種症狀別問 AI，立刻掛號看眼科！",
+            "warningOverlayItems": [
+              "眼前突然出現大量黑點、飛蚊症暴增或閃光感",
+              "單眼或雙眼視力突然模糊、視野像被黑幕遮住一角",
+              "眼球劇烈脹痛、伴隨頭痛噁心或明顯畏光流淚",
+              "眼外傷、化學液體噴濺，或持續多天紅眼分泌物暴增"
+            ]
+          }
+        ],
+        "steps": [
+          {
+            "num": "01",
+            "title": "隱私紅線：先關訓練、遮掉姓名與病歷號",
+            "detail": "驗光單、健檢報告與眼底照片絕不直接丟進開啟訓練的免費 AI，務必去個資並開暫存對話。",
+            "accent": "danger"
+          },
+          {
+            "num": "02",
+            "title": "醫療紅線：AI 只做提醒小工具，絕不隔空看診",
+            "detail": "千萬別拍一張紅眼照片叫 AI 判斷是什麼病、該點哪罐處方眼藥水——AI 看錯延誤就醫後果自負！",
+            "accent": "warning"
+          },
+          {
+            "num": "03",
+            "title": "安全分工：日常防疲勞靠工具，異常症狀找醫師",
+            "detail": "本片為眼科實證護眼科普與 AI 工具實作示範，非個人醫療診斷；定期檢查才是真安心。",
+            "accent": "primary"
+          }
+        ]
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.391,
+          "text": "最後提醒兩條 AI 條條通必守紅線！用 AI 照顧眼睛很方便，但有兩件事千萬別做。",
+          "en": "Before we wrap up, keep these 2 strict channel safety rules in mind when using AI for health!"
+        },
+        {
+          "startSec": 6.491,
+          "endSec": 14.471,
+          "text": "第一，**醫療隱私紅線**：千萬別把含姓名病歷號的驗光單或眼底報告直接上傳，請先關掉**資料訓練**開關，",
+          "en": "Rule 1, **medical privacy**: never upload unredacted eye exams—toggle **model training OFF** first,"
+        },
+        {
+          "startSec": 14.571,
+          "endSec": 20.045,
+          "text": "真的想查名詞解釋時，先遮掉所有個資，再點右上角用**暫存對話**來問。",
+          "en": "mask personal info, and use **Temporary Chat** whenever looking up medical terms."
+        },
+        {
+          "startSec": 20.145,
+          "endSec": 27.307,
+          "text": "第二，**醫療判斷紅線**：AI 只能當生活提醒小幫手，**絕對不能**拿來拍紅眼隔空診斷或開藥！",
+          "en": "Rule 2, **no AI diagnosis**: AI is a reminder tool only—**never** use it to diagnose red eyes or pick medicated drops!"
+        },
+        {
+          "startSec": 27.407,
+          "endSec": 34.711,
+          "text": "只要出現飛蚊症暴增、視野缺一角、閃光或眼球劇痛，請立刻放下電腦，直接去掛真正的眼科醫師！",
+          "en": "If you get sudden floaters, flashes, shadow vision, or severe pain, skip AI and see an eye doctor immediately!"
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S08.mp3"
+    },
+    {
+      "id": "S09",
+      "type": "channel-outro",
+      "chapterId": "ai-tool",
+      "durationSec": 21.64,
+      "hideChrome": true,
+      "mascotMood": "hidden",
+      "title": "按讚、訂閱、分享並開啟小鈴鐺",
+      "subtitle": "",
+      "data": {
+        "headline": "你剛剛有切換成手動眨眼嗎？留言打「手動眨眼＋1」，指令在置頂直接抄！",
+        "leftCardTitle": "EP08｜GPT-6.3 Astra 震撼實測",
+        "leftCardSub": "看片聽聲＋連跑 24 小時＋上班族 3 招",
+        "rightCardTitle": "EP05｜ChatGPT 必鎖 6 大隱私設定",
+        "rightCardSub": "完整實機教學：關訓練、清記憶、防盜刷"
+      },
+      "captions": [
+        {
+          "startSec": 0.14,
+          "endSec": 6.81,
+          "text": "覺得這集護眼回血跟 **AI 30 秒護眼小幫手**很實用，快點**按讚、訂閱**，分享給每天一起盯螢幕的朋友！",
+          "en": "Found these eye resets and the **30-second AI eye helper** useful? **Like, Subscribe**, and share with a screen-weary friend!"
+        },
+        {
+          "startSec": 6.91,
+          "endSec": 9.99,
+          "text": "完整照抄指令已經幫你放在**置頂留言**可以直接複製！",
+          "en": "The copy-paste prompt is waiting for you in the **pinned comment**!"
+        },
+        {
+          "startSec": 10.09,
+          "endSec": 14.532,
+          "text": "剛剛看到一半有切換成手動眨眼嗎？歡迎留言打「**手動眨眼＋1**」！",
+          "en": "Did you switch to manual blinking earlier? Comment **Manual Blink +1**!"
+        },
+        {
+          "startSec": 14.632,
+          "endSec": 21.324,
+          "text": "我們是 **AI 條條通**，想看更多免費 AI 實戰工具點左邊，想鎖好帳號隱私點右邊，我們下集見！",
+          "en": "We're **AI 條條通**—click left for the latest AI tools or right for privacy guides. See you next time!"
+        }
+      ],
+      "audioPath": "episodes/ep09-ai-eye-recovery/audio/S09.mp3"
+    }
+  ]
+}

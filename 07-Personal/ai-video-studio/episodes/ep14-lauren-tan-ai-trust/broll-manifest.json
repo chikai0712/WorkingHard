@@ -1,0 +1,35 @@
+{
+  "episode_dir": "episodes/ep14-lauren-tan-ai-trust/broll",
+  "clips": [
+    {
+      "filename": "coding-night-laptop.mp4",
+      "query": "programmer coding laptop screen night dark",
+      "duration": 8
+    },
+    {
+      "filename": "rocket-space-launch.mp4",
+      "query": "rocket launch space technology engineering",
+      "duration": 7
+    },
+    {
+      "filename": "garden-weeds-pruning.mp4",
+      "query": "gardening trimming plants green garden hands",
+      "duration": 7
+    },
+    {
+      "filename": "factory-quality-check.mp4",
+      "query": "automated factory robotic arm inspection technology",
+      "duration": 7
+    },
+    {
+      "filename": "team-dashboard-screen.mp4",
+      "query": "developer checking analytics dashboard computer screen",
+      "duration": 7
+    },
+    {
+      "filename": "security-padlock-office.mp4",
+      "query": "cybersecurity digital shield lock laptop office",
+      "duration": 7
+    }
+  ]
+}

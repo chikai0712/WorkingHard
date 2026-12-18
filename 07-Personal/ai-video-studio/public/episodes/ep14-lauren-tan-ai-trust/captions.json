@@ -1,0 +1,326 @@
+[
+  {
+    "startSec": 2.64,
+    "endSec": 6.771,
+    "text": "一個人一個月交出 **3000 份**程式修改，出錯率卻不到 **0.5%**！",
+    "en": "One engineer shipped **3,000 code changes** in a month with under **0.5%** rollbacks!"
+  },
+  {
+    "startSec": 6.871,
+    "endSec": 11.022,
+    "text": "這不是吹牛，而是 **SpaceX** 首席工程師 **Lauren Tan** 的真實紀錄。",
+    "en": "That's not hype—it's real data from **SpaceX** Principal Engineer **Lauren Tan**."
+  },
+  {
+    "startSec": 11.122,
+    "endSec": 16.827,
+    "text": "她一場叫《**所有程式都是垃圾，除了我的**》演講，在 YouTube 狂破 **289 萬**觀看！",
+    "en": "Her talk 'All Code Is Slop (Except Mine)' just crossed **2.89M views** on YouTube!"
+  },
+  {
+    "startSec": 16.927,
+    "endSec": 22.522,
+    "text": "英文 **Slop** 就是粗製濫造的垃圾內容，很多人用 AI 越改越亂就是這原因。",
+    "en": "**Slop** means low-quality filler—the exact mess most people hit when coding with AI."
+  },
+  {
+    "startSec": 22.622,
+    "endSec": 28.311,
+    "text": "今天不用艱深術語，帶你用白話看懂她怎麼信任 AI、又開源了哪些免費神器！",
+    "en": "Today, in plain language: how she trusts AI agents—and her free open-source tools!"
+  },
+  {
+    "startSec": 32.97,
+    "endSec": 37.373,
+    "text": "先認識一下主角 **Lauren Tan**，網路上大家都叫她的代號 **poteto**。",
+    "en": "Meet **Lauren Tan**, known across the tech world by her handle **poteto**."
+  },
+  {
+    "startSec": 37.473,
+    "endSec": 43.141,
+    "text": "她的履歷超級硬派：待過 **Netflix** 當主管，後來進 **Meta** 做核心技術 **React Compiler**。",
+    "en": "Her resume is stacked: **Netflix** engineering manager, then **Meta's React Compiler** core team."
+  },
+  {
+    "startSec": 43.241,
+    "endSec": 47.783,
+    "text": "接著加入超紅 AI 寫碼神器 **Cursor**，現在是 **SpaceXSI** 的首席工程師！",
+    "en": "Next she joined AI editor **Cursor**, and now she's a Principal Engineer at **SpaceXSI**!"
+  },
+  {
+    "startSec": 47.883,
+    "endSec": 53.724,
+    "text": "在這裡她跟團隊打造 **Grok Bot** 自動開發流程，整個團隊一個月合併 **11000 份**提案。",
+    "en": "Working on **Grok Bot**, her team merged **11,000 pull requests** in a single month."
+  },
+  {
+    "startSec": 53.824,
+    "endSec": 59.811,
+    "text": "甚至連一般求職者都看過她的作品：5.4 萬顆星的「**不考白板題公司名單**」就是她發起的！",
+    "en": "Even job seekers know her: she created the **54,000-star** 'Hiring Without Whiteboards' list!"
+  },
+  {
+    "startSec": 60.27,
+    "endSec": 65.173,
+    "text": "你用 AI 做事是不是常覺得：它吐東西超快，但你要一行一行檢查到眼花？",
+    "en": "Ever feel AI types lightning fast, yet checking every line leaves you exhausted?"
+  },
+  {
+    "startSec": 65.273,
+    "endSec": 70.951,
+    "text": "Lauren 點破盲點：如果全靠人眼驗收，你同時最多盯 **1 到 3 個** AI 就極限了。",
+    "en": "Lauren's insight: if humans inspect every line, you max out at **1 to 3** AI agents."
+  },
+  {
+    "startSec": 71.051,
+    "endSec": 77.113,
+    "text": "她反而讓 AI 半夜在雲端跑任務、通過自動檢查就直接合併，早上醒來反而睡得更香！",
+    "en": "Instead, she lets AI run overnight behind automated checks—and actually sleeps better!"
+  },
+  {
+    "startSec": 77.213,
+    "endSec": 82.274,
+    "text": "關鍵在於她不是盲目相信 AI，而是把「**把關這件事**」做成自動化的安全門。",
+    "en": "She doesn't blindly trust AI—she turns **quality control** into automated safety gates."
+  },
+  {
+    "startSec": 82.374,
+    "endSec": 87.589,
+    "text": "到底為什麼別人一放手就變垃圾場，她的卻穩如泰山？看這張圖一秒懂！",
+    "en": "Why does letting go create a mess for most teams, yet stay rock-solid for hers?"
+  },
+  {
+    "startSec": 89.65,
+    "endSec": 94.297,
+    "text": "Lauren 在演講拋出一個超震撼的觀點：**AI 本身不會無緣無故寫垃圾**！",
+    "en": "Lauren's bold claim: **AI doesn't invent slop out of thin air**!"
+  },
+  {
+    "startSec": 94.397,
+    "endSec": 98.99,
+    "text": "因為 AI 動工前，一定會先掃描你原本的資料夾跟舊檔案當作「參考範本」。",
+    "en": "Before writing a single line, AI scans your existing files as its reference."
+  },
+  {
+    "startSec": 99.09,
+    "endSec": 105.76,
+    "text": "就像左邊這座長滿雜草的花園，你派一個超勤勞的實習生去狂澆水，雜草只會長得更兇！",
+    "en": "Like a weed-filled garden: send an eager intern to water it, and weeds explode!"
+  },
+  {
+    "startSec": 105.86,
+    "endSec": 112.065,
+    "text": "如果團隊平常就愛偷吃步、檔名亂取、格式不統一，AI 就會把它當標準答案狂複製。",
+    "en": "If your project is full of shortcuts and messy habits, AI copies them at 100x speed."
+  },
+  {
+    "startSec": 112.165,
+    "endSec": 118.463,
+    "text": "反過來說，只要你先把花圃圍起來、留下乾淨好範例，AI 產出的品質立刻脫胎換骨！",
+    "en": "Flip it around: weed the garden first, and AI suddenly produces clean, consistent work!"
+  },
+  {
+    "startSec": 118.563,
+    "endSec": 123.669,
+    "text": "那光是整理乾淨還不夠，要怎麼讓 AI「想犯錯都犯不了」？看她的**倒金字塔**！",
+    "en": "Cleaning up is step one—next, how do you stop AI from making mistakes? Her **Inverted Pyramid**!"
+  },
+  {
+    "startSec": 124.13,
+    "endSec": 128.714,
+    "text": "這張就是演講最精華的「**信任倒金字塔**」，直接顛覆多數人寫 **Prompt** 的習慣！",
+    "en": "Here's the talk's centerpiece—the **Inverted Pyramid of Trust**, flipping how we prompt AI!"
+  },
+  {
+    "startSec": 128.814,
+    "endSec": 134.744,
+    "text": "一般人發現 AI 做錯事，第一個反應是在說明書或 **Prompt** 裡多寫一行「下次千萬別這樣」。",
+    "en": "When AI messes up, most people just add another text reminder to their prompt."
+  },
+  {
+    "startSec": 134.844,
+    "endSec": 140.816,
+    "text": "但 Lauren 說：**文字叮嚀其實最沒用**！對話一長、任務一忙，AI 照樣忘記甚至繞過去。",
+    "en": "Lauren warns: **prose reminders are the weakest layer**—AI forgets or skips them under load."
+  },
+  {
+    "startSec": 140.916,
+    "endSec": 146.338,
+    "text": "真正能放心把關的，是排在最前面的兩層：**架構防呆**，跟 **Lint** 自動檢查警鈴！",
+    "en": "Real trust comes from the top two layers: **foolproof architecture** and **automated Lint checks**!"
+  },
+  {
+    "startSec": 146.438,
+    "endSec": 153.122,
+    "text": "白話講，**Lint** 就像工廠產線的紅外線感應器，寫法只要違規，系統立刻亮紅燈擋下來。",
+    "en": "Think of a **Linter** as a factory laser sensor: any bad pattern gets blocked automatically."
+  },
+  {
+    "startSec": 153.222,
+    "endSec": 160.208,
+    "text": "靠這套護欄，她個人單月交出 **3000 份**、團隊 **11000 份**修改，出錯回滾率壓在 **0.5%**！",
+    "en": "With these guardrails, her team shipped **11,000 PRs a month** at roughly **0.5% revert rate**!"
+  },
+  {
+    "startSec": 160.308,
+    "endSec": 166.21,
+    "text": "更讚的是，她把這些壓箱寶工具全都免費開源在 GitHub 上，我們直接看畫面！",
+    "en": "Even better: she open-sourced her toolkit for free on GitHub—let's look right at it!"
+  },
+  {
+    "startSec": 166.67,
+    "endSec": 170.883,
+    "text": "打開她的 GitHub 公開頁面，第一個爆紅代表作就有 **54000 多顆星**！",
+    "en": "Open her public GitHub page—her top repo has over **54,000 stars**!"
+  },
+  {
+    "startSec": 170.983,
+    "endSec": 176.466,
+    "text": "叫 **hiring-without-whiteboards**，整理全球不考死背白板題、改考實戰的公司。",
+    "en": "**hiring-without-whiteboards** lists tech companies that skip trivia for real-world skills."
+  },
+  {
+    "startSec": 176.566,
+    "endSec": 182.137,
+    "text": "往下看第二個破千星的 **how**，專門讓 AI 用清楚圖解幫你讀懂陌生大專案。",
+    "en": "Second is **how** (1,191 stars)—a skill that helps AI clearly explain big codebases."
+  },
+  {
+    "startSec": 182.237,
+    "endSec": 186.129,
+    "text": "不用自己翻幾百個檔案，三分鐘就能掌握整個系統怎麼運作！",
+    "en": "Skip digging through hundreds of files—understand the architecture in minutes!"
+  },
+  {
+    "startSec": 186.229,
+    "endSec": 190.884,
+    "text": "第三個破千星神器是 **noodle**，白話講就是「**AI 代理的自動排程總管**」！",
+    "en": "Third is **noodle** (1,000+ stars)—think of it as an **AI agent task dispatcher**!"
+  },
+  {
+    "startSec": 190.984,
+    "endSec": 194.894,
+    "text": "它能派多台 AI 在各自獨立工作區開工，甚至互審抓錯。",
+    "en": "It assigns multiple AI agents to isolated workspaces and runs cross-model reviews."
+  },
+  {
+    "startSec": 194.995,
+    "endSec": 200.599,
+    "text": "最火紅的是她的 **pstack** 工作流套件，把整套「防垃圾碼步驟」做成 Cursor 跟 Claude 外掛！",
+    "en": "Most viral is **pstack**, packaging her anti-slop workflow for Cursor and Claude Code!"
+  },
+  {
+    "startSec": 200.699,
+    "endSec": 206.228,
+    "text": "還有右邊這頁 **verification-skill-example**，專門教團隊寫一份在地驗收清單，",
+    "en": "Plus **verification-skill-example**, showing how to build a local verification checklist,"
+  },
+  {
+    "startSec": 206.328,
+    "endSec": 209.924,
+    "text": "逼 AI 每次喊完工之前，必須真的跑過並拿出執行證據！",
+    "en": "forcing AI to actually run the app and show proof before claiming it's done!"
+  },
+  {
+    "startSec": 210.38,
+    "endSec": 214.694,
+    "text": "就算你不是火箭公司工程師，這 **3 招**今天就能套用在日常工作上！",
+    "en": "Even if you don't build rockets, you can apply these **3 habits** today!"
+  },
+  {
+    "startSec": 214.794,
+    "endSec": 221.183,
+    "text": "第一招：**開工先清範本**。不管做報表、寫文案還是小工具，先挑一份最滿意的範例給 AI 學。",
+    "en": "Habit #1: **start with one clean example**—give AI your best sample to mirror."
+  },
+  {
+    "startSec": 221.283,
+    "endSec": 228.967,
+    "text": "第二招：**犯錯就變成檢查關卡**。AI 漏算欄位或改壞格式，直接補進自動測試或檢核表，",
+    "en": "Habit #2: **turn mistakes into checks**—convert every error into an automated test or checklist,"
+  },
+  {
+    "startSec": 229.067,
+    "endSec": 232.79,
+    "text": "別只寫在聊天框裡碎碎念，換個新視窗它馬上就忘了！",
+    "en": "don't just scold it in chat—it'll forget in the very next session!"
+  },
+  {
+    "startSec": 232.89,
+    "endSec": 240.32,
+    "text": "第三招：**交卷一定要看實測證據**。照抄畫面下方這句話，叫它真的跑過再附結果給你看。",
+    "en": "Habit #3: **demand proof before sign-off**—make AI run the check and show real output."
+  },
+  {
+    "startSec": 240.42,
+    "endSec": 247.109,
+    "text": "遇到刪資料、寄信或改動核心功能時，一定要設「先停下來等我確認」，隨時保有接管權！",
+    "en": "For risky actions like deleting files or sending emails, always pause for human approval!"
+  },
+  {
+    "startSec": 247.209,
+    "endSec": 251.723,
+    "text": "不過在衝去開全自動 AI 工廠之前，還有 **3 個現實限制**你一定要先知道！",
+    "en": "Before turning on full AI autopilot, there are **3 real-world limits** you must know!"
+  },
+  {
+    "startSec": 252.18,
+    "endSec": 256.502,
+    "text": "聽完超熱血，但在你照抄之前，這 **3 個現實限制**一定要先放在心上。",
+    "en": "Exciting as this is, keep these **3 practical limits** in mind before copying it."
+  },
+  {
+    "startSec": 256.602,
+    "endSec": 262.639,
+    "text": "第一個是**隱私與安全紅線**：千萬別把公司機密合約、帳密或客戶個資丟給自動代理。",
+    "en": "First, **privacy & security**: never feed company secrets, passwords, or customer data to auto-agents."
+  },
+  {
+    "startSec": 262.739,
+    "endSec": 268.084,
+    "text": "對外發佈、扣款或刪檔這類高風險動作，務必保留人工點頭那一道關卡。",
+    "en": "High-risk actions like publishing, billing, or deleting must always wait for human approval."
+  },
+  {
+    "startSec": 268.184,
+    "endSec": 273.165,
+    "text": "第二個是**前置門檻**：Lauren 自己都警告，千萬不要對著爛流程開自動化工廠！",
+    "en": "Second, **the prerequisite**: Lauren herself warns—never automate a broken workflow!"
+  },
+  {
+    "startSec": 273.265,
+    "endSec": 278.859,
+    "text": "如果你的專案完全沒有自動檢查跟測試，開全自動只會讓你以十倍速度生出更多地雷。",
+    "en": "Without automated tests and checks, full autopilot just creates bugs ten times faster."
+  },
+  {
+    "startSec": 278.959,
+    "endSec": 285.004,
+    "text": "第三個是**費用與額度**：雖然 **pstack** 跟 **noodle** 開源免費，但背後跑的雲端 AI 模型要錢！",
+    "en": "Third, **cost & quotas**: **pstack** and **noodle** are free open source, but cloud AI tokens aren't!"
+  },
+  {
+    "startSec": 285.104,
+    "endSec": 292.463,
+    "text": "同時開好幾台跑整晚，月費額度或台幣幾千塊帳單一下就燒光，記得先單任務小試並設預算上限！",
+    "en": "Running parallel agents overnight burns quotas fast—start with one task and set a budget cap!"
+  },
+  {
+    "startSec": 292.92,
+    "endSec": 298.779,
+    "text": "2026 年以後的 AI 勝負，已經不在誰會背神級提示詞，而在誰能設計好**防呆護欄**！",
+    "en": "In 2026+, winning with AI isn't magic prompts—it's designing **foolproof guardrails**!"
+  },
+  {
+    "startSec": 298.879,
+    "endSec": 304.978,
+    "text": "你平常請 AI 寫程式或幫忙做事時，最常遇到它「偷改壞哪裡」？歡迎在下方**留言**分享！",
+    "en": "When AI helps you code or work, what does it break most often? Share in the **comments**!"
+  },
+  {
+    "startSec": 305.078,
+    "endSec": 311.324,
+    "text": "覺得這集白話又受用，記得按讚、訂閱 **AI 條條通**並開啟小鈴鐺，我們下集見！",
+    "en": "Found this clear and useful? Like, subscribe to **AI 條條通**, hit the bell—see you next time!"
+  }
+]

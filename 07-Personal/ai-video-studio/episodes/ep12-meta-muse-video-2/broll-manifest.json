@@ -1,0 +1,35 @@
+{
+  "episode_dir": "episodes/ep12-meta-muse-video-2/broll",
+  "clips": [
+    {
+      "filename": "film-camera.mp4",
+      "query": "film production camera cinema crew shooting",
+      "duration": 9
+    },
+    {
+      "filename": "video-editing.mp4",
+      "query": "video editor timeline computer studio",
+      "duration": 7
+    },
+    {
+      "filename": "phone-creator.mp4",
+      "query": "content creator smartphone filming studio",
+      "duration": 7
+    },
+    {
+      "filename": "cinema-director.mp4",
+      "query": "filmmaker director camera set movie",
+      "duration": 7
+    },
+    {
+      "filename": "studio-sound.mp4",
+      "query": "audio mixing studio sound waveform desk",
+      "duration": 6
+    },
+    {
+      "filename": "cost-calc.mp4",
+      "query": "credit card payment laptop workspace",
+      "duration": 6
+    }
+  ]
+}

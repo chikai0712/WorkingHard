@@ -1,0 +1,35 @@
+{
+  "episode_dir": "episodes/ep11-google-free-ai/broll",
+  "clips": [
+    {
+      "filename": "student-laptop.mp4",
+      "query": "college student laptop studying library",
+      "duration": 10
+    },
+    {
+      "filename": "campus-study.mp4",
+      "query": "university students studying together laptop",
+      "duration": 7
+    },
+    {
+      "filename": "office-notes.mp4",
+      "query": "office worker reading document laptop desk",
+      "duration": 7
+    },
+    {
+      "filename": "coding-desk.mp4",
+      "query": "typing laptop modern workspace night",
+      "duration": 7
+    },
+    {
+      "filename": "working-coffee.mp4",
+      "query": "young professional working coffee shop laptop",
+      "duration": 6
+    },
+    {
+      "filename": "credit-card.mp4",
+      "query": "credit card online shopping laptop",
+      "duration": 6
+    }
+  ]
+}

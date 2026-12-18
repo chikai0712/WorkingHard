@@ -1,0 +1,188 @@
+[
+  {
+    "startSec": 2.64,
+    "endSec": 7.283,
+    "text": "連 **0 元、免登入**都卡關！我們直接點進 **meta.ai** 官網實測。",
+    "en": "Even **free, no-login access** hit a wall! We went straight to **meta.ai** to test it."
+  },
+  {
+    "startSec": 7.383,
+    "endSec": 11.97,
+    "text": "實測的是 **Muse Video 2**——打字就能生出 30 秒有聲影片的新功能！",
+    "en": "We're testing **Muse Video 2**—Meta's new feature that turns text into a 30-second audio video!"
+  },
+  {
+    "startSec": 12.07,
+    "endSec": 19.909,
+    "text": "結果還沒打字，系統先跳出同意條款跟選生日的畫面，到底卡在哪一步、要注意什麼？這集直接拆給你看！",
+    "en": "But before we could type anything, a consent-and-birthdate gate popped up. Where exactly does it stall? Let's break it down!"
+  },
+  {
+    "startSec": 20.37,
+    "endSec": 26.244,
+    "text": "日後一般人會在 **Muse App、IG 跟 WhatsApp** 裡，直接打字就能修改影片特定畫面；",
+    "en": "Soon, everyday users will edit specific video frames just by typing inside **Muse, Instagram, and WhatsApp**;"
+  },
+  {
+    "startSec": 26.344,
+    "endSec": 30.318,
+    "text": "品牌端則是丟商品參考圖，鎖住外觀直接做廣告素材；",
+    "en": "brands can drop in product reference images to lock appearance for ad creatives;"
+  },
+  {
+    "startSec": 30.418,
+    "endSec": 36.156,
+    "text": "但這些功能都是**依地區分階段開通**，今天就帶你看，現在官網到底能不能先上手！",
+    "en": "but it's all rolling out **region by region**, so let's see what you can actually try on the website today!"
+  },
+  {
+    "startSec": 42.72,
+    "endSec": 45.637,
+    "text": "本來以為點開網站就能馬上生成圖片或影片，",
+    "en": "We assumed we could start generating images or videos the moment the page loaded,"
+  },
+  {
+    "startSec": 45.737,
+    "endSec": 51.722,
+    "text": "結果它先跳出**《使用條款》《AI 服務條款》《隱私政策》**，還要選出生年份才能繼續。",
+    "en": "but it first required agreeing to the **Terms, AI Service Terms, and Privacy Policy**, plus a birth year."
+  },
+  {
+    "startSec": 51.822,
+    "endSec": 57.162,
+    "text": "說白了就像去一間新開幕的店，店員會先請你登記資料，確認你符合入場資格；",
+    "en": "It's like walking into a new store where staff first check you're eligible before letting you in;"
+  },
+  {
+    "startSec": 57.262,
+    "endSec": 62.124,
+    "text": "Meta 要先確保使用者年齡跟同意範圍都對了，才放行對話跟生成功能。",
+    "en": "Meta confirms your age and consent first before unlocking chat and generation features."
+  },
+  {
+    "startSec": 62.58,
+    "endSec": 67.2,
+    "text": "我們實測打字請它畫一隻吉祥物，果然又被請去先同意條款；",
+    "en": "We typed a request to draw a mascot, and again got redirected to the consent gate;"
+  },
+  {
+    "startSec": 67.3,
+    "endSec": 71.342,
+    "text": "同意之後確實能正常生成圖片，但問到 **30 秒有聲影片**，",
+    "en": "after agreeing, image generation worked fine, but when we asked about the **30-second audio video**,"
+  },
+  {
+    "startSec": 71.442,
+    "endSec": 77.247,
+    "text": "它直接回答：影片功能正陸續開放到 **Muse App、IG 跟 WhatsApp**，網頁版目前還沒有。",
+    "en": "it replied that video is rolling out to **Muse, Instagram, and WhatsApp** first, not the website yet."
+  },
+  {
+    "startSec": 77.347,
+    "endSec": 83.141,
+    "text": "所以現在能做的，就是先確認官網可用狀態，等 App 推播再複查隱私設定！",
+    "en": "So for now, check your web access and recheck privacy settings once the app notification arrives!"
+  },
+  {
+    "startSec": 85.2,
+    "endSec": 91.036,
+    "text": "講白一點，現在分 3 種情況：免登入上**網頁版**，就只能打字聊天、生陽春圖片；",
+    "en": "To put it simply, there are 3 situations: the **free website**, no login, only gets you text chat and basic images;"
+  },
+  {
+    "startSec": 91.136,
+    "endSec": 95.579,
+    "text": "用 **Muse App、IG、WhatsApp**，才陸續看得到完整的 **30 秒有聲影片**；",
+    "en": "on **Muse, Instagram, and WhatsApp**, you'll gradually get the full **30-second audio video** feature;"
+  },
+  {
+    "startSec": 95.679,
+    "endSec": 100.966,
+    "text": "如果是幫公司或客戶大量產片，那就要走**商業開發者後台**，一秒收你 0.08 美元。",
+    "en": "but for bulk production at work, you'd use the **commercial developer backend**, billed at $0.08 per second."
+  },
+  {
+    "startSec": 101.066,
+    "endSec": 106.523,
+    "text": "換算下來，生 1 支 30 秒商用影片大約台幣 **78 元**，這個數字你可以先記起來。",
+    "en": "That works out to about **NT$78** for one 30-second commercial video—worth keeping in mind."
+  },
+  {
+    "startSec": 106.98,
+    "endSec": 112.337,
+    "text": "實機畫面直接給你看：這是 **meta.ai** 首頁，免登入就能在輸入框打字詢問。",
+    "en": "Here's the real screen: this is the **meta.ai** homepage, where you can type without logging in."
+  },
+  {
+    "startSec": 112.437,
+    "endSec": 117.957,
+    "text": "但一打字，馬上跳出這個同意關卡，要你先選**出生年份**並同意**使用條款**。",
+    "en": "But the moment you type, this consent gate appears, asking for your **birth year** and **terms agreement**."
+  },
+  {
+    "startSec": 118.057,
+    "endSec": 123.389,
+    "text": "記得花 1 分鐘點開下面的**《使用條款》《AI 服務條款》《隱私政策》**連結看一次。",
+    "en": "Take a minute to actually open the **Terms, AI Service Terms, and Privacy Policy** links below."
+  },
+  {
+    "startSec": 123.489,
+    "endSec": 128.603,
+    "text": "等手機 App 真的推播 **Muse Video 2**，記得比照之前教學複查一次隱私開關！",
+    "en": "Once **Muse Video 2** actually hits your phone app, recheck your privacy settings as we showed before!"
+  },
+  {
+    "startSec": 130.66,
+    "endSec": 135.425,
+    "text": "親自實測之後，整理出 3 個現在要注意的**使用限制**，先讓大家有個底！",
+    "en": "After testing it ourselves, here are **3 practical limitations** worth knowing right now!"
+  },
+  {
+    "startSec": 135.525,
+    "endSec": 141.908,
+    "text": "第一是**隱私與帳號設定**：官網只看得到條款連結，沒有完整的「資料與隱私權」頁面，",
+    "en": "First, **privacy settings**: the website only shows terms links, not a full data-and-privacy settings page,"
+  },
+  {
+    "startSec": 142.008,
+    "endSec": 145.298,
+    "text": "真要關閉模型訓練開關，還是得裝手機 App 才看得到。",
+    "en": "so turning off model training still requires the mobile app."
+  },
+  {
+    "startSec": 145.398,
+    "endSec": 151.487,
+    "text": "第二是**開通進度**：我們實測當下網頁版完全沒有影片功能，各地區開通時間也不同步；",
+    "en": "Second, **rollout pace**: the website had zero video features during our test, and regions unlock at different times;"
+  },
+  {
+    "startSec": 151.587,
+    "endSec": 159.653,
+    "text": "第三是**成本**：網頁免費沒問題，但商用按秒計費一支 30 秒片約 78 元，多跑幾版廣告，費用就會往上疊加！",
+    "en": "Third, **cost**: the website is free, but commercial billing runs about $2.40 per 30-second clip, adding up fast across extra versions!"
+  },
+  {
+    "startSec": 160.11,
+    "endSec": 163.635,
+    "text": "這次實測發現，**meta.ai 官網**目前只是起跑點，",
+    "en": "Our test shows **meta.ai's website** is just the starting line,"
+  },
+  {
+    "startSec": 163.735,
+    "endSec": 166.245,
+    "text": "**Muse Video 2** 真正的戰場還是在手機 App！",
+    "en": "and **Muse Video 2**'s real battleground is the mobile app!"
+  },
+  {
+    "startSec": 166.345,
+    "endSec": 171.327,
+    "text": "留言告訴我：如果你的帳號**下週就收到通知**，你的第一支影片最想拍什麼？",
+    "en": "Comment below: if your account got the **notification next week**, what would your first video be?"
+  },
+  {
+    "startSec": 171.427,
+    "endSec": 178.258,
+    "text": "覺得這集幫你先做好準備，別忘了**按讚、訂閱、分享**開小鈴鐺！我是 **AI 條條通**，我們下集見！",
+    "en": "If this helped you get ready, hit **Like, Subscribe, Share**, and the bell! I'm **AI 條條通**, see you next episode!"
+  }
+]
