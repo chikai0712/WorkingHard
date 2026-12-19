@@ -27,6 +27,7 @@ for rel in \
   ".auth/google-youtube_manage-token.json" \
   ".auth/topic-preferences.json" \
   ".auth/pinned-topics.json" \
+  ".auth/topic-batches.json" \
   ".auth/agent-state.json"; do
   if [[ -f "$PROJECT_ROOT/$rel" ]]; then
     ITEMS+=("$rel")

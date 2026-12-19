@@ -6,6 +6,16 @@
 
 ## Log
 
+### [2026-12-19 19:33] — 建立 EP15（Claude 日常 6 大用法＋幫小孩整理考卷）完整藍圖、排入置頂並推播至 Telegram
+- **Phase**: Phase 9（EP15 企劃定案與跨電腦排程就緒）
+- **Status**: Queued（預定於新 Mac 上線後製作）
+- **Done**:
+  - 撰寫完整製作藍圖 `episodes/blueprints/ep15-claude-daily-guide.md`（核定主標題：`Claude 日常必學 6 大用法！30 秒設定、記憶搬家、幫小孩整理考卷到 Gmail 秘書`，含開拍前 6 格、12 幕 v2.0 分鏡、家長「拍考卷整理錯題＋出舉一反三複習卷 PDF」可直接照抄指令、免費 vs 付費與 3 大安全紅線）
+  - 寫入 `.auth/pinned-topics.json`（`pinned_id=ep15-claude-daily-guide`）置頂第 1 題，並推播新版 Top 5 卡片至 Telegram（`batch_id=cf809503`）
+  - 順手更新 `scripts/macos/pack-credentials.sh` 一併打包 `.auth/topic-batches.json`，確保到新 Mac 還原後直接點選剛推送的 `batch_id=cf809503` 按鈕也能立刻接軌開工
+- **Next**: 在舊 Mac 跑 `npm run mac:pack-creds` 打包憑證傳至新 Mac，新 Mac 跑完 `mac:setup` ＋ `mac:deploy` 後，直接到 Telegram 點 `1️⃣ 選這題` 開拍 EP15！
+- **Blocker**: 無。
+
 ### [2026-12-18 15:34] — 完成新 Mac 一鍵搬家、環境安裝、模型預下載與開機常駐套件（`scripts/macos/`）並推送至 GitHub
 - **Phase**: Phase 9（macOS 跨機遷移與一鍵部署套件）
 - **Status**: Complete
