@@ -1,0 +1,130 @@
+openapi: 3.1.0
+info:
+  title: Group Unified Member & Entitlement ACL API
+  version: 1.0.0
+  description: >-
+    Contract-First Anti-Corruption Layer (ACL) API bridging subsidiary identities
+    (Game_UID, Wallet_ID, Ticket_No) to Group_UUID with mandatory idempotency and rate limits.
+servers:
+  - url: https://api.internal.example.com/v1
+paths:
+  /entitlements/grants:
+    post:
+      operationId: grantEntitlement
+      summary: Grant cross-subsidiary entitlement idempotently
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: Client-generated UUIDv4/ULID ensuring exactly-once processing within TTL window.
+          schema:
+            type: string
+            minLength: 16
+            maxLength: 128
+        - name: X-Caller-Service
+          in: header
+          required: true
+          schema:
+            type: string
+            pattern: "^[a-z0-9-]+$"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GrantEntitlementRequest"
+      responses:
+        "200":
+          description: Entitlement granted or replayed from idempotency cache
+          headers:
+            X-Idempotency-Replayed:
+              description: true when response is replayed from cache
+              schema:
+                type: boolean
+            X-RateLimit-Remaining:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GrantEntitlementResponse"
+        "409":
+          description: Same Idempotency-Key reused with different payload or request still in flight
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "429":
+          description: ACL rate limit exceeded
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+        "503":
+          description: Downstream circuit breaker open; caller should honor Retry-After
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
+components:
+  schemas:
+    GrantEntitlementRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - group_uuid
+        - subsidiary
+        - sku_code
+        - quantity
+      properties:
+        group_uuid:
+          type: string
+          format: uuid
+        subsidiary:
+          type: string
+          enum: [game, wallet, cinema]
+        subsidiary_account_id:
+          type: string
+          description: Mapped Game_UID / Wallet_ID / Ticket_No
+        sku_code:
+          type: string
+          minLength: 3
+          maxLength: 64
+        quantity:
+          type: integer
+          minimum: 1
+          maximum: 100
+    GrantEntitlementResponse:
+      type: object
+      required:
+        - grant_id
+        - group_uuid
+        - status
+        - processed_at
+      properties:
+        grant_id:
+          type: string
+        group_uuid:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [GRANTED, DEGRADED_QUEUED]
+        processed_at:
+          type: string
+          format: date-time
+    ProblemDetails:
+      type: object
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string

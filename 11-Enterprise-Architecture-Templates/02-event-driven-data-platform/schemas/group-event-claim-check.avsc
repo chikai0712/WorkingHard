@@ -1,0 +1,84 @@
+{
+  "type": "record",
+  "name": "GroupUnifiedEvent",
+  "namespace": "com.enterprise.platform.events.v1",
+  "doc": "Unified cross-subsidiary Claim-Check event carrying ~80% high-frequency decision fields to minimize origin callbacks.",
+  "fields": [
+    {
+      "name": "event_id",
+      "type": "string",
+      "doc": "Globally unique event identifier (ULID/UUIDv7)"
+    },
+    {
+      "name": "idempotency_key",
+      "type": "string",
+      "doc": "Deterministic deduplication key for downstream sinks"
+    },
+    {
+      "name": "group_uuid",
+      "type": "string",
+      "doc": "Unified Group_UUID mapped from subsidiary identity"
+    },
+    {
+      "name": "subsidiary",
+      "type": {
+        "type": "enum",
+        "name": "SubsidiaryCode",
+        "symbols": ["GAME", "WALLET", "CINEMA"]
+      }
+    },
+    {
+      "name": "subsidiary_identity",
+      "type": {
+        "type": "record",
+        "name": "SubsidiaryIdentity",
+        "fields": [
+          { "name": "game_uid", "type": ["null", "string"], "default": null },
+          { "name": "wallet_id", "type": ["null", "string"], "default": null },
+          { "name": "ticket_no", "type": ["null", "string"], "default": null }
+        ]
+      }
+    },
+    {
+      "name": "event_type",
+      "type": "string",
+      "doc": "e.g. ORDER_PAID, POINTS_REDEEMED, TICKET_ISSUED"
+    },
+    {
+      "name": "event_ts_ms",
+      "type": "long",
+      "doc": "Event occurrence epoch milliseconds used for ClickHouse ReplacingMergeTree deduplication"
+    },
+    {
+      "name": "high_freq_attributes",
+      "doc": "Pre-populated Claim-Check summary (~80% of rule/analytics fields) to avoid unnecessary origin lookups",
+      "type": {
+        "type": "record",
+        "name": "HighFreqAttributes",
+        "fields": [
+          { "name": "member_tier", "type": "string", "default": "STANDARD" },
+          { "name": "region_code", "type": "string", "default": "TW" },
+          { "name": "currency", "type": "string", "default": "TWD" },
+          { "name": "amount_minor", "type": "long", "default": 0 },
+          { "name": "channel", "type": "string", "default": "APP" },
+          { "name": "risk_tag", "type": "string", "default": "NORMAL" }
+        ]
+      }
+    },
+    {
+      "name": "claim_check_uri",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Optional ACL lookup URI used only when rare extended attributes are required"
+    },
+    {
+      "name": "enrichment_status",
+      "type": {
+        "type": "enum",
+        "name": "EnrichmentStatus",
+        "symbols": ["RAW", "ENRICHED", "DEGRADED"]
+      },
+      "default": "RAW"
+    }
+  ]
+}

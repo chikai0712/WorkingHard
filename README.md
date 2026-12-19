@@ -51,6 +51,7 @@ Agentic RAG (pgvector + Confluence)"]
 | `02-Cloud-Deploy` | CI/CD、IaC、DNS/CDN、Network、Security automation skeleton |
 | `08-Database/DB-Automation` | Backup、migration、monitoring、remediation、evidence workflows |
 | `06-DevTools/automation` | Shared governance、control plane、AI/RAG foundation 與 [Agentic RAG × Confluence PoC](06-DevTools/automation/ai-rag/AGENTIC-RAG-POC-SETUP-GUIDE.md)（[技術規格](06-DevTools/automation/ai-rag/AGENTIC-RAG-TIER1-SPEC.md)） |
+| `11-Enterprise-Architecture-Templates` | 企業級服務架構範本套件（CTO 治理與 FinOps、事件驅動資料中台、DevSecOps 供應鏈、資安治理與 MITRE ATT&CK v20、AI 安全平台與 DDoS/Multi-CDN） |
 
 ---
 

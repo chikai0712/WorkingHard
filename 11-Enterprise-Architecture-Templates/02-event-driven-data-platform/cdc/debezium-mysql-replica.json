@@ -1,0 +1,28 @@
+{
+  "name": "cdc-mysql-game-replica-v1",
+  "config": {
+    "connector.class": "io.debezium.connector.mysql.MySqlConnector",
+    "tasks.max": "1",
+    "database.hostname": "${file:/vault/secrets/db-cdc.properties:mysql_replica_host}",
+    "database.port": "3306",
+    "database.user": "${file:/vault/secrets/db-cdc.properties:mysql_cdc_user}",
+    "database.password": "${file:/vault/secrets/db-cdc.properties:mysql_cdc_password}",
+    "database.server.id": "223344",
+    "topic.prefix": "cdc.game",
+    "database.include.list": "game_core",
+    "table.include.list": "game_core.member_orders,game_core.account_bindings",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+    "schema.history.internal.kafka.topic": "_schema_history.game_core",
+    "snapshot.mode": "when_needed",
+    "snapshot.locking.mode": "none",
+    "incremental.snapshot.chunk.size": "4096",
+    "signal.data.collection": "game_core.debezium_signal",
+    "signal.enabled.channels": "source,kafka",
+    "heartbeat.interval.ms": "15000",
+    "heartbeat.action.query": "INSERT INTO game_core.cdc_heartbeat (id, updated_at) VALUES (1, NOW()) ON DUPLICATE KEY UPDATE updated_at=NOW()",
+    "tombstones.on.delete": "false",
+    "decimal.handling.mode": "string",
+    "time.precision.mode": "connect",
+    "comment": "Always target dedicated Read Replica with binlog_format=ROW and binlog_row_image=FULL to prevent OLTP primary load."
+  }
+}

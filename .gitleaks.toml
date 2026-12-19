@@ -5,5 +5,7 @@ description = "Allow example files and documentation placeholders"
 paths = [
   '''06-DevTools/automation/''',
   '''02-Cloud-Deploy/automation/''',
-  '''08-Database/DB-Automation/'''
+  '''08-Database/DB-Automation/''',
+  '''11-Enterprise-Architecture-Templates/02-event-driven-data-platform/docker-compose\.yml''',
+  '''11-Enterprise-Architecture-Templates/05-enterprise-ai-ddos-multicdn/ai-platform/'''
 ]

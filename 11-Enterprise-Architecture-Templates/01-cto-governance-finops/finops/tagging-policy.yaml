@@ -1,0 +1,32 @@
+apiVersion: finops.enterprise.io/v1
+kind: TaggingGovernancePolicy
+metadata:
+  name: group-showback-mandatory-tags
+spec:
+  enforcement:
+    mode: audit-then-deny
+    grace_period_days: 30
+    applies_to:
+      - cloud_compute_and_storage
+      - multi_cdn_bandwidth
+      - ai_gateway_token_usage
+      - kafka_and_clickhouse_tenants
+  required_tags:
+    - key: business_unit
+      allowed_values: [game, wallet, cinema, shared-platform, security]
+      description: Cost-bearing subsidiary or central platform unit
+    - key: cost_center
+      pattern: "^CC-[0-9]{4}$"
+      description: Finance ledger code for monthly Showback/Chargeback
+    - key: service
+      pattern: "^[a-z][a-z0-9-]{2,40}$"
+    - key: environment
+      allowed_values: [dev, staging, prod]
+    - key: data_classification
+      allowed_values: [L1-public, L2-internal, L3-confidential]
+    - key: owner_team
+      pattern: "^[a-z0-9-]+@enterprise\\.example\\.com$"
+  budget_guardrails:
+    monthly_anomaly_alert_pct: 20
+    ai_token_daily_cap_usd_per_team: 250
+    cdn_egress_cost_optimization_trigger_tb: 500

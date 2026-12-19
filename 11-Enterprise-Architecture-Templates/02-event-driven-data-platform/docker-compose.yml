@@ -1,0 +1,86 @@
+services:
+  kafka:
+    image: harbor.internal.example.com/platform/cp-kafka:7.7.1
+    container_name: edp-kafka
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      CLUSTER_ID: "${KAFKA_CLUSTER_ID:-local-dev-kraft-cluster}"
+
+  schema-registry:
+    image: harbor.internal.example.com/platform/cp-schema-registry:7.7.1
+    container_name: edp-schema-registry
+    depends_on:
+      - kafka
+    ports:
+      - "8081:8081"
+    environment:
+      SCHEMA_REGISTRY_HOST_NAME: schema-registry
+      SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS: kafka:9092
+      SCHEMA_REGISTRY_AVRO_COMPATIBILITY_LEVEL: BACKWARD
+
+  debezium-connect:
+    image: harbor.internal.example.com/platform/debezium-connect:2.7.3.Final
+    container_name: edp-debezium
+    depends_on:
+      - kafka
+      - schema-registry
+    ports:
+      - "8083:8083"
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: edp-cdc-cluster
+      CONFIG_STORAGE_TOPIC: _edp_connect_configs
+      OFFSET_STORAGE_TOPIC: _edp_connect_offsets
+      STATUS_STORAGE_TOPIC: _edp_connect_statuses
+      KEY_CONVERTER: io.confluent.connect.avro.AvroConverter
+      VALUE_CONVERTER: io.confluent.connect.avro.AvroConverter
+      CONNECT_KEY_CONVERTER_SCHEMA_REGISTRY_URL: http://schema-registry:8081
+      CONNECT_VALUE_CONVERTER_SCHEMA_REGISTRY_URL: http://schema-registry:8081
+
+  redis:
+    image: harbor.internal.example.com/platform/redis:7.4-alpine
+    container_name: edp-redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--maxmemory", "512mb", "--maxmemory-policy", "allkeys-lru"]
+
+  flink-jobmanager:
+    image: harbor.internal.example.com/platform/flink:1.20.0-java17
+    container_name: edp-flink-jm
+    command: jobmanager
+    ports:
+      - "8088:8081"
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        state.backend.type: rocksdb
+        execution.checkpointing.interval: 30000
+        execution.checkpointing.mode: EXACTLY_ONCE
+
+  flink-taskmanager:
+    image: harbor.internal.example.com/platform/flink:1.20.0-java17
+    container_name: edp-flink-tm
+    depends_on:
+      - flink-jobmanager
+    command: taskmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 4
+
+  clickhouse:
+    image: harbor.internal.example.com/platform/clickhouse-server:24.8
+    container_name: edp-clickhouse
+    ports:
+      - "8123:8123"
+      - "9000:9000"
+    volumes:
+      - ./storage/clickhouse-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro

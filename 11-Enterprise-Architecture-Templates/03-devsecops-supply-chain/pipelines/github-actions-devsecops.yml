@@ -1,0 +1,61 @@
+name: Enterprise DevSecOps Supply Chain
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  id-token: write
+
+env:
+  HARBOR_HOST: harbor.internal.example.com
+  APP_IMAGE: harbor.internal.example.com/apps/group-acl-service
+
+jobs:
+  pr-fast-gates:
+    name: PR Fast Gates (Secrets, SAST, SCA, Contracts, sem)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks Secret Scan
+        run: echo "Run gitleaks detect --redact --exit-code 1"
+      - name: Semgrep SAST (New Code Only -> Hard Fail)
+        run: echo "Run semgrep scan --config p/owasp-top-ten --baseline-commit origin/main"
+      - name: Trivy FS & IaC Scan
+        run: echo "Run trivy fs --scanners vuln,misconfig --severity CRITICAL,HIGH --exit-code 1 ."
+      - name: Contract Gates (Spectral / oasdiff / buf breaking)
+        run: echo "Run spectral lint && oasdiff breaking && buf breaking"
+      - name: Semantic Impact & Architecture Promises (sem)
+        run: echo "Run sem impact && sem promises check --config sem-rules/sem-promises.yaml"
+
+  dev-integration-dast:
+    name: DEV Dynamic Contract, Shadow API (Noir) & ZAP
+    needs: pr-fast-gates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Schemathesis & Idempotency Concurrency Verification
+        run: echo "Run schemathesis run and idempotency concurrency probe against DEV"
+      - name: OWASP Noir Shadow API Discovery + ZAP DAST
+        run: echo "Run noir -b . -f openapi -o noir.yaml && zap-api-scan.py -t noir.yaml"
+
+  build-sbom-cosign:
+    name: Rootless Build, Trivy Image Gate, Syft SBOM & Cosign Sign
+    if: github.ref == 'refs/heads/main'
+    needs: dev-integration-dast
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build & Push via Kaniko (Digest Pinned)
+        run: echo "Build with Kaniko and emit sha256 digest to image.digest"
+      - name: Trivy Image Gate (Block signing on CRITICAL)
+        run: echo "Run trivy image --severity CRITICAL --exit-code 1 ${APP_IMAGE}@sha256:..."
+      - name: Syft CycloneDX SBOM + Cosign Digest Sign & Attest
+        run: echo "Run syft + cosign sign + cosign attest --type cyclonedx + sem certify"

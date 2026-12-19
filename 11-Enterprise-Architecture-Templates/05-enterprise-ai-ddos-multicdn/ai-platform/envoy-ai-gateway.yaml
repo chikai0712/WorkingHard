@@ -1,0 +1,51 @@
+apiVersion: aigateway.envoyproxy.io/v1alpha1
+kind: AIGatewayRoute
+metadata:
+  name: enterprise-ai-unified-gateway
+  namespace: ai-platform
+spec:
+  schema:
+    name: OpenAI
+  targetRefs:
+    - name: enterprise-ai-gw
+      kind: Gateway
+      group: gateway.networking.k8s.io
+  dlpPolicy:
+    blockPatterns:
+      - name: private_key_material
+        regex: "-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----"
+      - name: internal_secret_token
+        regex: "(?i)(api_secret|vault_token|db_password)\\s*[:=]\\s*\\S+"
+    shadowAiEgressPolicy:
+      denyDirectPublicLlmEgress: true
+      auditLogDestination: "siem-ai-audit-topic"
+  rules:
+    - name: l3-confidential-strict-local-vllm
+      matches:
+        - headers:
+            - name: x-data-classification
+              value: L3-confidential
+      backendRefs:
+        - name: local-vllm-gpu-pool
+          weight: 100
+    - name: low-latency-standard-local-vllm
+      matches:
+        - headers:
+            - name: x-ai-model
+              value: local-fast
+      backendRefs:
+        - name: local-vllm-gpu-pool
+          weight: 100
+    - name: complex-non-confidential-cloud-llm
+      matches:
+        - headers:
+            - name: x-data-classification
+              value: L1-public
+            - name: x-ai-complexity
+              value: high
+      backendRefs:
+        - name: cloud-frontier-llm-pool
+          weight: 100
+  tokenAccounting:
+    requireHeaders: [x-business-unit, x-cost-center, x-caller-service]
+    emitUsageMetricsTo: "kafka://finops.ai.token.usage"

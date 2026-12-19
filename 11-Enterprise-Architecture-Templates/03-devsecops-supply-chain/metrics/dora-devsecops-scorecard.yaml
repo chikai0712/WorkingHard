@@ -1,0 +1,44 @@
+apiVersion: metrics.enterprise.io/v1
+kind: DevSecOpsScorecard
+metadata:
+  name: dora5-devsecops-devex-scorecard
+spec:
+  dora_metrics:
+    deployment_frequency:
+      target: "daily_or_on_demand"
+      source: "argocd_sync_events"
+    lead_time_for_changes:
+      target_hours: 24
+      source: "git_commit_to_prod_sync"
+    failed_deployment_recovery_time:
+      target_minutes: 30
+      source: "argocd_rollback_and_incident_mttr"
+    change_failure_rate_pct:
+      target_max: 5.0
+      source: "prod_rollbacks_over_total_deploys"
+    deployment_rework_rate_pct:
+      target_max: 3.0
+      source: "hotfix_and_redeploy_ratio"
+  devsecops_metrics:
+    pre_prod_interception_rate_pct:
+      target_min: 95.0
+      description: "Percentage of SAST/SCA/Contract issues caught before production"
+    secret_escape_count:
+      target_max: 0
+    critical_vuln_mttr_hours:
+      target_max: 24
+    high_vuln_mttr_days:
+      target_max: 7
+    signed_image_and_sbom_coverage_pct:
+      target_min: 100.0
+    policy_exception_waiver_rate_pct:
+      target_max: 2.0
+  devex_guardrails:
+    pr_pipeline_p50_minutes:
+      target_max: 8
+    pr_pipeline_p95_minutes:
+      target_max: 15
+    security_gate_false_positive_rate_pct:
+      target_max: 5.0
+    flaky_test_rate_pct:
+      target_max: 1.5

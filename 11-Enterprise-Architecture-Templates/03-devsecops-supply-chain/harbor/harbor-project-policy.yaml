@@ -1,0 +1,44 @@
+apiVersion: registry.enterprise.io/v1
+kind: HarborProjectPolicy
+metadata:
+  name: harbor-production-hardening
+spec:
+  projects:
+    - name: apps
+      public: false
+      storage_quota_gb: 500
+      tag_immutability:
+        enabled: true
+        rules:
+          - repository_pattern: "**"
+            tag_pattern: "**"
+      vulnerability_scanning:
+        scanner: trivy
+        auto_scan_on_push: true
+        prevent_vulnerable_pull:
+          enabled: true
+          severity_threshold: critical
+      content_trust:
+        require_cosign_signature: true
+        require_sbom_attestation: true
+      retention_policy:
+        keep_last_n_pushed_artifacts: 30
+        retain_signed_prod_releases: true
+      robot_accounts:
+        - name: robot$ci-pusher
+          permissions: [push, read]
+          expires_in_days: 90
+        - name: robot$k8s-puller
+          permissions: [pull]
+          expires_in_days: 90
+    - name: secops
+      description: Internal mirror of pinned CI/CD security tool images (Trivy, Gitleaks, Semgrep, Cosign, Noir, ZAP, Kaniko)
+      proxy_cache:
+        enabled: true
+        upstream: dockerhub-proxy
+      tag_immutability:
+        enabled: true
+    - name: charts
+      description: Internal OCI Helm Chart repository
+      tag_immutability:
+        enabled: true

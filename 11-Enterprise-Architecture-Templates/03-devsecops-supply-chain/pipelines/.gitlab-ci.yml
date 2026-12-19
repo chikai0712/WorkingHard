@@ -1,0 +1,127 @@
+# Enterprise DevSecOps CI/CD Pipeline Template (GitLab CI)
+# All scanner images are mirrored into internal Harbor with pinned versions.
+
+stages:
+  - pr-fast-gates        # Target: <= 10-15 min
+  - dev-integration      # Service deployed in DEV namespace
+  - build-and-attest     # Rootless Kaniko -> Trivy -> Syft -> Cosign -> sem certify
+  - gitops-promote       # Update Argo CD manifest digest
+
+variables:
+  HARBOR_HOST: "harbor.internal.example.com"
+  SECOPS_REGISTRY: "harbor.internal.example.com/secops"
+  APP_IMAGE: "${HARBOR_HOST}/apps/${CI_PROJECT_NAME}"
+  IMAGE_TAG: "${CI_COMMIT_SHORT_SHA}"
+  GATE_MODE: "enforce" # switch to "observe" during initial onboarding (New Code Only)
+
+# ---------------------------------------------------------------------------
+# Stage 1: PR / MR Fast Gates (<= 10-15 min)
+# ---------------------------------------------------------------------------
+secret-scan-gitleaks:
+  stage: pr-fast-gates
+  image: "${SECOPS_REGISTRY}/gitleaks:v8.21.2"
+  script:
+    - gitleaks detect --source . --redact --exit-code 1 --report-format sarif --report-path gitleaks.sarif
+  artifacts:
+    when: always
+    paths: [gitleaks.sarif]
+
+sast-semgrep:
+  stage: pr-fast-gates
+  image: "${SECOPS_REGISTRY}/semgrep:1.95.0"
+  script:
+    - semgrep scan --config p/owasp-top-ten --config p/secrets --baseline-commit "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-HEAD~1}" --error --sarif -o semgrep.sarif
+  artifacts:
+    when: always
+    paths: [semgrep.sarif]
+
+sca-iac-trivy:
+  stage: pr-fast-gates
+  image: "${SECOPS_REGISTRY}/trivy:0.57.1"
+  script:
+    - trivy fs --scanners vuln,misconfig --severity CRITICAL,HIGH --exit-code 1 .
+    - trivy config --severity CRITICAL,HIGH --exit-code 1 ./deploy
+
+static-contract-gates:
+  stage: pr-fast-gates
+  image: "${SECOPS_REGISTRY}/contract-toolbox:1.4.0"
+  script:
+    - spectral lint contracts/*.openapi.yaml
+    - oasdiff breaking origin/main:contracts/group-member-api.openapi.yaml contracts/group-member-api.openapi.yaml
+    - buf breaking --against '.git#branch=main'
+
+sem-impact-and-promises:
+  stage: pr-fast-gates
+  image: "${SECOPS_REGISTRY}/sem-cli:0.9.0"
+  script:
+    - sem impact --base "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-HEAD~1}" --format json > impacted-tests.json
+    - sem promises check --config sem-rules/sem-promises.yaml
+  artifacts:
+    paths: [impacted-tests.json]
+
+# ---------------------------------------------------------------------------
+# Stage 2: DEV Integration (Service live in DEV)
+# ---------------------------------------------------------------------------
+dynamic-contract-and-idempotency:
+  stage: dev-integration
+  image: "${SECOPS_REGISTRY}/schemathesis:3.38.0"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_PIPELINE_SOURCE == "merge_request_event"'
+  script:
+    - schemathesis run "${DEV_BASE_URL}/openapi.json" --checks all --workers 4 --hypothesis-max-examples 50
+    - python3 tests/idempotency_concurrency_probe.py --base-url "${DEV_BASE_URL}"
+
+shadow-api-noir-and-zap:
+  stage: dev-integration
+  image: "${SECOPS_REGISTRY}/noir-zap-bundle:2.1.0"
+  script:
+    # Discover endpoints from source code and diff against registered OpenAPI contract
+    - noir -b . -f openapi -o noir-discovered.openapi.yaml
+    - python3 scripts/diff_shadow_apis.py --discovered noir-discovered.openapi.yaml --contract contracts/group-member-api.openapi.yaml --gateway-logs "${DEV_GATEWAY_LOG_SNAPSHOT}"
+    # Feed discovered endpoints into OWASP ZAP baseline/API scan
+    - zap-api-scan.py -t noir-discovered.openapi.yaml -f openapi -r zap-report.html
+  artifacts:
+    when: always
+    paths: [noir-discovered.openapi.yaml, zap-report.html]
+
+# ---------------------------------------------------------------------------
+# Stage 3: Rootless Build -> Image Scan -> SBOM -> Cosign -> sem certify
+# ---------------------------------------------------------------------------
+kaniko-build-scan-sign:
+  stage: build-and-attest
+  image: "${SECOPS_REGISTRY}/kaniko-supplychain-runner:1.6.0"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  script:
+    # 1. Rootless build with Kaniko and capture immutable digest
+    - /kaniko/executor --context "${CI_PROJECT_DIR}" --dockerfile Dockerfile --destination "${APP_IMAGE}:${IMAGE_TAG}" --digest-file image.digest
+    - IMAGE_DIGEST=$(cat image.digest)
+    - IMMUTABLE_REF="${APP_IMAGE}@${IMAGE_DIGEST}"
+
+    # 2. Block signing if CRITICAL vulnerabilities exist
+    - trivy image --severity CRITICAL --ignore-unfixed --exit-code 1 "${IMMUTABLE_REF}"
+
+    # 3. Generate CycloneDX SBOM with Syft
+    - syft "${IMMUTABLE_REF}" -o cyclonedx-json=sbom.cdx.json
+
+    # 4. Sign immutable sha256 digest and attach SBOM attestation into Harbor
+    - cosign sign --yes --key "${COSIGN_KMS_URI}" "${IMMUTABLE_REF}"
+    - cosign attest --yes --key "${COSIGN_KMS_URI}" --type cyclonedx --predicate sbom.cdx.json "${IMMUTABLE_REF}"
+
+    # 5. Generate HTML audit certification artifact
+    - sem certify --commit "${CI_COMMIT_SHA}" --sbom sbom.cdx.json --output audit-certificate.html
+  artifacts:
+    paths: [image.digest, sbom.cdx.json, audit-certificate.html]
+
+# ---------------------------------------------------------------------------
+# Stage 4: GitOps Promotion (Argo CD consumes immutable digest)
+# ---------------------------------------------------------------------------
+gitops-update-manifest:
+  stage: gitops-promote
+  image: "${SECOPS_REGISTRY}/gitops-promoter:1.2.0"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+  needs: [kaniko-build-scan-sign]
+  script:
+    - IMAGE_DIGEST=$(cat image.digest)
+    - echo "Updating GitOps staging overlay to ${APP_IMAGE}@${IMAGE_DIGEST} (Argo CD + Kyverno will enforce signature)"

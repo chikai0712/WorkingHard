@@ -1,0 +1,48 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: enforce-harbor-cosign-and-sbom
+  annotations:
+    policies.kyverno.io/title: Enforce Internal Harbor Origin, Cosign Digest Signature & SBOM Attestation
+    policies.kyverno.io/severity: high
+spec:
+  validationFailureAction: Enforce
+  background: true
+  webhookTimeoutSeconds: 15
+  rules:
+    - name: restrict-to-internal-harbor
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: ["prod-*", "staging-*"]
+      validate:
+        message: "All container images must originate from internal Harbor (harbor.internal.example.com)."
+        pattern:
+          spec:
+            containers:
+              - image: "harbor.internal.example.com/*"
+    - name: verify-cosign-signature-and-mutate-digest
+      match:
+        any:
+          - resources:
+              kinds: [Pod]
+              namespaces: ["prod-*"]
+      verifyImages:
+        - imageReferences:
+            - "harbor.internal.example.com/apps/*"
+          mutateDigest: true
+          verifyDigest: true
+          required: true
+          attestors:
+            - count: 1
+              entries:
+                - keys:
+                    kms: "awskms:///alias/enterprise-cosign-prod"
+          attestations:
+            - type: https://cyclonedx.org/bom
+              conditions:
+                - all:
+                    - key: "{{ bomFormat }}"
+                      operator: Equals
+                      value: "CycloneDX"

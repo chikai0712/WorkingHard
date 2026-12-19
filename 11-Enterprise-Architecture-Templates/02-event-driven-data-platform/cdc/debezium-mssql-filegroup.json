@@ -1,0 +1,25 @@
+{
+  "name": "cdc-mssql-wallet-filegroup-v1",
+  "config": {
+    "connector.class": "io.debezium.connector.sqlserver.SqlServerConnector",
+    "tasks.max": "1",
+    "database.hostname": "${file:/vault/secrets/db-cdc.properties:mssql_host}",
+    "database.port": "1433",
+    "database.user": "${file:/vault/secrets/db-cdc.properties:mssql_cdc_user}",
+    "database.password": "${file:/vault/secrets/db-cdc.properties:mssql_cdc_password}",
+    "database.names": "wallet_ledger",
+    "topic.prefix": "cdc.wallet",
+    "table.include.list": "dbo.wallet_transactions,dbo.wallet_identity_map",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+    "schema.history.internal.kafka.topic": "_schema_history.wallet_ledger",
+    "snapshot.mode": "initial",
+    "snapshot.isolation.mode": "snapshot",
+    "incremental.snapshot.chunk.size": "2048",
+    "signal.data.collection": "wallet_ledger.dbo.debezium_signal",
+    "max.batch.size": "2048",
+    "poll.interval.ms": "500",
+    "database.encrypt": "true",
+    "database.trustServerCertificate": "false",
+    "comment": "Isolate MS SQL CDC capture tables onto dedicated FILEGROUP [FG_CDC_CAPTURE] with retention anchored to Kafka consumer offset."
+  }
+}

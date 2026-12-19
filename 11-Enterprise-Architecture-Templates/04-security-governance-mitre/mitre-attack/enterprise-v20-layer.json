@@ -1,0 +1,110 @@
+{
+  "name": "Enterprise Gaming & Payment Top Threats Overlay (ATT&CK v20)",
+  "versions": {
+    "attack": "20",
+    "navigator": "5.1.0",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Prioritized Top 10-20 high-risk techniques mapped to Enterprise v20 (15 tactics including Stealth and Defense Impairment) referencing Winnti Group (G0044) and APT41 (G0096) TTPs.",
+  "tactics_v20_reference": [
+    "reconnaissance",
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+  ],
+  "threat_groups_referenced": [
+    { "id": "G0044", "name": "Winnti Group" },
+    { "id": "G0096", "name": "APT41" }
+  ],
+  "techniques": [
+    {
+      "techniqueID": "T1195.002",
+      "tactic": "initial-access",
+      "score": 95,
+      "color": "#e63946",
+      "comment": "Supply Chain Compromise (Software): Mitigated by Harbor immutability, Syft SBOM, Cosign + Kyverno."
+    },
+    {
+      "techniqueID": "T1190",
+      "tactic": "initial-access",
+      "score": 90,
+      "color": "#e63946",
+      "comment": "Exploit Public-Facing Application: Mitigated by WAAP, OWASP Noir Shadow API check, ZAP DAST."
+    },
+    {
+      "techniqueID": "T1059",
+      "tactic": "execution",
+      "score": 85,
+      "color": "#f4a261",
+      "comment": "Command and Scripting Interpreter: Detected by Falco/Tetragon shell-in-prod hard red line."
+    },
+    {
+      "techniqueID": "T1505.003",
+      "tactic": "persistence",
+      "score": 90,
+      "color": "#e63946",
+      "comment": "Web Shell (APT41/Winnti favorite): Mitigated by immutable rootfs containers + FIM/Wazuh."
+    },
+    {
+      "techniqueID": "T1036",
+      "tactic": "stealth",
+      "score": 80,
+      "color": "#f4a261",
+      "comment": "Masquerading (v20 Stealth tactic): Detected via signed binaries and process lineage."
+    },
+    {
+      "techniqueID": "T1562.001",
+      "tactic": "defense-impairment",
+      "score": 95,
+      "color": "#e63946",
+      "comment": "Impair Defenses / Disable Logging (v20 Defense Impairment tactic): Hard red-line immediate alert."
+    },
+    {
+      "techniqueID": "T1110.004",
+      "tactic": "credential-access",
+      "score": 85,
+      "color": "#f4a261",
+      "comment": "Credential Stuffing: Mitigated by JA3/JA4 + Turnstile/App Attest + Sigma correlation."
+    },
+    {
+      "techniqueID": "T1552.001",
+      "tactic": "credential-access",
+      "score": 90,
+      "color": "#e63946",
+      "comment": "Credentials in Files/Repos: Mitigated by Gitleaks PR gate + Vault ESO."
+    },
+    {
+      "techniqueID": "T1021",
+      "tactic": "lateral-movement",
+      "score": 80,
+      "color": "#f4a261",
+      "comment": "Remote Services: Mitigated by Corp/Prod segmentation + ZTNA/Bastion."
+    },
+    {
+      "techniqueID": "T1498",
+      "tactic": "impact",
+      "score": 85,
+      "color": "#f4a261",
+      "comment": "Network Denial of Service: Mitigated by 3-layer DDoS (Anycast + WAAP + eBPF/XDP)."
+    },
+    {
+      "techniqueID": "T1486",
+      "tactic": "impact",
+      "score": 95,
+      "color": "#e63946",
+      "comment": "Data Encrypted for Impact (Ransomware): Mitigated by immutable offline backups + quarterly restore drills."
+    }
+  ]
+}
