@@ -6,7 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Prioritized Top 10-20 high-risk techniques mapped to Enterprise v20 (15 tactics; Defense Evasion was split into Stealth TA0005 and Defense Impairment TA0112 in v19) referencing Winnti Group (G0044) and APT41 (G0096) TTPs.",
+  "description": "Prioritized Top 10-20 high-risk techniques mapped to Enterprise v20 (15 tactics; Defense Evasion was split into Stealth TA0005 and Defense Impairment TA0112 in v19) referencing APT41 (G0096) / Winnti Group (G0044) for online gaming and APT38 (G0082) for payment / casino. Full per-group coverage: threat-profile-*-layer.json.",
   "techniques": [
     {
       "techniqueID": "T1195.002",
@@ -112,7 +112,7 @@
     },
     {
       "name": "threat_groups_referenced",
-      "value": "G0044 Winnti Group, G0096 APT41"
+      "value": "G0096 APT41, G0044 Winnti Group, G0082 APT38"
     }
   ]
 }

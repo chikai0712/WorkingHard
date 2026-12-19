@@ -21,3 +21,4 @@
 ## Phase 6: 範本審查修正與去除 CTO 字樣 ✅
 - [x] 06-01: 移除所有 CTO 字樣（`01-cto-governance-finops/` → `01-tech-governance-finops/`、ADR Decision Makers、Playbook 名稱、README / CONTEXT）
 - [x] 06-02: 修正語法與可執行性錯誤（ATT&CK v19+ T1562.001 → T1685、Sigma 2.0 correlation、Kafka KRaft、ClickHouse TTL、Debezium 唯讀 Replica、pom 編譯層級與 shade、XDP 編譯、AI 路由 fail-closed 等）
+- [x] 06-03: 新增線上遊戲（APT41 + Winnti）與金流（APT38）威脅輪廓 Navigator 圖層及產生腳本 `scripts/build_threat_layers.py`
