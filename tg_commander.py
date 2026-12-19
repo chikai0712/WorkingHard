@@ -54,7 +54,7 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 ALLOWED_CHATS = {int(x) for x in os.environ.get("TG_ALLOWED_CHATS", "").replace(" ", "").split(",") if x}
 
 if not BOT_TOKEN or not ALLOWED_CHATS:
-    print("[ERROR] 請在 .env.tg_commander 或環境變數設定 TELEGRAM_BOT_TOKEN 與 TG_ALLOWED_CHATS（參考 .env.tg_commander.example）")
+    print("[ERROR] 缺少 TELEGRAM_BOT_TOKEN 或 TG_ALLOWED_CHATS。請用：vault run telegram-bot -- python3 tg_commander.py")
     sys.exit(1)
 WORKSPACE     = "/Users/ckchiu/Desktop/Project"
 

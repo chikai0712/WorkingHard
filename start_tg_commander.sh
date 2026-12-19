@@ -17,6 +17,11 @@ source .venv/bin/activate
 echo "[INFO] 檢查依賴..."
 pip install pyTelegramBotAPI --quiet
 
-# 啟動 TG Commander
+# 啟動 TG Commander：帳密從 vault（~/brain-vault）取得，需要 Touch ID 授權
 echo "[INFO] 啟動 TG Commander..."
-python3 tg_commander.py
+if command -v vault >/dev/null 2>&1; then
+    exec vault run telegram-bot -- python3 tg_commander.py
+else
+    echo "[WARN] 找不到 vault 指令，改讀 .env.tg_commander（請改用 vault，見 brain repo 的 vault 分支 README）"
+    exec python3 tg_commander.py
+fi

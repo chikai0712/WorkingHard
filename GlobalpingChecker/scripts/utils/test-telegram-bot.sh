@@ -3,7 +3,7 @@
 # 快速測試 Telegram Bot
 # 使用你的 Bot Token 發送測試消息
 
-BOT_TOKEN="${TELEGRAM_BOT_TOKEN:?請先 export TELEGRAM_BOT_TOKEN=你的BotToken}"
+BOT_TOKEN="${TELEGRAM_BOT_TOKEN:?請用 vault run telegram-bot -- bash $0 執行}"
 
 echo "🧪 Telegram Bot 測試工具"
 echo "========================================"
