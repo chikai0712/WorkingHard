@@ -34,8 +34,28 @@ except ImportError:
 # ──────────────────────────────────────────
 # 設定
 # ──────────────────────────────────────────
-BOT_TOKEN     = "8771241397:AAESXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo"
-ALLOWED_CHATS = {229891358}   # 白名單 chat_id，只有這些人能控制
+def _load_env_file(path: str) -> None:
+    """讀取 KEY=VALUE 格式的本機設定檔（不覆蓋已存在的環境變數）。此檔案不可提交到 git。"""
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+_load_env_file(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env.tg_commander"))
+
+BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+# 白名單 chat_id（逗號分隔），只有這些人能控制
+ALLOWED_CHATS = {int(x) for x in os.environ.get("TG_ALLOWED_CHATS", "").replace(" ", "").split(",") if x}
+
+if not BOT_TOKEN or not ALLOWED_CHATS:
+    print("[ERROR] 缺少 TELEGRAM_BOT_TOKEN 或 TG_ALLOWED_CHATS。請用：vault run telegram-bot -- python3 tg_commander.py")
+    sys.exit(1)
 WORKSPACE     = "/Users/ckchiu/Desktop/Project"
 
 logging.basicConfig(
