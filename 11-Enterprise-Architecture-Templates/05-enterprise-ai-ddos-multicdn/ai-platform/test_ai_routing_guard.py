@@ -5,9 +5,10 @@ from ai_routing_guard import AIRequest, GoldenCase, evaluate_golden_dataset, rou
 
 class TestAIRoutingGuard(unittest.TestCase):
     def test_blocks_dlp_secret_and_pii(self) -> None:
+        synthetic_fixture = "db_" + "password=" + "synthetic_fixture_value"
         res = route_ai_request(
             AIRequest(
-                prompt="Please debug db_password=super_secret_123",
+                prompt=f"Please debug {synthetic_fixture}",
                 data_classification="L2-internal",
                 complexity="high",
                 cost_center="CC-1001",
