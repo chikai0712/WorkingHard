@@ -14,6 +14,12 @@ variables:
   IMAGE_TAG: "${CI_COMMIT_SHORT_SHA}"
   GATE_MODE: "enforce" # switch to "observe" during initial onboarding (New Code Only)
 
+# Diff-based gates (semgrep baseline, oasdiff, buf breaking, sem impact) need the base commit;
+# GitLab's default shallow clone (depth 20) can miss it.
+.full-history:
+  variables:
+    GIT_DEPTH: "0"
+
 # ---------------------------------------------------------------------------
 # Stage 1: PR / MR Fast Gates (<= 10-15 min)
 # ---------------------------------------------------------------------------
@@ -27,6 +33,7 @@ secret-scan-gitleaks:
     paths: [gitleaks.sarif]
 
 sast-semgrep:
+  extends: .full-history
   stage: pr-fast-gates
   image: "${SECOPS_REGISTRY}/semgrep:1.95.0"
   script:
@@ -43,14 +50,19 @@ sca-iac-trivy:
     - trivy config --severity CRITICAL,HIGH --exit-code 1 ./deploy
 
 static-contract-gates:
+  extends: .full-history
   stage: pr-fast-gates
   image: "${SECOPS_REGISTRY}/contract-toolbox:1.4.0"
   script:
     - spectral lint contracts/*.openapi.yaml
-    - oasdiff breaking origin/main:contracts/group-member-api.openapi.yaml contracts/group-member-api.openapi.yaml
-    - buf breaking --against '.git#branch=main'
+    - git fetch --no-tags origin main
+    # oasdiff compares two spec files/URLs; it does not resolve git refs itself
+    - git show origin/main:contracts/group-member-api.openapi.yaml > base.openapi.yaml
+    - oasdiff breaking base.openapi.yaml contracts/group-member-api.openapi.yaml --fail-on ERR
+    - buf breaking --against '.git#ref=origin/main'
 
 sem-impact-and-promises:
+  extends: .full-history
   stage: pr-fast-gates
   image: "${SECOPS_REGISTRY}/sem-cli:0.9.0"
   script:
@@ -74,6 +86,8 @@ dynamic-contract-and-idempotency:
 shadow-api-noir-and-zap:
   stage: dev-integration
   image: "${SECOPS_REGISTRY}/noir-zap-bundle:2.1.0"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main" || $CI_PIPELINE_SOURCE == "merge_request_event"'
   script:
     # Discover endpoints from source code and diff against registered OpenAPI contract
     - noir -b . -f openapi -o noir-discovered.openapi.yaml

@@ -4,7 +4,9 @@
  * Build on Linux with clang/libbpf:
  *   clang -O2 -g -target bpf -c xdp_syn_rate_limit.c -o xdp_syn_rate_limit.o
  * Attach:
- *   ip link set dev eth0 xdpgeneric obj xdp_syn_rate_limit.o sec xdp
+ *   ip link set dev eth0 xdpdrv obj xdp_syn_rate_limit.o sec xdp
+ *   (xdpdrv = native driver mode; xdpgeneric only for testing on NICs without XDP support,
+ *    since generic mode runs after sk_buff allocation and loses the performance benefit)
  *
  * Design intent: Drop malformed or burst-excess SYN packets at NIC driver level
  * before sk_buff allocation so core payment/API workloads remain isolated.
@@ -12,6 +14,7 @@
 
 #include <linux/bpf.h>
 #include <linux/if_ether.h>
+#include <linux/in.h>
 #include <linux/ip.h>
 #include <linux/tcp.h>
 #include <bpf/bpf_helpers.h>
@@ -51,6 +54,9 @@ int xdp_syn_burst_guard(struct xdp_md *ctx) {
     if (ip->protocol != IPPROTO_TCP)
         return XDP_PASS;
 
+    if (ip->ihl < 5) /* malformed IPv4 header */
+        return XDP_DROP;
+
     struct tcphdr *tcp = (void *)ip + (ip->ihl * 4);
     if ((void *)(tcp + 1) > data_end)
         return XDP_PASS;
@@ -75,7 +81,9 @@ int xdp_syn_burst_guard(struct xdp_md *ctx) {
         return XDP_PASS;
     }
 
-    state->count += 1;
+    /* Map values are shared across CPUs: increment atomically.
+     * (Return value unused so it builds with the default BPF ISA; with -mcpu=v3 you can use it directly.) */
+    __sync_fetch_and_add(&state->count, 1);
     if (state->count > SYN_BURST_LIMIT_IP) {
         return XDP_DROP;
     }

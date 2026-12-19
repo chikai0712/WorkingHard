@@ -1,6 +1,6 @@
 # Enterprise Architecture Service Templates
 
-> 以 **「穩地基、打通生態、控住風險」** 為主軸的企業級服務架構範本套件，涵蓋 **CTO 治理與 FinOps、事件驅動資料中台、DevSecOps CI/CD 與供應鏈、資安治理與 MITRE ATT&CK、企業 AI 平台與現代 DDoS / Multi-CDN** 五大領域。
+> 以 **「穩地基、打通生態、控住風險」** 為主軸的企業級服務架構範本套件，涵蓋 **技術治理與 FinOps、事件驅動資料中台、DevSecOps CI/CD 與供應鏈、資安治理與 MITRE ATT&CK、企業 AI 平台與現代 DDoS / Multi-CDN** 五大領域。
 
 所有配置與程式碼均已完成去識別化處理，可直接作為企業內部落地範本、架構評審基線或團隊起手式（Starter Kit）。
 
@@ -53,7 +53,7 @@ flowchart TB
 
 | 模組目錄 | 核心主題 | 內含可驗證範本 |
 | :--- | :--- | :--- |
-| [`01-cto-governance-finops/`](./01-cto-governance-finops/) | CTO 進場定調、契約先行、冪等與 FinOps | ADR、OpenAPI 3.1 契約、Python 冪等中介層（含單測）、Showback 標籤政策與成本路由規則 |
+| [`01-tech-governance-finops/`](./01-tech-governance-finops/) | 技術治理定調、契約先行、冪等與 FinOps | ADR、OpenAPI 3.1 契約、Python 冪等中介層（含單測）、Showback 標籤政策與成本路由規則 |
 | [`02-event-driven-data-platform/`](./02-event-driven-data-platform/) | 低衝擊事件驅動資料中台 | Docker Compose、Debezium MySQL/MSSQL CDC、Avro Claim-Check Schema、Flink Async I/O + Lettuce + Resilience4j Java 骨架、ClickHouse DDL、Python 模擬器（含單測） |
 | [`03-devsecops-supply-chain/`](./03-devsecops-supply-chain/) | DevSecOps CI/CD 與容器供應鏈 | GitLab CI / GitHub Actions 4 階段管線、Harbor 政策、Argo CD、Kyverno 驗簽、Vault ESO、`sem` 規則、Falco 規則、DORA 5 計分卡 |
 | [`04-security-governance-mitre/`](./04-security-governance-mitre/) | 資安治理、異常偵測與 MITRE ATT&CK v20 | 30/60/90 天接手 Playbook、Sigma 規則、抗基準線污染風險評分引擎（含單測）、ATT&CK v20 Navigator Layer、DeTT&CT、Atomic Red Team、無感抗撞庫 |

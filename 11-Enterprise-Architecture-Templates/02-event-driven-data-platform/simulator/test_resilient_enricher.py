@@ -78,6 +78,16 @@ class TestResilientEnricher(unittest.TestCase):
         self.assertGreater(len(unique_ttls), 5)
         self.assertTrue(all(240.0 <= t <= 360.0 for t in cache.recorded_ttls))
 
+    def test_client_error_is_degraded_and_never_cached(self) -> None:
+        cache = JitteredCache()
+        enricher = ResilientEnricher(cache, lambda s, u: (401, '{"error":"unauthorized"}'))
+
+        out = enricher.process(UnifiedEvent("c1", "uc1", "wallet", claim_check_uri="https://acl/x"))
+        self.assertEqual(out.status, "DEGRADED")
+        self.assertEqual(out.degraded_reason, "ORIGIN_HTTP_401")
+        self.assertEqual(cache.recorded_ttls, [])
+        self.assertEqual(enricher.breakers["wallet"].state, "CLOSED")
+
 
 if __name__ == "__main__":
     unittest.main()

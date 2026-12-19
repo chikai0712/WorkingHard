@@ -13,7 +13,7 @@ spec:
   dlpPolicy:
     blockPatterns:
       - name: private_key_material
-        regex: "-----BEGIN (RSA|EC|OPENSSH) PRIVATE KEY-----"
+        regex: "-----BEGIN ((RSA|EC|DSA|OPENSSH|ENCRYPTED) )?PRIVATE KEY-----"
       - name: internal_secret_token
         regex: "(?i)(api_secret|vault_token|db_password)\\s*[:=]\\s*\\S+"
     shadowAiEgressPolicy:

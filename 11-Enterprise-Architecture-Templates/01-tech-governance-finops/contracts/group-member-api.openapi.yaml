@@ -48,6 +48,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/GrantEntitlementResponse"
+        "400":
+          description: Request body or headers failed schema validation
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetails"
         "409":
           description: Same Idempotency-Key reused with different payload or request still in flight
           content:
@@ -56,17 +62,29 @@ paths:
                 $ref: "#/components/schemas/ProblemDetails"
         "429":
           description: ACL rate limit exceeded
+          headers:
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
           content:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/ProblemDetails"
         "503":
           description: Downstream circuit breaker open; caller should honor Retry-After
+          headers:
+            Retry-After:
+              $ref: "#/components/headers/RetryAfter"
           content:
             application/problem+json:
               schema:
                 $ref: "#/components/schemas/ProblemDetails"
 components:
+  headers:
+    RetryAfter:
+      description: Seconds the caller should wait before retrying with the same Idempotency-Key
+      schema:
+        type: integer
+        minimum: 1
   schemas:
     GrantEntitlementRequest:
       type: object

@@ -22,6 +22,11 @@ spec:
           spec:
             containers:
               - image: "harbor.internal.example.com/*"
+            # Without these, init/ephemeral containers could bypass the registry restriction
+            =(initContainers):
+              - image: "harbor.internal.example.com/*"
+            =(ephemeralContainers):
+              - image: "harbor.internal.example.com/*"
     - name: verify-cosign-signature-and-mutate-digest
       match:
         any:

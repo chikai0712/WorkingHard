@@ -6,28 +6,7 @@
     "layer": "4.5"
   },
   "domain": "enterprise-attack",
-  "description": "Prioritized Top 10-20 high-risk techniques mapped to Enterprise v20 (15 tactics including Stealth and Defense Impairment) referencing Winnti Group (G0044) and APT41 (G0096) TTPs.",
-  "tactics_v20_reference": [
-    "reconnaissance",
-    "resource-development",
-    "initial-access",
-    "execution",
-    "persistence",
-    "privilege-escalation",
-    "stealth",
-    "defense-impairment",
-    "credential-access",
-    "discovery",
-    "lateral-movement",
-    "collection",
-    "command-and-control",
-    "exfiltration",
-    "impact"
-  ],
-  "threat_groups_referenced": [
-    { "id": "G0044", "name": "Winnti Group" },
-    { "id": "G0096", "name": "APT41" }
-  ],
+  "description": "Prioritized Top 10-20 high-risk techniques mapped to Enterprise v20 (15 tactics; Defense Evasion was split into Stealth TA0005 and Defense Impairment TA0112 in v19) referencing APT41 (G0096) / Winnti Group (G0044) for online gaming and APT38 (G0082) for payment / casino. Full per-group coverage: threat-profile-*-layer.json.",
   "techniques": [
     {
       "techniqueID": "T1195.002",
@@ -65,11 +44,11 @@
       "comment": "Masquerading (v20 Stealth tactic): Detected via signed binaries and process lineage."
     },
     {
-      "techniqueID": "T1562.001",
+      "techniqueID": "T1685",
       "tactic": "defense-impairment",
       "score": 95,
       "color": "#e63946",
-      "comment": "Impair Defenses / Disable Logging (v20 Defense Impairment tactic): Hard red-line immediate alert."
+      "comment": "Disable or Modify Tools (v19+ ID; replaces revoked T1562/T1562.001, Defense Impairment tactic): Hard red-line immediate alert on EDR/audit/logging tamper."
     },
     {
       "techniqueID": "T1110.004",
@@ -105,6 +84,35 @@
       "score": 95,
       "color": "#e63946",
       "comment": "Data Encrypted for Impact (Ransomware): Mitigated by immutable offline backups + quarterly restore drills."
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#f4a261",
+      "#e63946"
+    ],
+    "minValue": 0,
+    "maxValue": 100
+  },
+  "legendItems": [
+    {
+      "label": "Score 90-100: critical priority",
+      "color": "#e63946"
+    },
+    {
+      "label": "Score 80-89: high priority",
+      "color": "#f4a261"
+    }
+  ],
+  "metadata": [
+    {
+      "name": "tactics_v20_reference",
+      "value": "reconnaissance, resource-development, initial-access, execution, persistence, privilege-escalation, stealth, defense-impairment, credential-access, discovery, lateral-movement, collection, command-and-control, exfiltration, impact"
+    },
+    {
+      "name": "threat_groups_referenced",
+      "value": "G0096 APT41, G0044 Winnti Group, G0082 APT38"
     }
   ]
 }
