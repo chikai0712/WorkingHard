@@ -1,0 +1,45 @@
+apiVersion: governance.enterprise.io/v1
+kind: SecurityOnboardingPlaybook
+metadata:
+  name: cto-ciso-30-60-90-day-plan
+spec:
+  frameworks: [NIST-CSF-2.0, ISO-27001, NIST-AI-RMF]
+  six_pillars:
+    - id: P1
+      name: Governance & Asset Inventory
+      controls: [crown_jewel_register, data_classification_L1_L3, third_party_risk]
+    - id: P2
+      name: Identity & Access Management
+      controls: [sso_federation, phishing_resistant_fido2_mfa, least_privilege, vault_secrets]
+    - id: P3
+      name: Network & Endpoint Security
+      controls: [corp_prod_segmentation, edr_coverage, ztna_bastion_vdi, ddos_waap]
+    - id: P4
+      name: Application & Supply Chain Security
+      controls: [ci_cd_security_gates, harbor_cosign_sbom, shadow_api_reconciliation]
+    - id: P5
+      name: Data & AI Security
+      controls: [dlp_watermarking, ai_gateway_shadow_ai_control, local_vllm_l3_isolation]
+    - id: P6
+      name: Detection, Response & Recovery
+      controls: [centralized_siem, csirt_playbooks, immutable_offline_backup_drills]
+  phases:
+    day_01_to_30:
+      theme: Crown Jewels Inventory & Rapid Bleeding Stop
+      actions:
+        - Inventory top revenue/payment/member assets and exposed internet attack surface
+        - Enforce phishing-resistant MFA (FIDO2) on all admin, cloud, Git, and Harbor accounts
+        - Purge ghost/orphaned accounts and rotate shared static credentials
+        - Verify immutable offline backups with a real bare-metal/isolated restore test
+    day_31_to_60:
+      theme: Segmentation, Privilege Reduction & Telemetry Centralization
+      actions:
+        - Enforce strict network isolation between office LAN and production workloads (ZTNA/VDI bastion)
+        - Revoke standing developer write access to production; switch to GitOps + Break-Glass JIT
+        - Centralize Auth, WAAP, K8s Audit, Falco, and DB Audit logs into SIEM with P0 alerts
+    day_61_to_90:
+      theme: Institutionalization, AI Policy & Purple Team Validation
+      actions:
+        - Ratify 1-to-3 year security & AI governance roadmap (NIST AI RMF + Shadow AI controls)
+        - Execute tabletop and live Atomic Red Team / Caldera drills tracked in VECTR
+        - Establish quarterly baseline freeze review and executive KPI reporting

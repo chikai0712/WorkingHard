@@ -1,0 +1,27 @@
+apiVersion: ddos.enterprise.io/v1
+kind: ThreeLayerDDoSDefensePolicy
+metadata:
+  name: enterprise-three-layer-ddos-and-origin-hiding
+spec:
+  layer_1_edge_anycast_scrubbing:
+    mode: always_on_anycast
+    origin_hiding:
+      enforce_strict_source_allowlist_ipv4: true
+      enforce_strict_source_allowlist_ipv6: true
+      disable_direct_origin_dns_records: true
+      mutual_tls_between_cdn_and_origin: true
+      rotate_origin_ip_if_leaked: true
+  layer_2_waap_behavioral_and_tls:
+    ja3_ja4_fingerprinting: enabled
+    residential_proxy_bot_mitigation:
+      detect_session_entropy_and_navigation_graph: true
+      challenge_suspicious_ja4_without_ip_ban: true
+    cache_protection:
+      origin_shield_enabled: true
+      ignore_non_whitelisted_query_params: true
+  layer_3_kernel_ebpf_xdp_and_isolation:
+    xdp_mode: native_driver
+    drop_short_burst_syn_udp_flood_at_nic: true
+    core_transaction_isolation:
+      dedicated_vip_and_upstream_pool: [payment-api, entitlement-grant-api]
+      shed_non_critical_event_traffic_first: true

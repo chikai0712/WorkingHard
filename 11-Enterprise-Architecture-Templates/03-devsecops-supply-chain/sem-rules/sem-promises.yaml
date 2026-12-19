@@ -1,0 +1,34 @@
+# Ataraxy Labs `sem` architectural layering promises & change-impact policy template
+version: 1
+project: group-acl-service
+
+layers:
+  - name: api
+    paths: ["src/api/**"]
+    may_import: ["domain", "contracts"]
+  - name: domain
+    paths: ["src/domain/**"]
+    may_import: ["contracts"]
+  - name: infrastructure
+    paths: ["src/infra/**"]
+    may_import: ["domain", "contracts"]
+  - name: contracts
+    paths: ["contracts/**"]
+    may_import: []
+
+promises:
+  - id: no-direct-oltp-queries-from-analytics
+    description: Analytics/reporting modules must query ClickHouse or Kafka, never subsidiary OLTP drivers.
+    scope: "src/analytics/**"
+    forbid_imports:
+      - "com.enterprise.legacy.oltp.*"
+      - "mysql.connector"
+      - "pyodbc"
+  - id: require-idempotency-on-write-handlers
+    description: All POST/PUT entitlement endpoints must invoke IdempotencyMiddleware.
+    scope: "src/api/entitlements/**"
+    require_symbol_reference: "IdempotencyMiddleware"
+  - id: enforce-isolated-circuit-breaker
+    description: Outbound subsidiary HTTP clients must acquire permission from SubsidiaryCircuitBreakerRegistry.
+    scope: "src/infra/subsidiary/**"
+    require_symbol_reference: "tryAcquirePermission"

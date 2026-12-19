@@ -1,0 +1,46 @@
+{
+  "schema_version": "2.0",
+  "issued_at": "2026-12-19T12:00:00Z",
+  "ttl_seconds": 300,
+  "signature_alg": "Ed25519",
+  "cdn_pools": [
+    {
+      "id": "cdn-primary-lowcost",
+      "priority": 1,
+      "weight": 65,
+      "base_url": "https://patch-a.cdn.example.com",
+      "supports_http_range": true,
+      "origin_shield": true
+    },
+    {
+      "id": "cdn-secondary-premium",
+      "priority": 2,
+      "weight": 25,
+      "base_url": "https://patch-b.cdn.example.com",
+      "supports_http_range": true,
+      "origin_shield": true
+    },
+    {
+      "id": "cdn-regional-backup",
+      "priority": 3,
+      "weight": 10,
+      "base_url": "https://patch-c.cdn.example.com",
+      "supports_http_range": true,
+      "origin_shield": true
+    }
+  ],
+  "chunked_download_policy": {
+    "chunk_size_bytes": 4194304,
+    "enable_http_range_resume": true,
+    "verify_chunk_sha256": true,
+    "max_retries_per_chunk": 3,
+    "switch_cdn_on_chunk_failure": true
+  },
+  "failover_anti_oscillation": {
+    "jitter_window_seconds": [5, 45],
+    "cooldown_seconds": 300,
+    "gradual_ramp_pct_steps": [10, 30, 60, 100],
+    "shadow_mode_probe_enabled": true,
+    "rum_beacon_endpoint": "https://rum.internal.example.com/v1/cdn-metrics"
+  }
+}

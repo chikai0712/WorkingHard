@@ -13,6 +13,7 @@
 | 專案 | ROADMAP 位置 | 狀態 | 進度 |
 |------|-------------|------|------|
 | **DB-Automation / DevTools AI-RAG** | `06-DevTools/.planning/ROADMAP.md` | 🔄 In progress | Phase 7 — Agentic RAG × Confluence PoC（7-01/7-02 完成，待 7-03） |
+| **Enterprise Architecture Templates** | `11-Enterprise-Architecture-Templates/.planning/ROADMAP.md` | ✅ Complete | Phase 5 — 五大模組服務範本與自動驗證完成（待 PR 合併） |
 | **GlobalpingChecker V5** | `GlobalpingChecker/.planning/ROADMAP.md` | ⏸️ Paused | Phase 1 完成，Phase 2 待部署 |
 | **Cloud Deploy** | `02-Cloud-Deploy/.planning/ROADMAP.md` | 🔄 In progress | Phase 4 — EC2 實機部署驗證 |
 | **台指期監控系統** | `03-Data-Analytics/Stock_Analize/.planning/ROADMAP.md` | 🔄 In progress | Phase A — A-06b Windows 實機測試 |
@@ -61,6 +62,9 @@
 - [x] 03-07: 產出網銀集團 CTO 視角《AI 平台整合架構與分階段落地藍圖》（`10-AI-Platform/CTO-AI-Platform-Master-Blueprint.md`）  
   **Validation**: 藍圖涵蓋 6 層架構圖、端到端請求流程圖、五大模組具體做法、RACI 組織分工、30-60-90 天路線圖與經營層 KPI，並更新 `10-AI-Platform/README.md` 與根目錄 `STATE.md`/`ROADMAP.md`。  
   **Files**: `10-AI-Platform/CTO-AI-Platform-Master-Blueprint.md`, `10-AI-Platform/README.md`, `.planning/STATE.md`, `.planning/ROADMAP.md`
+- [x] 03-08: 建立去識別化《企業級服務架構範本套件》（`11-Enterprise-Architecture-Templates/`），涵蓋 CTO 治理/FinOps、事件驅動資料中台、DevSecOps CI/CD、資安治理與 MITRE ATT&CK v20、AI 平台與 DDoS/Multi-CDN 五大模組  
+  **Validation**: 執行 `python3 11-Enterprise-Architecture-Templates/scripts/verify_all.py` 跑了 116／共 116 全數通過（YAML/JSON/Avro/XML/Python AST/Java-JS-C-SQL 結構/17 項單元測試/脫敏與機密掃描）。  
+  **Files**: `11-Enterprise-Architecture-Templates/**`, `README.md`, `.planning/STATE.md`, `.planning/ROADMAP.md`
 
 ---
 
@@ -79,4 +83,4 @@
 |-------|------|------|
 | 1. GSD 框架整合 | 2/2 | ✅ Complete |
 | 2. 子專案 Planning 目錄 | 6/6 | ✅ Complete |
-| 3. 驗證與調整 | 5/7 | 🔄 In progress |
+| 3. 驗證與調整 | 6/8 | 🔄 In progress |

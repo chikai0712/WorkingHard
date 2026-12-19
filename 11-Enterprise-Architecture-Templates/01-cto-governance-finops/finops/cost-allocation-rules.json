@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "showback_cadence": "monthly",
+  "procurement_strategy": {
+    "centralized_commitment": true,
+    "commit_discount_targets": {
+      "cloud_compute_savings_plan_pct": 25,
+      "multi_cdn_volume_tier_discount_pct": 30,
+      "llm_enterprise_token_pool_discount_pct": 20
+    }
+  },
+  "multi_cdn_cost_bias": {
+    "description": "When latency and error rate meet SLA, bias traffic toward lower $/GB CDN while preserving active-active readiness.",
+    "sla_thresholds": {
+      "max_p95_ttfb_ms": 180,
+      "max_5xx_rate_pct": 0.2
+    },
+    "default_weights": {
+      "cdn_primary_low_cost": 65,
+      "cdn_secondary_premium": 25,
+      "cdn_backup_regional": 10
+    },
+    "cooldown_seconds": 300
+  },
+  "ai_model_routing_finops": {
+    "tier_1_local_vllm": {
+      "use_cases": ["L3_confidential", "code_completion", "log_triage", "classification"],
+      "estimated_cost_per_1m_tokens_usd": 0.12
+    },
+    "tier_2_cloud_fast": {
+      "use_cases": ["L1_L2_summarization", "translation", "structured_extraction"],
+      "estimated_cost_per_1m_tokens_usd": 0.80
+    },
+    "tier_3_cloud_frontier": {
+      "use_cases": ["L1_L2_complex_architecture_reasoning", "root_cause_synthesis"],
+      "estimated_cost_per_1m_tokens_usd": 12.00,
+      "require_budget_quota_check": true
+    }
+  }
+}

@@ -1,0 +1,41 @@
+version: 1.1
+file_type: data-source-administration
+name: Enterprise SOC Telemetry Coverage (DeTT&CT Template)
+platform: [Linux, Containers, Cloud, Network]
+systems:
+  - applicable_to: [all]
+    platform: [Linux, Containers, Network]
+data_sources:
+  - data_source_name: Process Creation
+    applicable_to: [all]
+    date_registered: "2026-12-19"
+    available_for_data_analytics: true
+    products: [Falco, Cilium Tetragon, Wazuh]
+    data_quality:
+      device_completeness: 4
+      data_field_completeness: 4
+      timeliness: 5
+      consistency: 4
+      retention: 4
+  - data_source_name: Application Log (IAM & API Gateway)
+    applicable_to: [all]
+    date_registered: "2026-12-19"
+    available_for_data_analytics: true
+    products: [WAAP, Envoy AI Gateway, IAM]
+    data_quality:
+      device_completeness: 5
+      data_field_completeness: 4
+      timeliness: 5
+      consistency: 4
+      retention: 4
+  - data_source_name: Container & Supply Chain Audit
+    applicable_to: [all]
+    date_registered: "2026-12-19"
+    available_for_data_analytics: true
+    products: [Harbor, Kyverno, Kubernetes Audit]
+    data_quality:
+      device_completeness: 5
+      data_field_completeness: 5
+      timeliness: 4
+      consistency: 5
+      retention: 5

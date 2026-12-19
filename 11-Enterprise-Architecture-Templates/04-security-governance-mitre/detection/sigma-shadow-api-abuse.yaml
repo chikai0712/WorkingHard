@@ -1,0 +1,30 @@
+title: Unregistered Shadow API Access or Randomized Query Cache Penetration
+id: 5d91a3c2-7f02-4a48-8d14-2e91c4a0f822
+status: production
+description: >-
+  Detects access to endpoints absent from the registered OpenAPI catalog (cross-checked with OWASP Noir)
+  or high-cardinality random query strings targeting origin cache penetration.
+author: Enterprise Security Engineering
+date: 2026-12-19
+tags:
+  - attack.discovery
+  - attack.impact
+  - owasp.api9
+logsource:
+  category: proxy
+  product: api_gateway
+detection:
+  selection_shadow_endpoint:
+    api.contract_registered: false
+    http.response.status_code:
+      - 200
+      - 201
+      - 500
+  selection_cache_penetration:
+    cache.status: "MISS"
+    http.response.status_code: 404
+    url.query_entropy|gte: 3.8
+  condition: selection_shadow_endpoint or selection_cache_penetration
+falsepositives:
+  - Newly deployed canary endpoints pending OpenAPI catalog sync
+level: medium
