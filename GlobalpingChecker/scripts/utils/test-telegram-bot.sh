@@ -3,7 +3,7 @@
 # 快速測試 Telegram Bot
 # 使用你的 Bot Token 發送測試消息
 
-BOT_TOKEN="8771241397:AAEsXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo"
+BOT_TOKEN="${TELEGRAM_BOT_TOKEN:?請先 export TELEGRAM_BOT_TOKEN=你的BotToken}"
 
 echo "🧪 Telegram Bot 測試工具"
 echo "========================================"

@@ -36,7 +36,7 @@ ssh -i ~/.ssh/globalping-checker-key.pem ec2-user@54.238.247.106 'cat ~/globalpi
 
 **預期輸出**：
 ```bash
-TELEGRAM_BOT_TOKEN="8771241397:AAESXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo"
+TELEGRAM_BOT_TOKEN="<YOUR_BOT_TOKEN>"
 TELEGRAM_CHAT_ID="229891358"
 TELEGRAM_BOT_NAME="DNS 檢測機器人"
 TELEGRAM_NOTIFY_LEVEL="errors"
@@ -88,7 +88,7 @@ ssh -i ~/.ssh/globalping-checker-key.pem ec2-user@54.238.247.106 'cat ~/globalpi
 - **域名文件**: `domains.txt`
 
 ### Telegram 配置
-- **Bot Token**: `8771241397:AAESXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo`
+- **Bot Token**: `<YOUR_BOT_TOKEN>`
 - **Chat ID**: `229891358`
 - **Bot 名稱**: DNS 檢測機器人
 - **通知級別**: errors（只通知錯誤）

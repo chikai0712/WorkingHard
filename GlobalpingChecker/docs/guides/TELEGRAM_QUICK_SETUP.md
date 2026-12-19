@@ -4,7 +4,7 @@
 
 從 URL 可以看到你的 Bot Token：
 ```
-8771241397:AAEsXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo
+<YOUR_BOT_TOKEN>
 ```
 
 ## 🆔 獲取 Chat ID
@@ -21,7 +21,7 @@
 2. 點擊 **START** 或發送任意消息（例如：`/start` 或 `hello`）
 3. 再次訪問：
    ```
-   https://api.telegram.org/bot8771241397:AAEsXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo/getUpdates
+   https://api.telegram.org/bot<YOUR_BOT_TOKEN>/getUpdates
    ```
 4. 你會看到類似這樣的回應：
    ```json
@@ -62,7 +62,7 @@ bash setup-telegram.sh
 
 1. **Bot Token**:
    ```
-   8771241397:AAEsXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo
+   <YOUR_BOT_TOKEN>
    ```
 
 2. **Chat ID**:
@@ -98,5 +98,5 @@ bash id_globalping_multi_v3.3_Telegram.sh test_2_domains.txt
 
 ---
 
-**Bot Token**: `8771241397:AAEsXT-Cn5EQ6sRBiHar1AKKwiQPKxJ_dJo`  
+**Bot Token**: `<YOUR_BOT_TOKEN>`  
 **狀態**: ✅ 有效，等待獲取 Chat ID

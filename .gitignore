@@ -110,3 +110,7 @@ ARTEX/
 06-DevTools/CodeScan-Artex/
 06-DevTools/ARTEX-Pro/
 Shadowbroker/
+
+# 本機機密設定（勿提交）
+.env.tg_commander
+telegram-config.env
