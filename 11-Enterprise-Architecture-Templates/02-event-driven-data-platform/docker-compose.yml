@@ -11,8 +11,14 @@ services:
       KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
-      CLUSTER_ID: "${KAFKA_CLUSTER_ID:-local-dev-kraft-cluster}"
+      # Single-broker dev: Flink EXACTLY_ONCE Kafka sink uses transactions, default RF=3 would block them
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      # KRaft CLUSTER_ID must be a base64-encoded UUID (generate with: kafka-storage random-uuid)
+      CLUSTER_ID: "${KAFKA_CLUSTER_ID:-MkU3OEVBNTcwNTJENDM2Qk}"
 
   schema-registry:
     image: harbor.internal.example.com/platform/cp-schema-registry:7.7.1
@@ -27,6 +33,8 @@ services:
       SCHEMA_REGISTRY_AVRO_COMPATIBILITY_LEVEL: BACKWARD
 
   debezium-connect:
+    # NOTE: the upstream Debezium image does not bundle Confluent's AvroConverter.
+    # This internal image must add kafka-connect-avro-converter jars under /kafka/connect.
     image: harbor.internal.example.com/platform/debezium-connect:2.7.3.Final
     container_name: edp-debezium
     depends_on:
@@ -64,6 +72,7 @@ services:
         state.backend.type: rocksdb
         execution.checkpointing.interval: 30000
         execution.checkpointing.mode: EXACTLY_ONCE
+        state.checkpoints.dir: file:///opt/flink/checkpoints
 
   flink-taskmanager:
     image: harbor.internal.example.com/platform/flink:1.20.0-java17

@@ -5,7 +5,7 @@ import io.lettuce.core.RedisClient;
 import io.lettuce.core.SetArgs;
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.api.async.RedisAsyncCommands;
-import org.apache.flink.configuration.Configuration;
+import org.apache.flink.api.common.functions.OpenContext;
 import org.apache.flink.streaming.api.functions.async.ResultFuture;
 import org.apache.flink.streaming.api.functions.async.RichAsyncFunction;
 
@@ -51,7 +51,7 @@ public class AsyncCacheAndOriginEnricher extends RichAsyncFunction<EventRecord, 
     }
 
     @Override
-    public void open(Configuration parameters) {
+    public void open(OpenContext openContext) {
         this.redisClient = RedisClient.create(redisUri);
         this.redisConn = redisClient.connect();
         this.redisAsync = redisConn.async();
@@ -130,9 +130,14 @@ public class AsyncCacheAndOriginEnricher extends RichAsyncFunction<EventRecord, 
                         redisAsync.set(cacheKey, NULL_SENTINEL, SetArgs.Builder.ex(NULL_TTL_SECONDS));
                         return event.withEnriched(event.attributes());
                     }
-                    if (resp.statusCode() >= 500) {
+                    if (resp.statusCode() >= 500 || resp.statusCode() == 429) {
                         cb.onError(elapsedNs, TimeUnit.NANOSECONDS,
-                                new RuntimeException("Origin 5xx: " + resp.statusCode()));
+                                new RuntimeException("Origin unavailable: HTTP " + resp.statusCode()));
+                        return event.withDegraded("ORIGIN_HTTP_" + resp.statusCode());
+                    }
+                    if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
+                        // Other 4xx: origin is healthy but the request is bad. Never cache the error body.
+                        cb.onSuccess(elapsedNs, TimeUnit.NANOSECONDS);
                         return event.withDegraded("ORIGIN_HTTP_" + resp.statusCode());
                     }
 

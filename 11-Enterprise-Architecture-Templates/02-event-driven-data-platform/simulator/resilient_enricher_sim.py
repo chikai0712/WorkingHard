@@ -176,8 +176,16 @@ class ResilientEnricher:
             self.clickhouse_sink.append(event)
             return event
 
-        if status_code >= 500 or status_code == 408:
+        if status_code >= 500 or status_code in (408, 429):
             cb.on_error()
+            event.status = "DEGRADED"
+            event.degraded_reason = f"ORIGIN_HTTP_{status_code}"
+            self.retry_topic.append(event)
+            return event
+
+        if not 200 <= status_code < 300:
+            # Other 4xx: origin is healthy but the request is bad. Never cache the error body.
+            cb.on_success()
             event.status = "DEGRADED"
             event.degraded_reason = f"ORIGIN_HTTP_{status_code}"
             self.retry_topic.append(event)

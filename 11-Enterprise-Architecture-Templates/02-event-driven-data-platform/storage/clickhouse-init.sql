@@ -28,7 +28,10 @@ CREATE TABLE IF NOT EXISTS group_analytics.unified_events
 ENGINE = ReplacingMergeTree(event_ts_ms)
 PARTITION BY toYYYYMM(fromUnixTimestamp64Milli(event_ts_ms))
 ORDER BY (subsidiary, group_uuid, idempotency_key)
-TTL toDateTime(event_ts_ms / 1000) + INTERVAL 90 DAY TO VOLUME 'cold_archive'
+-- Hot/cold tiering needs a server-side storage policy that defines volume 'cold_archive'.
+-- Without it CREATE TABLE fails, so enable these two lines only after configuring the policy:
+--   TTL event_time + INTERVAL 90 DAY TO VOLUME 'cold_archive'
+--   SETTINGS storage_policy = 'hot_cold', index_granularity = 8192;
 SETTINGS index_granularity = 8192;
 
 -- Example deduplicated query view using FINAL or argMax for exact reporting

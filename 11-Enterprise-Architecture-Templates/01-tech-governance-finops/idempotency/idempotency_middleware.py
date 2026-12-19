@@ -13,6 +13,9 @@ import time
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, Optional
 
+# Keep in sync with Idempotency-Key minLength in contracts/group-member-api.openapi.yaml
+MIN_KEY_LENGTH = 16
+
 
 class IdempotencyConflictError(Exception):
     """Raised when an Idempotency-Key is reused with a different payload or still in-flight."""
@@ -51,8 +54,8 @@ class IdempotencyMiddleware:
         Returns:
             (response_body, replayed)
         """
-        if not idempotency_key or len(idempotency_key) < 8:
-            raise ValueError("Idempotency-Key must be at least 8 characters")
+        if not idempotency_key or len(idempotency_key) < MIN_KEY_LENGTH:
+            raise ValueError(f"Idempotency-Key must be at least {MIN_KEY_LENGTH} characters")
 
         now = self._clock()
         payload_hash = self.compute_payload_hash(payload)

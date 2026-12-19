@@ -13,8 +13,10 @@ import re
 from dataclasses import dataclass
 from typing import Callable, List, Sequence
 
+VALID_CLASSIFICATIONS = {"L1-public", "L2-internal", "L3-confidential"}
+
 DLP_BLOCK_PATTERNS = [
-    ("PRIVATE_KEY", re.compile(r"-----BEGIN (?:RSA|EC|OPENSSH) PRIVATE KEY-----")),
+    ("PRIVATE_KEY", re.compile(r"-----BEGIN (?:(?:RSA|EC|DSA|OPENSSH|ENCRYPTED) )?PRIVATE KEY-----")),
     ("CREDENTIAL_ASSIGNMENT", re.compile(r"(?i)(?:api_secret|vault_token|db_password)\s*[:=]\s*\S+")),
     ("TW_NATIONAL_ID", re.compile(r"\b[A-Z][12]\d{8}\b")),
 ]
@@ -44,6 +46,10 @@ def route_ai_request(req: AIRequest) -> RoutingDecision:
     for rule_name, pattern in DLP_BLOCK_PATTERNS:
         if pattern.search(req.prompt):
             return RoutingDecision(False, "BLOCKED", False, f"DLP_BLOCKED:{rule_name}")
+
+    # Fail closed: an unknown/missing label must never fall through to the cloud route
+    if req.data_classification not in VALID_CLASSIFICATIONS:
+        return RoutingDecision(False, "BLOCKED", False, "UNKNOWN_DATA_CLASSIFICATION")
 
     # L3 confidential ALWAYS stays on-prem local vLLM
     if req.data_classification == "L3-confidential":

@@ -4,7 +4,7 @@ Combines:
 - Immutable hard red-line policies (NEVER delegated to dynamic ML baselines)
 - MITRE ATT&CK / Sigma rule matches
 - Peer-group UEBA anomaly scores (excludes promo/incident/release windows)
-- Frozen baseline protection + tiered response (LOG / STEP_UP_AUTH / BLOCK_AND_FREEZE)
+- Frozen baseline protection + tiered response (LOG_ONLY / STEP_UP_AUTH / ALERT_RATE_LIMIT_FREEZE)
 """
 
 from __future__ import annotations

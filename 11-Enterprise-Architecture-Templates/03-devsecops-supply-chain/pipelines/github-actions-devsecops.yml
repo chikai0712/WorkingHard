@@ -6,10 +6,12 @@ on:
   push:
     branches: [main]
 
+# NOTE: steps below are placeholders (echo); replace with the real scanner actions before relying on them as gates.
+
+# Least privilege: OIDC token (id-token) is granted only to the job that signs images.
 permissions:
   contents: read
   security-events: write
-  id-token: write
 
 env:
   HARBOR_HOST: harbor.internal.example.com
@@ -51,6 +53,9 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: dev-integration-dast
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - name: Build & Push via Kaniko (Digest Pinned)

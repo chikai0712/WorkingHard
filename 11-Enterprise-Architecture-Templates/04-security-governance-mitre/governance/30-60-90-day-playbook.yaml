@@ -1,7 +1,7 @@
 apiVersion: governance.enterprise.io/v1
 kind: SecurityOnboardingPlaybook
 metadata:
-  name: cto-ciso-30-60-90-day-plan
+  name: security-onboarding-30-60-90-day-plan
 spec:
   frameworks: [NIST-CSF-2.0, ISO-27001, NIST-AI-RMF]
   six_pillars:

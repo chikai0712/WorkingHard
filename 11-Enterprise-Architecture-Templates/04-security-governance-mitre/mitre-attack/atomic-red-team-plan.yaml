@@ -18,14 +18,14 @@ spec:
       expected_detector: Falco + SIEM
       expected_sla_seconds: 60
       must_trigger_alert: true
-    - technique: T1562.001
+    - technique: T1685  # v19+ ID (formerly T1562.001; Atomic Red Team atomics may still be filed under T1562.001)
       name: Simulate audit logging impairment in sandbox
       expected_detector: Wazuh + Hard Red Line Engine
       expected_sla_seconds: 30
       must_trigger_alert: true
     - technique: T1110.004
       name: Simulated credential stuffing with automation JA4 against sandbox login
-      expected_detector: WAAP + Sigma Rule 8b24f6a1
+      expected_detector: WAAP + Sigma correlation 3f0d7c52
       expected_sla_seconds: 120
       must_trigger_alert: true
   exit_criteria:

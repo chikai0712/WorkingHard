@@ -30,6 +30,17 @@ class TestAIRoutingGuard(unittest.TestCase):
         self.assertEqual(res.target_backend, "local-vllm")
         self.assertTrue(res.require_hitl)
 
+    def test_unknown_classification_fails_closed(self) -> None:
+        for label in ("", "L3-Confidential", "secret"):
+            res = route_ai_request(AIRequest("Summarize incident", label, "high", "CC-4001"))
+            self.assertFalse(res.allowed)
+            self.assertEqual(res.reason, "UNKNOWN_DATA_CLASSIFICATION")
+
+    def test_blocks_pkcs8_private_key(self) -> None:
+        pem = "-----BEGIN " + "PRIVATE KEY-----"
+        res = route_ai_request(AIRequest(f"check this {pem}", "L1-public", "low", "CC-4001"))
+        self.assertEqual(res.reason, "DLP_BLOCKED:PRIVATE_KEY")
+
     def test_routes_complex_l1_to_cloud_and_simple_l1_to_local(self) -> None:
         simple = route_ai_request(AIRequest("Classify log line", "L1-public", "low", "CC-3001"))
         complex_req = route_ai_request(AIRequest("Synthesize multi-region failover ADR", "L1-public", "high", "CC-3001"))

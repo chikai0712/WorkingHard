@@ -14,6 +14,15 @@ services:
       - "8000:8000"
     environment:
       VLLM_ATTENTION_BACKEND: FLASH_ATTN
+    volumes:
+      - ./models:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     command:
       - "--model"
       - "/models/enterprise-local-27b"
@@ -31,6 +40,6 @@ services:
   sem-mcp-server:
     image: harbor.internal.example.com/secops/sem-cli:0.9.0
     container_name: ai-sem-mcp
+    # stdio transport is attached by the MCP client process, so no network port is exposed
     command: ["sem", "mcp", "--transport", "stdio", "--workspace", "/workspace"]
-    ports:
-      - "8090:8090"
+    stdin_open: true

@@ -2,9 +2,9 @@
 
 ## 專案目標
 
-將企業級 CTO 技術架構藍圖收斂為**可閱讀、可驗證、可直接套用的服務範本 Monorepo**，涵蓋五大核心領域：
+將企業級技術架構藍圖收斂為**可閱讀、可驗證、可直接套用的服務範本 Monorepo**，涵蓋五大核心領域：
 
-1. **CTO 治理、契約先行與 FinOps**（ADR、OpenAPI 契約、冪等中介層、Showback 標籤與成本路由）
+1. **技術治理、契約先行與 FinOps**（ADR、OpenAPI 契約、冪等中介層、Showback 標籤與成本路由）
 2. **事件驅動資料中台**（Debezium CDC、Kafka + Schema Registry Avro Claim-Check、Flink Async I/O + Lettuce Redis + Resilience4j 獨立斷路器、ClickHouse ReplacingMergeTree 去重）
 3. **DevSecOps CI/CD 與容器供應鏈**（GitLab CI / GitHub Actions、Harbor、Kaniko、Trivy、Syft SBOM、Cosign、OWASP Noir/ZAP、Schemathesis、`sem`、Argo CD、Kyverno、Vault + ESO、Falco、DORA 5 指標）
 4. **資安治理、異常偵測與 MITRE ATT&CK**（6 大面向、30/60/90 天接手路線、Sigma 規則、抗基準線污染風險評分、ATT&CK Enterprise v20 15 大戰術 Navigator Layer、DeTT&CT、Atomic Red Team、無感抗撞庫）

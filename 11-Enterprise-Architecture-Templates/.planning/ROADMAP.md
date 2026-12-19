@@ -3,8 +3,8 @@
 ## Phase 1: 專案規格與總覽架構 ✅
 - [x] 01-01: 建立 `.planning/{CONTEXT,ROADMAP,STATE}.md` 與根目錄 `README.md`（含 Mermaid 全局架構圖）
 
-## Phase 2: 模組一 & 模組二（CTO 治理 / FinOps ＋ 事件驅動資料中台） ✅
-- [x] 02-01: `01-cto-governance-finops/`（ADR、OpenAPI 契約、冪等中介層＋測試、FinOps 標籤與成本路由）
+## Phase 2: 模組一 & 模組二（技術治理 / FinOps ＋ 事件驅動資料中台） ✅
+- [x] 02-01: `01-tech-governance-finops/`（ADR、OpenAPI 契約、冪等中介層＋測試、FinOps 標籤與成本路由）
 - [x] 02-02: `02-event-driven-data-platform/`（Docker Compose、Debezium MySQL/MSSQL CDC、Avro Claim-Check Schema、Flink Async I/O + Lettuce + Resilience4j Java 範本、ClickHouse DDL、Python 模擬器＋測試）
 
 ## Phase 3: 模組三（DevSecOps CI/CD 與容器供應鏈） ✅
@@ -17,3 +17,7 @@
 ## Phase 5: 全域驗證、索引更新與推送 PR 分支 ✅
 - [x] 05-01: 建立 `scripts/verify_all.py` 執行語法、單元測試、脫敏與機密檢查（跑了 116／共 116 全數通過）
 - [x] 05-02: 更新根目錄 `.planning/{ROADMAP,STATE}.md` 與 `README.md`，提交至 `feat/enterprise-service-templates` 並推送至 `origin`
+
+## Phase 6: 範本審查修正與去除 CTO 字樣 ✅
+- [x] 06-01: 移除所有 CTO 字樣（`01-cto-governance-finops/` → `01-tech-governance-finops/`、ADR Decision Makers、Playbook 名稱、README / CONTEXT）
+- [x] 06-02: 修正語法與可執行性錯誤（ATT&CK v19+ T1562.001 → T1685、Sigma 2.0 correlation、Kafka KRaft、ClickHouse TTL、Debezium 唯讀 Replica、pom 編譯層級與 shade、XDP 編譯、AI 路由 fail-closed 等）

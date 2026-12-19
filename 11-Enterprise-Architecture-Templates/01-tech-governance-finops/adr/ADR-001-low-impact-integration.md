@@ -2,7 +2,7 @@
 
 - **Status**: Accepted
 - **Date**: 2026-12-19
-- **Decision Makers**: CTO Office, Platform Architecture, Security Architecture
+- **Decision Makers**: Architecture Review Board, Platform Architecture, Security Architecture
 
 ## Context
 

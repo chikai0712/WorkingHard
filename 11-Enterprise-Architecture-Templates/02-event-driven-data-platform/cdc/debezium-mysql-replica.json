@@ -16,13 +16,14 @@
     "snapshot.mode": "when_needed",
     "snapshot.locking.mode": "none",
     "incremental.snapshot.chunk.size": "4096",
-    "signal.data.collection": "game_core.debezium_signal",
-    "signal.enabled.channels": "source,kafka",
+    "read.only": "true",
+    "signal.enabled.channels": "kafka",
+    "signal.kafka.topic": "cdc.game.signal",
+    "signal.kafka.bootstrap.servers": "kafka:9092",
     "heartbeat.interval.ms": "15000",
-    "heartbeat.action.query": "INSERT INTO game_core.cdc_heartbeat (id, updated_at) VALUES (1, NOW()) ON DUPLICATE KEY UPDATE updated_at=NOW()",
     "tombstones.on.delete": "false",
     "decimal.handling.mode": "string",
     "time.precision.mode": "connect",
-    "comment": "Always target dedicated Read Replica with binlog_format=ROW and binlog_row_image=FULL to prevent OLTP primary load."
+    "comment": "Always target dedicated Read Replica with binlog_format=ROW and binlog_row_image=FULL and gtid_mode=ON to prevent OLTP primary load. The replica is read-only, so signals use the Kafka channel and read.only incremental snapshots instead of writing a signal/heartbeat table."
   }
 }

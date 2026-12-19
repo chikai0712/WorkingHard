@@ -1,6 +1,6 @@
 title: Unregistered Shadow API Access or Randomized Query Cache Penetration
 id: 5d91a3c2-7f02-4a48-8d14-2e91c4a0f822
-status: production
+status: stable
 description: >-
   Detects access to endpoints absent from the registered OpenAPI catalog (cross-checked with OWASP Noir)
   or high-cardinality random query strings targeting origin cache penetration.
